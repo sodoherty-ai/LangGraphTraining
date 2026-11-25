@@ -21,7 +21,12 @@ class PlayerState(TypedDict, total=False):
 
 
 def run(*nodes, start: dict) -> dict:
-    """Build a straight-line graph from the given node functions and run it."""
+    """Build a NEW straight-line graph from the given nodes, then run it.
+
+    The nodes run in the order given: START -> first -> ... -> last -> END.
+    Each call is a separate graph that starts from `start`, so nothing
+    carries over from one call to the next.
+    """
     builder = StateGraph(PlayerState)
     builder.add_sequence(list(nodes))
     builder.add_edge(START, nodes[0].__name__)
@@ -67,7 +72,8 @@ def main() -> None:
     print('Rule 2:', run(find_sword, start={'items': ['torch', 'rope']}))
     print('Rule 2 (fixed):', run(find_sword_properly, start={'items': ['torch', 'rope']}))
 
-    # Rule 3: cheer_if_level_two sees level 2, because level_up ran first.
+    # Rule 3: ONE graph with two nodes: level_up, then cheer_if_level_two.
+    # cheer_if_level_two sees level 2, because level_up ran first.
     print('Rule 3:', run(level_up, cheer_if_level_two, start={'level': 1}))
 
     # Rule 4: nothing changes.

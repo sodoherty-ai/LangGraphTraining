@@ -34,6 +34,18 @@ Rule 5: KeyError for 'level'
 
 Here's what each one shows. Keep the file open, and find each rule's section in it as you read.
 
+### First, the run() helper
+
+Near the top of the file there's a small helper called `run()`. Every rule uses it, so it's worth knowing what it does:
+
+```python
+run(level_up, cheer_if_level_two, start={'level': 1})
+```
+
+Each call to `run()` builds a **brand new graph** from the nodes you give it, joined in that order (`START -> level_up -> cheer_if_level_two -> END`), and then invokes it with `start` as the input. It's the same four moves as yesterday, wrapped up so each rule only takes one line.
+
+Because every call builds a new graph, **nothing carries over from one rule to the next**. Each rule starts fresh from its own `start` dict. State only flows between the nodes *inside* one graph.
+
 ### Rule 1: a node returns only what it changes
 
 ```python
@@ -70,10 +82,17 @@ def find_sword_properly(state):
 ### Rule 3: each node sees the latest state
 
 ```python
-graph: level_up -> cheer_if_level_two
+run(level_up, cheer_if_level_two, start={'level': 1})
 ```
 
-Start with `{'level': 1}`. `level_up` changes it to 2. Then `cheer_if_level_two` runs, and it sees `level` as **2**, not 1. Each node gets the state as it is at the moment that node runs, including every earlier node's changes.
+This is **one graph with two nodes**, one after the other:
+
+```mermaid
+graph LR
+    START([START]) --> level_up --> cheer_if_level_two --> END([END])
+```
+
+`level_up` is the same function rule 1 used, but this is a new graph, so it doesn't remember anything from rule 1. It starts from `{'level': 1}`. `level_up` changes it to 2. Then `cheer_if_level_two` runs, and it sees `level` as **2**, not 1. Each node gets the state as it is at the moment that node runs, including every earlier node's changes.
 
 ### Rule 4: returning `{}` means "no change"
 
