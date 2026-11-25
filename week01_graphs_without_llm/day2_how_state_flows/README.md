@@ -41,10 +41,10 @@ Here's what each one shows. Keep the file open, and find each rule's section in 
 Near the top of the file there's a small helper called `run()`. Every rule uses it, so it's worth knowing what it does:
 
 ```python
-run(level_up, cheer_if_level_two, start={'level': 1})
+run('Rule 3', level_up, cheer_if_level_two, start={'level': 1})
 ```
 
-Each call to `run()` builds a **brand new graph** from the nodes you give it, joined in that order (`START -> level_up -> cheer_if_level_two -> END`), and then invokes it with `start` as the input. It's the same four moves as yesterday, wrapped up so each rule only takes one line.
+The first argument is a label. After that come the nodes. Each call to `run()` builds a **brand new graph** from those nodes, joined in that order (`START -> level_up -> cheer_if_level_two -> END`), invokes it with `start` as the input, and prints the label followed by the final state. It's the same four moves as yesterday, wrapped up so each rule only takes one line.
 
 Because every call builds a new graph, **nothing carries over from one rule to the next**. Each rule starts fresh from its own `start` dict. State only flows between the nodes *inside* one graph.
 
@@ -84,7 +84,7 @@ def find_sword_properly(state):
 ### Rule 3: each node sees the latest state
 
 ```python
-run(level_up, cheer_if_level_two, start={'level': 1})
+run('Rule 3', level_up, cheer_if_level_two, start={'level': 1})
 ```
 
 This is **one graph with two nodes**, one after the other:

@@ -20,8 +20,9 @@ class PlayerState(TypedDict, total=False):
     mood: str
 
 
-def run(*nodes, start: dict) -> dict:
-    """Build a NEW straight-line graph from the given nodes, then run it.
+def run(label: str, *nodes, start: dict) -> None:
+    """Build a NEW straight-line graph from the given nodes, run it, and
+    print the result after the label.
 
     The nodes run in the order given: START -> first -> ... -> last -> END.
     Each call is a separate graph that starts from `start`, so nothing
@@ -31,7 +32,8 @@ def run(*nodes, start: dict) -> dict:
     builder.add_sequence(list(nodes))
     builder.add_edge(START, nodes[0].__name__)
     builder.add_edge(nodes[-1].__name__, END)
-    return builder.compile().invoke(start)
+    result = builder.compile().invoke(start)
+    print(f'{label}:', result)
 
 
 # Rule 1: a node returns only what it changes. Everything else is kept.
@@ -75,25 +77,25 @@ def read_level(state: PlayerState) -> dict:
 
 def main() -> None:
     # Rule 1: name is still there, even though level_up didn't return it.
-    print('Rule 1:', run(level_up, start={'name': 'Ada', 'level': 1}))
+    run('Rule 1', level_up, start={'name': 'Ada', 'level': 1})
 
     # Rule 2: the torch and rope are gone. The fixed version keeps them.
-    print('Rule 2:', run(find_sword, start={'items': ['torch', 'rope']}))
-    print('Rule 2 (fixed):', run(find_sword_properly, start={'items': ['torch', 'rope']}))
+    run('Rule 2', find_sword, start={'items': ['torch', 'rope']})
+    run('Rule 2 (fixed)', find_sword_properly, start={'items': ['torch', 'rope']})
 
     # Rule 3: ONE graph with two nodes: level_up, then cheer_if_level_two.
     # cheer_if_level_two sees level 2, because level_up ran first.
-    print('Rule 3:', run(level_up, cheer_if_level_two, start={'level': 1}))
+    run('Rule 3', level_up, cheer_if_level_two, start={'level': 1})
 
     # Rule 4: {} and None change nothing. {'level': None} sets level to None.
-    print('Rule 4:', run(do_nothing, start={'name': 'Ada', 'level': 5}))
-    print('Rule 4 (None):', run(return_none, start={'name': 'Ada', 'level': 5}))
-    print('Rule 4 (key set to None):', run(clear_level, start={'name': 'Ada', 'level': 5}))
+    run('Rule 4', do_nothing, start={'name': 'Ada', 'level': 5})
+    run('Rule 4 (None)', return_none, start={'name': 'Ada', 'level': 5})
+    run('Rule 4 (key set to None)', clear_level, start={'name': 'Ada', 'level': 5})
 
     # Rule 5: nobody set level. state.get('level', 1) is the fix when a key
     # is genuinely optional.
     try:
-        run(read_level, start={'name': 'Ada'})
+        run('Rule 5', read_level, start={'name': 'Ada'})
     except KeyError as exc:
         print('Rule 5: KeyError for', exc)
 
