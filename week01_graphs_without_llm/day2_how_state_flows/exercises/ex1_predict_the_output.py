@@ -1,18 +1,18 @@
 """Day 2, exercise 1: predict the output.
 
-Read the graph below WITHOUT running it. Fill in PREDICTION with the exact
-dict you expect graph.invoke(START_STATE) to return. Then run the tests.
+Read the graph below WITHOUT running it, then fill in PREDICTION at the
+bottom of the file.
 
+Check your work, from this day's folder:
     uv run pytest -k ex1
-
-No peeking with print() first. The point is to check your mental model of
-how state flows. If you get it wrong, work out why before moving on.
 """
 
 from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
+
+START_STATE = {'value': 3, 'history': ['input'], 'label': 'start'}
 
 
 class CalcState(TypedDict):
@@ -49,7 +49,9 @@ def build_graph() -> CompiledStateGraph:
     return builder.compile()
 
 
-START_STATE = {'value': 3, 'history': ['input'], 'label': 'start'}
-
-# TODO: replace None with your prediction.
+# TODO: replace None with the exact dict you expect
+# build_graph().invoke(START_STATE) to return.
+#
+# No peeking with print() first. The point is to check your mental model
+# of how state flows. If you get it wrong, work out why before moving on.
 PREDICTION = None

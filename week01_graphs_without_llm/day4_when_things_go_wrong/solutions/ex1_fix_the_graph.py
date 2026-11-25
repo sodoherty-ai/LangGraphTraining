@@ -1,9 +1,13 @@
 """Day 4, exercise 1: fix the broken graph. (Reference solution)
 
-The three bugs were:
-1. `shout` returned a bare string instead of a dict.
-2. `exclaim` wrote to 'mesage' (typo), which LangGraph silently drops.
-3. The edge pointed at 'exclam' instead of 'exclaim'.
+This graph should turn {'message': 'hello'} into {'message': 'HELLO!!!'}.
+It has three bugs, each one a mistake from the gotchas demo: one fails at
+compile time, one at run time, and one fails silently. Fix all three
+without restructuring the graph. Each fix is a small edit.
+
+Check your work, from this day's folder:
+    uv run exercises/ex1_fix_the_graph.py
+    uv run pytest -k ex1
 """
 
 from typing import TypedDict

@@ -1,4 +1,12 @@
-"""Day 4, exercise 2 (challenge): build a graph from a list of steps. (Reference solution)"""
+"""Day 4, exercise 2 (challenge): build a graph from a list of steps. (Reference solution)
+
+Graphs are just Python objects, so you can build them with loops and
+data instead of writing every add_edge by hand. That is how real systems
+assemble graphs from config. The instructions are in build_pipeline().
+
+Check your work, from this day's folder:
+    uv run pytest -k ex2
+"""
 
 from collections.abc import Callable
 from typing import TypedDict
@@ -17,6 +25,17 @@ Step = Callable[[NumberState], dict]
 
 
 def build_pipeline(steps: list[tuple[str, Step]]) -> CompiledStateGraph:
+    """Build and compile a graph that runs the steps in the given order.
+
+    `steps` is a list of (name, function) pairs. The graph is:
+
+        START -> steps[0] -> steps[1] -> ... -> steps[-1] -> END
+
+    Rules:
+    - Use add_node and add_edge. Do NOT use add_sequence for this one.
+    - Raise ValueError if steps is empty.
+    - Use the names given, so graph.get_graph().nodes includes them.
+    """
     if not steps:
         raise ValueError('A pipeline needs at least one step')
 

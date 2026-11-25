@@ -1,12 +1,12 @@
 """Day 4, exercise 1: fix the broken graph.
 
 This graph should turn {'message': 'hello'} into {'message': 'HELLO!!!'}.
-It has three bugs. Each one is a mistake from the gotchas demo. One of them fails
-at compile time, one fails at run time, and one fails silently.
-
-Fix all three without restructuring the graph. Each fix is a small edit.
+It has three bugs, each one a mistake from the gotchas demo: one fails at
+compile time, one at run time, and one fails silently. Fix all three
+without restructuring the graph. Each fix is a small edit.
 
 Check your work, from this day's folder:
+    uv run exercises/ex1_fix_the_graph.py
     uv run pytest -k ex1
 """
 

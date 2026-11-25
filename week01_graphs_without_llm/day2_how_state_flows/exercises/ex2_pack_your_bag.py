@@ -4,26 +4,11 @@ Before an adventure, three nodes pack your bag in turn:
 
     START -> pack_food -> pack_tools -> count_items -> END
 
-Each packing node should ADD to the bag. Right now they don't: run this
-file and you'll see the bag ends up with almost nothing in it.
+Each packing node should ADD to the bag, but right now they don't. Run
+this file to see the bag end up with almost nothing in it, then fix
+pack_food() and pack_tools(). Don't change the graph or count_items().
 
-Your task
----------
-Fix `pack_food` and `pack_tools` so that
-
-    build_graph().invoke({'bag': ['map']})
-
-ends with
-
-    {'bag': ['map', 'bread', 'apple', 'rope', 'torch'], 'item_count': 5}
-
-Items must stay in that order: what was already in the bag first, then
-the food, then the tools.
-
-Hint: rule 2 from today's lesson. Don't change the graph or count_items.
-
-Check your work (from this day's folder)
-----------------------------------------
+Check your work, from this day's folder:
     uv run pytest -k ex2
 """
 
@@ -39,10 +24,19 @@ class BagState(TypedDict, total=False):
 
 
 def pack_food(state: BagState) -> dict:
+    """Add 'bread' and 'apple' to the END of whatever is already in the bag.
+
+    Hint: rule 2 from today's lesson.
+    """
     return {'bag': ['bread', 'apple']}
 
 
 def pack_tools(state: BagState) -> dict:
+    """Add 'rope' and 'torch' to the END of whatever is already in the bag.
+
+    When both are fixed, build_graph().invoke({'bag': ['map']}) ends with
+        {'bag': ['map', 'bread', 'apple', 'rope', 'torch'], 'item_count': 5}
+    """
     return {'bag': ['rope', 'torch']}
 
 

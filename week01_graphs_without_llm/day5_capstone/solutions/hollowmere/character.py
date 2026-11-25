@@ -1,4 +1,8 @@
-"""The hero creator. Hollowmere v0.1 (reference solution, end of week 1).
+"""The hero creator. Hollowmere v0.1 (week 1 capstone, reference solution).
+
+Each function says which step it is and what to do. The README in
+week01_graphs_without_llm/day5_capstone/ explains every step in more detail.
+You'll end up with this graph:
 
     START -> roll_stats -> apply_class_bonus -> work_out_hp_and_gold
           -> choose_title -> write_sheet -> END
@@ -31,18 +35,39 @@ class HeroState(TypedDict, total=False):
 
 
 def roll_stats(state: HeroState) -> dict:
+    """Step 1. Roll strength, agility and wits, in that order.
+
+    Each stat is the total of three six-sided dice. Make ONE generator with
+    rng = random.Random(state['seed']) and use rng.randint(1, 6) for all
+    nine rolls. Looping over STAT_NAMES gives you the right order.
+
+    Return {'stats': {'strength': ..., 'agility': ..., 'wits': ...}}.
+    """
     rng = random.Random(state['seed'])
     stats = {stat: sum(rng.randint(1, 6) for _ in range(3)) for stat in STAT_NAMES}
     return {'stats': stats}
 
 
 def apply_class_bonus(state: HeroState) -> dict:
+    """Step 2. Add 2 to the stat in CLASS_BONUS for the hero's class.
+
+    Return all three stats, not just the changed one: the new dict
+    replaces the old one. Copy first with dict(state['stats']) and change
+    the copy. Don't change state['stats'] itself.
+    """
     boosted = dict(state['stats'])  # a copy, so we never change the old dict
     boosted[CLASS_BONUS[state['hero_class']]] += 2
     return {'stats': boosted}
 
 
 def work_out_hp_and_gold(state: HeroState) -> dict:
+    """Step 3. Work out hp and gold from the stats (bonus included).
+
+    hp   = 10 + strength, plus 5 more for a warrior
+    gold = 10 + 2 * wits
+
+    Return both in one dict: {'hp': ..., 'gold': ...}.
+    """
     stats = state['stats']
     hp = 10 + stats['strength']
     if state['hero_class'] == 'warrior':
@@ -51,6 +76,11 @@ def work_out_hp_and_gold(state: HeroState) -> dict:
 
 
 def choose_title(state: HeroState) -> dict:
+    """Step 4. Pick the title for the hero's best stat, using TITLES.
+
+    On a tie, the first stat in STAT_NAMES order wins.
+    Return {'title': ...}, for example {'title': 'the Clever'}.
+    """
     stats = state['stats']
     # max() returns the first stat with the top score, so ties go to
     # strength, then agility, then wits, which is the order of STAT_NAMES.
@@ -59,6 +89,22 @@ def choose_title(state: HeroState) -> dict:
 
 
 def write_sheet(state: HeroState) -> dict:
+    """Step 5. Build the character sheet as one string.
+
+    It must look exactly like this, lines joined with '\n' and no newline
+    at the end. The labels are padded with spaces so the values line up,
+    and 'mage'.capitalize() gives 'Mage':
+
+        === Ada the Clever ===
+        Class:    Mage
+        Strength: 8
+        Agility:  11
+        Wits:     17
+        HP:       18
+        Gold:     44
+
+    Return {'sheet': ...}.
+    """
     stats = state['stats']
     lines = [
         f'=== {state['name']} {state['title']} ===',
@@ -73,6 +119,9 @@ def write_sheet(state: HeroState) -> dict:
 
 
 def build_graph() -> CompiledStateGraph:
+    """Step 6. Wire the five nodes in the order shown at the top of this
+    file, and return the COMPILED graph. Node names must match the function
+    names (add_sequence does that for you)."""
     builder = StateGraph(HeroState)
     builder.add_sequence(
         [roll_stats, apply_class_bonus, work_out_hp_and_gold, choose_title, write_sheet]
@@ -83,6 +132,11 @@ def build_graph() -> CompiledStateGraph:
 
 
 def create_hero(name: str, hero_class: HeroClass, seed: int | None = None) -> HeroState:
+    """Step 7. Run the graph for a new hero and return the final state.
+
+    If seed is None, pick one with random.randrange(1_000_000). Then call
+    build_graph().invoke() with name, hero_class and seed.
+    """
     if seed is None:
         seed = random.randrange(1_000_000)
     graph = build_graph()

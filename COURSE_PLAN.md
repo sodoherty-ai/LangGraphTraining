@@ -55,6 +55,8 @@ hollowmere/               the learner's own capstone, at the repo root, installe
 
 Every day ends with `quiz.html`: a single self-contained page that opens in a browser with no server or internet. Each question gives instant feedback with a short explanation for every answer, and shuffles its answers on each attempt.
 
+In exercise files, the top docstring is a one or two line overview plus the test command. Each function's own instructions go in that function's docstring, right above where the learner writes the code.
+
 Every Python file uses the normal layout: imports and constants, then the state, nodes and a `build_graph()` that returns the compiled graph, then `main()`, called under `if __name__ == '__main__':`. No code runs at module level between definitions.
 
 ---

@@ -1,26 +1,11 @@
 """Day 1, exercise 1: welcome to Hollowmere. (Reference solution)
 
-The graph below is already built for you. Only the node is missing.
+The graph is already built for you. Only the node is missing. The
+instructions are in the welcome() function below.
 
-Your task
----------
-Fill in the body of `welcome` so that running the graph with
-{'name': 'Ada'} returns:
-
-    {'name': 'Ada', 'greeting': 'Welcome to Hollowmere, Ada!'}
-
-Steps
------
-1. Read the name out of the state:   state['name']
-2. Build the greeting string with an f-string.
-3. Return a dict with ONE key, 'greeting', holding that string.
-   (Remember: a node returns only what it changes.)
-
-Check your work (from this day's folder)
-----------------------------------------
+Check your work, from this day's folder:
     uv run pytest -k ex1
-
-Or run this file to see the output for yourself:
+Or run this file to see the output:
     uv run exercises/ex1_welcome.py
 """
 
@@ -36,6 +21,16 @@ class WelcomeState(TypedDict):
 
 
 def welcome(state: WelcomeState) -> dict:
+    """Greet the player by name.
+
+    With {'name': 'Ada'} the graph should return:
+        {'name': 'Ada', 'greeting': 'Welcome to Hollowmere, Ada!'}
+
+    1. Read the name out of the state:   state['name']
+    2. Build the greeting string with an f-string.
+    3. Return a dict with ONE key, 'greeting', holding that string.
+       (Remember: a node returns only what it changes.)
+    """
     return {'greeting': f'Welcome to Hollowmere, {state['name']}!'}
 
 

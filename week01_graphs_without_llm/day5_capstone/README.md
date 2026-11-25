@@ -33,7 +33,7 @@ It's a five-step pipeline. You'll use everything from this week: state, nodes, t
 
 ## Where the code goes
 
-Your code goes in **`hollowmere/character.py`** at the top of the repo, not in this day's folder. The file is already there with the state, some useful constants, and an empty function for each step. The game itself, `hollowmere/__main__.py`, is already written. You don't need to touch it.
+Your code goes in **`hollowmere/character.py`** at the top of the repo, not in this day's folder. The file is already there with the state, some useful constants, and an empty function for each step. Each function's docstring has a short version of its step, so you can work in the file and only come back here for the details. The game itself, `hollowmere/__main__.py`, is already written. You don't need to touch it.
 
 Hollowmere lives at the top of the repo because it isn't a one-day exercise. It's *your* project, and you'll keep adding to it every week. This day's folder only holds the tests that check it, and a reference solution.
 
