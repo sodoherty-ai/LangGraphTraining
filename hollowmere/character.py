@@ -1,6 +1,6 @@
 """The hero creator. Hollowmere v0.1 (week 1 capstone).
 
-Follow week01_graphs_without_llm/day5_capstone.md step by step.
+Follow week01_graphs_without_llm/day5_capstone/README.md step by step.
 You'll end up with this graph:
 
     START -> roll_stats -> apply_class_bonus -> work_out_hp_and_gold

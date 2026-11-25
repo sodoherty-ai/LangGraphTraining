@@ -8,11 +8,11 @@ LangGraph is a tool for building programs as **graphs**: boxes that do work, joi
 
 | Day | Lesson | You'll do | Time |
 |---|---|---|---|
-| 1 | [Your first graph](day1_first_graph.md) | Fill in a node, then build a whole graph yourself | 40 min |
-| 2 | [How state flows](day2_how_state_flows.md) | Predict a graph's output, then fix a bag that keeps losing things | 40 min |
-| 3 | [Pipelines, and watching them run](day3_pipelines.md) | Build a three-step text pipeline, then a step-by-step debugger | 60 min |
-| 4 | [When things go wrong](day4_when_things_go_wrong.md) | Fix a broken graph, draw graphs, and a challenge | 50 min |
-| 5 | [Capstone: create your hero](day5_capstone.md) | Build the Hollowmere hero creator, then play it | 90 min |
+| 1 | [Your first graph](day1_first_graph/README.md) | Fill in a node, then build a whole graph yourself | 40 min |
+| 2 | [How state flows](day2_how_state_flows/README.md) | Predict a graph's output, then fix a bag that keeps losing things | 40 min |
+| 3 | [Pipelines, and watching them run](day3_pipelines/README.md) | Build a three-step text pipeline, then a step-by-step debugger | 60 min |
+| 4 | [When things go wrong](day4_when_things_go_wrong/README.md) | Fix a broken graph, draw graphs, and a challenge | 50 min |
+| 5 | [Capstone: create your hero](day5_capstone/README.md) | Build the Hollowmere hero creator, then play it | 90 min |
 
 ## By the end of the week you'll be able to
 
@@ -24,23 +24,29 @@ LangGraph is a tool for building programs as **graphs**: boxes that do work, joi
 
 ## Before you start
 
-Make sure you've followed the setup in [START_HERE.md](../START_HERE.md), and that this works:
+Make sure you've followed the setup in [START_HERE.md](../START_HERE.md), and that this works from the top of the repo:
 
 ```bash
 uv run pytest week01_graphs_without_llm --solutions
 ```
 
-It should end with a line like `61 passed`. If it does, start with [day 1](day1_first_graph.md).
+It should end with a line like `61 passed`. (That runs every day's tests at once against the reference answers. Day to day, you'll run just that day's tests.) If it does, start with [day 1](day1_first_graph/README.md).
 
-## What's in this folder
+## How the week is laid out
+
+Each day has its own folder with everything you need for that day, and nothing else:
 
 ```
-README.md          this page
-day1_...md         one lesson per day. Start here each day.
-demos/             code the lessons ask you to run
-exercises/         your exercises. You edit these.
-tests/             the tests that check your exercises. Don't edit these.
-solutions/         reference answers. Try not to peek too early.
+day1_first_graph/
+  README.md      the lesson. Start here.
+  demos/         code the lesson asks you to run
+  exercises/     your exercises. You edit these.
+  tests/         the tests that check your exercises
+  solutions/     reference answers
+day2_how_state_flows/
+  ...the same layout
 ```
 
-Your capstone code goes in the `hollowmere/` folder at the top of the repo, not in this folder.
+Open a terminal in the day's folder and work from there. You never need to look in another day's folder.
+
+Your capstone code goes in the `hollowmere/` folder at the top of the repo, because you'll keep adding to it every week.

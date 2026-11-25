@@ -89,9 +89,9 @@ cd LangGraphTraining
 uv sync
 ```
 
-This reads `pyproject.toml`, downloads Python 3.14 if you don't have it, creates a private environment in a `.venv` folder, and installs LangGraph and pytest into it. Nothing is installed globally.
+This reads `pyproject.toml`, downloads Python 3.14 if you don't have it, creates a private environment in a `.venv` folder, and installs LangGraph and pytest into it. It also installs your capstone project, `hollowmere`, so you can run it from any folder. Nothing is installed globally.
 
-From now on, run everything through `uv run`, which makes sure the command uses that environment:
+From now on, run everything through `uv run`, which makes sure the command uses that environment. It works from any folder inside the repo:
 
 ```bash
 uv run python some_script.py
@@ -105,7 +105,8 @@ Any editor works. In **PyCharm**: open the folder, go to Settings > Python Inter
 ### 5. Check it all works
 
 ```bash
-uv run python week01_graphs_without_llm/demos/day1_hello_graph.py
+cd week01_graphs_without_llm/day1_first_graph
+uv run python demos/hello_graph.py
 ```
 
 You should see:
@@ -116,6 +117,22 @@ You should see:
 
 If you do, you're ready.
 
+## How each day works
+
+Every day of the course has its own folder, with everything you need for that day inside it:
+
+```
+week01_graphs_without_llm/
+  day1_first_graph/
+    README.md      the lesson. Start here.
+    demos/         code the lesson asks you to run
+    exercises/     your exercises. You edit these.
+    tests/         the tests that check your exercises
+    solutions/     reference answers
+```
+
+At the start of each day, open a terminal in that day's folder. Every command in the lesson runs from there, and you never need to look in another day's folder.
+
 ## How you'll check your work: pytest
 
 Every exercise comes with **tests**. A test is a small piece of Python that runs your code and checks the answer. You don't write the tests. They're already there, and they tell you whether your code does what the exercise asked.
@@ -125,22 +142,23 @@ The tool that runs them is called **pytest**. It finds every file named `test_*.
 Here's a real test from day 1:
 
 ```python
-def test_day1_ex1_node_returns_greeting(load):
-    ex = load("day1_ex1_welcome")
+def test_ex1_node_returns_greeting(load):
+    ex = load("ex1_welcome")
     assert ex.welcome({"name": "Ada"}) == {"greeting": "Welcome to Hollowmere, Ada!"}
 ```
 
-It loads your exercise file, calls your `welcome` function with `{"name": "Ada"}`, and `assert`s that the result is exactly `{"greeting": "Welcome to Hollowmere, Ada!"}`. If it is, the test passes. If not, it fails and shows you the difference.
+It loads your exercise file (`exercises/ex1_welcome.py`), calls your `welcome` function with `{"name": "Ada"}`, and `assert`s that the result is exactly `{"greeting": "Welcome to Hollowmere, Ada!"}`. If it is, the test passes. If not, it fails and shows you the difference.
 
 ### Running tests
 
+From inside a day's folder:
+
 ```bash
-uv run pytest week01_graphs_without_llm                # every test for week 1
-uv run pytest week01_graphs_without_llm -k day1        # only day 1
-uv run pytest week01_graphs_without_llm -k day1_ex1    # only day 1, exercise 1
+uv run pytest            # every test for today
+uv run pytest -k ex1     # only exercise 1
 ```
 
-`-k` means "only run tests whose name contains this". Each exercise tells you the exact command to use.
+Run on its own, pytest looks in the current folder and every folder below it, so from a day's folder it only finds that day's tests. `-k` narrows it further: it means "only run tests whose name contains this". Each exercise tells you the exact command to use.
 
 **Before you start an exercise, its tests fail.** That's normal. Your job is to make them pass.
 
@@ -149,7 +167,7 @@ uv run pytest week01_graphs_without_llm -k day1_ex1    # only day 1, exercise 1
 Say you write `"Welcome to Hollowmere Ada"` and forget the comma and exclamation mark. pytest prints something like this:
 
 ```
-FAILED week01_graphs_without_llm/tests/test_day1.py::test_day1_ex1_node_returns_greeting
+FAILED tests/test_exercises.py::test_ex1_node_returns_greeting
 
 >       assert ex.welcome({"name": "Ada"}) == {"greeting": "Welcome to Hollowmere, Ada!"}
 E       AssertionError: assert {'greeting': ...llowmere Ada'} == {'greeting': ...owmere, Ada!'}
@@ -159,20 +177,20 @@ E         {'greeting': 'Welcome to Hollowmere Ada'} != {'greeting': 'Welcome to 
 
 Read it from the top:
 
-- `FAILED ...::test_day1_ex1_node_returns_greeting` tells you which test failed.
+- `FAILED ...::test_ex1_node_returns_greeting` tells you which test failed.
 - The `>` line is the check that failed.
 - The `E` lines explain why. Under "Differing items", the left side is what **your code** returned and the right side is what was **expected**.
 
-When you've fixed it, the same command prints a green line like `2 passed`. 
+When you've fixed it, the same command prints a green line like `2 passed`.
 
 If your code crashes instead of returning the wrong answer, you'll see the error (for example `KeyError: 'name'`) and the line in your file where it happened.
 
 ### Peeking at the answers
 
-Every exercise has a reference solution in the week's `solutions/` folder. You can also run the tests against the solutions instead of your code:
+Every exercise has a reference solution in the day's `solutions/` folder. You can also run the day's tests against the solutions instead of your code:
 
 ```bash
-uv run pytest week01_graphs_without_llm --solutions
+uv run pytest --solutions
 ```
 
 This should always pass, and it's a handy check that your setup is working. Try every exercise properly before you look at a solution. Getting stuck for ten minutes and then working it out is where most of the learning happens.
@@ -198,7 +216,7 @@ If you're curious about the details, [COURSE_PLAN.md](COURSE_PLAN.md) has the fu
 ## When you get stuck
 
 1. Read the error from the top, as above. Most of the time it tells you exactly what's wrong.
-2. Add a `print()` in your node and run the exercise file directly with `uv run python <file>`.
+2. Add a `print()` in your node and run the exercise file directly, for example `uv run python exercises/ex1_welcome.py`.
 3. Re-read the "Learn" section just before the exercise. The answer is almost always in there.
 4. Look at the solution, then close it and write your own version without looking.
 

@@ -4,7 +4,7 @@ The detailed outline of the course. If you're taking the course, you don't need 
 
 ## Shape of the course
 
-- **16 weeks, one concept per week.** Each week is split into 4 or 5 days of 30 to 90 minutes.
+- **16 weeks, one concept per week.** Each week is split into 4 or 5 days of 30 to 90 minutes, and each day has its own folder.
 - **Every day interleaves learning and doing.** A short explanation of one idea, a demo to run, then an exercise on that idea straight away, checked by tests. Then the next idea.
 - **The last day of each week is the capstone**, which adds the week's concept to Hollowmere.
 - **Provider agnostic.** From week 4, all model calls go through one `get_model()` helper configured by `.env`. Claude, OpenAI and Ollama are all covered. Tests use fake models, so they're free and give the same answer every time.
@@ -16,7 +16,7 @@ Hollowmere is an original fantasy text adventure. It starts fun and small, and t
 - **Weeks 1 to 9: build the game.** Each week adds a feature a player would notice. The focus is on learning LangGraph through something enjoyable.
 - **Weeks 10 to 16: run it like a product.** Hollowmere "launches". The work shifts to what a real team would need: a support assistant, clean architecture, reliability, evals and deployment. Same codebase, more serious engineering.
 
-Each week's reference version of Hollowmere is in that week's `solutions/capstone/` folder.
+Each week's reference version of Hollowmere is in that week's capstone day folder, under `solutions/hollowmere/`.
 
 ### How much help you get
 
@@ -30,18 +30,26 @@ Each week's reference version of Hollowmere is in that week's `solutions/capston
 
 ### Each week's folder
 
+Each day gets its own folder, so a learner only ever looks at one day at a time and runs every command from inside it.
+
 ```
 weekNN_topic/
-  README.md           the week at a glance, with links to each day
-  day1_...md          one lesson per day, each mixing "Learn" and "Do"
+  README.md               the week at a glance, with links to each day
+  day1_topic/
+    README.md             the lesson, mixing "Learn" and "Do"
+    demos/                code the lesson asks you to run
+    exercises/            exM_name.py, one file per exercise
+    tests/                tests named test_exM_... so `uv run pytest -k exM` runs one exercise
+    solutions/            reference answers
   ...
-  dayN_capstone.md    the capstone step for the week
-  demos/              code the lessons ask you to run
-  exercises/          exercise files named dayN_exM_...
-  tests/              tests named test_dayN_exM_... so -k dayN_exM runs one exercise
-  solutions/          reference answers, plus solutions/capstone/hollowmere/
-hollowmere/           the learner's own capstone, at the repo root
+  dayN_capstone/
+    README.md             the capstone steps
+    tests/                tests named test_stepM_... so `uv run pytest -k stepM` checks one step
+    solutions/hollowmere/ the reference Hollowmere at the end of this week
+hollowmere/               the learner's own capstone, at the repo root, installed by uv sync
 ```
+
+`uv run pytest --solutions` runs any day's tests against its reference answers.
 
 ---
 

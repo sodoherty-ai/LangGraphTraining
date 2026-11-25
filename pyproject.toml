@@ -8,6 +8,16 @@ dependencies = [
     "langgraph>=1.2.24",
 ]
 
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+# The course installs your Hollowmere game as a package, so
+# `python -m hollowmere` and the tests can find it from any folder.
+module-name = "hollowmere"
+module-root = ""
+
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
