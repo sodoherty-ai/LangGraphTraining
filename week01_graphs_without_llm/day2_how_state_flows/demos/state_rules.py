@@ -54,9 +54,18 @@ def cheer_if_level_two(state: PlayerState) -> dict:
     return {'mood': 'happy' if state['level'] == 2 else 'meh'}
 
 
-# Rule 4: returning {} means 'no change'.
+# Rule 4: returning {} means 'no change'. So does returning None.
 def do_nothing(state: PlayerState) -> dict:
     return {}
+
+
+def return_none(state: PlayerState) -> None:
+    return None
+
+
+# But a key set to None IS a change: the value becomes None.
+def clear_level(state: PlayerState) -> dict:
+    return {'level': None}
 
 
 # Rule 5: input can be partial, but reading a key nobody set is a KeyError.
@@ -76,8 +85,10 @@ def main() -> None:
     # cheer_if_level_two sees level 2, because level_up ran first.
     print('Rule 3:', run(level_up, cheer_if_level_two, start={'level': 1}))
 
-    # Rule 4: nothing changes.
+    # Rule 4: {} and None change nothing. {'level': None} sets level to None.
     print('Rule 4:', run(do_nothing, start={'name': 'Ada', 'level': 5}))
+    print('Rule 4 (None):', run(return_none, start={'name': 'Ada', 'level': 5}))
+    print('Rule 4 (key set to None):', run(clear_level, start={'name': 'Ada', 'level': 5}))
 
     # Rule 5: nobody set level. state.get('level', 1) is the fix when a key
     # is genuinely optional.

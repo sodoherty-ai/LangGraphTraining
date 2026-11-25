@@ -29,6 +29,8 @@ Rule 2: {'items': ['sword']}
 Rule 2 (fixed): {'items': ['torch', 'rope', 'sword']}
 Rule 3: {'level': 2, 'mood': 'happy'}
 Rule 4: {'name': 'Ada', 'level': 5}
+Rule 4 (None): {'name': 'Ada', 'level': 5}
+Rule 4 (key set to None): {'name': 'Ada', 'level': None}
 Rule 5: KeyError for 'level'
 ```
 
@@ -98,6 +100,17 @@ graph LR
 
 A node doesn't have to change anything. Returning an empty dict is fine, and the state carries on exactly as it was. You'll see this a lot in nodes that only change something under certain conditions.
 
+Returning `None` does the same thing. So does a node with no `return` at all, because a Python function that doesn't return anything returns `None`.
+
+Don't mix that up with returning a key whose value is `None`:
+
+```python
+def clear_level(state):
+    return {'level': None}
+```
+
+That **is** a change. It sets `level` to `None`, and the old value is gone. In short: `{}` or `None` means "nothing changed", while `{'level': None}` means "level is now None".
+
 ### Rule 5: you only have to supply what you know
 
 In `demos/state_rules.py`, the state class is declared like this:
@@ -146,7 +159,7 @@ uv run pytest -k ex2
 
 ## Quiz: check what stuck
 
-Six quick questions on the five rules. Open `quiz.html` in your web browser. It's in this day's folder, so you can double-click it in your file manager, or open it from the terminal:
+Seven quick questions on the five rules. Open `quiz.html` in your web browser. It's in this day's folder, so you can double-click it in your file manager, or open it from the terminal:
 
 ```bash
 open quiz.html        # macOS
