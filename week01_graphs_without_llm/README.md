@@ -30,7 +30,13 @@ Make sure you've followed the setup in [START_HERE.md](../START_HERE.md), and th
 uv run pytest week01_graphs_without_llm --solutions
 ```
 
-It should end with a line like `61 passed`. (That runs every day's tests at once against the reference answers. Day to day, you'll run just that day's tests.) If it does, start with [day 1](day1_first_graph/README.md).
+The last line of the output should look like this:
+
+```
+============================== 61 passed in 0.40s ==============================
+```
+
+That runs every day's tests at once against the reference answers. Day to day, you'll run just that day's tests. If you see `61 passed`, start with [day 1](day1_first_graph/README.md).
 
 ## How the week is laid out
 

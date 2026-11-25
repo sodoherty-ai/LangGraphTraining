@@ -146,7 +146,13 @@ Make it return `"Welcome to Hollowmere, Ada!"` (for the name Ada). Then check it
 uv run pytest -k ex1
 ```
 
-You're done when it says `2 passed`. If it fails, read the `E` lines to see what your code returned and what was expected. [START_HERE.md](../../START_HERE.md#reading-a-failure) shows you how.
+You're done when the **last line** of the output is green and says `2 passed`, like this:
+
+```
+======================= 2 passed, 7 deselected in 0.25s ========================
+```
+
+(`7 deselected` is the other tests for today, which `-k ex1` told pytest to skip.) If it says `failed` instead, read the `E` lines to see what your code returned and what was expected. [START_HERE.md](../../START_HERE.md#reading-a-failure) shows you how.
 
 ---
 

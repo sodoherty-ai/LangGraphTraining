@@ -164,6 +164,26 @@ uv run pytest -k ex1     # only exercise 1
 
 Run on its own, pytest looks in the current folder and every folder below it, so from a day's folder it only finds that day's tests. `-k` narrows it further: it means "only run tests whose name contains this". Each exercise tells you the exact command to use.
 
+### Where to look for the result
+
+pytest prints quite a lot, but the result is always on the **last line**, between rows of `=` signs. When everything you ran passed, it's green and looks like this:
+
+```
+======================= 2 passed, 7 deselected in 0.25s ========================
+```
+
+- `2 passed` means both tests you asked for passed.
+- `7 deselected` means pytest skipped 7 other tests because of your `-k`. That's fine.
+- `in 0.25s` is how long it took.
+
+When something fails, the last line is red and says how many failed:
+
+```
+======================= 2 failed, 7 deselected in 0.25s ========================
+```
+
+Above that line, pytest shows the details for each failure, which the next section explains.
+
 **Before you start an exercise, its tests fail.** That's normal. Your job is to make them pass.
 
 ### Reading a failure
@@ -185,7 +205,7 @@ Read it from the top:
 - The `>` line is the check that failed.
 - The `E` lines explain why. Under "Differing items", the left side is what **your code** returned and the right side is what was **expected**.
 
-When you've fixed it, the same command prints a green line like `2 passed`.
+When you've fixed it, run the same command again. The last line turns green and says `2 passed`.
 
 If your code crashes instead of returning the wrong answer, you'll see the error (for example `KeyError: 'name'`) and the line in your file where it happened.
 
