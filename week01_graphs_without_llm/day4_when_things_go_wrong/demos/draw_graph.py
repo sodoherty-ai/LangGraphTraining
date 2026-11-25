@@ -1,7 +1,7 @@
 """Day 4 demo: drawing a graph.
 
 Run it from this day's folder:
-    uv run python demos/draw_graph.py
+    uv run demos/draw_graph.py
 
 It prints a Mermaid diagram and saves it to demos/tea_graph.md.
 Open that file in PyCharm or VS Code and switch to the preview to see

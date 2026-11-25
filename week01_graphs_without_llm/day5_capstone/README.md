@@ -12,7 +12,7 @@ cd week01_graphs_without_llm/day5_capstone
 Every adventure needs a hero. Today you'll build the hero creator: you give it a name and a class, and it rolls your stats, works out your health and gold, gives you a title, and prints your character sheet. When you're done, you can play it:
 
 ```
-$ uv run python -m hollowmere
+$ uv run -m hollowmere
 Welcome to Hollowmere.
 
 What is your name, traveller? Ada
@@ -201,7 +201,7 @@ uv run pytest
 Then play:
 
 ```bash
-uv run python -m hollowmere
+uv run -m hollowmere
 ```
 
 Roll a few heroes. Try each class.

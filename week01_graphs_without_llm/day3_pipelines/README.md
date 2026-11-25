@@ -18,7 +18,7 @@ A **pipeline** is a graph where the nodes run one after another in a straight li
 Run the demo:
 
 ```bash
-uv run python demos/order_pipeline.py
+uv run demos/order_pipeline.py
 ```
 
 It works out the total for a shop order in three steps:

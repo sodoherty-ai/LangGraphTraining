@@ -18,7 +18,7 @@ Yesterday's graphs had one node, so there wasn't much to think about. Once there
 Run the demo first. Read each section of the file, guess what it will print, then compare:
 
 ```bash
-uv run python demos/state_rules.py
+uv run demos/state_rules.py
 ```
 
 ```
@@ -112,7 +112,7 @@ Rule 2 is easy to understand when you read it, and easy to forget when you're wr
 Open `exercises/ex2_pack_your_bag.py`. Three nodes pack your bag for an adventure, but the bag keeps losing things. Run the file first to see the problem:
 
 ```bash
-uv run python exercises/ex2_pack_your_bag.py
+uv run exercises/ex2_pack_your_bag.py
 ```
 
 Fix it, then check:

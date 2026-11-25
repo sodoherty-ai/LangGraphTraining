@@ -21,7 +21,7 @@ Check your work (from this day's folder)
     uv run pytest -k ex1
 
 Or run this file to see the output for yourself:
-    uv run python exercises/ex1_welcome.py
+    uv run exercises/ex1_welcome.py
 """
 
 from typing import TypedDict

@@ -1,7 +1,7 @@
 """Day 2 demo: the five rules of how state flows.
 
 Run it from this day's folder:
-    uv run python demos/state_rules.py
+    uv run demos/state_rules.py
 
 Read each section, guess the output, THEN look at what printed.
 """

@@ -94,9 +94,13 @@ This reads `pyproject.toml`, downloads Python 3.14 if you don't have it, creates
 From now on, run everything through `uv run`, which makes sure the command uses that environment. It works from any folder inside the repo:
 
 ```bash
-uv run python some_script.py
-uv run pytest
+uv run some_script.py      # run a Python file
+uv run -m hollowmere       # run a package (you'll build this one)
+uv run pytest              # run a tool installed in the project
+uv run python              # open a Python shell
 ```
+
+You don't need to type `python` before a `.py` file. uv sees the `.py` and runs it with the project's Python.
 
 ### 4. Set up your editor
 
@@ -106,7 +110,7 @@ Any editor works. In **PyCharm**: open the folder, go to Settings > Python Inter
 
 ```bash
 cd week01_graphs_without_llm/day1_first_graph
-uv run python demos/hello_graph.py
+uv run demos/hello_graph.py
 ```
 
 You should see:
@@ -216,7 +220,7 @@ If you're curious about the details, [COURSE_PLAN.md](COURSE_PLAN.md) has the fu
 ## When you get stuck
 
 1. Read the error from the top, as above. Most of the time it tells you exactly what's wrong.
-2. Add a `print()` in your node and run the exercise file directly, for example `uv run python exercises/ex1_welcome.py`.
+2. Add a `print()` in your node and run the exercise file directly, for example `uv run exercises/ex1_welcome.py`.
 3. Re-read the "Learn" section just before the exercise. The answer is almost always in there.
 4. Look at the solution, then close it and write your own version without looking.
 

@@ -1,6 +1,6 @@
 """Play Hollowmere.
 
-    uv run python -m hollowmere
+    uv run -m hollowmere
 
 For now this only creates your hero. It grows as the course goes on.
 You don't need to change this file.

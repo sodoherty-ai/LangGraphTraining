@@ -1,7 +1,7 @@
 """Day 3 demo: a multi-step pipeline, and watching it run step by step.
 
 Run it from this day's folder:
-    uv run python demos/order_pipeline.py
+    uv run demos/order_pipeline.py
 """
 
 from typing import TypedDict

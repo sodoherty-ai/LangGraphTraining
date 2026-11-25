@@ -59,7 +59,7 @@ You'll hear about **LangChain** too. It's made by the same people. LangChain is 
 Open `demos/hello_graph.py` and run it:
 
 ```bash
-uv run python demos/hello_graph.py
+uv run demos/hello_graph.py
 ```
 
 You'll see:

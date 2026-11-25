@@ -1,7 +1,7 @@
 """Day 1 demo: the smallest useful graph.
 
 Run it from this day's folder:
-    uv run python demos/hello_graph.py
+    uv run demos/hello_graph.py
 """
 
 from typing import TypedDict

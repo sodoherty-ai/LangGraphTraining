@@ -63,7 +63,7 @@ No AI at all, so the mechanics are clear before anything gets unpredictable.
 - **Day 2, how state flows.** The five rules, especially "updates replace, they don't append".
 - **Day 3, pipelines.** `add_sequence`, `invoke` vs `stream`, stream modes.
 - **Day 4, when things go wrong.** The four common mistakes, drawing graphs, and how steps run (optional).
-- **Day 5, capstone.** The **hero creator**: roll stats with a seed, class bonus, HP and gold, a title, and a character sheet. Playable with `python -m hollowmere`.
+- **Day 5, capstone.** The **hero creator**: roll stats with a seed, class bonus, HP and gold, a title, and a character sheet. Playable with `uv run -m hollowmere`.
 
 ### Week 2: State in depth
 

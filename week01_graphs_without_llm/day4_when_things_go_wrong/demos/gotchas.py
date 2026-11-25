@@ -1,7 +1,7 @@
 """Day 4 demo: four mistakes everyone makes, and what you see.
 
 Run it from this day's folder:
-    uv run python demos/gotchas.py
+    uv run demos/gotchas.py
 """
 
 from typing import TypedDict

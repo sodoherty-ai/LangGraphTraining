@@ -16,7 +16,7 @@ cd week01_graphs_without_llm/day4_when_things_go_wrong
 Run the demo:
 
 ```bash
-uv run python demos/gotchas.py
+uv run demos/gotchas.py
 ```
 
 ```
@@ -83,7 +83,7 @@ Open `exercises/ex1_fix_the_graph.py`. It has all three of the first three mista
 Run the file first and fix the errors one at a time. Then use the tests to catch the silent one:
 
 ```bash
-uv run python exercises/ex1_fix_the_graph.py
+uv run exercises/ex1_fix_the_graph.py
 uv run pytest -k ex1
 ```
 
@@ -94,7 +94,7 @@ uv run pytest -k ex1
 When graphs get bigger, a picture is the fastest way to check they're wired up the way you meant. Every compiled graph can draw itself:
 
 ```bash
-uv run python demos/draw_graph.py
+uv run demos/draw_graph.py
 ```
 
 This prints a diagram in a text format called **Mermaid**, and saves it to `demos/tea_graph.md`. To see the picture:
