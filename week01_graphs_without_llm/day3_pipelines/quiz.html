@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 3 quiz: pipelines</title>
+<style>
+:root {
+  --bg: #f7f6f2; --card: #ffffff; --text: #1f2328; --muted: #5d6470; --line: #dcd9d0;
+  --accent: #3b5bdb; --ok: #1f7a3d; --ok-bg: #e6f4ea; --bad: #b4232c; --bad-bg: #fbe9ea;
+  --code-bg: #f0eee8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16181c; --card: #1f2227; --text: #e6e6e6; --muted: #9aa1ad; --line: #343840;
+    --accent: #8ea6ff; --ok: #6fd18f; --ok-bg: #1b3324; --bad: #ff8a8f; --bad-bg: #3a1e21;
+    --code-bg: #2a2e35;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.6rem; margin: 0 0 4px; }
+.sub { color: var(--muted); margin: 0 0 24px; }
+.progress { position: sticky; top: 0; background: var(--bg); padding: 10px 0; z-index: 1;
+  color: var(--muted); font-size: .95rem; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 18px 18px 14px; margin-bottom: 18px; }
+.num { color: var(--muted); font-size: .85rem; margin-bottom: 4px; }
+.q { font-weight: 600; margin: 0 0 12px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em;
+  background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre { background: var(--code-bg); padding: 12px 14px; border-radius: 8px; overflow-x: auto;
+  margin: 0 0 14px; font-size: .9rem; }
+pre code { background: none; padding: 0; }
+.opt { display: block; width: 100%; text-align: left; font: inherit; color: inherit;
+  background: transparent; border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 12px; margin: 0 0 8px; cursor: pointer; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.opt:disabled { cursor: default; }
+.opt.right { border-color: var(--ok); background: var(--ok-bg); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.opt .why { display: none; margin-top: 6px; font-size: .93rem; color: var(--text); }
+.card.done .opt.right .why, .card.done .opt.picked .why { display: block; }
+.verdict { font-weight: 600; margin: 4px 0 0; }
+.verdict.ok { color: var(--ok); } .verdict.bad { color: var(--bad); }
+.result { text-align: center; padding: 24px 18px; }
+.result h2 { margin: 0 0 8px; }
+button.again { font: inherit; padding: 8px 18px; border-radius: 8px; border: 1px solid var(--accent);
+  background: var(--accent); color: var(--card); cursor: pointer; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Day 3 quiz: pipelines</h1>
+  <p class="sub">Six quick questions on pipelines and watching them run. Pick an answer to see if you were right, and why.</p>
+  <div class="progress" id="progress"></div>
+  <div id="quiz"></div>
+  <div class="card result" id="result" hidden></div>
+</main>
+<script>
+const QUESTIONS = [{"q": "What does this line do?", "code": "builder.add_sequence([add_up, apply_tax, finalise])", "options": ["Adds the three functions as nodes and joins them in order", "Runs the three functions one after the other", "Adds the nodes, joins them, and connects <code>START<\/code> and <code>END<\/code>"], "why": ["Right. It is a shortcut for three <code>add_node<\/code> calls and two <code>add_edge<\/code> calls.", "No. Nothing runs until you <code>invoke()<\/code> the compiled graph.", "Close, but no. You still add the <code>START<\/code> and <code>END<\/code> edges yourself."], "answer": 0}, {"q": "When you use <code>add_sequence<\/code>, what are the nodes called?", "code": "", "options": ["<code>node_1<\/code>, <code>node_2<\/code>, <code>node_3<\/code>", "The function names, like <code>add_up<\/code>", "Whatever you pass to <code>compile()<\/code>"], "why": ["No. LangGraph uses something more readable.", "Right. That is why the edge is <code>add_edge(START, 'add_up')<\/code>.", "No. <code>compile()<\/code> does not name nodes."], "answer": 1}, {"q": "What is the difference between <code>invoke()<\/code> and <code>stream()<\/code>?", "code": "", "options": ["<code>stream()<\/code> is faster", "<code>invoke()<\/code> gives you the final state. <code>stream()<\/code> gives you something after every step", "<code>stream()<\/code> only works with AI models"], "why": ["No. Both run the same graph the same way.", "Right. <code>stream()<\/code> lets you watch the graph run.", "No. It works with any graph, including this week's."], "answer": 1}, {"q": "You loop over <code>graph.stream(order, stream_mode='updates')<\/code>. What is each item?", "code": "", "options": ["The full state after that step", "The name of the node that ran, and nothing else", "A dict like <code>{'add_up': {'subtotal': 37.75}}<\/code>: the node's name and what it returned"], "why": ["No. That is <code>stream_mode='values'<\/code>.", "No. You get what it changed too.", "Right. That tells you exactly who changed what."], "answer": 2}, {"q": "With <code>stream_mode='values'<\/code>, what is the very first item?", "code": "", "options": ["The input you passed in, before any node ran", "The state after the first node", "An empty dict"], "why": ["Right. Then you get the full state after each step.", "No. You get the starting state first.", "No. You get the input you passed in."], "answer": 0}, {"q": "Your final total is wrong and you want to find which node got it wrong. Which is the best tool?", "code": "", "options": ["Run <code>invoke()<\/code> again", "<code>stream()<\/code> with <code>stream_mode='updates'<\/code>", "Add more nodes"], "why": ["That only shows you the end result, which you already know is wrong.", "Right. It shows each node and what it returned, so you can see where it went wrong.", "No. That makes it harder to find, not easier."], "answer": 1}];
+const quiz = document.getElementById('quiz');
+const progress = document.getElementById('progress');
+const result = document.getElementById('result');
+let answered = 0, correct = 0;
+
+function updateProgress() {
+  progress.textContent = `Answered ${answered} of ${QUESTIONS.length}  ·  Correct ${correct}`;
+  if (answered === QUESTIONS.length) {
+    const all = correct === QUESTIONS.length;
+    result.innerHTML = `<h2>${correct} out of ${QUESTIONS.length}</h2>` +
+      `<p>${all ? 'Every one right. You are ready for the next day.' :
+        'Read the explanations on the ones you missed, then try again. ' +
+        'If one still feels unclear, go back to that part of the lesson.'}</p>` +
+      '<button class="again" type="button">Try again</button>';
+    result.hidden = false;
+    result.querySelector('button').addEventListener('click', render);
+  }
+}
+
+function choose(card, q, picked) {
+  if (card.classList.contains('done')) return;
+  card.classList.add('done');
+  card.querySelectorAll('.opt').forEach(b => {
+    const i = Number(b.dataset.i);
+    b.disabled = true;
+    if (i === q.answer) b.classList.add('right');
+    if (i === picked) { b.classList.add('picked'); if (i !== q.answer) b.classList.add('wrong'); }
+  });
+  const ok = picked === q.answer;
+  const v = document.createElement('p');
+  v.className = 'verdict ' + (ok ? 'ok' : 'bad');
+  v.textContent = ok ? 'Correct.' : 'Not quite. The right answer is highlighted in green.';
+  card.appendChild(v);
+  answered += 1; if (ok) correct += 1;
+  updateProgress();
+}
+
+// Answers appear in a new order each time, so a retry is a real retry.
+function shuffle(items) {
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+  return items;
+}
+
+function render() {
+  answered = 0; correct = 0; quiz.innerHTML = ''; result.hidden = true;
+  QUESTIONS.forEach((q, n) => {
+    const card = document.createElement('section');
+    card.className = 'card';
+    card.innerHTML = `<div class="num">Question ${n + 1}</div><p class="q">${q.q}</p>` +
+      (q.code ? `<pre><code>${q.code}</code></pre>` : '');
+    const order = shuffle(q.options.map((_, i) => i));
+    order.forEach(i => {
+      const text = q.options[i];
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.dataset.i = i;
+      b.innerHTML = `<span>${text}</span><span class="why">${q.why[i]}</span>`;
+      b.addEventListener('click', () => choose(card, q, i));
+      card.appendChild(b);
+    });
+    quiz.appendChild(card);
+  });
+  updateProgress();
+  window.scrollTo(0, 0);
+}
+render();
+</script>
+</body>
+</html>

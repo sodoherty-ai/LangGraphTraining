@@ -154,6 +154,18 @@ In a straight line, that's just one node per step. But it explains three things 
 - A node always sees a consistent snapshot of the state, never one that's half updated.
 - LangGraph can **save the state between steps**. That's what makes it possible to pause a graph, resume it later, or rewind it (weeks 6 and 7).
 
+## Quiz: check what stuck
+
+Six quick questions on the common mistakes. Open `quiz.html` in your web browser. It's in this day's folder, so you can double-click it in your file manager, or open it from the terminal:
+
+```bash
+open quiz.html        # macOS
+start quiz.html       # Windows
+xdg-open quiz.html    # Linux
+```
+
+Pick an answer and it tells you straight away whether you were right, and why. The answers come in a different order each time, so you can try again until you get them all. Nothing is saved or sent anywhere.
+
 ## Today you learned
 
 - The four common mistakes, and which one fails silently.

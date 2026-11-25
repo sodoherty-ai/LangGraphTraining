@@ -212,6 +212,18 @@ Roll a few heroes. Try each class.
 
 The reference version is in `solutions/hollowmere/character.py` in this day's folder. Try each step properly first. If you're stuck on one step, look at only that function, close it, and write your own.
 
+## Quiz: the whole week
+
+Six questions on the week, including the hero creator. Open `quiz.html` in your web browser. It's in this day's folder, so you can double-click it in your file manager, or open it from the terminal:
+
+```bash
+open quiz.html        # macOS
+start quiz.html       # Windows
+xdg-open quiz.html    # Linux
+```
+
+Pick an answer and it tells you straight away whether you were right, and why.
+
 ## Week 1 done
 
 You can now build graphs, predict what they do, debug them, and draw them, and you have the start of a game.

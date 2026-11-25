@@ -144,6 +144,7 @@ week01_graphs_without_llm/
     exercises/     your exercises. You edit these.
     tests/         the tests that check your exercises
     solutions/     reference answers
+    quiz.html      a short quiz to finish the day. Opens in your browser.
 ```
 
 At the start of each day, open a terminal in that day's folder. Every command in the lesson runs from there, and you never need to look in another day's folder.

@@ -49,6 +49,7 @@ day1_first_graph/
   exercises/     your exercises. You edit these.
   tests/         the tests that check your exercises
   solutions/     reference answers
+  quiz.html      a short quiz to finish the day. Opens in your browser.
 day2_how_state_flows/
   ...the same layout
 ```

@@ -41,15 +41,19 @@ weekNN_topic/
     exercises/            exM_name.py, one file per exercise
     tests/                tests named test_exM_... so `uv run pytest -k exM` runs one exercise
     solutions/            reference answers
+    quiz.html             about six multiple choice questions on the day's key points
   ...
   dayN_capstone/
     README.md             the capstone steps
     tests/                tests named test_stepM_... so `uv run pytest -k stepM` checks one step
     solutions/hollowmere/ the reference Hollowmere at the end of this week
+    quiz.html             a quiz on the whole week
 hollowmere/               the learner's own capstone, at the repo root, installed by uv sync
 ```
 
 `uv run pytest --solutions` runs any day's tests against its reference answers.
+
+Every day ends with `quiz.html`: a single self-contained page that opens in a browser with no server or internet. Each question gives instant feedback with a short explanation for every answer, and shuffles its answers on each attempt.
 
 Every Python file uses the normal layout: imports and constants, then the state, nodes and a `build_graph()` that returns the compiled graph, then `main()`, called under `if __name__ == '__main__':`. No code runs at module level between definitions.
 

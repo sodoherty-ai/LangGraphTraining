@@ -128,6 +128,18 @@ uv run python
 
 ---
 
+## Quiz: check what stuck
+
+Six quick questions on pipelines and streaming. Open `quiz.html` in your web browser. It's in this day's folder, so you can double-click it in your file manager, or open it from the terminal:
+
+```bash
+open quiz.html        # macOS
+start quiz.html       # Windows
+xdg-open quiz.html    # Linux
+```
+
+Pick an answer and it tells you straight away whether you were right, and why. The answers come in a different order each time, so you can try again until you get them all. Nothing is saved or sent anywhere.
+
 ## Today you learned
 
 - A pipeline is a straight line of nodes, each doing one job.
