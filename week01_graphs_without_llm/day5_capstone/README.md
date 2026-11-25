@@ -180,13 +180,7 @@ This is the function the game calls. It takes a name, a class and an optional se
 2. Call `invoke()` on the graph with `name`, `hero_class` and `seed`.
 3. Return the result.
 
-Compiling a graph takes a little time, so don't call `build_graph()` every time someone creates a hero. Instead, build it once at module level, just above `create_hero`:
-
-```python
-graph = build_graph()
-```
-
-Then use that `graph` inside `create_hero`.
+Get the graph by calling `build_graph()` inside `create_hero`. Building a graph this small is quick, so doing it each time a hero is created is fine.
 
 ```bash
 uv run pytest -k step7

@@ -74,16 +74,16 @@ def write_sheet(state: HeroState) -> dict:
 
 def build_graph() -> CompiledStateGraph:
     builder = StateGraph(HeroState)
-    builder.add_sequence([roll_stats, apply_class_bonus, work_out_hp_and_gold, choose_title, write_sheet])
+    builder.add_sequence(
+        [roll_stats, apply_class_bonus, work_out_hp_and_gold, choose_title, write_sheet]
+    )
     builder.add_edge(START, 'roll_stats')
     builder.add_edge('write_sheet', END)
     return builder.compile()
 
 
-graph = build_graph()
-
-
 def create_hero(name: str, hero_class: HeroClass, seed: int | None = None) -> HeroState:
     if seed is None:
         seed = random.randrange(1_000_000)
+    graph = build_graph()
     return graph.invoke({'name': name, 'hero_class': hero_class, 'seed': seed})

@@ -51,6 +51,8 @@ hollowmere/               the learner's own capstone, at the repo root, installe
 
 `uv run pytest --solutions` runs any day's tests against its reference answers.
 
+Every Python file uses the normal layout: imports and constants, then the state, nodes and a `build_graph()` that returns the compiled graph, then `main()`, called under `if __name__ == '__main__':`. No code runs at module level between definitions.
+
 ---
 
 ## Part 1: The basics

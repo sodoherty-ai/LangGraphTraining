@@ -40,7 +40,8 @@ def test_step1_same_seed_same_stats(character):
 
 def test_step1_rolls_in_the_right_order(character):
     rng = random.Random(7)
-    expected = {stat: sum(rng.randint(1, 6) for _ in range(3)) for stat in ['strength', 'agility', 'wits']}
+    stats = ['strength', 'agility', 'wits']
+    expected = {stat: sum(rng.randint(1, 6) for _ in range(3)) for stat in stats}
     assert character.roll_stats({'seed': 7}) == {'stats': expected}
 
 

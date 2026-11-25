@@ -38,5 +38,9 @@ def build_graph() -> CompiledStateGraph:
     return builder.compile()
 
 
-if __name__ == '__main__':
+def main() -> None:
     print(build_graph().invoke({'message': 'hello'}))
+
+
+if __name__ == '__main__':
+    main()

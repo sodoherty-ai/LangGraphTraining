@@ -6,7 +6,7 @@ Your task
 ---------
 Build a one-node graph that converts Celsius to Fahrenheit.
 
-    graph.invoke({'celsius': 100})  ->  {'celsius': 100, 'fahrenheit': 212.0}
+    build_graph().invoke({'celsius': 100})  ->  {'celsius': 100, 'fahrenheit': 212.0}
 
 The formula is: fahrenheit = celsius * 9 / 5 + 32
 
@@ -47,7 +47,11 @@ def build_graph() -> CompiledStateGraph:
     raise NotImplementedError
 
 
-if __name__ == '__main__':
+def main() -> None:
     graph = build_graph()
     for c in (0, 37, 100, -40):
         print(graph.invoke({'celsius': c}))
+
+
+if __name__ == '__main__':
+    main()

@@ -63,5 +63,9 @@ def build_graph() -> CompiledStateGraph:
     raise NotImplementedError
 
 
-if __name__ == '__main__':
+def main() -> None:
     print(build_graph().invoke({'raw': '  The   quick brown\nFox  '}))
+
+
+if __name__ == '__main__':
+    main()

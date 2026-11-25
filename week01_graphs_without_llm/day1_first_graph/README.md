@@ -56,7 +56,7 @@ You'll hear about **LangChain** too. It's made by the same people. LangChain is 
 
 ## Learn: the code, line by line
 
-**Open `demos/hello_graph.py` in your editor**, and keep it open next to this page. It's only about 35 lines long, and the rest of this section walks through it from top to bottom.
+**Open `demos/hello_graph.py` in your editor**, and keep it open next to this page. It's only about 45 lines long, and the rest of this section walks through it from top to bottom.
 
 First, run it from your terminal to see what it does:
 
@@ -110,29 +110,47 @@ Three more things worth knowing from the start:
 ```python
 from langgraph.graph import END, START, StateGraph
 
-builder = StateGraph(GreetingState)
-builder.add_node('make_greeting', make_greeting)
-builder.add_edge(START, 'make_greeting')
-builder.add_edge('make_greeting', END)
+def build_graph() -> CompiledStateGraph:
+    builder = StateGraph(GreetingState)
+    builder.add_node('make_greeting', make_greeting)
+    builder.add_edge(START, 'make_greeting')
+    builder.add_edge('make_greeting', END)
+    ...
 ```
+
+The graph is built inside a function called `build_graph()`. You'll see this in every file in the course. Keeping the building inside a function means nothing happens until you ask for it, and it makes graphs easy to test and to build more than once.
 
 - `StateGraph(GreetingState)` creates an empty graph that will use `GreetingState` as its state.
 - `add_node('make_greeting', make_greeting)` adds a node. The first argument is its name, which is how you refer to it in edges. The second is the function.
 - `add_edge(START, 'make_greeting')` says: when the graph starts, run `make_greeting` first. `START` is a special marker that LangGraph provides.
 - `add_edge('make_greeting', END)` says: after `make_greeting`, stop. `END` is the other special marker.
 
-### 4. Compiling and running
+### 4. Compiling
 
 ```python
-graph = builder.compile()
-graph.invoke({'name': 'Ada'})
+    return builder.compile()
 ```
 
-`builder` is only a blueprint. `compile()` checks it makes sense (for example, that every edge points at a real node) and turns it into something you can run.
+`builder` is only a blueprint. `compile()` checks it makes sense (for example, that every edge points at a real node) and turns it into something you can run. `build_graph()` returns that compiled graph.
+
+### 5. Running it
+
+```python
+def main() -> None:
+    graph = build_graph()
+    result = graph.invoke({'name': 'Ada'})
+    print(result)
+
+
+if __name__ == '__main__':
+    main()
+```
 
 `invoke()` runs the graph. You give it the starting state, and it gives you back the final state once the graph reaches `END`.
 
 Notice that you only passed `name`. The node filled in `greeting`.
+
+The last two lines are standard Python. `if __name__ == '__main__':` is only true when you run the file directly with `uv run`. When the tests import the file to check your work, it's false, so `main()` doesn't run. Files in this course that you run are laid out the same way: imports at the top, then the state, nodes and `build_graph()`, then `main()`, then these two lines at the bottom.
 
 **That's the whole pattern.** Every graph in this course, however big, is built with these same four moves: define the state, write the nodes, add the edges, compile.
 
@@ -161,14 +179,15 @@ You're done when the **last line** of the output is green and says `2 passed`, l
 In exercise 1 the graph was already wired up for you. Next you'll do all four moves yourself. Here they are once more as a checklist:
 
 ```python
-builder = StateGraph(MyState)               # 1. a builder for your state
-builder.add_node('my_node', my_function)    # 2. add each node, with a name
-builder.add_edge(START, 'my_node')          # 3. edges: START -> ... -> END
-builder.add_edge('my_node', END)
-graph = builder.compile()                   # 4. compile
+def build_graph() -> CompiledStateGraph:
+    builder = StateGraph(MyState)               # 1. a builder for your state
+    builder.add_node('my_node', my_function)    # 2. add each node, with a name
+    builder.add_edge(START, 'my_node')          # 3. edges: START -> ... -> END
+    builder.add_edge('my_node', END)
+    return builder.compile()                    # 4. compile
 ```
 
-One more thing: in exercise 2, the graph is built inside a function called `build_graph()` that **returns** the compiled graph. That's a common pattern, because it makes graphs easy to test and to build more than once.
+`CompiledStateGraph` is only there as a type hint, to say what the function returns. It's imported at the top of the file with `from langgraph.graph.state import CompiledStateGraph`.
 
 ## Do: exercise 2
 

@@ -32,3 +32,11 @@ def build_graph() -> CompiledStateGraph:
     builder.add_edge('shout', 'exclaim')  # bug 3: was 'exclam'
     builder.add_edge('exclaim', END)
     return builder.compile()
+
+
+def main() -> None:
+    print(build_graph().invoke({'message': 'hello'}))
+
+
+if __name__ == '__main__':
+    main()

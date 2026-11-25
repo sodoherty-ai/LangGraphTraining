@@ -27,6 +27,7 @@ Or run this file to see the output for yourself:
 from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
+from langgraph.graph.state import CompiledStateGraph
 
 
 class WelcomeState(TypedDict):
@@ -38,12 +39,17 @@ def welcome(state: WelcomeState) -> dict:
     return {'greeting': f'Welcome to Hollowmere, {state['name']}!'}
 
 
-builder = StateGraph(WelcomeState)
-builder.add_node('welcome', welcome)
-builder.add_edge(START, 'welcome')
-builder.add_edge('welcome', END)
-graph = builder.compile()
+def build_graph() -> CompiledStateGraph:
+    builder = StateGraph(WelcomeState)
+    builder.add_node('welcome', welcome)
+    builder.add_edge(START, 'welcome')
+    builder.add_edge('welcome', END)
+    return builder.compile()
+
+
+def main() -> None:
+    print(build_graph().invoke({'name': 'Ada'}))
 
 
 if __name__ == '__main__':
-    print(graph.invoke({'name': 'Ada'}))
+    main()

@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
+from langgraph.graph.state import CompiledStateGraph
 
 
 class TeaState(TypedDict, total=False):
@@ -30,23 +31,33 @@ def pour(state: TeaState) -> dict:
     return {'steps': state['steps'] + ['poured']}
 
 
-builder = StateGraph(TeaState)
-builder.add_sequence([boil_water, brew, pour])
-builder.add_edge(START, 'boil_water')
-builder.add_edge('pour', END)
-graph = builder.compile()
+def build_graph() -> CompiledStateGraph:
+    builder = StateGraph(TeaState)
+    builder.add_sequence([boil_water, brew, pour])
+    builder.add_edge(START, 'boil_water')
+    builder.add_edge('pour', END)
+    return builder.compile()
 
-mermaid = graph.get_graph().draw_mermaid()
-print(mermaid)
 
-out = Path(__file__).with_name('tea_graph.md')
-out.write_text(f'# Making tea\n\n```mermaid\n{mermaid}```\n')
-print(f'Saved the diagram to {out}')
+def main() -> None:
+    graph = build_graph()
 
-# Two other options. Both need extras, so they're left as comments.
-#
-# 1. ASCII art in the terminal (needs: uv add --dev grandalf)
-#    print(graph.get_graph().draw_ascii())
-#
-# 2. A PNG image. This sends the diagram to the mermaid.ink web service:
-#    Path('graph.png').write_bytes(graph.get_graph().draw_mermaid_png())
+    # The drawing happens here.
+    mermaid = graph.get_graph().draw_mermaid()
+    print(mermaid)
+
+    out = Path(__file__).with_name('tea_graph.md')
+    out.write_text(f'# Making tea\n\n```mermaid\n{mermaid}```\n')
+    print(f'Saved the diagram to {out}')
+
+    # Two other options. Both need extras, so they're left as comments.
+    #
+    # 1. ASCII art in the terminal (needs: uv add --dev grandalf)
+    #    print(graph.get_graph().draw_ascii())
+    #
+    # 2. A PNG image. This sends the diagram to the mermaid.ink web service:
+    #    Path('graph.png').write_bytes(graph.get_graph().draw_mermaid_png())
+
+
+if __name__ == '__main__':
+    main()

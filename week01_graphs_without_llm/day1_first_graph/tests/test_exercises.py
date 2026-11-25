@@ -20,7 +20,7 @@ def test_ex1_node_returns_greeting(load):
 
 def test_ex1_full_graph(load):
     ex = load('ex1_welcome')
-    assert ex.graph.invoke({'name': 'Grace'}) == {
+    assert ex.build_graph().invoke({'name': 'Grace'}) == {
         'name': 'Grace',
         'greeting': 'Welcome to Hollowmere, Grace!',
     }

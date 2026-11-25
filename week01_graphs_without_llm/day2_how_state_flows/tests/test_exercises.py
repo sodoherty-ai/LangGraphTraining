@@ -36,7 +36,7 @@ def test_ex2_pack_tools_adds(load):
 
 def test_ex2_full_graph(load):
     ex = load('ex2_pack_your_bag')
-    assert ex.graph.invoke({'bag': ['map']}) == {
+    assert ex.build_graph().invoke({'bag': ['map']}) == {
         'bag': ['map', 'bread', 'apple', 'rope', 'torch'],
         'item_count': 5,
     }
@@ -44,13 +44,13 @@ def test_ex2_full_graph(load):
 
 def test_ex2_empty_bag(load):
     ex = load('ex2_pack_your_bag')
-    assert ex.graph.invoke({'bag': []})['item_count'] == 4
+    assert ex.build_graph().invoke({'bag': []})['item_count'] == 4
 
 
 def test_ex2_input_list_is_not_changed(load):
     """state['bag'] + [...] makes a new list. .append() would change the caller's list."""
     ex = load('ex2_pack_your_bag')
     original = ['map']
-    result = ex.graph.invoke({'bag': original})
+    result = ex.build_graph().invoke({'bag': original})
     assert result['bag'] == ['map', 'bread', 'apple', 'rope', 'torch']
     assert original == ['map']

@@ -11,7 +11,7 @@ Your task
 ---------
 Fix `pack_food` and `pack_tools` so that
 
-    graph.invoke({'bag': ['map']})
+    build_graph().invoke({'bag': ['map']})
 
 ends with
 
@@ -30,6 +30,7 @@ Check your work (from this day's folder)
 from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
+from langgraph.graph.state import CompiledStateGraph
 
 
 class BagState(TypedDict, total=False):
@@ -49,12 +50,17 @@ def count_items(state: BagState) -> dict:
     return {'item_count': len(state['bag'])}
 
 
-builder = StateGraph(BagState)
-builder.add_sequence([pack_food, pack_tools, count_items])
-builder.add_edge(START, 'pack_food')
-builder.add_edge('count_items', END)
-graph = builder.compile()
+def build_graph() -> CompiledStateGraph:
+    builder = StateGraph(BagState)
+    builder.add_sequence([pack_food, pack_tools, count_items])
+    builder.add_edge(START, 'pack_food')
+    builder.add_edge('count_items', END)
+    return builder.compile()
+
+
+def main() -> None:
+    print(build_graph().invoke({'bag': ['map']}))
 
 
 if __name__ == '__main__':
-    print(graph.invoke({'bag': ['map']}))
+    main()

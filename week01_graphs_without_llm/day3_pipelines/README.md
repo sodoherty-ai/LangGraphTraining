@@ -22,7 +22,7 @@ graph LR
     START([START]) --> add_up --> apply_tax --> finalise --> END([END])
 ```
 
-In the file, look at the three node functions (`add_up`, `apply_tax` and `finalise`), then at the block that builds the graph just below them. It's the same four moves as day 1, with more nodes and edges:
+In the file, look at the three node functions (`add_up`, `apply_tax` and `finalise`), then at `build_graph()` just below them. It's the same four moves as day 1, with more nodes and edges:
 
 ```python
 builder.add_node('add_up', add_up)
@@ -46,7 +46,7 @@ The first line it prints is the result of `invoke()`. You'll look at the rest of
 
 ### A shortcut: add_sequence
 
-Straight-line graphs are so common that there's a shortcut. These three lines do the same as the seven above:
+Straight-line graphs are so common that there's a shortcut. In the demo, `build_graph_with_sequence()` builds the same graph with it. These three lines do the same as the seven above:
 
 ```python
 builder.add_sequence([add_up, apply_tax, finalise])
@@ -82,7 +82,7 @@ uv run pytest -k ex1
 
 `invoke()` only gives you the end result. When the end result is wrong, you need to see what happened **in the middle**: which nodes ran, in what order, and what each one changed.
 
-That's what `stream()` does. It runs the graph like `invoke()`, but hands you something after **every step**. Go back to `demos/order_pipeline.py` and scroll to the `if __name__ == '__main__':` block at the bottom. This is the part that uses `stream()`:
+That's what `stream()` does. It runs the graph like `invoke()`, but hands you something after **every step**. Go back to `demos/order_pipeline.py` and scroll down to `main()` at the bottom. This is the part that uses `stream()`:
 
 ```python
 for update in graph.stream(order, stream_mode='updates'):
