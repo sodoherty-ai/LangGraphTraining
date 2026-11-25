@@ -39,7 +39,7 @@ def build_graph() -> CompiledStateGraph:
     return builder.compile()
 
 
-def main() -> None:
+if __name__ == '__main__':
     graph = build_graph()
 
     # The drawing happens here.
@@ -57,7 +57,3 @@ def main() -> None:
     #
     # 2. A PNG image. This sends the diagram to the mermaid.ink web service:
     #    Path('graph.png').write_bytes(graph.get_graph().draw_mermaid_png())
-
-
-if __name__ == '__main__':
-    main()

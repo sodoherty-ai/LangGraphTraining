@@ -49,11 +49,7 @@ def build_graph() -> CompiledStateGraph:
     return builder.compile()
 
 
-def main() -> None:
-    graph = build_graph()
-    for c in (0, 37, 100, -40):
-        print(graph.invoke({'celsius': c}))
-
-
 if __name__ == '__main__':
-    main()
+    graph = build_graph()
+    for celsius in (0, 37, 100, -40):
+        print(graph.invoke({'celsius': celsius}))

@@ -89,7 +89,7 @@ uv run pytest -k ex1
 
 `invoke()` only gives you the end result. When the end result is wrong, you need to see what happened **in the middle**: which nodes ran, in what order, and what each one changed.
 
-That's what `stream()` does. It runs the graph like `invoke()`, but hands you something after **every step**. Go back to `demos/order_pipeline.py` and scroll down to `main()` at the bottom. This is the part that uses `stream()`:
+That's what `stream()` does. It runs the graph like `invoke()`, but hands you something after **every step**. Go back to `demos/order_pipeline.py` and scroll down to the block at the bottom, under `if __name__ == '__main__':`. This is the part that uses `stream()`:
 
 ```python
 for update in graph.stream(order, stream_mode='updates'):

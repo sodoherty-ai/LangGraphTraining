@@ -65,8 +65,9 @@ def capstone(request, use_solutions):
     root = _day_dir(request) / 'solutions' if use_solutions else REPO_ROOT
 
     def _import(module_name: str):
-        for name in [m for m in sys.modules if m == 'hollowmere' or m.startswith('hollowmere.')]:
-            del sys.modules[name]
+        stale = [loaded for loaded in sys.modules if loaded.split('.')[0] == 'hollowmere']
+        for loaded in stale:
+            del sys.modules[loaded]
         sys.path.insert(0, str(root))
         try:
             return importlib.import_module(module_name)

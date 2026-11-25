@@ -136,21 +136,17 @@ The graph is built inside a function called `build_graph()`. You'll see this in 
 ### 5. Running it
 
 ```python
-def main() -> None:
+if __name__ == '__main__':
     graph = build_graph()
     result = graph.invoke({'name': 'Ada'})
     print(result)
-
-
-if __name__ == '__main__':
-    main()
 ```
 
 `invoke()` runs the graph. You give it the starting state, and it gives you back the final state once the graph reaches `END`.
 
 Notice that you only passed `name`. The node filled in `greeting`.
 
-The last two lines are standard Python. `if __name__ == '__main__':` is only true when you run the file directly with `uv run`. When the tests import the file to check your work, it's false, so `main()` doesn't run. Files in this course that you run are laid out the same way: imports at the top, then the state, nodes and `build_graph()`, then `main()`, then these two lines at the bottom.
+`if __name__ == '__main__':` is standard Python. It's only true when you run the file directly with `uv run`. When the tests import the file to check your work, it's false, so the lines under it don't run. Files in this course that you run are laid out the same way: imports at the top, then the state, nodes and `build_graph()`, and the lines that run it at the bottom, under this `if`.
 
 **That's the whole pattern.** Every graph in this course, however big, is built with these same four moves: define the state, write the nodes, add the edges, compile.
 

@@ -39,9 +39,10 @@ def test_step1_same_seed_same_stats(character):
 
 
 def test_step1_rolls_in_the_right_order(character):
-    rng = random.Random(7)
-    stats = ['strength', 'agility', 'wits']
-    expected = {stat: sum(rng.randint(1, 6) for _ in range(3)) for stat in stats}
+    dice = random.Random(7)
+    expected = {}
+    for stat in ['strength', 'agility', 'wits']:
+        expected[stat] = dice.randint(1, 6) + dice.randint(1, 6) + dice.randint(1, 6)
     assert character.roll_stats({'seed': 7}) == {'stats': expected}
 
 
@@ -112,7 +113,7 @@ def test_step6_build_graph_returns_compiled_graph(character):
 
 
 def test_step6_graph_shape(character):
-    edges = {(e.source, e.target) for e in character.build_graph().get_graph().edges}
+    edges = {(edge.source, edge.target) for edge in character.build_graph().get_graph().edges}
     assert edges == {
         ('__start__', 'roll_stats'),
         ('roll_stats', 'apply_class_bonus'),

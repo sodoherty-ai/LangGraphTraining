@@ -40,10 +40,10 @@ def build_pipeline(steps: list[tuple[str, Step]]) -> CompiledStateGraph:
         raise ValueError('A pipeline needs at least one step')
 
     builder = StateGraph(NumberState)
-    for name, fn in steps:
-        builder.add_node(name, fn)
+    for name, node in steps:
+        builder.add_node(name, node)
 
-    names = [name for name, _ in steps]
+    names = [name for name, node in steps]
     builder.add_edge(START, names[0])
     for current, following in zip(names, names[1:]):
         builder.add_edge(current, following)

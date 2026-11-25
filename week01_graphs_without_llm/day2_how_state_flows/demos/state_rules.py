@@ -3,8 +3,8 @@
 Run it from this day's folder:
     uv run demos/state_rules.py
 
-The nodes for each rule are first, under a '# Rule N' comment. main() at
-the bottom runs them in order, under the same comments. Read each rule,
+The nodes for each rule are first, under a '# Rule N' comment. The block
+at the bottom runs them in order, under the same comments. Read each rule,
 guess the output, THEN look at what printed.
 """
 
@@ -75,7 +75,7 @@ def read_level(state: PlayerState) -> dict:
     return {'mood': f'level {state['level']}'}
 
 
-def main() -> None:
+if __name__ == '__main__':
     # Rule 1: name is still there, even though level_up didn't return it.
     run('Rule 1', level_up, start={'name': 'Ada', 'level': 1})
 
@@ -96,9 +96,5 @@ def main() -> None:
     # is genuinely optional.
     try:
         run('Rule 5', read_level, start={'name': 'Ada'})
-    except KeyError as exc:
-        print('Rule 5: KeyError for', exc)
-
-
-if __name__ == '__main__':
-    main()
+    except KeyError as error:
+        print('Rule 5: KeyError for', error)

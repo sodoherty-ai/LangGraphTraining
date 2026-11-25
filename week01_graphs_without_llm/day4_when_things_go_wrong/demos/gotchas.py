@@ -3,9 +3,9 @@
 Run it from this day's folder:
     uv run demos/gotchas.py
 
-The nodes with each mistake are first, under a numbered comment. main()
-at the bottom builds a graph with each one and runs it, under the same
-numbers.
+The nodes with each mistake are first, under a numbered comment. The
+block at the bottom builds a graph with each one and runs it, under the
+same numbers.
 """
 
 from typing import TypedDict
@@ -22,10 +22,10 @@ class State(TypedDict, total=False):
 def build(*nodes, edges) -> StateGraph:
     """Add the given node functions and edges to a new builder."""
     builder = StateGraph(State)
-    for fn in nodes:
-        builder.add_node(fn.__name__, fn)
-    for a, b in edges:
-        builder.add_edge(a, b)
+    for node in nodes:
+        builder.add_node(node.__name__, node)
+    for from_node, to_node in edges:
+        builder.add_edge(from_node, to_node)
     return builder
 
 
@@ -55,22 +55,22 @@ def note_b(state: State):
     return {'notes': ['b ran']}
 
 
-def main() -> None:
+if __name__ == '__main__':
     # 1. The error comes from invoke(), when the node runs.
     print('--- 1. node returns a string')
     edges = [(START, 'returns_string'), ('returns_string', END)]
     graph = build(returns_string, edges=edges).compile()
     try:
         graph.invoke({'count': 0})
-    except InvalidUpdateError as exc:
-        print('InvalidUpdateError:', str(exc).splitlines()[0])
+    except InvalidUpdateError as error:
+        print('InvalidUpdateError:', str(error).splitlines()[0])
 
     # 2. The error comes from compile(), before anything runs.
     print('\n--- 2. edge to a node that does not exist')
     try:
         build(step, edges=[(START, 'step'), ('step', 'stpe')]).compile()
-    except ValueError as exc:
-        print('ValueError:', str(exc).splitlines()[0])
+    except ValueError as error:
+        print('ValueError:', str(error).splitlines()[0])
 
     # 3. No error at all. The 'cout' key just disappears.
     print('\n--- 3. node writes a key that is not in the schema (silently dropped!)')
@@ -82,7 +82,3 @@ def main() -> None:
     edges = [(START, 'note_a'), ('note_a', 'note_b'), ('note_b', END)]
     graph = build(note_a, note_b, edges=edges).compile()
     print('result:', graph.invoke({'notes': []}))
-
-
-if __name__ == '__main__':
-    main()

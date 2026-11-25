@@ -55,7 +55,7 @@ def build_graph_with_sequence() -> CompiledStateGraph:
     return builder.compile()
 
 
-def main() -> None:
+if __name__ == '__main__':
     graph = build_graph()
     order = {'items': [10.0, 24.5, 3.25]}
 
@@ -72,7 +72,3 @@ def main() -> None:
 
     assert build_graph_with_sequence().invoke(order) == graph.invoke(order)
     print('\nadd_sequence version gives the same answer.')
-
-
-if __name__ == '__main__':
-    main()

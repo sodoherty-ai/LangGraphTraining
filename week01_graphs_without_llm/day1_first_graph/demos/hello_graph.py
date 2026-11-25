@@ -33,13 +33,9 @@ def build_graph() -> CompiledStateGraph:
     return builder.compile()
 
 
-def main() -> None:
+if __name__ == '__main__':
     # 5. Run it.
     graph = build_graph()
     result = graph.invoke({'name': 'Ada'})
     print(result)
     # {'name': 'Ada', 'greeting': 'Hello, Ada!'}
-
-
-if __name__ == '__main__':
-    main()

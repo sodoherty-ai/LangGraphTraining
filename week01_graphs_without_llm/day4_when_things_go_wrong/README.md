@@ -13,7 +13,7 @@ cd week01_graphs_without_llm/day4_when_things_go_wrong
 
 ## Learn: four common mistakes
 
-**Open `demos/gotchas.py` in your editor.** It builds four tiny graphs, and each one has a common mistake in it. Each has a comment saying which mistake it is (`# 1. Returning something that is not a dict` and so on). `main()` at the bottom builds a graph with each one and runs it, under the same numbers. Notice which mistakes need a `try`/`except` and which don't. Read through them, then run the file:
+**Open `demos/gotchas.py` in your editor.** It builds four tiny graphs, and each one has a common mistake in it. Each has a comment saying which mistake it is (`# 1. Returning something that is not a dict` and so on). The block at the bottom, under `if __name__ == '__main__':`, builds a graph with each one and runs it, under the same numbers. Notice which mistakes need a `try`/`except` and which don't. Read through them, then run the file:
 
 ```bash
 uv run demos/gotchas.py
@@ -104,7 +104,7 @@ uv run pytest -k ex1
 
 When graphs get bigger, a picture is the fastest way to check they're wired up the way you meant. Every compiled graph can draw itself.
 
-**Open `demos/draw_graph.py` in your editor.** The top half builds a small three-step graph for making tea, the same way as the pipelines from earlier in the week. The drawing happens in `main()`, at the bottom. Run it:
+**Open `demos/draw_graph.py` in your editor.** The top half builds a small three-step graph for making tea, the same way as the pipelines from earlier in the week. The drawing happens in the block at the bottom. Run it:
 
 ```bash
 uv run demos/draw_graph.py
@@ -143,7 +143,7 @@ Make a habit of drawing your graphs. From week 3, when graphs start branching an
 
 ## Do: draw your own
 
-No tests for this one. Once you've fixed the graph in exercise 1, add this line to the end of that file's `main()`, and run the file again:
+No tests for this one. Once you've fixed the graph in exercise 1, add this line to the end of that file, inside the `if __name__ == '__main__':` block, and run the file again:
 
 ```python
 print(build_graph().get_graph().draw_mermaid())

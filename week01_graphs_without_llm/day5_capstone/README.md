@@ -77,11 +77,11 @@ Each step has its own tests. Do a step, run its tests, and only move on when the
 Roll three stats in this order: `strength`, then `agility`, then `wits`. Each one is the total of three six-sided dice.
 
 ```python
-rng = random.Random(state['seed'])
-rng.randint(1, 6)          # one dice roll, from 1 to 6
+dice = random.Random(state['seed'])
+dice.randint(1, 6)          # one dice roll, from 1 to 6
 ```
 
-Make one `rng` at the start of the node and use it for all nine rolls. Return `{'stats': {'strength': ..., 'agility': ..., 'wits': ...}}`.
+Make one `dice` at the start of the node and use it for all nine rolls. Return `{'stats': {'strength': ..., 'agility': ..., 'wits': ...}}`.
 
 The constant `STAT_NAMES` at the top of the file lists the stats in the right order, so you can loop over it.
 

@@ -37,14 +37,16 @@ class HeroState(TypedDict, total=False):
 def roll_stats(state: HeroState) -> dict:
     """Step 1. Roll strength, agility and wits, in that order.
 
-    Each stat is the total of three six-sided dice. Make ONE generator with
-    rng = random.Random(state['seed']) and use rng.randint(1, 6) for all
+    Each stat is the total of three six-sided dice. Make ONE set of dice with
+    dice = random.Random(state['seed']) and use dice.randint(1, 6) for all
     nine rolls. Looping over STAT_NAMES gives you the right order.
 
     Return {'stats': {'strength': ..., 'agility': ..., 'wits': ...}}.
     """
-    rng = random.Random(state['seed'])
-    stats = {stat: sum(rng.randint(1, 6) for _ in range(3)) for stat in STAT_NAMES}
+    dice = random.Random(state['seed'])
+    stats = {}
+    for stat in STAT_NAMES:
+        stats[stat] = dice.randint(1, 6) + dice.randint(1, 6) + dice.randint(1, 6)
     return {'stats': stats}
 
 

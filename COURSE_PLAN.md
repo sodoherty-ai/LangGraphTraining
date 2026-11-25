@@ -55,9 +55,11 @@ hollowmere/               the learner's own capstone, at the repo root, installe
 
 Every day ends with `quiz.html`: a single self-contained page that opens in a browser with no server or internet. Each question gives instant feedback with a short explanation for every answer, and shuffles its answers on each attempt.
 
+Use descriptive names everywhere, including loop variables, tests and helpers: `node`, `from_node`, `to_node`, `error`, `dice`, never `fn`, `a`, `b`, `e`, `exc` or `rng`. A learner should never have to guess what a name holds.
+
 In exercise files, the top docstring is a one or two line overview plus the test command. Each function's own instructions go in that function's docstring, right above where the learner writes the code.
 
-Every Python file uses the normal layout: imports and constants, then the state, nodes and a `build_graph()` that returns the compiled graph, then `main()`, called under `if __name__ == '__main__':`. No code runs at module level between definitions.
+Every Python file uses the normal layout: imports and constants, then the state, nodes and a `build_graph()` that returns the compiled graph, then the run lines directly under `if __name__ == '__main__':` at the bottom (no `main()` in demos, exercises or solutions; the capstone's `__main__.py` keeps `main()` as its entry point). No code runs at module level between definitions.
 
 ---
 

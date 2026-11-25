@@ -15,7 +15,7 @@ Yesterday's graphs had one node, so there wasn't much to think about. Once there
 
 ## Learn: the five rules
 
-**Open `demos/state_rules.py` in your editor.** It has one small section per rule, each starting with a `# Rule N` comment. The nodes come first. Then `main()` at the bottom runs each rule in order, under the same `# Rule N` comments, so you can read the file straight down. Read the file from the top, and for each rule, guess what it will print before you run anything.
+**Open `demos/state_rules.py` in your editor.** It has one small section per rule, each starting with a `# Rule N` comment. The nodes come first. Then the block at the bottom, under `if __name__ == '__main__':`, runs each rule in order, under the same `# Rule N` comments, so you can read the file straight down. Read the file from the top, and for each rule, guess what it will print before you run anything.
 
 Then run it and compare with your guesses:
 
