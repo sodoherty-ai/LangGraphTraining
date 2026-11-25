@@ -1,0 +1,73 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+wheels/
+*.egg-info/
+.eggs/
+
+# ---- uv / virtual environments ----
+# Keep uv.lock and .python-version committed.
+.venv/
+venv/
+env/
+
+# ---- Tooling caches ----
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pytype/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+.hypothesis/
+
+# ---- Jupyter ----
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+.virtual_documents/
+
+# ---- Secrets and local config ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.*
+
+# ---- LangGraph / LangChain ----
+# Local dev server state (langgraph dev) and checkpointer databases
+.langgraph_api/
+*.sqlite
+*.sqlite3
+*.sqlite-shm
+*.sqlite-wal
+*.db
+*.db-shm
+*.db-wal
+# Vector stores and local caches built during labs
+chroma/
+.chroma/
+*.faiss
+.cache/
+
+# ---- Logs and outputs ----
+*.log
+logs/
+traces/
+
+# ---- IDEs and editors ----
+.idea/
+.vscode/
+*.swp
+*.swo
+.cursor/
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
