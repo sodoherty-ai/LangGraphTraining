@@ -66,6 +66,8 @@ class HeroState(TypedDict, total=False):
 
 ## Work through it one step at a time
 
+**Open `hollowmere/character.py` in your editor now** (it's in the `hollowmere` folder at the top of the repo). You'll fill in one function per step, from top to bottom.
+
 Each step has its own tests. Do a step, run its tests, and only move on when they pass.
 
 ### Step 1: roll_stats

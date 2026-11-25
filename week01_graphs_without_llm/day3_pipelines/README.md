@@ -15,20 +15,14 @@ cd week01_graphs_without_llm/day3_pipelines
 
 A **pipeline** is a graph where the nodes run one after another in a straight line. Each step does one small job and hands over to the next. It's the simplest kind of multi-step graph, and you'll use it all the time.
 
-Run the demo:
-
-```bash
-uv run demos/order_pipeline.py
-```
-
-It works out the total for a shop order in three steps:
+**Open `demos/order_pipeline.py` in your editor**, and keep it open while you read this section. It works out the total for a shop order in three steps:
 
 ```mermaid
 graph LR
     START([START]) --> add_up --> apply_tax --> finalise --> END([END])
 ```
 
-Open the file and look at how the graph is built. It's the same four moves as day 1, with more nodes and edges:
+In the file, look at the three node functions (`add_up`, `apply_tax` and `finalise`), then at the block that builds the graph just below them. It's the same four moves as day 1, with more nodes and edges:
 
 ```python
 builder.add_node("add_up", add_up)
@@ -41,6 +35,14 @@ builder.add_edge("finalise", END)
 ```
 
 Each node does one job and returns just its own result (rule 1 from yesterday). `apply_tax` can use `subtotal` because `add_up` already ran (rule 3).
+
+Now run it:
+
+```bash
+uv run demos/order_pipeline.py
+```
+
+The first line it prints is the result of `invoke()`. You'll look at the rest of the output later today.
 
 ### A shortcut: add_sequence
 
@@ -80,7 +82,7 @@ uv run pytest -k ex1
 
 `invoke()` only gives you the end result. When the end result is wrong, you need to see what happened **in the middle**: which nodes ran, in what order, and what each one changed.
 
-That's what `stream()` does. It runs the graph like `invoke()`, but hands you something after **every step**. Look at the bottom half of the order pipeline demo:
+That's what `stream()` does. It runs the graph like `invoke()`, but hands you something after **every step**. Go back to `demos/order_pipeline.py` and scroll to the `if __name__ == "__main__":` block at the bottom. This is the part that uses `stream()`:
 
 ```python
 for update in graph.stream(order, stream_mode="updates"):

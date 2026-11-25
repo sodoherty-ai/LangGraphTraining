@@ -56,7 +56,9 @@ You'll hear about **LangChain** too. It's made by the same people. LangChain is 
 
 ## Learn: the code, line by line
 
-Open `demos/hello_graph.py` and run it:
+**Open `demos/hello_graph.py` in your editor**, and keep it open next to this page. It's only about 35 lines long, and the rest of this section walks through it from top to bottom.
+
+First, run it from your terminal to see what it does:
 
 ```bash
 uv run demos/hello_graph.py
@@ -68,7 +70,7 @@ You'll see:
 {'name': 'Ada', 'greeting': 'Hello, Ada!'}
 ```
 
-Now let's go through how it works, a piece at a time.
+Now go back to the file in your editor. Each part below matches a numbered comment in the file (`# 1. State`, `# 2. Nodes` and so on), so you can follow along.
 
 ### 1. The state
 

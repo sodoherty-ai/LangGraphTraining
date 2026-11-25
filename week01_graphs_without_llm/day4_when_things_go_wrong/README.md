@@ -13,11 +13,13 @@ cd week01_graphs_without_llm/day4_when_things_go_wrong
 
 ## Learn: four common mistakes
 
-Run the demo:
+**Open `demos/gotchas.py` in your editor.** It builds four tiny graphs, and each one has a common mistake in it. Each has a comment saying which mistake it is (`# 1. Returning something that is not a dict` and so on). Read through them, then run the file:
 
 ```bash
 uv run demos/gotchas.py
 ```
+
+You'll see what each mistake looks like when it happens:
 
 ```
 --- 1. node returns a string
@@ -32,6 +34,8 @@ result: {'count': 0}
 --- 4. two nodes write to the same list (last write wins)
 result: {'notes': ['b ran']}
 ```
+
+The sections below go through the four mistakes in the same order as the file.
 
 ### Mistake 1: a node returns something that isn't a dict
 
@@ -91,19 +95,21 @@ uv run pytest -k ex1
 
 ## Learn: drawing your graph
 
-When graphs get bigger, a picture is the fastest way to check they're wired up the way you meant. Every compiled graph can draw itself:
+When graphs get bigger, a picture is the fastest way to check they're wired up the way you meant. Every compiled graph can draw itself.
+
+**Open `demos/draw_graph.py` in your editor.** The top half builds a small three-step graph for making tea, the same way as the pipelines from earlier in the week. The drawing happens in the few lines after `graph = builder.compile()`. Run it:
 
 ```bash
 uv run demos/draw_graph.py
 ```
 
-This prints a diagram in a text format called **Mermaid**, and saves it to `demos/tea_graph.md`. To see the picture:
+It prints a diagram in a text format called **Mermaid**, and saves it to `demos/tea_graph.md`. To see the picture:
 
 - open `demos/tea_graph.md` in PyCharm or VS Code and switch to the preview (both understand Mermaid)
 - or push it to GitHub, which draws Mermaid in markdown files
 - or paste the printed text into [mermaid.live](https://mermaid.live)
 
-The code is one line:
+In the file, the line that does the drawing is:
 
 ```python
 print(graph.get_graph().draw_mermaid())

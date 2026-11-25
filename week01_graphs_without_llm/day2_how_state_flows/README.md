@@ -15,7 +15,9 @@ Yesterday's graphs had one node, so there wasn't much to think about. Once there
 
 ## Learn: the five rules
 
-Run the demo first. Read each section of the file, guess what it will print, then compare:
+**Open `demos/state_rules.py` in your editor.** It has one small section per rule, each starting with a `# Rule N` comment. Read the file from the top, and for each rule, guess what it will print before you run anything.
+
+Then run it and compare with your guesses:
 
 ```bash
 uv run demos/state_rules.py
@@ -30,7 +32,7 @@ Rule 4: {'name': 'Ada', 'level': 5}
 Rule 5: KeyError for 'level'
 ```
 
-Here's what each one shows.
+Here's what each one shows. Keep the file open, and find each rule's section in it as you read.
 
 ### Rule 1: a node returns only what it changes
 
