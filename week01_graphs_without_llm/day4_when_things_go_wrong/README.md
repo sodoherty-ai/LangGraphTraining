@@ -63,6 +63,11 @@ def writes_unknown_key(state):
 
 **There's no error at all.** LangGraph only keeps keys that are in the state class. `cout` isn't, so it's quietly thrown away, and `count` never changes.
 
+You met this on day 1. It still catches people, because it holds in every case:
+
+- even when **none** of the keys a node returns are in the state class (the node then changes nothing)
+- for unknown keys you pass into `invoke()`, which never reach the nodes
+
 This is the nastiest of the four, because nothing tells you. When a value you're sure you set is missing or unchanged, check the key's spelling against the state class first.
 
 ### Mistake 4: two nodes write the same list

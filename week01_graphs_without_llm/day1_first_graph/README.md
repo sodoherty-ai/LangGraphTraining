@@ -97,6 +97,14 @@ A node is a plain function. LangGraph calls it with the current state, which is 
 
 The important bit is what it **returns**: a dict of **only the keys it wants to change**. This node changes `greeting`, so it returns `{"greeting": ...}`. It doesn't return `name`, because it didn't change it. LangGraph keeps everything you don't mention.
 
+You never build or return the whole `GreetingState` yourself. LangGraph takes the dict your node returns and merges it into the state for you.
+
+Three more things worth knowing from the start:
+
+- **A key that hasn't been set yet isn't in the dict at all.** When `make_greeting` runs, the state it receives is just `{'name': 'Ada'}`. There's no `greeting` key yet, not even one set to `None`. So reading `state["greeting"]` inside this node would raise a `KeyError`. When you're not sure a key has been set, use `state.get("greeting")`.
+- **Returning a key creates it.** Once `make_greeting` returns `{"greeting": ...}`, the key exists, and every later node can read it.
+- **Only keys in the state class count.** If you return a key that isn't in `GreetingState`, say a typo like `{"greting": ...}`, LangGraph quietly throws it away. **There's no error and no warning.** The same happens to unknown keys you pass into `invoke()`. So if a value you're sure you set never shows up, check the spelling against the state class first.
+
 ### 3. Building the graph
 
 ```python
