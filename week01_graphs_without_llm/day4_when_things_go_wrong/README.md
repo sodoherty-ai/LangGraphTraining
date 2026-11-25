@@ -70,6 +70,8 @@ You met this on day 1. It still catches people, because it holds in every case:
 
 This is the nastiest of the four, because nothing tells you. When a value you're sure you set is missing or unchanged, check the key's spelling against the state class first.
 
+Day 3's `stream(..., stream_mode='updates')` helps here. A node whose keys were all dropped shows up as `{'writes_unknown_key': None}`, so you can see which node's changes went missing.
+
 ### Mistake 4: two nodes write the same list
 
 This is rule 2 from day 2 again. Each write replaces the last one, so only the last node's list survives. It's in this list because it's the mistake you'll make most often.
@@ -108,7 +110,22 @@ When graphs get bigger, a picture is the fastest way to check they're wired up t
 uv run demos/draw_graph.py
 ```
 
-It prints a diagram in a text format called **Mermaid**, and saves it to `demos/tea_graph.md`. To see the picture:
+It prints a diagram in a text format called **Mermaid**, and saves it to `demos/tea_graph.md`. The important lines of the output look like this:
+
+```
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	boil_water(boil_water)
+	brew(brew)
+	pour(pour)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> boil_water;
+	boil_water --> brew;
+	brew --> pour;
+	pour --> __end__;
+```
+
+The first block lists the nodes, and the `-->` lines are the edges. There are a few styling lines around it too, which you can ignore. To see the picture:
 
 - open `demos/tea_graph.md` in PyCharm or VS Code and switch to the preview (both understand Mermaid)
 - or push it to GitHub, which draws Mermaid in markdown files
@@ -126,7 +143,13 @@ Make a habit of drawing your graphs. From week 3, when graphs start branching an
 
 ## Do: draw your own
 
-No tests for this one. Once you've fixed the graph in exercise 1, add a line to that file's `main()` that prints its Mermaid diagram, and run it. Check it shows `shout` then `exclaim` in a line.
+No tests for this one. Once you've fixed the graph in exercise 1, add this line to the end of that file's `main()`, and run the file again:
+
+```python
+print(build_graph().get_graph().draw_mermaid())
+```
+
+Check the `-->` lines go from `__start__` to `shout`, then `exclaim`, then `__end__`.
 
 ---
 

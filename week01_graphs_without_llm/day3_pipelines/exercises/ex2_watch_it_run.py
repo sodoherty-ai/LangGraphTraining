@@ -15,7 +15,9 @@ nodes_in_order(graph, inputs)
 
 changes_made_by(graph, inputs, node_name)
     Run the graph with stream_mode='updates' and return the dict that the
-    named node returned. If that node never ran, return None.
+    named node returned. If that node never ran, return None. (If it ran
+    but changed nothing, stream() already gives you None for it, so you
+    return None then too.)
 
         changes_made_by(order_graph, {'items': [1.0]}, 'apply_tax')
         -> {'tax': 0.23}

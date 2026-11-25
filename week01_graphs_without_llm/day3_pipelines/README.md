@@ -42,7 +42,14 @@ Now run it:
 uv run demos/order_pipeline.py
 ```
 
-The first line it prints is the result of `invoke()`. You'll look at the rest of the output later today.
+The first two lines it prints are the result of `invoke()`:
+
+```
+invoke() returns the final state:
+  {'items': [10.0, 24.5, 3.25], 'subtotal': 37.75, 'tax': 8.68, 'total': 46.43}
+```
+
+You'll look at the rest of the output later today.
 
 ### A shortcut: add_sequence
 
@@ -106,6 +113,8 @@ There's also `stream_mode='values'`, which gives you the **whole state** after e
 {'items': [...], 'subtotal': 37.75, 'tax': 8.68, 'total': 46.43}
 ```
 
+One thing to watch for with `'updates'`: if a node changed nothing, its value is `None`, not `{}`. That happens when it returned `{}` or `None`, and also when every key it returned was silently dropped because of a typo (day 1). So `{'apply_tax': None}` means "apply_tax ran, but the state didn't change".
+
 `'updates'` is the more useful one for debugging, because it tells you *who* made each change. Week 9 covers streaming properly. For now, think of `stream(..., stream_mode='updates')` as your `print()` debugger for graphs.
 
 ## Do: exercise 2, watch it run
@@ -116,21 +125,32 @@ Open `exercises/ex2_watch_it_run.py`. You'll write two little helpers built on `
 uv run pytest -k ex2
 ```
 
-Before writing any code, open a Python shell and look at what `stream()` gives you:
+Before writing any code, look at what `stream()` gives you in a Python shell. Start one from this day's folder:
 
 ```bash
 uv run python
->>> import sys; sys.path.insert(0, "demos")
->>> from order_pipeline import graph
->>> for update in graph.stream({"items": [1.0]}, stream_mode="updates"):
-...     print(update)
 ```
+
+Then type these lines after the `>>>` prompt. The first one loads `build_graph()` from the demo you opened earlier:
+
+```python
+>>> from demos.order_pipeline import build_graph
+>>> graph = build_graph()
+>>> for update in graph.stream({'items': [1.0]}, stream_mode='updates'):
+...     print(update)
+...
+{'add_up': {'subtotal': 1.0}}
+{'apply_tax': {'tax': 0.23}}
+{'finalise': {'total': 1.23}}
+```
+
+Press Enter on the empty `...` line to run the loop. Type `exit()` to leave the shell.
 
 ---
 
 ## Quiz: check what stuck
 
-Six quick questions on pipelines and streaming. Open `quiz.html` in your web browser. It's in this day's folder, so you can double-click it in your file manager, or open it from the terminal:
+Seven quick questions on pipelines and streaming. Open `quiz.html` in your web browser. It's in this day's folder, so you can double-click it in your file manager, or open it from the terminal:
 
 ```bash
 open quiz.html        # macOS

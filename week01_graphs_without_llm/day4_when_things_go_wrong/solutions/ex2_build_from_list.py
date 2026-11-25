@@ -11,6 +11,8 @@ class NumberState(TypedDict):
     value: int
 
 
+# A type alias, to keep the type hint below readable. A Step is any function
+# that takes a NumberState and returns a dict: in other words, a node.
 Step = Callable[[NumberState], dict]
 
 

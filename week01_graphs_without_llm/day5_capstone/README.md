@@ -62,6 +62,8 @@ class HeroState(TypedDict, total=False):
     sheet: str
 ```
 
+`HeroClass` is defined near the top of the file as `Literal['warrior', 'mage', 'rogue']`. `Literal` is a type hint that means "only one of these exact values". Python doesn't enforce it when the code runs, but your editor will warn you if you pass something else, like `'wizard'`.
+
 **What's a seed?** Your stats are rolled with dice, so they're random. But random results are impossible to test. A **seed** fixes that: if you create a random number generator with `random.Random(seed)`, it produces the same "random" numbers every time for the same seed. So the game can pass a different seed each time to get new heroes, and the tests can pass a fixed seed to get results they can check.
 
 ## Work through it one step at a time
@@ -158,6 +160,8 @@ Gold:     44
 
 Return `{'sheet': ...}`. No newline at the end.
 
+The lining up comes from the labels themselves: each one is padded with spaces to the same width, like `'Class:    '` and `'Agility:  '`. For the capital letter, `'mage'.capitalize()` gives `'Mage'`.
+
 ```bash
 uv run pytest -k step5
 ```
@@ -194,6 +198,8 @@ When all seven steps pass, run all the capstone's tests together:
 uv run pytest
 ```
 
+The last line should say `21 passed`.
+
 Then play:
 
 ```bash
@@ -204,7 +210,7 @@ Roll a few heroes. Try each class.
 
 ## Stretch goals (no tests)
 
-1. **Watch it build.** Add a `--debug` flag to `__main__.py` that streams the graph with `stream_mode='updates'` and prints what each node decided.
+1. **Watch it build.** Add a `--debug` flag to `__main__.py` that streams the graph with `stream_mode='updates'` and prints what each node decided. (`'--debug' in sys.argv` tells you whether the flag was given, after `import sys`.)
 2. **Draw it.** Save your graph's Mermaid diagram to `hollowmere/GRAPH.md`.
 3. **Lucky heroes.** Add a sixth node, `lucky_find`, between `work_out_hp_and_gold` and `choose_title`. If any stat is 18, the hero finds 50 extra gold. Step 6's test will now fail, because it checks the graph's exact shape. That's expected for a stretch goal.
 
