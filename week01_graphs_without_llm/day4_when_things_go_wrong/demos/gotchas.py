@@ -3,12 +3,14 @@
 Run it from this day's folder:
     uv run demos/gotchas.py
 
-Each mistake has its own section: the node(s) with the mistake, then a
-show_mistake_N() function that builds a graph with them and runs it.
+The nodes with each mistake are first, under a numbered comment. main()
+at the bottom builds a graph with each one and runs it, under the same
+numbers.
 """
 
 from typing import TypedDict
 
+from langgraph.errors import InvalidUpdateError
 from langgraph.graph import END, START, StateGraph
 
 
@@ -17,7 +19,8 @@ class State(TypedDict, total=False):
     notes: list[str]
 
 
-def build(*nodes, edges):
+def build(*nodes, edges) -> StateGraph:
+    """Add the given node functions and edges to a new builder."""
     builder = StateGraph(State)
     for fn in nodes:
         builder.add_node(fn.__name__, fn)
@@ -26,27 +29,9 @@ def build(*nodes, edges):
     return builder
 
 
-def show(title, fn):
-    print(f'\n--- {title}')
-    try:
-        print('result:', fn())
-    except Exception as exc:  # noqa: BLE001 - we want to print anything
-        first_line = str(exc).splitlines()[0]
-        print(f'{type(exc).__name__}: {first_line}')
-
-
 # 1. Returning something that is not a dict. Fails loudly at run time.
 def returns_string(state: State):
     return 'done'
-
-
-def show_mistake_1() -> None:
-    show(
-        '1. node returns a string',
-        lambda: build(returns_string, edges=[(START, 'returns_string'), ('returns_string', END)])
-        .compile()
-        .invoke({'count': 0}),
-    )
 
 
 # 2. Typo in an edge. Fails at compile time, which is good.
@@ -54,26 +39,10 @@ def step(state: State):
     return {'count': state['count'] + 1}
 
 
-def show_mistake_2() -> None:
-    show(
-        '2. edge to a node that does not exist',
-        lambda: build(step, edges=[(START, 'step'), ('step', 'stpe')]).compile(),
-    )
-
-
 # 3. Writing a key that isn't in the state schema. NO ERROR: it is
 #    silently dropped. This one bites hard.
 def writes_unknown_key(state: State):
     return {'cout': state['count'] + 1}
-
-
-def show_mistake_3() -> None:
-    show(
-        '3. node writes a key that is not in the schema (silently dropped!)',
-        lambda: build(writes_unknown_key, edges=[(START, 'writes_unknown_key')])
-        .compile()
-        .invoke({'count': 0}),
-    )
 
 
 # 4. Lists are overwritten, not appended. Each node's return value
@@ -86,22 +55,33 @@ def note_b(state: State):
     return {'notes': ['b ran']}
 
 
-def show_mistake_4() -> None:
-    show(
-        '4. two nodes write to the same list (last write wins)',
-        lambda: build(
-            note_a, note_b, edges=[(START, 'note_a'), ('note_a', 'note_b'), ('note_b', END)]
-        )
-        .compile()
-        .invoke({'notes': []}),
-    )
-
-
 def main() -> None:
-    show_mistake_1()
-    show_mistake_2()
-    show_mistake_3()
-    show_mistake_4()
+    # 1. The error comes from invoke(), when the node runs.
+    print('--- 1. node returns a string')
+    edges = [(START, 'returns_string'), ('returns_string', END)]
+    graph = build(returns_string, edges=edges).compile()
+    try:
+        graph.invoke({'count': 0})
+    except InvalidUpdateError as exc:
+        print('InvalidUpdateError:', str(exc).splitlines()[0])
+
+    # 2. The error comes from compile(), before anything runs.
+    print('\n--- 2. edge to a node that does not exist')
+    try:
+        build(step, edges=[(START, 'step'), ('step', 'stpe')]).compile()
+    except ValueError as exc:
+        print('ValueError:', str(exc).splitlines()[0])
+
+    # 3. No error at all. The 'cout' key just disappears.
+    print('\n--- 3. node writes a key that is not in the schema (silently dropped!)')
+    graph = build(writes_unknown_key, edges=[(START, 'writes_unknown_key')]).compile()
+    print('result:', graph.invoke({'count': 0}))
+
+    # 4. No error either. Only the last write survives.
+    print('\n--- 4. two nodes write to the same list (last write wins)')
+    edges = [(START, 'note_a'), ('note_a', 'note_b'), ('note_b', END)]
+    graph = build(note_a, note_b, edges=edges).compile()
+    print('result:', graph.invoke({'notes': []}))
 
 
 if __name__ == '__main__':

@@ -13,7 +13,7 @@ cd week01_graphs_without_llm/day4_when_things_go_wrong
 
 ## Learn: four common mistakes
 
-**Open `demos/gotchas.py` in your editor.** It builds four tiny graphs, and each one has a common mistake in it. Each has a comment saying which mistake it is (`# 1. Returning something that is not a dict` and so on), followed by a `show_mistake_N()` function that runs it. Read through them, then run the file:
+**Open `demos/gotchas.py` in your editor.** It builds four tiny graphs, and each one has a common mistake in it. Each has a comment saying which mistake it is (`# 1. Returning something that is not a dict` and so on). `main()` at the bottom builds a graph with each one and runs it, under the same numbers. Notice which mistakes need a `try`/`except` and which don't. Read through them, then run the file:
 
 ```bash
 uv run demos/gotchas.py
