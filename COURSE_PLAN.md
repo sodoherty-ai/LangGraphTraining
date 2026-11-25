@@ -36,7 +36,7 @@ Each day gets its own folder, so a learner only ever looks at one day at a time 
 weekNN_topic/
   README.md               the week at a glance, with links to each day
   day1_topic/
-    README.md             the lesson, mixing "Learn" and "Do"
+    README.md             the lesson, mixing 'Learn' and 'Do'
     demos/                code the lesson asks you to run
     exercises/            exM_name.py, one file per exercise
     tests/                tests named test_exM_... so `uv run pytest -k exM` runs one exercise

@@ -26,3 +26,13 @@ dev = [
 [tool.pytest.ini_options]
 addopts = "--import-mode=importlib"
 filterwarnings = ["ignore::DeprecationWarning:langsmith.*"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.format]
+# Single quotes match how Python prints strings, dicts and lists.
+quote-style = "single"
+
+[tool.ruff.lint.flake8-quotes]
+inline-quotes = "single"

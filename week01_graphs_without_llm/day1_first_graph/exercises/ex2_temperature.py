@@ -6,20 +6,20 @@ Your task
 ---------
 Build a one-node graph that converts Celsius to Fahrenheit.
 
-    graph.invoke({"celsius": 100})  ->  {"celsius": 100, "fahrenheit": 212.0}
+    graph.invoke({'celsius': 100})  ->  {'celsius': 100, 'fahrenheit': 212.0}
 
 The formula is: fahrenheit = celsius * 9 / 5 + 32
 
 Steps
 -----
-1. Fill in `convert`. It reads state["celsius"] and returns
-   {"fahrenheit": <the answer>}.
+1. Fill in `convert`. It reads state['celsius'] and returns
+   {'fahrenheit': <the answer>}.
 2. Fill in `build_graph`. Follow the same four moves as the day 1 demo:
      a. builder = StateGraph(TemperatureState)
-     b. builder.add_node("convert", convert)
-     c. add an edge from START to "convert", and from "convert" to END
+     b. builder.add_node('convert', convert)
+     c. add an edge from START to 'convert', and from 'convert' to END
      d. return builder.compile()
-   The node MUST be called "convert". The tests look for that name.
+   The node MUST be called 'convert'. The tests look for that name.
 
 Check your work (from this day's folder)
 ----------------------------------------
@@ -47,7 +47,7 @@ def build_graph() -> CompiledStateGraph:
     raise NotImplementedError
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     graph = build_graph()
     for c in (0, 37, 100, -40):
-        print(graph.invoke({"celsius": c}))
+        print(graph.invoke({'celsius': c}))

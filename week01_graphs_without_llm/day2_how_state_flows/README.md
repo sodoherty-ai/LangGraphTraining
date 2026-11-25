@@ -38,10 +38,10 @@ Here's what each one shows. Keep the file open, and find each rule's section in 
 
 ```python
 def level_up(state):
-    return {"level": state["level"] + 1}
+    return {'level': state['level'] + 1}
 ```
 
-Start with `{"name": "Ada", "level": 1}` and you end with `{"name": "Ada", "level": 2}`. LangGraph takes what the node returned and **merges** it into the state. Keys the node didn't mention, like `name`, are left alone.
+Start with `{'name': 'Ada', 'level': 1}` and you end with `{'name': 'Ada', 'level': 2}`. LangGraph takes what the node returned and **merges** it into the state. Keys the node didn't mention, like `name`, are left alone.
 
 ### Rule 2: an update replaces the old value
 
@@ -49,10 +49,10 @@ This is the one that surprises everyone.
 
 ```python
 def find_sword(state):
-    return {"items": ["sword"]}
+    return {'items': ['sword']}
 ```
 
-Start with `{"items": ["torch", "rope"]}` and you end with `{"items": ["sword"]}`. The torch and rope are gone.
+Start with `{'items': ['torch', 'rope']}` and you end with `{'items': ['sword']}`. The torch and rope are gone.
 
 When a node returns a value for a key, that value **replaces** whatever was there. It doesn't add to it, even for lists. LangGraph has no way of knowing you meant "add a sword" rather than "the items are now just a sword".
 
@@ -60,10 +60,10 @@ If you want to add to a list, build the new list yourself from the old one:
 
 ```python
 def find_sword_properly(state):
-    return {"items": state["items"] + ["sword"]}
+    return {'items': state['items'] + ['sword']}
 ```
 
-`state["items"] + ["sword"]` makes a **new** list with the old items plus the sword. Use `+` rather than `.append()`. `.append()` changes the existing list in place, and that list might belong to someone else (for example, whoever called `invoke()`).
+`state['items'] + ['sword']` makes a **new** list with the old items plus the sword. Use `+` rather than `.append()`. `.append()` changes the existing list in place, and that list might belong to someone else (for example, whoever called `invoke()`).
 
 > Next week you'll learn about **reducers**, which let you tell LangGraph "for this key, always add instead of replace". For this week, build the new list yourself.
 
@@ -73,7 +73,7 @@ def find_sword_properly(state):
 graph: level_up -> cheer_if_level_two
 ```
 
-Start with `{"level": 1}`. `level_up` changes it to 2. Then `cheer_if_level_two` runs, and it sees `level` as **2**, not 1. Each node gets the state as it is at the moment that node runs, including every earlier node's changes.
+Start with `{'level': 1}`. `level_up` changes it to 2. Then `cheer_if_level_two` runs, and it sees `level` as **2**, not 1. Each node gets the state as it is at the moment that node runs, including every earlier node's changes.
 
 ### Rule 4: returning `{}` means "no change"
 
@@ -89,7 +89,7 @@ class PlayerState(TypedDict, total=False):
 
 `total=False` means none of the keys are required. That lets you start a graph with only some of the keys filled in, and have the nodes fill in the rest. Yesterday's demo did exactly that: you passed `name`, and the node added `greeting`.
 
-But if a node reads a key that nobody has set yet, you get a normal Python `KeyError`, just like with any dict. If a key is genuinely optional, read it with `state.get("level", 1)` to supply a default.
+But if a node reads a key that nobody has set yet, you get a normal Python `KeyError`, just like with any dict. If a key is genuinely optional, read it with `state.get('level', 1)` to supply a default.
 
 ## Do: exercise 1, predict the output
 

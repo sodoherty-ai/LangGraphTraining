@@ -19,29 +19,29 @@ class TeaState(TypedDict, total=False):
 
 
 def boil_water(state: TeaState) -> dict:
-    return {"steps": state.get("steps", []) + ["boiled"]}
+    return {'steps': state.get('steps', []) + ['boiled']}
 
 
 def brew(state: TeaState) -> dict:
-    return {"steps": state["steps"] + ["brewed"]}
+    return {'steps': state['steps'] + ['brewed']}
 
 
 def pour(state: TeaState) -> dict:
-    return {"steps": state["steps"] + ["poured"]}
+    return {'steps': state['steps'] + ['poured']}
 
 
 builder = StateGraph(TeaState)
 builder.add_sequence([boil_water, brew, pour])
-builder.add_edge(START, "boil_water")
-builder.add_edge("pour", END)
+builder.add_edge(START, 'boil_water')
+builder.add_edge('pour', END)
 graph = builder.compile()
 
 mermaid = graph.get_graph().draw_mermaid()
 print(mermaid)
 
-out = Path(__file__).with_name("tea_graph.md")
-out.write_text(f"# Making tea\n\n```mermaid\n{mermaid}```\n")
-print(f"Saved the diagram to {out}")
+out = Path(__file__).with_name('tea_graph.md')
+out.write_text(f'# Making tea\n\n```mermaid\n{mermaid}```\n')
+print(f'Saved the diagram to {out}')
 
 # Two other options. Both need extras, so they're left as comments.
 #
@@ -49,4 +49,4 @@ print(f"Saved the diagram to {out}")
 #    print(graph.get_graph().draw_ascii())
 #
 # 2. A PNG image. This sends the diagram to the mermaid.ink web service:
-#    Path("graph.png").write_bytes(graph.get_graph().draw_mermaid_png())
+#    Path('graph.png').write_bytes(graph.get_graph().draw_mermaid_png())

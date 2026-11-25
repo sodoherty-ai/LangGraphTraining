@@ -13,11 +13,11 @@ from typing import Literal, TypedDict
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 
-HeroClass = Literal["warrior", "mage", "rogue"]
+HeroClass = Literal['warrior', 'mage', 'rogue']
 
-STAT_NAMES = ["strength", "agility", "wits"]
-CLASS_BONUS = {"warrior": "strength", "rogue": "agility", "mage": "wits"}
-TITLES = {"strength": "the Strong", "agility": "the Swift", "wits": "the Clever"}
+STAT_NAMES = ['strength', 'agility', 'wits']
+CLASS_BONUS = {'warrior': 'strength', 'rogue': 'agility', 'mage': 'wits'}
+TITLES = {'strength': 'the Strong', 'agility': 'the Swift', 'wits': 'the Clever'}
 
 
 class HeroState(TypedDict, total=False):

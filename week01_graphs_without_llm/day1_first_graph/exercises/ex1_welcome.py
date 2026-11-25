@@ -5,15 +5,15 @@ The graph below is already built for you. Only the node is missing.
 Your task
 ---------
 Fill in the body of `welcome` so that running the graph with
-{"name": "Ada"} returns:
+{'name': 'Ada'} returns:
 
-    {"name": "Ada", "greeting": "Welcome to Hollowmere, Ada!"}
+    {'name': 'Ada', 'greeting': 'Welcome to Hollowmere, Ada!'}
 
 Steps
 -----
-1. Read the name out of the state:   state["name"]
+1. Read the name out of the state:   state['name']
 2. Build the greeting string with an f-string.
-3. Return a dict with ONE key, "greeting", holding that string.
+3. Return a dict with ONE key, 'greeting', holding that string.
    (Remember: a node returns only what it changes.)
 
 Check your work (from this day's folder)
@@ -40,11 +40,11 @@ def welcome(state: WelcomeState) -> dict:
 
 
 builder = StateGraph(WelcomeState)
-builder.add_node("welcome", welcome)
-builder.add_edge(START, "welcome")
-builder.add_edge("welcome", END)
+builder.add_node('welcome', welcome)
+builder.add_edge(START, 'welcome')
+builder.add_edge('welcome', END)
 graph = builder.compile()
 
 
-if __name__ == "__main__":
-    print(graph.invoke({"name": "Ada"}))
+if __name__ == '__main__':
+    print(graph.invoke({'name': 'Ada'}))

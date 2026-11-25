@@ -23,33 +23,33 @@ class CalcState(TypedDict):
 
 def double(state: CalcState) -> dict:
     return {
-        "value": state["value"] * 2,
-        "history": state["history"] + ["double"],
+        'value': state['value'] * 2,
+        'history': state['history'] + ['double'],
     }
 
 
 def add_ten(state: CalcState) -> dict:
     return {
-        "value": state["value"] + 10,
-        "history": ["add_ten"],
+        'value': state['value'] + 10,
+        'history': ['add_ten'],
     }
 
 
 def check(state: CalcState) -> dict:
-    if state["value"] > 100:
-        return {"label": "big"}
+    if state['value'] > 100:
+        return {'label': 'big'}
     return {}
 
 
 def build_graph() -> CompiledStateGraph:
     builder = StateGraph(CalcState)
     builder.add_sequence([double, add_ten, check])
-    builder.add_edge(START, "double")
-    builder.add_edge("check", END)
+    builder.add_edge(START, 'double')
+    builder.add_edge('check', END)
     return builder.compile()
 
 
-START_STATE = {"value": 3, "history": ["input"], "label": "start"}
+START_STATE = {'value': 3, 'history': ['input'], 'label': 'start'}
 
 # TODO: replace None with your prediction.
 PREDICTION = None

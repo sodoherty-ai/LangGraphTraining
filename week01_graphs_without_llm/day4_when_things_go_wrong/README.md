@@ -25,10 +25,10 @@ You'll see what each mistake looks like when it happens:
 --- 1. node returns a string
 InvalidUpdateError: Expected dict, got done
 
---- 2. edge to a node that doesn't exist
+--- 2. edge to a node that does not exist
 ValueError: Found edge ending at unknown node `stpe`
 
---- 3. node writes a key that isn't in the schema (silently dropped!)
+--- 3. node writes a key that is not in the schema (silently dropped!)
 result: {'count': 0}
 
 --- 4. two nodes write to the same list (last write wins)
@@ -41,15 +41,15 @@ The sections below go through the four mistakes in the same order as the file.
 
 ```python
 def returns_string(state):
-    return "done"
+    return 'done'
 ```
 
-A node must return a dict (or nothing, or `{}`). LangGraph tells you straight away with an `InvalidUpdateError` when that node runs. The fix is to return `{"some_key": "done"}`.
+A node must return a dict (or nothing, or `{}`). LangGraph tells you straight away with an `InvalidUpdateError` when that node runs. The fix is to return `{'some_key': 'done'}`.
 
 ### Mistake 2: a typo in an edge
 
 ```python
-builder.add_edge("step", "stpe")
+builder.add_edge('step', 'stpe')
 ```
 
 `compile()` checks every edge points at a real node, so this fails before the graph even runs, with `Found edge ending at unknown node`. This is a friendly error: it tells you the bad name.
@@ -58,7 +58,7 @@ builder.add_edge("step", "stpe")
 
 ```python
 def writes_unknown_key(state):
-    return {"cout": state["count"] + 1}   # meant "count"
+    return {'cout': state['count'] + 1}   # meant 'count'
 ```
 
 **There's no error at all.** LangGraph only keeps keys that are in the state class. `cout` isn't, so it's quietly thrown away, and `count` never changes.

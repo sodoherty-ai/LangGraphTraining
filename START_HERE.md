@@ -121,6 +121,17 @@ You should see:
 
 If you do, you're ready.
 
+### A note on quotes
+
+When Python prints a string, a dict or a list, it uses single quotes, as in `{'name': 'Ada'}` above. That's just how Python displays values (it's called the value's *repr*). So that the code you write looks like the output you see, this course uses single quotes everywhere.
+
+There are two exceptions you'll come across:
+
+- Text that itself contains an apostrophe, like `"doesn't"`, uses double quotes, so you don't have to escape it.
+- f-strings can use the same quote inside the braces, as in `f'Hello, {state['name']}!'`. Python has allowed this since version 3.12.
+
+If you use the [ruff](https://docs.astral.sh/ruff/) formatter, `pyproject.toml` already tells it to use single quotes.
+
 ## How each day works
 
 Every day of the course has its own folder, with everything you need for that day inside it:
@@ -147,11 +158,11 @@ Here's a real test from day 1:
 
 ```python
 def test_ex1_node_returns_greeting(load):
-    ex = load("ex1_welcome")
-    assert ex.welcome({"name": "Ada"}) == {"greeting": "Welcome to Hollowmere, Ada!"}
+    ex = load('ex1_welcome')
+    assert ex.welcome({'name': 'Ada'}) == {'greeting': 'Welcome to Hollowmere, Ada!'}
 ```
 
-It loads your exercise file (`exercises/ex1_welcome.py`), calls your `welcome` function with `{"name": "Ada"}`, and `assert`s that the result is exactly `{"greeting": "Welcome to Hollowmere, Ada!"}`. If it is, the test passes. If not, it fails and shows you the difference.
+It loads your exercise file (`exercises/ex1_welcome.py`), calls your `welcome` function with `{'name': 'Ada'}`, and `assert`s that the result is exactly `{'greeting': 'Welcome to Hollowmere, Ada!'}`. If it is, the test passes. If not, it fails and shows you the difference.
 
 ### Running tests
 
@@ -188,12 +199,12 @@ Above that line, pytest shows the details for each failure, which the next secti
 
 ### Reading a failure
 
-Say you write `"Welcome to Hollowmere Ada"` and forget the comma and exclamation mark. pytest prints something like this:
+Say you write `'Welcome to Hollowmere Ada'` and forget the comma and exclamation mark. pytest prints something like this:
 
 ```
 FAILED tests/test_exercises.py::test_ex1_node_returns_greeting
 
->       assert ex.welcome({"name": "Ada"}) == {"greeting": "Welcome to Hollowmere, Ada!"}
+>       assert ex.welcome({'name': 'Ada'}) == {'greeting': 'Welcome to Hollowmere, Ada!'}
 E       AssertionError: assert {'greeting': ...llowmere Ada'} == {'greeting': ...owmere, Ada!'}
 E         Differing items:
 E         {'greeting': 'Welcome to Hollowmere Ada'} != {'greeting': 'Welcome to Hollowmere, Ada!'}

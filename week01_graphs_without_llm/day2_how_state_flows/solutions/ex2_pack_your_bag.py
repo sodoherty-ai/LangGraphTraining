@@ -11,11 +11,11 @@ Your task
 ---------
 Fix `pack_food` and `pack_tools` so that
 
-    graph.invoke({"bag": ["map"]})
+    graph.invoke({'bag': ['map']})
 
 ends with
 
-    {"bag": ["map", "bread", "apple", "rope", "torch"], "item_count": 5}
+    {'bag': ['map', 'bread', 'apple', 'rope', 'torch'], 'item_count': 5}
 
 Items must stay in that order: what was already in the bag first, then
 the food, then the tools.
@@ -38,23 +38,23 @@ class BagState(TypedDict, total=False):
 
 
 def pack_food(state: BagState) -> dict:
-    return {"bag": state["bag"] + ["bread", "apple"]}
+    return {'bag': state['bag'] + ['bread', 'apple']}
 
 
 def pack_tools(state: BagState) -> dict:
-    return {"bag": state["bag"] + ["rope", "torch"]}
+    return {'bag': state['bag'] + ['rope', 'torch']}
 
 
 def count_items(state: BagState) -> dict:
-    return {"item_count": len(state["bag"])}
+    return {'item_count': len(state['bag'])}
 
 
 builder = StateGraph(BagState)
 builder.add_sequence([pack_food, pack_tools, count_items])
-builder.add_edge(START, "pack_food")
-builder.add_edge("count_items", END)
+builder.add_edge(START, 'pack_food')
+builder.add_edge('count_items', END)
 graph = builder.compile()
 
 
-if __name__ == "__main__":
-    print(graph.invoke({"bag": ["map"]}))
+if __name__ == '__main__':
+    print(graph.invoke({'bag': ['map']}))

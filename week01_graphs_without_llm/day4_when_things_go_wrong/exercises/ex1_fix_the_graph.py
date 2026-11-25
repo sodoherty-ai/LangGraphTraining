@@ -1,6 +1,6 @@
 """Day 4, exercise 1: fix the broken graph.
 
-This graph should turn {"message": "hello"} into {"message": "HELLO!!!"}.
+This graph should turn {'message': 'hello'} into {'message': 'HELLO!!!'}.
 It has three bugs. Each one is a mistake from the gotchas demo. One of them fails
 at compile time, one fails at run time, and one fails silently.
 
@@ -21,22 +21,22 @@ class MessageState(TypedDict):
 
 
 def shout(state: MessageState) -> dict:
-    return state["message"].upper()
+    return state['message'].upper()
 
 
 def exclaim(state: MessageState) -> dict:
-    return {"mesage": state["message"] + "!!!"}
+    return {'mesage': state['message'] + '!!!'}
 
 
 def build_graph() -> CompiledStateGraph:
     builder = StateGraph(MessageState)
-    builder.add_node("shout", shout)
-    builder.add_node("exclaim", exclaim)
-    builder.add_edge(START, "shout")
-    builder.add_edge("shout", "exclam")
-    builder.add_edge("exclaim", END)
+    builder.add_node('shout', shout)
+    builder.add_node('exclaim', exclaim)
+    builder.add_edge(START, 'shout')
+    builder.add_edge('shout', 'exclam')
+    builder.add_edge('exclaim', END)
     return builder.compile()
 
 
-if __name__ == "__main__":
-    print(build_graph().invoke({"message": "hello"}))
+if __name__ == '__main__':
+    print(build_graph().invoke({'message': 'hello'}))

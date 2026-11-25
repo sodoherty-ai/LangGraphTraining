@@ -25,13 +25,13 @@ graph LR
 In the file, look at the three node functions (`add_up`, `apply_tax` and `finalise`), then at the block that builds the graph just below them. It's the same four moves as day 1, with more nodes and edges:
 
 ```python
-builder.add_node("add_up", add_up)
-builder.add_node("apply_tax", apply_tax)
-builder.add_node("finalise", finalise)
-builder.add_edge(START, "add_up")
-builder.add_edge("add_up", "apply_tax")
-builder.add_edge("apply_tax", "finalise")
-builder.add_edge("finalise", END)
+builder.add_node('add_up', add_up)
+builder.add_node('apply_tax', apply_tax)
+builder.add_node('finalise', finalise)
+builder.add_edge(START, 'add_up')
+builder.add_edge('add_up', 'apply_tax')
+builder.add_edge('apply_tax', 'finalise')
+builder.add_edge('finalise', END)
 ```
 
 Each node does one job and returns just its own result (rule 1 from yesterday). `apply_tax` can use `subtotal` because `add_up` already ran (rule 3).
@@ -50,8 +50,8 @@ Straight-line graphs are so common that there's a shortcut. These three lines do
 
 ```python
 builder.add_sequence([add_up, apply_tax, finalise])
-builder.add_edge(START, "add_up")
-builder.add_edge("finalise", END)
+builder.add_edge(START, 'add_up')
+builder.add_edge('finalise', END)
 ```
 
 `add_sequence` adds each function as a node, named after the function, and joins them in order. You still connect `START` and `END` yourself.
@@ -73,7 +73,7 @@ uv run pytest -k ex1
 <details>
 <summary>Hint: collapsing whitespace</summary>
 
-`" ".join(text.split())` splits on any run of whitespace and joins the pieces with single spaces. Or use `re.sub(r"\s+", " ", text).strip()`.
+`' '.join(text.split())` splits on any run of whitespace and joins the pieces with single spaces. Or use `re.sub(r'\s+', ' ', text).strip()`.
 </details>
 
 ---
@@ -82,10 +82,10 @@ uv run pytest -k ex1
 
 `invoke()` only gives you the end result. When the end result is wrong, you need to see what happened **in the middle**: which nodes ran, in what order, and what each one changed.
 
-That's what `stream()` does. It runs the graph like `invoke()`, but hands you something after **every step**. Go back to `demos/order_pipeline.py` and scroll to the `if __name__ == "__main__":` block at the bottom. This is the part that uses `stream()`:
+That's what `stream()` does. It runs the graph like `invoke()`, but hands you something after **every step**. Go back to `demos/order_pipeline.py` and scroll to the `if __name__ == '__main__':` block at the bottom. This is the part that uses `stream()`:
 
 ```python
-for update in graph.stream(order, stream_mode="updates"):
+for update in graph.stream(order, stream_mode='updates'):
     print(update)
 ```
 
@@ -95,9 +95,9 @@ for update in graph.stream(order, stream_mode="updates"):
 {'finalise': {'total': 46.43}}
 ```
 
-With `stream_mode="updates"`, each item is a dict with **one key**, the name of the node that just ran, and the value is **what that node returned**. You can see exactly who changed what.
+With `stream_mode='updates'`, each item is a dict with **one key**, the name of the node that just ran, and the value is **what that node returned**. You can see exactly who changed what.
 
-There's also `stream_mode="values"`, which gives you the **whole state** after each step, starting with the input:
+There's also `stream_mode='values'`, which gives you the **whole state** after each step, starting with the input:
 
 ```
 {'items': [10.0, 24.5, 3.25]}
@@ -106,7 +106,7 @@ There's also `stream_mode="values"`, which gives you the **whole state** after e
 {'items': [...], 'subtotal': 37.75, 'tax': 8.68, 'total': 46.43}
 ```
 
-`"updates"` is the more useful one for debugging, because it tells you *who* made each change. Week 9 covers streaming properly. For now, think of `stream(..., stream_mode="updates")` as your `print()` debugger for graphs.
+`'updates'` is the more useful one for debugging, because it tells you *who* made each change. Week 9 covers streaming properly. For now, think of `stream(..., stream_mode='updates')` as your `print()` debugger for graphs.
 
 ## Do: exercise 2, watch it run
 
@@ -133,6 +133,6 @@ uv run python
 - A pipeline is a straight line of nodes, each doing one job.
 - `add_sequence([...])` is a shortcut for building one.
 - `invoke()` gives you the final state. `stream()` gives you every step.
-- `stream_mode="updates"` shows what each node returned. `stream_mode="values"` shows the full state after each step.
+- `stream_mode='updates'` shows what each node returned. `stream_mode='values'` shows the full state after each step.
 
 **Tomorrow:** what it looks like when things go wrong, and how to draw your graphs.

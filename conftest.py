@@ -22,16 +22,16 @@ REPO_ROOT = Path(__file__).resolve().parent
 
 def pytest_addoption(parser):
     parser.addoption(
-        "--solutions",
-        action="store_true",
+        '--solutions',
+        action='store_true',
         default=False,
-        help="Run the tests against the reference solutions instead of your exercises.",
+        help='Run the tests against the reference solutions instead of your exercises.',
     )
 
 
-@pytest.fixture(scope="session")
+@pytest.fixture(scope='session')
 def use_solutions(request) -> bool:
-    return request.config.getoption("--solutions")
+    return request.config.getoption('--solutions')
 
 
 def _day_dir(request) -> Path:
@@ -41,12 +41,12 @@ def _day_dir(request) -> Path:
 
 @pytest.fixture
 def load(request, use_solutions):
-    """Load one of this day's exercises by file name, e.g. load("ex1_welcome")."""
-    folder = _day_dir(request) / ("solutions" if use_solutions else "exercises")
+    """Load one of this day's exercises by file name, e.g. load('ex1_welcome')."""
+    folder = _day_dir(request) / ('solutions' if use_solutions else 'exercises')
 
     def _load(stem: str):
-        path = folder / f"{stem}.py"
-        name = "_course_" + "_".join(path.relative_to(REPO_ROOT).with_suffix("").parts)
+        path = folder / f'{stem}.py'
+        name = '_course_' + '_'.join(path.relative_to(REPO_ROOT).with_suffix('').parts)
         spec = importlib.util.spec_from_file_location(name, path)
         module = importlib.util.module_from_spec(spec)
         sys.modules[name] = module
@@ -60,12 +60,12 @@ def load(request, use_solutions):
 def capstone(request, use_solutions):
     """Import a hollowmere module: yours, or this day's reference version.
 
-    Usage in a test: character = capstone("hollowmere.character")
+    Usage in a test: character = capstone('hollowmere.character')
     """
-    root = _day_dir(request) / "solutions" if use_solutions else REPO_ROOT
+    root = _day_dir(request) / 'solutions' if use_solutions else REPO_ROOT
 
     def _import(module_name: str):
-        for name in [m for m in sys.modules if m == "hollowmere" or m.startswith("hollowmere.")]:
+        for name in [m for m in sys.modules if m == 'hollowmere' or m.startswith('hollowmere.')]:
             del sys.modules[name]
         sys.path.insert(0, str(root))
         try:

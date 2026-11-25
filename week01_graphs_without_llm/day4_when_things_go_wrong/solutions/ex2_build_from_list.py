@@ -16,7 +16,7 @@ Step = Callable[[NumberState], dict]
 
 def build_pipeline(steps: list[tuple[str, Step]]) -> CompiledStateGraph:
     if not steps:
-        raise ValueError("A pipeline needs at least one step")
+        raise ValueError('A pipeline needs at least one step')
 
     builder = StateGraph(NumberState)
     for name, fn in steps:

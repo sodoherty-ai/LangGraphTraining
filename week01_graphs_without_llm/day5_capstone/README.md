@@ -52,10 +52,10 @@ Already in the file for you:
 class HeroState(TypedDict, total=False):
     # Supplied by the caller
     name: str
-    hero_class: HeroClass        # "warrior", "mage" or "rogue"
+    hero_class: HeroClass        # 'warrior', 'mage' or 'rogue'
     seed: int
     # Filled in by the nodes
-    stats: dict[str, int]        # {"strength": ..., "agility": ..., "wits": ...}
+    stats: dict[str, int]        # {'strength': ..., 'agility': ..., 'wits': ...}
     hp: int
     gold: int
     title: str
@@ -75,11 +75,11 @@ Each step has its own tests. Do a step, run its tests, and only move on when the
 Roll three stats in this order: `strength`, then `agility`, then `wits`. Each one is the total of three six-sided dice.
 
 ```python
-rng = random.Random(state["seed"])
+rng = random.Random(state['seed'])
 rng.randint(1, 6)          # one dice roll, from 1 to 6
 ```
 
-Make one `rng` at the start of the node and use it for all nine rolls. Return `{"stats": {"strength": ..., "agility": ..., "wits": ...}}`.
+Make one `rng` at the start of the node and use it for all nine rolls. Return `{'stats': {'strength': ..., 'agility': ..., 'wits': ...}}`.
 
 The constant `STAT_NAMES` at the top of the file lists the stats in the right order, so you can loop over it.
 
@@ -99,9 +99,9 @@ Each class is good at one thing. Add **2** to one stat:
 
 This mapping is already in the file as `CLASS_BONUS`.
 
-Return the new stats as `{"stats": {...}}`. Day 2's rule 2 applies here: your new dict **replaces** the old one, so it needs all three stats, not just the one you changed.
+Return the new stats as `{'stats': {...}}`. Day 2's rule 2 applies here: your new dict **replaces** the old one, so it needs all three stats, not just the one you changed.
 
-One trap: don't change `state["stats"]` in place. Make a copy first with `dict(state["stats"])`, change the copy, and return that. The tests check you didn't touch the original.
+One trap: don't change `state['stats']` in place. Make a copy first with `dict(state['stats'])`, change the copy, and return that. The tests check you didn't touch the original.
 
 ```bash
 uv run pytest -k step2
@@ -114,7 +114,7 @@ Use the stats (which now include the bonus) to work out:
 - **hp** = 10 + strength. Warriors are tough, so they get an extra 5.
 - **gold** = 10 + 2 × wits.
 
-Return both in one dict: `{"hp": ..., "gold": ...}`.
+Return both in one dict: `{'hp': ..., 'gold': ...}`.
 
 ```bash
 uv run pytest -k step3
@@ -144,7 +144,7 @@ uv run pytest -k step4
 
 ### Step 5: write_sheet
 
-Build the character sheet as one string, with lines joined by `"\n"`. It must look exactly like this (note the lining up of the numbers, and that the class starts with a capital letter):
+Build the character sheet as one string, with lines joined by `'\n'`. It must look exactly like this (note the lining up of the numbers, and that the class starts with a capital letter):
 
 ```
 === Ada the Clever ===
@@ -156,7 +156,7 @@ HP:       18
 Gold:     44
 ```
 
-Return `{"sheet": ...}`. No newline at the end.
+Return `{'sheet': ...}`. No newline at the end.
 
 ```bash
 uv run pytest -k step5
@@ -210,7 +210,7 @@ Roll a few heroes. Try each class.
 
 ## Stretch goals (no tests)
 
-1. **Watch it build.** Add a `--debug` flag to `__main__.py` that streams the graph with `stream_mode="updates"` and prints what each node decided.
+1. **Watch it build.** Add a `--debug` flag to `__main__.py` that streams the graph with `stream_mode='updates'` and prints what each node decided.
 2. **Draw it.** Save your graph's Mermaid diagram to `hollowmere/GRAPH.md`.
 3. **Lucky heroes.** Add a sixth node, `lucky_find`, between `work_out_hp_and_gold` and `choose_title`. If any stat is 18, the hero finds 50 extra gold. Step 6's test will now fail, because it checks the graph's exact shape. That's expected for a stretch goal.
 

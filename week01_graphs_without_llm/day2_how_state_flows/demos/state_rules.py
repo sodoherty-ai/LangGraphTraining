@@ -29,52 +29,52 @@ def run(*nodes, start: dict) -> dict:
 
 # Rule 1: a node returns only what it changes. Everything else is kept.
 def level_up(state: PlayerState) -> dict:
-    return {"level": state["level"] + 1}
+    return {'level': state['level'] + 1}
 
 
-print("Rule 1:", run(level_up, start={"name": "Ada", "level": 1}))
+print('Rule 1:', run(level_up, start={'name': 'Ada', 'level': 1}))
 # name is still there, even though level_up didn't return it.
 
 
 # Rule 2: an update REPLACES the old value. It does not append.
 def find_sword(state: PlayerState) -> dict:
-    return {"items": ["sword"]}
+    return {'items': ['sword']}
 
 
-print("Rule 2:", run(find_sword, start={"items": ["torch", "rope"]}))
+print('Rule 2:', run(find_sword, start={'items': ['torch', 'rope']}))
 # The torch and rope are gone. If you want to add to a list,
 # build the new list yourself from the old one:
 def find_sword_properly(state: PlayerState) -> dict:
-    return {"items": state["items"] + ["sword"]}
+    return {'items': state['items'] + ['sword']}
 
 
-print("Rule 2 (fixed):", run(find_sword_properly, start={"items": ["torch", "rope"]}))
+print('Rule 2 (fixed):', run(find_sword_properly, start={'items': ['torch', 'rope']}))
 
 
 # Rule 3: each node sees the latest state, including earlier nodes' changes.
 def cheer_if_level_two(state: PlayerState) -> dict:
-    return {"mood": "happy" if state["level"] == 2 else "meh"}
+    return {'mood': 'happy' if state['level'] == 2 else 'meh'}
 
 
-print("Rule 3:", run(level_up, cheer_if_level_two, start={"level": 1}))
+print('Rule 3:', run(level_up, cheer_if_level_two, start={'level': 1}))
 # cheer_if_level_two saw level 2, because level_up ran first.
 
 
-# Rule 4: returning {} means "no change".
+# Rule 4: returning {} means 'no change'.
 def do_nothing(state: PlayerState) -> dict:
     return {}
 
 
-print("Rule 4:", run(do_nothing, start={"name": "Ada", "level": 5}))
+print('Rule 4:', run(do_nothing, start={'name': 'Ada', 'level': 5}))
 
 
 # Rule 5: input can be partial, but reading a key nobody set is a KeyError.
 def read_level(state: PlayerState) -> dict:
-    return {"mood": f"level {state['level']}"}
+    return {'mood': f'level {state['level']}'}
 
 
 try:
-    run(read_level, start={"name": "Ada"})
+    run(read_level, start={'name': 'Ada'})
 except KeyError as exc:
-    print("Rule 5: KeyError for", exc)
-# state.get("level", 1) is the fix when a key is genuinely optional.
+    print('Rule 5: KeyError for', exc)
+# state.get('level', 1) is the fix when a key is genuinely optional.

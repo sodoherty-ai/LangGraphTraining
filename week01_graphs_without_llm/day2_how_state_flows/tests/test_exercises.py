@@ -11,12 +11,12 @@ From this day's folder:
 
 
 def test_ex1_you_made_a_prediction(load):
-    ex = load("ex1_predict_the_output")
-    assert ex.PREDICTION is not None, "Fill in PREDICTION before running the tests."
+    ex = load('ex1_predict_the_output')
+    assert ex.PREDICTION is not None, 'Fill in PREDICTION before running the tests.'
 
 
 def test_ex1_prediction_matches(load):
-    ex = load("ex1_predict_the_output")
+    ex = load('ex1_predict_the_output')
     actual = ex.build_graph().invoke(ex.START_STATE)
     assert ex.PREDICTION == actual
 
@@ -25,32 +25,32 @@ def test_ex1_prediction_matches(load):
 
 
 def test_ex2_pack_food_adds(load):
-    ex = load("ex2_pack_your_bag")
-    assert ex.pack_food({"bag": ["map"]}) == {"bag": ["map", "bread", "apple"]}
+    ex = load('ex2_pack_your_bag')
+    assert ex.pack_food({'bag': ['map']}) == {'bag': ['map', 'bread', 'apple']}
 
 
 def test_ex2_pack_tools_adds(load):
-    ex = load("ex2_pack_your_bag")
-    assert ex.pack_tools({"bag": ["map"]}) == {"bag": ["map", "rope", "torch"]}
+    ex = load('ex2_pack_your_bag')
+    assert ex.pack_tools({'bag': ['map']}) == {'bag': ['map', 'rope', 'torch']}
 
 
 def test_ex2_full_graph(load):
-    ex = load("ex2_pack_your_bag")
-    assert ex.graph.invoke({"bag": ["map"]}) == {
-        "bag": ["map", "bread", "apple", "rope", "torch"],
-        "item_count": 5,
+    ex = load('ex2_pack_your_bag')
+    assert ex.graph.invoke({'bag': ['map']}) == {
+        'bag': ['map', 'bread', 'apple', 'rope', 'torch'],
+        'item_count': 5,
     }
 
 
 def test_ex2_empty_bag(load):
-    ex = load("ex2_pack_your_bag")
-    assert ex.graph.invoke({"bag": []})["item_count"] == 4
+    ex = load('ex2_pack_your_bag')
+    assert ex.graph.invoke({'bag': []})['item_count'] == 4
 
 
 def test_ex2_input_list_is_not_changed(load):
-    """state["bag"] + [...] makes a new list. .append() would change the caller's list."""
-    ex = load("ex2_pack_your_bag")
-    original = ["map"]
-    result = ex.graph.invoke({"bag": original})
-    assert result["bag"] == ["map", "bread", "apple", "rope", "torch"]
-    assert original == ["map"]
+    """state['bag'] + [...] makes a new list. .append() would change the caller's list."""
+    ex = load('ex2_pack_your_bag')
+    original = ['map']
+    result = ex.graph.invoke({'bag': original})
+    assert result['bag'] == ['map', 'bread', 'apple', 'rope', 'torch']
+    assert original == ['map']
