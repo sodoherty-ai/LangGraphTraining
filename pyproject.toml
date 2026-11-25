@@ -1,7 +1,18 @@
 [project]
 name = "langgraphtraining"
 version = "0.1.0"
-description = "Add your description here"
+description = "LangGraph newbie to expert course"
 readme = "README.md"
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "langgraph>=1.2.24",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+addopts = "--import-mode=importlib"
+filterwarnings = ["ignore::DeprecationWarning:langsmith.*"]
