@@ -1,45 +1,29 @@
 # LangGraph: Newbie to Expert
 
-A weekly course that takes you from your first LangGraph graph to building and shipping production agents. One concept a week. Every week adds a piece to **Helpdesk**, a support agent for a made-up shop, which ends up as a deployed multi-agent system.
+Learn LangGraph by building a game, a little at a time, every day. You start with a hero creator and finish with a deployed, multi-agent AI system, followed by expert challenges modelled on real work.
 
-The full outline is in [COURSE_PLAN.md](COURSE_PLAN.md).
-
-## Getting started
-
-You need [uv](https://docs.astral.sh/uv/) and Python 3.14 (uv will fetch it if you don't have it).
-
-```bash
-git clone <this repo>
-cd LangGraphTraining
-uv sync
-uv run pytest week01_graphs_without_llm --solutions   # should be all green
-```
-
-Then open [week01_graphs_without_llm/README.md](week01_graphs_without_llm/README.md) and start.
-
-## How each week works
-
-```
-weekNN_topic/
-  README.md       the lesson
-  demos/          runnable code from the lesson
-  exercises/      short drills, stubbed with TODOs
-  tests/          pytest checks for the exercises and the capstone
-  solutions/      reference answers, including the capstone
-  capstone.md     this week's Helpdesk step
-helpdesk/         your capstone project, which grows every week
-```
-
-```bash
-uv run pytest weekNN_topic              # check your work
-uv run pytest weekNN_topic -k ex02      # one exercise
-uv run pytest weekNN_topic -k capstone  # the capstone
-uv run pytest weekNN_topic --solutions  # run the same tests against the reference answers
-```
+**New here? Open [START_HERE.md](START_HERE.md).** It explains what you need to know first, how to set up, and how the course works.
 
 ## Weeks
 
-| Week | Topic | Status |
-|---|---|---|
-| 1 | [Graphs without an LLM](week01_graphs_without_llm/README.md) | Ready |
-| 2 to 16 | See [COURSE_PLAN.md](COURSE_PLAN.md) | Coming |
+| Week | Topic | What Hollowmere gains | Status |
+|---|---|---|---|
+| 1 | [Graphs without an LLM](week01_graphs_without_llm/README.md) | A hero creator | Ready |
+| 2 | State in depth | An inventory and adventure log | Coming |
+| 3 | Branching and loops | A map to explore | Coming |
+| 4 | Adding an LLM | An AI narrator | Coming |
+| 5 | Tools and the agent loop | A game master that rolls dice | Coming |
+| 6 | Persistence and time travel | Save, load and rewind | Coming |
+| 7 | Human in the loop | The game asks you what to do | Coming |
+| 8 | Long-term memory | Characters who remember you | Coming |
+| 9 | Streaming and async | Live narration in a web page | Coming |
+| 10 | Retrieval (RAG) | A rules expert for players | Coming |
+| 11 | Subgraphs | A cleaner, modular game | Coming |
+| 12 | Multi-agent systems | A cast of AI characters | Coming |
+| 13 | Parallelism | Nightly player reports | Coming |
+| 14 | Reliability | Survives outages and crashes | Coming |
+| 15 | Observability and evals | Proof the AI plays fair | Coming |
+| 16 | Deployment | Hollowmere goes live | Coming |
+| + | Expert challenges | Research agent, incident responder, claims pipeline | Coming |
+
+The full outline, with what each week covers, is in [COURSE_PLAN.md](COURSE_PLAN.md).

@@ -1,7 +1,7 @@
-"""Demo 3: drawing a graph.
+"""Day 4 demo: drawing a graph.
 
 Run it:
-    uv run python week01_graphs_without_llm/demos/d03_draw_graph.py
+    uv run python week01_graphs_without_llm/demos/day4_draw_graph.py
 
 Paste the Mermaid output into https://mermaid.live to see the picture,
 or into a ```mermaid block in any markdown file (PyCharm and GitHub both
@@ -10,7 +10,7 @@ render it).
 
 from pathlib import Path
 
-from d02_linear_pipeline import graph
+from day3_order_pipeline import graph
 
 mermaid = graph.get_graph().draw_mermaid()
 print(mermaid)

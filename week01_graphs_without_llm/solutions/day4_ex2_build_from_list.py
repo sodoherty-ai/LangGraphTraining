@@ -1,4 +1,4 @@
-"""Exercise 4: build a graph from a list of steps. (Reference solution)"""
+"""Day 4, exercise 2 (challenge): build a graph from a list of steps. (Reference solution)"""
 
 from collections.abc import Callable
 from typing import TypedDict

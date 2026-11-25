@@ -1,0 +1,156 @@
+# Day 1: Your first graph
+
+**Today:** what LangGraph is, and how to build and run the smallest possible graph.
+**Time:** about 40 minutes.
+
+---
+
+## Learn: what LangGraph is for
+
+You've probably used an AI chat assistant. You type, it answers. An **AI agent** goes further: it can decide to *do* things, like search the web, look something up in a database, or run some code, then look at the result and decide what to do next. It keeps going round that loop until the job is done.
+
+Writing that loop in plain Python is easy at first. It gets hard when you want the agent to:
+
+- stop and ask a human before doing something risky, then carry on hours later
+- survive a crash halfway through and pick up where it left off
+- do several things at the same time and combine the results
+- show its progress live while it works
+- let you replay exactly what it did, step by step, when something goes wrong
+
+**LangGraph** handles all of that for you. You describe your program as a **graph**, and LangGraph runs it.
+
+A LangGraph graph has three parts:
+
+- **State**: the data your program is working on. Think of it as a shared notebook that every step can read and write.
+- **Nodes**: the steps. Each one is a normal Python function that reads the state and says what to change.
+- **Edges**: the arrows between steps. They say which node runs next.
+
+Here's the smallest useful graph, drawn out. It has one node:
+
+```mermaid
+graph LR
+    START([START]) --> make_greeting --> END([END])
+```
+
+You'll hear about **LangChain** too. It's made by the same people. LangChain is a big library of connectors to AI models and other services. LangGraph is the engine that runs your program's steps. They work well together, but LangGraph doesn't need LangChain, and this whole week uses only LangGraph.
+
+## Learn: the code, line by line
+
+Open `demos/day1_hello_graph.py` and run it:
+
+```bash
+uv run python week01_graphs_without_llm/demos/day1_hello_graph.py
+```
+
+You'll see:
+
+```
+{'name': 'Ada', 'greeting': 'Hello, Ada!'}
+```
+
+Now let's go through how it works, a piece at a time.
+
+### 1. The state
+
+```python
+from typing import TypedDict
+
+class GreetingState(TypedDict):
+    name: str
+    greeting: str
+```
+
+A `TypedDict` is a normal Python `dict` with a list of the keys it's allowed to have, and the type of each one. At run time it's just a dict. Its job is to tell LangGraph (and your editor) which keys the state has.
+
+This state has two keys: `name` and `greeting`.
+
+### 2. A node
+
+```python
+def make_greeting(state: GreetingState) -> dict:
+    return {"greeting": f"Hello, {state['name']}!"}
+```
+
+A node is a plain function. LangGraph calls it with the current state, which is a dict, so you read from it with `state["name"]`.
+
+The important bit is what it **returns**: a dict of **only the keys it wants to change**. This node changes `greeting`, so it returns `{"greeting": ...}`. It doesn't return `name`, because it didn't change it. LangGraph keeps everything you don't mention.
+
+### 3. Building the graph
+
+```python
+from langgraph.graph import END, START, StateGraph
+
+builder = StateGraph(GreetingState)
+builder.add_node("make_greeting", make_greeting)
+builder.add_edge(START, "make_greeting")
+builder.add_edge("make_greeting", END)
+```
+
+- `StateGraph(GreetingState)` creates an empty graph that will use `GreetingState` as its state.
+- `add_node("make_greeting", make_greeting)` adds a node. The first argument is its name, which is how you refer to it in edges. The second is the function.
+- `add_edge(START, "make_greeting")` says: when the graph starts, run `make_greeting` first. `START` is a special marker that LangGraph provides.
+- `add_edge("make_greeting", END)` says: after `make_greeting`, stop. `END` is the other special marker.
+
+### 4. Compiling and running
+
+```python
+graph = builder.compile()
+graph.invoke({"name": "Ada"})
+```
+
+`builder` is only a blueprint. `compile()` checks it makes sense (for example, that every edge points at a real node) and turns it into something you can run.
+
+`invoke()` runs the graph. You give it the starting state, and it gives you back the final state once the graph reaches `END`.
+
+Notice that you only passed `name`. The node filled in `greeting`.
+
+**That's the whole pattern.** Every graph in this course, however big, is built with these same four moves: define the state, write the nodes, add the edges, compile.
+
+## Do: exercise 1
+
+Open `exercises/day1_ex1_welcome.py`. The graph is already built. Only the node's body is missing.
+
+Make it return `"Welcome to Hollowmere, Ada!"` (for the name Ada). Then check it:
+
+```bash
+uv run pytest week01_graphs_without_llm -k day1_ex1
+```
+
+You're done when it says `2 passed`. If it fails, read the `E` lines to see what your code returned and what was expected. [START_HERE.md](../START_HERE.md#reading-a-failure) shows you how.
+
+---
+
+## Learn: building one from scratch
+
+In exercise 1 the graph was already wired up for you. Next you'll do all four moves yourself. Here they are once more as a checklist:
+
+```python
+builder = StateGraph(MyState)               # 1. a builder for your state
+builder.add_node("my_node", my_function)    # 2. add each node, with a name
+builder.add_edge(START, "my_node")          # 3. edges: START -> ... -> END
+builder.add_edge("my_node", END)
+graph = builder.compile()                   # 4. compile
+```
+
+One more thing: in exercise 2, the graph is built inside a function called `build_graph()` that **returns** the compiled graph. That's a common pattern, because it makes graphs easy to test and to build more than once.
+
+## Do: exercise 2
+
+Open `exercises/day1_ex2_temperature.py`. Write a node that converts Celsius to Fahrenheit, and a `build_graph()` function that wires it up. The file has step-by-step instructions.
+
+```bash
+uv run pytest week01_graphs_without_llm -k day1_ex2
+```
+
+If you see `AttributeError: 'StateGraph' object has no attribute 'invoke'`, you forgot to call `compile()`.
+
+---
+
+## Today you learned
+
+- An AI agent is a program that loops: decide, act, look at the result, decide again. LangGraph runs programs like that.
+- A graph is **state** (a shared dict), **nodes** (functions) and **edges** (what runs next).
+- A node returns only the keys it changes.
+- You build a graph with `StateGraph`, `add_node`, `add_edge`, then `compile()` it and `invoke()` it.
+
+**Tomorrow:** exactly what happens to the state as it passes from node to node, including one rule that surprises everyone.

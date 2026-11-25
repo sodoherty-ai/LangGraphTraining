@@ -1,0 +1,128 @@
+# Day 2: How state flows
+
+**Today:** the five rules for what happens to the state as it passes from node to node.
+**Time:** about 40 minutes.
+
+Yesterday's graphs had one node, so there wasn't much to think about. Once there are several nodes, you need to know exactly how their changes combine. Almost every "why did my graph return *that*?" moment comes down to one of today's rules.
+
+---
+
+## Learn: the five rules
+
+Run the demo first. Read each section of the file, guess what it will print, then compare:
+
+```bash
+uv run python week01_graphs_without_llm/demos/day2_state_rules.py
+```
+
+```
+Rule 1: {'name': 'Ada', 'level': 2}
+Rule 2: {'items': ['sword']}
+Rule 2 (fixed): {'items': ['torch', 'rope', 'sword']}
+Rule 3: {'level': 2, 'mood': 'happy'}
+Rule 4: {'name': 'Ada', 'level': 5}
+Rule 5: KeyError for 'level'
+```
+
+Here's what each one shows.
+
+### Rule 1: a node returns only what it changes
+
+```python
+def level_up(state):
+    return {"level": state["level"] + 1}
+```
+
+Start with `{"name": "Ada", "level": 1}` and you end with `{"name": "Ada", "level": 2}`. LangGraph takes what the node returned and **merges** it into the state. Keys the node didn't mention, like `name`, are left alone.
+
+### Rule 2: an update replaces the old value
+
+This is the one that surprises everyone.
+
+```python
+def find_sword(state):
+    return {"items": ["sword"]}
+```
+
+Start with `{"items": ["torch", "rope"]}` and you end with `{"items": ["sword"]}`. The torch and rope are gone.
+
+When a node returns a value for a key, that value **replaces** whatever was there. It doesn't add to it, even for lists. LangGraph has no way of knowing you meant "add a sword" rather than "the items are now just a sword".
+
+If you want to add to a list, build the new list yourself from the old one:
+
+```python
+def find_sword_properly(state):
+    return {"items": state["items"] + ["sword"]}
+```
+
+`state["items"] + ["sword"]` makes a **new** list with the old items plus the sword. Use `+` rather than `.append()`. `.append()` changes the existing list in place, and that list might belong to someone else (for example, whoever called `invoke()`).
+
+> Next week you'll learn about **reducers**, which let you tell LangGraph "for this key, always add instead of replace". For this week, build the new list yourself.
+
+### Rule 3: each node sees the latest state
+
+```python
+graph: level_up -> cheer_if_level_two
+```
+
+Start with `{"level": 1}`. `level_up` changes it to 2. Then `cheer_if_level_two` runs, and it sees `level` as **2**, not 1. Each node gets the state as it is at the moment that node runs, including every earlier node's changes.
+
+### Rule 4: returning `{}` means "no change"
+
+A node doesn't have to change anything. Returning an empty dict is fine, and the state carries on exactly as it was. You'll see this a lot in nodes that only change something under certain conditions.
+
+### Rule 5: you only have to supply what you know
+
+In `day2_state_rules.py`, the state class is declared like this:
+
+```python
+class PlayerState(TypedDict, total=False):
+```
+
+`total=False` means none of the keys are required. That lets you start a graph with only some of the keys filled in, and have the nodes fill in the rest. Yesterday's demo did exactly that: you passed `name`, and the node added `greeting`.
+
+But if a node reads a key that nobody has set yet, you get a normal Python `KeyError`, just like with any dict. If a key is genuinely optional, read it with `state.get("level", 1)` to supply a default.
+
+## Do: exercise 1, predict the output
+
+Open `exercises/day2_ex1_predict_the_output.py`. It has a three-node graph. **Don't run it.** Read it, work through it on paper using the five rules, and write down what you think `invoke()` will return by filling in `PREDICTION`.
+
+Then check:
+
+```bash
+uv run pytest week01_graphs_without_llm -k day2_ex1
+```
+
+If you got it wrong, don't just copy the right answer from the error message. Work out *which rule* you missed. The solution file explains each step.
+
+---
+
+## Learn: when lists go missing
+
+Rule 2 is easy to understand when you read it, and easy to forget when you're writing code. The usual symptom is "my list only has the last thing in it". When you see that, look for a node that returns a fresh list instead of building on `state[...]`.
+
+## Do: exercise 2, pack your bag
+
+Open `exercises/day2_ex2_pack_your_bag.py`. Three nodes pack your bag for an adventure, but the bag keeps losing things. Run the file first to see the problem:
+
+```bash
+uv run python week01_graphs_without_llm/exercises/day2_ex2_pack_your_bag.py
+```
+
+Fix it, then check:
+
+```bash
+uv run pytest week01_graphs_without_llm -k day2_ex2
+```
+
+---
+
+## Today you learned
+
+1. A node returns only what it changes. Everything else is kept.
+2. An update **replaces** the old value. To add to a list, build a new one from `state[...]`.
+3. Each node sees the latest state.
+4. `{}` means no change.
+5. With `total=False`, you can start with a partial state. Reading a missing key is a `KeyError`.
+
+**Tomorrow:** graphs with several steps, and how to watch them run one step at a time.

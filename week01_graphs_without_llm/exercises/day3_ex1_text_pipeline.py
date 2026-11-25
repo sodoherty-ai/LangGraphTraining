@@ -1,4 +1,4 @@
-"""Exercise 1: a three-step text pipeline.
+"""Day 3, exercise 1: a three-step text pipeline.
 
 Build a graph that runs three nodes in order:
 
@@ -25,7 +25,7 @@ summarise
 build_graph() must return the COMPILED graph.
 
 Check your work:
-    uv run pytest week01_graphs_without_llm -k ex01
+    uv run pytest week01_graphs_without_llm -k day3_ex1
 """
 
 from typing import TypedDict

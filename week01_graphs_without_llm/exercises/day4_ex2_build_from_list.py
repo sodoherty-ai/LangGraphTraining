@@ -1,4 +1,4 @@
-"""Exercise 4: build a graph from a list of steps.
+"""Day 4, exercise 2 (challenge): build a graph from a list of steps.
 
 Graphs are just Python objects, so you can build them with loops and
 data instead of writing every add_edge by hand. That is how real systems
@@ -16,7 +16,7 @@ Rules:
   graph.get_graph().nodes includes them.
 
 Check your work:
-    uv run pytest week01_graphs_without_llm -k ex04
+    uv run pytest week01_graphs_without_llm -k day4_ex2
 """
 
 from collections.abc import Callable

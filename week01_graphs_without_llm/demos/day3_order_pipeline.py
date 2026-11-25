@@ -1,7 +1,7 @@
-"""Demo 2: a multi-step pipeline, and watching it run step by step.
+"""Day 3 demo: a multi-step pipeline, and watching it run step by step.
 
 Run it:
-    uv run python week01_graphs_without_llm/demos/d02_linear_pipeline.py
+    uv run python week01_graphs_without_llm/demos/day3_order_pipeline.py
 """
 
 from typing import TypedDict

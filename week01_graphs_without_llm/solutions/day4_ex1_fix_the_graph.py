@@ -1,4 +1,4 @@
-"""Exercise 2: fix the broken graph. (Reference solution)
+"""Day 4, exercise 1: fix the broken graph. (Reference solution)
 
 The three bugs were:
 1. `shout` returned a bare string instead of a dict.

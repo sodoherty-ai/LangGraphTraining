@@ -1,12 +1,14 @@
-"""Exercise 3: predict the output.
+"""Day 2, exercise 1: predict the output. (Reference solution)
 
-Read the graph below WITHOUT running it. Fill in PREDICTION with the exact
-dict you expect graph.invoke(START_STATE) to return. Then run the tests.
-
-    uv run pytest week01_graphs_without_llm -k ex03
-
-No peeking with print() first. The point is to check your mental model of
-how state flows. If you get it wrong, work out why before moving on.
+Why:
+- `double` sees value=3 and writes 6. It builds its history list from the
+  old one, so history becomes ["input", "double"].
+- `add_ten` sees the UPDATED value 6 (a node sees the state as it is when
+  it runs, not the original input) and writes 16. It returns a brand new
+  list for history, and by default a write REPLACES the old value. So
+  history becomes ["add_ten"]. Week 2 shows how reducers change this.
+- `check` returns {} because 16 is not > 100. An empty dict means
+  "no changes", so label keeps its input value.
 """
 
 from typing import TypedDict
@@ -51,5 +53,8 @@ def build_graph() -> CompiledStateGraph:
 
 START_STATE = {"value": 3, "history": ["input"], "label": "start"}
 
-# TODO: replace None with your prediction.
-PREDICTION = None
+PREDICTION = {
+    "value": 16,
+    "history": ["add_ten"],
+    "label": "start",
+}

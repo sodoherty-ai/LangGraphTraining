@@ -1,0 +1,217 @@
+# Day 5 capstone: create your hero
+
+**Today:** you start building **Hollowmere**, the text adventure you'll grow for the rest of the course.
+**Time:** about 90 minutes.
+
+Every adventure needs a hero. Today you'll build the hero creator: you give it a name and a class, and it rolls your stats, works out your health and gold, gives you a title, and prints your character sheet. When you're done, you can play it:
+
+```
+$ uv run python -m hollowmere
+Welcome to Hollowmere.
+
+What is your name, traveller? Ada
+Choose your path (warrior, mage, rogue): mage
+
+=== Ada the Clever ===
+Class:    Mage
+Strength: 8
+Agility:  11
+Wits:     17
+HP:       18
+Gold:     44
+
+Keep this hero? (y/n)
+```
+
+It's a five-step pipeline. You'll use everything from this week: state, nodes, the five rules, `add_sequence`, and the tests.
+
+## Where the code goes
+
+Your code goes in **`hollowmere/character.py`** at the top of the repo (not in the week 1 folder). The file is already there with the state, some useful constants, and an empty function for each step. The game itself, `hollowmere/__main__.py`, is already written. You don't need to touch it.
+
+Hollowmere lives at the top of the repo because it isn't a week 1 exercise. It's *your* project, and you'll keep adding to it every week.
+
+## The graph you're building
+
+```mermaid
+graph LR
+    START([START]) --> roll_stats --> apply_class_bonus --> work_out_hp_and_gold --> choose_title --> write_sheet --> END([END])
+```
+
+## The state
+
+Already in the file for you:
+
+```python
+class HeroState(TypedDict, total=False):
+    # Supplied by the caller
+    name: str
+    hero_class: HeroClass        # "warrior", "mage" or "rogue"
+    seed: int
+    # Filled in by the nodes
+    stats: dict[str, int]        # {"strength": ..., "agility": ..., "wits": ...}
+    hp: int
+    gold: int
+    title: str
+    sheet: str
+```
+
+**What's a seed?** Your stats are rolled with dice, so they're random. But random results are impossible to test. A **seed** fixes that: if you create a random number generator with `random.Random(seed)`, it produces the same "random" numbers every time for the same seed. So the game can pass a different seed each time to get new heroes, and the tests can pass a fixed seed to get results they can check.
+
+## Work through it one step at a time
+
+Each step has its own tests. Do a step, run its tests, and only move on when they pass.
+
+### Step 1: roll_stats
+
+Roll three stats in this order: `strength`, then `agility`, then `wits`. Each one is the total of three six-sided dice.
+
+```python
+rng = random.Random(state["seed"])
+rng.randint(1, 6)          # one dice roll, from 1 to 6
+```
+
+Make one `rng` at the start of the node and use it for all nine rolls. Return `{"stats": {"strength": ..., "agility": ..., "wits": ...}}`.
+
+The constant `STAT_NAMES` at the top of the file lists the stats in the right order, so you can loop over it.
+
+```bash
+uv run pytest week01_graphs_without_llm -k step1
+```
+
+### Step 2: apply_class_bonus
+
+Each class is good at one thing. Add **2** to one stat:
+
+| Class | Stat that gets +2 |
+|---|---|
+| warrior | strength |
+| rogue | agility |
+| mage | wits |
+
+This mapping is already in the file as `CLASS_BONUS`.
+
+Return the new stats as `{"stats": {...}}`. Day 2's rule 2 applies here: your new dict **replaces** the old one, so it needs all three stats, not just the one you changed.
+
+One trap: don't change `state["stats"]` in place. Make a copy first with `dict(state["stats"])`, change the copy, and return that. The tests check you didn't touch the original.
+
+```bash
+uv run pytest week01_graphs_without_llm -k step2
+```
+
+### Step 3: work_out_hp_and_gold
+
+Use the stats (which now include the bonus) to work out:
+
+- **hp** = 10 + strength. Warriors are tough, so they get an extra 5.
+- **gold** = 10 + 2 × wits.
+
+Return both in one dict: `{"hp": ..., "gold": ...}`.
+
+```bash
+uv run pytest week01_graphs_without_llm -k step3
+```
+
+### Step 4: choose_title
+
+Your title comes from your best stat:
+
+| Best stat | Title |
+|---|---|
+| strength | the Strong |
+| agility | the Swift |
+| wits | the Clever |
+
+If two or more stats tie for best, the first one in `STAT_NAMES` order wins (strength, then agility, then wits). `TITLES` in the file has the mapping.
+
+<details>
+<summary>Hint</summary>
+
+`max(STAT_NAMES, key=lambda stat: stats[stat])` gives you the name of the best stat. When there's a tie, `max` returns the first one it saw, which is exactly the rule you need.
+</details>
+
+```bash
+uv run pytest week01_graphs_without_llm -k step4
+```
+
+### Step 5: write_sheet
+
+Build the character sheet as one string, with lines joined by `"\n"`. It must look exactly like this (note the lining up of the numbers, and that the class starts with a capital letter):
+
+```
+=== Ada the Clever ===
+Class:    Mage
+Strength: 8
+Agility:  11
+Wits:     17
+HP:       18
+Gold:     44
+```
+
+Return `{"sheet": ...}`. No newline at the end.
+
+```bash
+uv run pytest week01_graphs_without_llm -k step5
+```
+
+If this fails, look closely at the `E` lines. They show your sheet and the expected one side by side, and it's usually a space.
+
+### Step 6: build_graph
+
+Wire the five nodes into the pipeline shown at the top, and return the compiled graph. The node names must match the function names exactly. (If you use `add_sequence`, they will.)
+
+```bash
+uv run pytest week01_graphs_without_llm -k step6
+```
+
+### Step 7: create_hero
+
+This is the function the game calls. It takes a name, a class and an optional seed, runs the graph, and returns the final state.
+
+1. If `seed` is `None`, pick a random one: `random.randrange(1_000_000)`.
+2. Call `invoke()` on the graph with `name`, `hero_class` and `seed`.
+3. Return the result.
+
+Compiling a graph takes a little time, so don't call `build_graph()` every time someone creates a hero. Instead, build it once at module level, just above `create_hero`:
+
+```python
+graph = build_graph()
+```
+
+Then use that `graph` inside `create_hero`.
+
+```bash
+uv run pytest week01_graphs_without_llm -k step7
+```
+
+## Play it
+
+When all seven steps pass, run the whole capstone's tests:
+
+```bash
+uv run pytest week01_graphs_without_llm -k capstone
+```
+
+Then play:
+
+```bash
+uv run python -m hollowmere
+```
+
+Roll a few heroes. Try each class.
+
+## Stretch goals (no tests)
+
+1. **Watch it build.** Add a `--debug` flag to `__main__.py` that streams the graph with `stream_mode="updates"` and prints what each node decided.
+2. **Draw it.** Save your graph's Mermaid diagram to `hollowmere/GRAPH.md`.
+3. **Lucky heroes.** Add a sixth node, `lucky_find`, between `work_out_hp_and_gold` and `choose_title`. If any stat is 18, the hero finds 50 extra gold. Step 6's test will now fail, because it checks the graph's exact shape. That's expected for a stretch goal.
+
+## Stuck?
+
+The reference version is in `week01_graphs_without_llm/solutions/capstone/hollowmere/character.py`. Try each step properly first. If you're stuck on one step, look at only that function, close it, and write your own.
+
+## Week 1 done
+
+You can now build graphs, predict what they do, debug them, and draw them, and you have the start of a game.
+
+**Next week:** state in depth. You'll learn **reducers**, which fix the "replace instead of add" problem for good, and Hollowmere gets an inventory and an adventure log.

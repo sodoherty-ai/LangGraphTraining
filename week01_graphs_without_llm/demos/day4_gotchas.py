@@ -1,7 +1,7 @@
-"""Demo 4: four mistakes everyone makes in week 1, and what you see.
+"""Day 4 demo: four mistakes everyone makes, and what you see.
 
 Run it:
-    uv run python week01_graphs_without_llm/demos/d04_gotchas.py
+    uv run python week01_graphs_without_llm/demos/day4_gotchas.py
 """
 
 from typing import TypedDict

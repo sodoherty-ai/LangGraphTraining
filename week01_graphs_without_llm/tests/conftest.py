@@ -21,7 +21,7 @@ def load_module(path: Path):
 
 @pytest.fixture(scope="session")
 def load(use_solutions):
-    """Load an exercise by file stem, e.g. load("ex01_text_pipeline")."""
+    """Load an exercise by file name, e.g. load("day1_ex1_welcome")."""
     folder = WEEK_DIR / ("solutions" if use_solutions else "exercises")
 
     def _load(stem: str):
@@ -31,13 +31,13 @@ def load(use_solutions):
 
 
 @pytest.fixture(scope="session")
-def helpdesk(use_solutions):
-    """Import the helpdesk package: yours, or this week's reference version."""
+def character(use_solutions):
+    """Import hollowmere.character: yours, or this week's reference version."""
     root = WEEK_DIR / "solutions" / "capstone" if use_solutions else REPO_ROOT
-    for name in [m for m in sys.modules if m == "helpdesk" or m.startswith("helpdesk.")]:
+    for name in [m for m in sys.modules if m == "hollowmere" or m.startswith("hollowmere.")]:
         del sys.modules[name]
     sys.path.insert(0, str(root))
     try:
-        return importlib.import_module("helpdesk.triage")
+        return importlib.import_module("hollowmere.character")
     finally:
         sys.path.remove(str(root))

@@ -1,4 +1,4 @@
-"""Exercise 1: a three-step text pipeline. (Reference solution)"""
+"""Day 3, exercise 1: a three-step text pipeline. (Reference solution)"""
 
 import re
 from typing import TypedDict

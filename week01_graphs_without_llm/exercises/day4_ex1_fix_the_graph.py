@@ -1,13 +1,13 @@
-"""Exercise 2: fix the broken graph.
+"""Day 4, exercise 1: fix the broken graph.
 
 This graph should turn {"message": "hello"} into {"message": "HELLO!!!"}.
-It has three bugs. Each one is a mistake from demo 4. One of them fails
+It has three bugs. Each one is a mistake from the gotchas demo. One of them fails
 at compile time, one fails at run time, and one fails silently.
 
 Fix all three without restructuring the graph. Each fix is a small edit.
 
 Check your work:
-    uv run pytest week01_graphs_without_llm -k ex02
+    uv run pytest week01_graphs_without_llm -k day4_ex1
 """
 
 from typing import TypedDict

@@ -1,7 +1,7 @@
-"""Demo 1: the smallest useful graph.
+"""Day 1 demo: the smallest useful graph.
 
 Run it:
-    uv run python week01_graphs_without_llm/demos/d01_hello_graph.py
+    uv run python week01_graphs_without_llm/demos/day1_hello_graph.py
 """
 
 from typing import TypedDict
@@ -31,6 +31,6 @@ builder.add_edge("make_greeting", END)
 graph = builder.compile()
 
 if __name__ == "__main__":
-    result = graph.invoke({"name": "Simon"})
+    result = graph.invoke({"name": "Ada"})
     print(result)
-    # {'name': 'Simon', 'greeting': 'Hello, Simon!'}
+    # {'name': 'Ada', 'greeting': 'Hello, Ada!'}
