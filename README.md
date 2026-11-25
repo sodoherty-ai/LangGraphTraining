@@ -9,7 +9,7 @@ Learn LangGraph by building a game, a little at a time, every day. You start wit
 | Week | Topic | What Hollowmere gains | Status |
 |---|---|---|---|
 | 1 | [Graphs without an LLM](week01_graphs_without_llm/README.md) | A hero creator | Ready |
-| 2 | State in depth | An inventory and adventure log | Coming |
+| 2 | [State in depth](week02_state_in_depth/README.md) | An inventory and adventure log | Ready for review |
 | 3 | Branching and loops | A map to explore | Coming |
 | 4 | Adding an LLM | An AI narrator | Coming |
 | 5 | Tools and the agent loop | A game master that rolls dice | Coming |

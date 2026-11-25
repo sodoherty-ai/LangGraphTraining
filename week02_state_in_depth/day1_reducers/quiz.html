@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 1 quiz: reducers</title>
+<style>
+:root {
+  --bg: #f7f6f2; --card: #ffffff; --text: #1f2328; --muted: #5d6470; --line: #dcd9d0;
+  --accent: #3b5bdb; --ok: #1f7a3d; --ok-bg: #e6f4ea; --bad: #b4232c; --bad-bg: #fbe9ea;
+  --code-bg: #f0eee8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16181c; --card: #1f2227; --text: #e6e6e6; --muted: #9aa1ad; --line: #343840;
+    --accent: #8ea6ff; --ok: #6fd18f; --ok-bg: #1b3324; --bad: #ff8a8f; --bad-bg: #3a1e21;
+    --code-bg: #2a2e35;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.6rem; margin: 0 0 4px; }
+.sub { color: var(--muted); margin: 0 0 24px; }
+.progress { position: sticky; top: 0; background: var(--bg); padding: 10px 0; z-index: 1;
+  color: var(--muted); font-size: .95rem; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 18px 18px 14px; margin-bottom: 18px; }
+.num { color: var(--muted); font-size: .85rem; margin-bottom: 4px; }
+.q { font-weight: 600; margin: 0 0 12px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em;
+  background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre { background: var(--code-bg); padding: 12px 14px; border-radius: 8px; overflow-x: auto;
+  margin: 0 0 14px; font-size: .9rem; }
+pre code { background: none; padding: 0; }
+.opt { display: block; width: 100%; text-align: left; font: inherit; color: inherit;
+  background: transparent; border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 12px; margin: 0 0 8px; cursor: pointer; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.opt:disabled { cursor: default; }
+.opt.right { border-color: var(--ok); background: var(--ok-bg); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.opt .why { display: none; margin-top: 6px; font-size: .93rem; color: var(--text); }
+.card.done .opt.right .why, .card.done .opt.picked .why { display: block; }
+.verdict { font-weight: 600; margin: 4px 0 0; }
+.verdict.ok { color: var(--ok); } .verdict.bad { color: var(--bad); }
+.result { text-align: center; padding: 24px 18px; }
+.result h2 { margin: 0 0 8px; }
+button.again { font: inherit; padding: 8px 18px; border-radius: 8px; border: 1px solid var(--accent);
+  background: var(--accent); color: var(--card); cursor: pointer; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Day 1 quiz: reducers</h1>
+  <p class="sub">Six quick questions on reducers. Pick an answer to see if you were right, and why.</p>
+  <div class="progress" id="progress"></div>
+  <div id="quiz"></div>
+  <div class="card result" id="result" hidden></div>
+</main>
+<script>
+const QUESTIONS = [{"q": "<code>items<\/code> is <code>Annotated[list[str], operator.add]<\/code>. The state starts as <code>{'items': ['torch']}<\/code>. What is in <code>items<\/code> after this node?", "code": "def find_sword(state):\n    return {'items': ['sword']}", "options": ["<code>['sword']<\/code>", "<code>['torch', 'sword']<\/code>", "<code>['torch', 'torch', 'sword']<\/code>"], "why": ["No. That is what happens without a reducer. With <code>operator.add<\/code>, the update is added on.", "Right. The reducer works out <code>old + update<\/code>, so the sword is added.", "No. That would happen if the node returned the whole list. This node returns only the new item."], "answer": 1}, {"q": "In what order does LangGraph pass values to a reducer?", "code": "", "options": ["<code>(update, current)<\/code>", "<code>(current, update)<\/code>", "Just <code>(update)<\/code>"], "why": ["No. The current value comes first.", "Right. The key's current value, then the update the node returned.", "No. A reducer needs both, so it can combine them."], "answer": 1}, {"q": "Same state as the first question, starting from <code>{'items': ['torch']}<\/code>. What is in <code>items<\/code> after this node?", "code": "def find_sword(state):\n    return {'items': state['items'] + ['sword']}", "options": ["<code>['torch', 'sword']<\/code>", "<code>['torch', 'torch', 'sword']<\/code>", "<code>['sword']<\/code>"], "why": ["No. That would be right without a reducer. Here the reducer adds the returned list to the old one.", "Right. This is the doubling trap. The node returned the whole new list, and the reducer added it to the old list.", "No. Nothing is replaced. The reducer adds."], "answer": 1}, {"q": "<code>gold<\/code> is <code>Annotated[int, operator.add]<\/code> and starts at 20. What should a node that spends 5 gold return?", "code": "", "options": ["<code>{'gold': 15}<\/code>", "<code>{'gold': -5}<\/code>", "<code>{'gold': state['gold'] - 5}<\/code>"], "why": ["No. The reducer would add 15 to 20, giving 35.", "Right. With a reducer, a node returns the change. 20 + -5 is 15.", "No. That returns 15, and the reducer adds it to 20."], "answer": 1}, {"q": "A graph has <code>items: Annotated[list[str], operator.add]<\/code>. You call <code>invoke({})<\/code>, and no node touches <code>items<\/code>. What does the result contain for <code>items<\/code>?", "code": "", "options": ["Nothing. The key is missing", "<code>[]<\/code>", "<code>None<\/code>"], "why": ["No. A key with a reducer starts out empty, and it shows up in the result.", "Right. A key with a reducer starts as an empty value of its type: <code>[]<\/code> for a list, <code>0<\/code> for an int.", "No. It starts as an empty list, not None."], "answer": 1}, {"q": "Which key is the best fit for a reducer?", "code": "", "options": ["<code>current_room<\/code>, set each time the hero moves", "<code>journal<\/code>, where many nodes add lines", "<code>hero_name<\/code>, set once at the start"], "why": ["No. A node sets the room to a new value, so it should replace the old one.", "Right. Keys that nodes add to over time are what reducers are for.", "No. A name is set, not added to."], "answer": 1}];
+const quiz = document.getElementById('quiz');
+const progress = document.getElementById('progress');
+const result = document.getElementById('result');
+let answered = 0, correct = 0;
+
+function updateProgress() {
+  progress.textContent = `Answered ${answered} of ${QUESTIONS.length}  ·  Correct ${correct}`;
+  if (answered === QUESTIONS.length) {
+    const all = correct === QUESTIONS.length;
+    result.innerHTML = `<h2>${correct} out of ${QUESTIONS.length}</h2>` +
+      `<p>${all ? 'Every one right. You are ready for the next day.' :
+        'Read the explanations on the ones you missed, then try again. ' +
+        'If one still feels unclear, go back to that part of the lesson.'}</p>` +
+      '<button class="again" type="button">Try again</button>';
+    result.hidden = false;
+    result.querySelector('button').addEventListener('click', render);
+  }
+}
+
+function choose(card, q, picked) {
+  if (card.classList.contains('done')) return;
+  card.classList.add('done');
+  card.querySelectorAll('.opt').forEach(b => {
+    const i = Number(b.dataset.i);
+    b.disabled = true;
+    if (i === q.answer) b.classList.add('right');
+    if (i === picked) { b.classList.add('picked'); if (i !== q.answer) b.classList.add('wrong'); }
+  });
+  const ok = picked === q.answer;
+  const v = document.createElement('p');
+  v.className = 'verdict ' + (ok ? 'ok' : 'bad');
+  v.textContent = ok ? 'Correct.' : 'Not quite. The right answer is highlighted in green.';
+  card.appendChild(v);
+  answered += 1; if (ok) correct += 1;
+  updateProgress();
+}
+
+// Answers appear in a new order each time, so a retry is a real retry.
+function shuffle(items) {
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+  return items;
+}
+
+function render() {
+  answered = 0; correct = 0; quiz.innerHTML = ''; result.hidden = true;
+  QUESTIONS.forEach((q, n) => {
+    const card = document.createElement('section');
+    card.className = 'card';
+    card.innerHTML = `<div class="num">Question ${n + 1}</div><p class="q">${q.q}</p>` +
+      (q.code ? `<pre><code>${q.code}</code></pre>` : '');
+    const order = shuffle(q.options.map((_, i) => i));
+    order.forEach(i => {
+      const text = q.options[i];
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.dataset.i = i;
+      b.innerHTML = `<span>${text}</span><span class="why">${q.why[i]}</span>`;
+      b.addEventListener('click', () => choose(card, q, i));
+      card.appendChild(b);
+    });
+    quiz.appendChild(card);
+  });
+  updateProgress();
+  window.scrollTo(0, 0);
+}
+render();
+</script>
+</body>
+</html>

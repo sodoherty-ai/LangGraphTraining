@@ -59,6 +59,8 @@ Use descriptive names everywhere, including loop variables, tests and helpers: `
 
 In exercise files, the top docstring is a one or two line overview plus the test command. Each function's own instructions go in that function's docstring, right above where the learner writes the code.
 
+When a week changes `hollowmere/__main__.py`, the learner copies the new version from that week's `solutions/hollowmere/` folder, so the game at the repo root always works with whatever weeks they have finished.
+
 Every Python file uses the normal layout: imports and constants, then the state, nodes and a `build_graph()` that returns the compiled graph, then the run lines directly under `if __name__ == '__main__':` at the bottom (no `main()` in demos, exercises or solutions; the capstone's `__main__.py` keeps `main()` as its entry point). No code runs at module level between definitions.
 
 ---
@@ -77,8 +79,11 @@ No AI at all, so the mechanics are clear before anything gets unpredictable.
 
 ### Week 2: State in depth
 
-- **Days 1 to 4.** Reducers and `Annotated`. `operator.add` for lists. Writing your own reducer. Pydantic and dataclass state, and when to use them. Input and output schemas. Private state between nodes. `add_messages` and `MessagesState`, as a preview of week 4.
-- **Capstone: inventory and adventure log.** An adventure log that every node appends to through a reducer, an inventory with a custom reducer that merges item counts, and a public input schema so callers only pass the player's action.
+- **Day 1, reducers.** `Annotated` and `operator.add` on lists and numbers. Reducer keys start empty, the input goes through the reducer, the doubling trap, and `Overwrite`.
+- **Day 2, your own reducers.** The `(current, update)` shape and three rules for writing one. A preview of `add_messages` and `MessagesState`.
+- **Day 3, typed state.** The same state as a `TypedDict`, a dataclass and a Pydantic model. Defaults, validators, when the checks run, and when to use which.
+- **Day 4, input, output and private state.** `input_schema` and `output_schema`, and private state passed between two nodes.
+- **Day 5, capstone: inventory and adventure log.** One turn of the game as a graph: an inventory with a custom `merge_counts` reducer, gold and an adventure log with `operator.add`, a shop, searching and potions, and input and output schemas. The game keeps the adventurer between turns until week 6 adds persistence.
 
 ### Week 3: Branching and loops
 
