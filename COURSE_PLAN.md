@@ -87,8 +87,11 @@ No AI at all, so the mechanics are clear before anything gets unpredictable.
 
 ### Week 3: Branching and loops
 
-- **Days 1 to 4.** Conditional edges and routing functions. Path maps. Loops. Recursion limits and `GraphRecursionError`. `Command` to update state and route in one return. When to use which.
-- **Capstone: explore the map.** A loop that moves the hero from room to room, with locked doors that need a key, traps that cost HP, and the game ending when you escape or HP hits 0. The recursion limit becomes "lost in the maze".
+- **Day 1, conditional edges.** Routers, `add_conditional_edges`, `Literal` return hints (for drawing and for catching typos), and path maps.
+- **Day 2, loops.** A router that points back. The recursion limit as a step limit, set in the config, and catching `GraphRecursionError`.
+- **Day 3, Command.** Updating the state and choosing the next node in one return, `Command[Literal[...]]` hints, loops with `Command`, and its two gotchas (extra edges still run, and a `goto` typo is only a warning).
+- **Day 4, choosing and debugging.** When to use an edge, a router or a `Command`. Drawing, streaming the path taken, testing deciders directly, and the common symptoms.
+- **Day 5, capstone: explore the map.** A new `explore.py` that reuses week 2's action nodes. A router picks the action, `walk` loops over the route with `Command`, a router decides what happens in each room, and a maze loops until the recursion limit catches the hero ("lost in the maze"). Locked door, key, trap, escape or death.
 
 ### Week 4: Adding an LLM (Claude, OpenAI and Ollama)
 
