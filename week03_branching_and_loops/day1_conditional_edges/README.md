@@ -57,15 +57,28 @@ uv run demos/weather.py
 Rain: {'weather': 'rain', 'packed': 'an umbrella'}
 sun: {'weather': 'sun', 'packed': 'a sunhat'}
 snow: {'weather': 'snow', 'packed': 'a book, and you stay at home'}
-```
 
-followed by a Mermaid drawing of the graph.
+Saved the drawing to weather_graph.md
+```
 
 1. `route_by_weather` is the router.
 2. `add_conditional_edges` attaches it after `check_weather`. There are no normal edges out of `check_weather`, because the router decides.
 3. Each branch still needs its own way to `END`.
 4. The same graph takes three different paths for three different inputs. Only one packing node runs each time.
-5. In the drawing, the conditional edges are **dotted lines**, one for each place the router could send the graph. Paste the drawing into [mermaid.live](https://mermaid.live) to see it, as in week 1.
+5. The demo saves a drawing of the graph to `demos/weather_graph.md`, the same way as week 1. Open it in PyCharm or VS Code and switch to the preview (or paste the mermaid text into [mermaid.live](https://mermaid.live)). It should look like this:
+
+```mermaid
+graph TD;
+	__start__([__start__]) --> check_weather(check_weather);
+	check_weather -.-> pack_a_book(pack_a_book);
+	check_weather -.-> pack_sunhat(pack_sunhat);
+	check_weather -.-> pack_umbrella(pack_umbrella);
+	pack_a_book --> __end__([__end__]);
+	pack_sunhat --> __end__;
+	pack_umbrella --> __end__;
+```
+
+The conditional edges are the **dotted lines**, one for each place the router could send the graph. The solid lines are normal edges. Notice there's no box for `route_by_weather`: the router lives inside the dotted lines. Get into the habit of drawing every graph you build. It's the quickest way to check its shape.
 
 ### Why the `Literal` type hint matters
 
@@ -89,6 +102,8 @@ Then run the file to see three tickets go three different ways:
 ```bash
 uv run exercises/ex1_ticket_triage.py
 ```
+
+It also saves a drawing to `exercises/ticket_graph.md`. Open the preview and check it: you should see **three dotted lines** out of `read_ticket`, one to each team. If you see one solid line, you used `add_edge` instead of `add_conditional_edges`.
 
 ---
 

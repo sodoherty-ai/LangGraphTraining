@@ -10,6 +10,7 @@ Check your work, from this day's folder:
     uv run pytest -k ex1
 """
 
+from pathlib import Path
 from typing import Literal, TypedDict
 
 from langgraph.graph import END, START, StateGraph
@@ -76,3 +77,8 @@ if __name__ == '__main__':
     graph = build_graph()
     for ticket in ['I want a REFUND', 'The app shows an error', 'Love the game!']:
         print(graph.invoke({'ticket': ticket}))
+
+    mermaid = graph.get_graph().draw_mermaid()
+    out = Path(__file__).with_name('ticket_graph.md')
+    out.write_text(f'# Ticket triage\n\n```mermaid\n{mermaid}```\n')
+    print(f'Saved the drawing to {out.name}')

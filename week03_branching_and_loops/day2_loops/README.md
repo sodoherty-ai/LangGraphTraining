@@ -36,10 +36,12 @@ Step 4: {'guess': {'guesses': [94], 'high': 93}}
 Step 5: {'guess': {'guesses': [91], 'high': 90}}
 Step 6: {'guess': {'guesses': [89], 'low': 90}}
 Step 7: {'guess': {'guesses': [90]}}
+Saved the drawing to guessing_graph.md
 ```
 
 4. It found 37 in three guesses.
 5. Streaming, which you met in week 1, shows the loop going round. The same node runs seven times, with a different state each time.
+6. Open the preview of `demos/guessing_graph.md`. The loop is the dotted line that leaves `guess` and comes straight back to it.
 
 Every loop needs two things: a node that **makes progress** (here, narrowing down the numbers), and a router that **knows when to stop**. If either one is missing, the loop never ends.
 

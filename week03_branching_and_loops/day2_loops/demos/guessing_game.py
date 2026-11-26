@@ -9,6 +9,7 @@ loop it guesses the middle of what's left, and hears 'higher' or
 """
 
 import operator
+from pathlib import Path
 from typing import Annotated, Literal, TypedDict
 
 from langgraph.graph import END, START, StateGraph
@@ -58,3 +59,9 @@ if __name__ == '__main__':
     # 5. Streaming shows the loop going round, one step at a time.
     for step, update in enumerate(graph.stream({'secret': 90, 'low': 1, 'high': 100}), start=1):
         print(f'Step {step}:', update)
+
+    # 6. The drawing shows the loop: a dotted line from guess back to itself.
+    mermaid = graph.get_graph().draw_mermaid()
+    out = Path(__file__).with_name('guessing_graph.md')
+    out.write_text(f'# The guessing game\n\n```mermaid\n{mermaid}```\n')
+    print(f'Saved the drawing to {out.name}')

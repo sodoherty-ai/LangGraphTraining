@@ -3,11 +3,14 @@
 Run it from this day's folder:
     uv run demos/weather.py
 
+It also saves a drawing of the graph to demos/weather_graph.md.
+
 Before a trip, the graph checks the weather and packs for it. Which node
 runs after check_weather depends on the state. The numbered comments
 match the lesson.
 """
 
+from pathlib import Path
 from typing import Literal, TypedDict
 
 from langgraph.graph import END, START, StateGraph
@@ -71,5 +74,8 @@ if __name__ == '__main__':
         print(f'{weather}:', graph.invoke({'weather': weather}))
 
     # 5. The drawing shows every path the graph COULD take, as dotted lines.
-    print()
-    print(graph.get_graph().draw_mermaid())
+    #    It's saved next to this file, as in week 1, so you can preview it.
+    mermaid = graph.get_graph().draw_mermaid()
+    out = Path(__file__).with_name('weather_graph.md')
+    out.write_text(f'# Packing for the weather\n\n```mermaid\n{mermaid}```\n')
+    print(f'\nSaved the drawing to {out.name}')
