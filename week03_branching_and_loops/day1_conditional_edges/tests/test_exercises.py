@@ -56,9 +56,9 @@ def test_ex1_full_graph(load, ticket, team):
     'score, label',
     [(10, 'distinction'), (9, 'distinction'), (8, 'pass'), (5, 'pass'), (4, 'fail'), (0, 'fail')],
 )
-def test_ex2_grade(load, score, label):
+def test_ex2_route_by_grade(load, score, label):
     exercise = load('ex2_quiz_results')
-    assert exercise.grade({'score': score}) == label
+    assert exercise.route_by_grade({'score': score}) == label
 
 
 def test_ex2_graph_branches_after_mark(load):

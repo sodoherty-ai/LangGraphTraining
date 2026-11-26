@@ -36,8 +36,9 @@ def pack_a_book(state: TripState) -> dict:
 
 
 # 1. A ROUTING FUNCTION. It reads the state and returns the NAME of the
-#    node to run next. It doesn't change the state.
-def choose_bag(state: TripState) -> Literal['pack_umbrella', 'pack_sunhat', 'pack_a_book']:
+#    node to run next. It doesn't change the state. Router names start
+#    with route_ so you can spot them.
+def route_by_weather(state: TripState) -> Literal['pack_umbrella', 'pack_sunhat', 'pack_a_book']:
     if state['weather'] == 'rain':
         return 'pack_umbrella'
     if state['weather'] == 'sun':
@@ -52,9 +53,9 @@ def build_graph() -> CompiledStateGraph:
     builder.add_node(pack_sunhat)
     builder.add_node(pack_a_book)
     builder.add_edge(START, 'check_weather')
-    # 2. A CONDITIONAL EDGE. After check_weather, call choose_bag and go
+    # 2. A CONDITIONAL EDGE. After check_weather, call route_by_weather and go
     #    wherever it says.
-    builder.add_conditional_edges('check_weather', choose_bag)
+    builder.add_conditional_edges('check_weather', route_by_weather)
     # 3. Every branch still needs a way to END.
     builder.add_edge('pack_umbrella', END)
     builder.add_edge('pack_sunhat', END)

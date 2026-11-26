@@ -57,6 +57,8 @@ Every day ends with `quiz.html`: a single self-contained page that opens in a br
 
 Use descriptive names everywhere, including loop variables, tests and helpers: `node`, `from_node`, `to_node`, `error`, `dice`, never `fn`, `a`, `b`, `e`, `exc` or `rng`. A learner should never have to guess what a name holds.
 
+Every router (a function passed to `add_conditional_edges`) has a name starting with `route_`, such as `route_by_weather` or `route_after_room`. Routers don't appear as boxes in the graph drawing, so the prefix is how a learner tells them apart from nodes. Nodes that return a `Command` are still nodes and keep plain names.
+
 In exercise files, the top docstring is a one or two line overview plus the test command. Each function's own instructions go in that function's docstring, right above where the learner writes the code.
 
 When a week changes `hollowmere/__main__.py`, the learner copies the new version from that week's `solutions/hollowmere/` folder, so the game at the repo root always works with whatever weeks they have finished.

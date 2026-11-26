@@ -2,7 +2,7 @@
 
 A rocket counts down, then launches:
 
-    START -> tick -> (keep_counting) -> tick again, or launch -> END
+    START -> tick -> (route_countdown) -> tick again, or launch -> END
 
 Write the router, then add the conditional edge that makes the loop.
 
@@ -30,7 +30,7 @@ def launch(state: RocketState) -> dict:
     return {'log': ['Lift off!']}
 
 
-def keep_counting(state: RocketState) -> Literal['tick', 'launch']:
+def route_countdown(state: RocketState) -> Literal['tick', 'launch']:
     """While count is more than 0, go round again ('tick'). Then 'launch'."""
     if state['count'] > 0:
         return 'tick'
@@ -38,7 +38,7 @@ def keep_counting(state: RocketState) -> Literal['tick', 'launch']:
 
 
 def build_graph() -> CompiledStateGraph:
-    """Add a conditional edge from 'tick' that uses keep_counting.
+    """Add a conditional edge from 'tick' that uses route_countdown.
 
     build_graph().invoke({'count': 3})['log'] is then
         ['3...', '2...', '1...', 'Lift off!']
@@ -47,7 +47,7 @@ def build_graph() -> CompiledStateGraph:
     builder.add_node(tick)
     builder.add_node(launch)
     builder.add_edge(START, 'tick')
-    builder.add_conditional_edges('tick', keep_counting)
+    builder.add_conditional_edges('tick', route_countdown)
     builder.add_edge('launch', END)
     return builder.compile()
 

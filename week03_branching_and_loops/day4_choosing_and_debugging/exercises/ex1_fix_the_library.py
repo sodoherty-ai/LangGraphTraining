@@ -72,7 +72,7 @@ def return_book(state: LibraryState) -> dict:
     return {'returned': [state['books'][0]]}
 
 
-def more_to_return(state: LibraryState) -> Literal['return_book', '__end__']:
+def route_returns(state: LibraryState) -> Literal['return_book', '__end__']:
     if state['books']:
         return 'return_book'
     return END
@@ -91,7 +91,7 @@ def build_graph() -> CompiledStateGraph:
     builder.add_edge('borrow', 'stamp_card')
     builder.add_edge('stamp_card', END)
     builder.add_edge('waitlist', END)
-    builder.add_conditional_edges('return_book', more_to_return)
+    builder.add_conditional_edges('return_book', route_returns)
     builder.add_edge('ask_librarian', END)
     return builder.compile()
 

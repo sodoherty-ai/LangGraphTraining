@@ -33,7 +33,7 @@ def guess(state: GuessState) -> dict:
 
 
 # 2. The router decides: go round again, or stop.
-def found_it(state: GuessState) -> Literal['guess', '__end__']:
+def route_guess(state: GuessState) -> Literal['guess', '__end__']:
     if state['guesses'][-1] == state['secret']:
         return END
     return 'guess'
@@ -44,7 +44,7 @@ def build_graph() -> CompiledStateGraph:
     builder.add_node(guess)
     builder.add_edge(START, 'guess')
     # 3. The router can send the graph BACK to guess. That makes the loop.
-    builder.add_conditional_edges('guess', found_it)
+    builder.add_conditional_edges('guess', route_guess)
     return builder.compile()
 
 

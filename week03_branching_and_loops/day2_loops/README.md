@@ -18,7 +18,7 @@ Yesterday a router chose between branches that all went forwards. But nothing sa
 **Open `demos/guessing_game.py` in your editor.** The graph guesses a secret number from 1 to 100. Each time round, it guesses the middle of the numbers that are left, and narrows them down. The numbered comments in the file match these points:
 
 1. `guess` is the node that runs each time round the loop. It adds its guess to `guesses`, which has a reducer, and moves `low` or `high`.
-2. `found_it` is the router. If the last guess was right, it returns `END`. Otherwise it returns `'guess'`.
+2. `route_guess` is the router. If the last guess was right, it returns `END`. Otherwise it returns `'guess'`.
 3. The conditional edge goes from `guess` back to `guess`. That's the whole loop. There's no special loop command in LangGraph: a loop is just a router that can send the graph back.
 
 Run it:
@@ -71,7 +71,7 @@ From 25: {'temperature': 100}
 
 The numbered comments match these points:
 
-1. The bug is in `boiled_yet`: `== 100` should be `>= 100`. This kind of bug is easy to write and hard to spot.
+1. The bug is in `route_kettle`: `== 100` should be `>= 100`. This kind of bug is easy to write and hard to spot.
 2. The **recursion limit** is LangGraph's safety net. It counts the steps a run takes, where each node that runs is one step. When a run reaches the limit, LangGraph stops it and raises `GraphRecursionError`. You set the limit in the **config**, a dict passed as the second argument to `invoke()` (or `stream()`):
 
    ```python

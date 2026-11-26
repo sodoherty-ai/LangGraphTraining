@@ -13,9 +13,9 @@ import pytest
 
 
 @pytest.mark.parametrize('count, next_node', [(3, 'tick'), (1, 'tick'), (0, 'launch')])
-def test_ex1_keep_counting(load, count, next_node):
+def test_ex1_route_countdown(load, count, next_node):
     exercise = load('ex1_countdown')
-    assert exercise.keep_counting({'count': count}) == next_node
+    assert exercise.route_countdown({'count': count}) == next_node
 
 
 def test_ex1_countdown_from_three(load):

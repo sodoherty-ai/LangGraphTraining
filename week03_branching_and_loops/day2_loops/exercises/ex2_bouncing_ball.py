@@ -24,7 +24,7 @@ def bounce(state: BallState) -> dict:
     return {'height': state['height'] * 3 // 4, 'bounces': state['bounces'] + 1}
 
 
-def still_bouncing(state: BallState) -> Literal['bounce', '__end__']:
+def route_bounce(state: BallState) -> Literal['bounce', '__end__']:
     if state['height'] > 0:
         return 'bounce'
     return END
@@ -34,7 +34,7 @@ def build_graph() -> CompiledStateGraph:
     builder = StateGraph(BallState)
     builder.add_node(bounce)
     builder.add_edge(START, 'bounce')
-    builder.add_conditional_edges('bounce', still_bouncing)
+    builder.add_conditional_edges('bounce', route_bounce)
     return builder.compile()
 
 

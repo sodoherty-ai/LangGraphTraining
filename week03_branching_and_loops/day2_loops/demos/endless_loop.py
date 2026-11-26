@@ -24,7 +24,7 @@ def heat(state: KettleState) -> dict:
 
 # 1. The bug: the temperature goes 20, 35, 50 ... 95, 110. It is never
 #    exactly 100, so this never returns END.
-def boiled_yet(state: KettleState) -> Literal['heat', '__end__']:
+def route_kettle(state: KettleState) -> Literal['heat', '__end__']:
     if state['temperature'] == 100:
         return END
     return 'heat'
@@ -34,7 +34,7 @@ def build_graph() -> CompiledStateGraph:
     builder = StateGraph(KettleState)
     builder.add_node(heat)
     builder.add_edge(START, 'heat')
-    builder.add_conditional_edges('heat', boiled_yet)
+    builder.add_conditional_edges('heat', route_kettle)
     return builder.compile()
 
 

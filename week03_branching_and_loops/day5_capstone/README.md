@@ -71,7 +71,7 @@ Dotted lines are decided while the graph runs. Here's how each choice is made:
 
 - **After `read_action`**, a router, `route_action`, picks the action node. This fixes last week's clumsy straight line. Only the right node runs now. (Last week's action nodes still check the verb, which does no harm.)
 - **`walk`** returns a `Command`. It takes the next direction off the route and either moves the hero and goes to `enter_room`, or stops the walk at `end_turn`. Choosing and updating belong together here, so it's a `Command`.
-- **After `enter_room`**, a router, `after_room`, decides what happens next: the hero has died, escaped, wandered into the maze, or carries on walking. It only reads the state, so it's a router.
+- **After `enter_room`**, a router, `route_after_room`, decides what happens next: the hero has died, escaped, wandered into the maze, or carries on walking. It only reads the state, so it's a router.
 - **`wander`** returns a `Command` that loops back to itself until the hero finds the way out of the maze.
 
 The loop is `walk -> enter_room -> walk -> ...`, once for each step of the route. Inside the maze, there's a second loop, `wander -> wander -> ...`, that only the recursion limit can stop if the dice are against you.
@@ -152,7 +152,7 @@ If neither happens, return `{}`.
 uv run pytest -k step4
 ```
 
-### Step 5: after_room
+### Step 5: route_after_room
 
 The router after `enter_room`. The order of the checks matters: a hero who dies on arrival at the Watchtower has still died.
 
@@ -187,7 +187,7 @@ uv run pytest -k step6
 
 Wire it all together, with `ExploreState`, and `ExplorerInput` and `Explorer` as the schemas. The docstring lists every node and edge. Three things to remember from this week:
 
-- `add_conditional_edges('read_action', route_action)` and `add_conditional_edges('enter_room', after_room)` for the two routers.
+- `add_conditional_edges('read_action', route_action)` and `add_conditional_edges('enter_room', route_after_room)` for the two routers.
 - **No edges at all** out of `walk` or `wander`. Their `Command`s decide.
 - Every action node, and `escape` and `fall`, goes to `end_turn`.
 

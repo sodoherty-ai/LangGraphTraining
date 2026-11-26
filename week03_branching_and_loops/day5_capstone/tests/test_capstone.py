@@ -153,7 +153,7 @@ def test_step4_nothing_here(explore):
     assert explore.enter_room(make_explorer(room='wood')) == {}
 
 
-# ---------- Step 5: after_room ----------
+# ---------- Step 5: route_after_room ----------
 
 
 @pytest.mark.parametrize(
@@ -166,8 +166,8 @@ def test_step4_nothing_here(explore):
         ('tower', -2, 'fall'),
     ],
 )
-def test_step5_after_room(explore, room, hp, next_node):
-    assert explore.after_room(make_explorer(room=room, hp=hp)) == next_node
+def test_step5_route_after_room(explore, room, hp, next_node):
+    assert explore.route_after_room(make_explorer(room=room, hp=hp)) == next_node
 
 
 # ---------- Step 6: wander ----------

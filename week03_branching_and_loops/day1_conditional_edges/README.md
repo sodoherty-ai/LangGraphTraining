@@ -20,7 +20,7 @@ A normal edge says "after A, always go to B". A **conditional edge** says "after
 A router is ordinary Python. It takes the state and returns the **name** of the node to run next:
 
 ```python
-def choose_bag(state: TripState) -> Literal['pack_umbrella', 'pack_sunhat', 'pack_a_book']:
+def route_by_weather(state: TripState) -> Literal['pack_umbrella', 'pack_sunhat', 'pack_a_book']:
     if state['weather'] == 'rain':
         return 'pack_umbrella'
     if state['weather'] == 'sun':
@@ -31,15 +31,21 @@ def choose_bag(state: TripState) -> Literal['pack_umbrella', 'pack_sunhat', 'pac
 Then you attach it with `add_conditional_edges`:
 
 ```python
-builder.add_conditional_edges('check_weather', choose_bag)
+builder.add_conditional_edges('check_weather', route_by_weather)
 ```
 
-Read that as "after `check_weather`, call `choose_bag`, and go wherever it says".
+Read that as "after `check_weather`, call `route_by_weather`, and go wherever it says".
 
 Two things make a router different from a node:
 
 - **A router doesn't change the state.** It only reads it and makes a decision. If you need to change something, do it in a node before the router.
 - **A router returns a name, not a dict.** It can also return `END` to finish the graph straight away.
+
+### Naming routers
+
+A router never shows up as a box in the graph drawing. It's hidden inside the dotted lines. So when you read someone's code, it can be hard to tell which functions are nodes and which are routers.
+
+In this course, **every router's name starts with `route_`**: `route_by_weather`, `route_ticket`, `route_after_room`. When you see `route_` you know straight away that the function only reads the state and returns a name. LangGraph doesn't care what you call it. This is just a habit that makes graphs easier to read, and you'll see it in every week from here on.
 
 **Open `demos/weather.py` in your editor.** The numbered comments in the file match these points. Run it:
 
@@ -55,7 +61,7 @@ snow: {'weather': 'snow', 'packed': 'a book, and you stay at home'}
 
 followed by a Mermaid drawing of the graph.
 
-1. `choose_bag` is the router.
+1. `route_by_weather` is the router.
 2. `add_conditional_edges` attaches it after `check_weather`. There are no normal edges out of `check_weather`, because the router decides.
 3. Each branch still needs its own way to `END`.
 4. The same graph takes three different paths for three different inputs. Only one packing node runs each time.
@@ -105,7 +111,7 @@ Section 3: KeyError for 'open_dor'
 **Section 1, a path map.** Sometimes a router reads better if it returns a short label, like `'friend'` or `'stranger'`, rather than a node name. Then you pass a **path map** as the third argument, a dict that turns each label into a node name:
 
 ```python
-builder.add_conditional_edges('listen', friend_or_stranger, {'friend': 'open_door', 'stranger': 'stay_shut'})
+builder.add_conditional_edges('listen', route_friend_or_stranger, {'friend': 'open_door', 'stranger': 'stay_shut'})
 ```
 
 A path map also keeps the router separate from the node names. You can rename a node without touching the router.

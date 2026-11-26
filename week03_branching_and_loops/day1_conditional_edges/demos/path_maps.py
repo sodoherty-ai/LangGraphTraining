@@ -31,17 +31,17 @@ def stay_shut(state: DoorState) -> dict:
 
 
 # Section 1: a router that returns a short LABEL instead of a node name.
-def friend_or_stranger(state: DoorState) -> Literal['friend', 'stranger']:
+def route_friend_or_stranger(state: DoorState) -> Literal['friend', 'stranger']:
     return 'friend' if state['knock'] == 'knock knock knock' else 'stranger'
 
 
 # Section 2: a router with a typo ('open_dor'), and no Literal type hint.
-def router_with_a_typo(state: DoorState):
+def route_with_a_typo(state: DoorState):
     return 'open_dor'
 
 
 # Section 3: the same typo, but this time with a Literal type hint.
-def router_with_a_hint(state: DoorState) -> Literal['open_door', 'stay_shut']:
+def route_with_a_hint(state: DoorState) -> Literal['open_door', 'stay_shut']:
     return 'open_dor'
 
 
@@ -60,16 +60,16 @@ def build_graph(router, path_map=None) -> CompiledStateGraph:
 
 if __name__ == '__main__':
     # Section 1: the path map turns each label into a node name.
-    graph = build_graph(friend_or_stranger, {'friend': 'open_door', 'stranger': 'stay_shut'})
+    graph = build_graph(route_friend_or_stranger, {'friend': 'open_door', 'stranger': 'stay_shut'})
     print('Section 1:', graph.invoke({'knock': 'knock knock knock'}))
     print('Section 1:', graph.invoke({'knock': 'BANG'}))
 
     # Section 2: no error! LangGraph prints a warning, and the graph just stops.
-    graph = build_graph(router_with_a_typo)
+    graph = build_graph(route_with_a_typo)
     print('Section 2:', graph.invoke({'knock': 'knock knock knock'}))
 
     # Section 3: with the type hint, the typo is a KeyError you can't miss.
-    graph = build_graph(router_with_a_hint)
+    graph = build_graph(route_with_a_hint)
     try:
         graph.invoke({'knock': 'knock knock knock'})
     except KeyError as error:

@@ -27,7 +27,7 @@ def weigh(state: ParcelState) -> dict:
     return {'weighings': [reading]}
 
 
-def size_up(state: ParcelState) -> Literal['by_post', 'weigh_again']:
+def route_by_size(state: ParcelState) -> Literal['by_post', 'weigh_again']:
     return 'by_post' if state['weighings'][0] < 2 else 'weigh_again'
 
 
@@ -51,7 +51,7 @@ def build_graph() -> CompiledStateGraph:
     for node in [weigh, weigh_again, by_post, by_van]:
         builder.add_node(node)
     builder.add_edge(START, 'weigh')
-    builder.add_conditional_edges('weigh', size_up)
+    builder.add_conditional_edges('weigh', route_by_size)
     builder.add_edge('by_post', END)
     builder.add_edge('by_van', END)
     return builder.compile()

@@ -2,7 +2,7 @@
 
 A graph marks a quiz and hands out the right reward:
 
-    START -> mark -> (grade) -> award_medal | award_certificate | offer_retry -> END
+    START -> mark -> (route_by_grade) -> award_medal | award_certificate | offer_retry -> END
 
 This time the router returns a short label, and a path map turns the
 label into a node name.
@@ -39,7 +39,7 @@ def offer_retry(state: QuizState) -> dict:
     return {'reward': 'another try'}
 
 
-def grade(state: QuizState) -> Literal['distinction', 'pass', 'fail']:
+def route_by_grade(state: QuizState) -> Literal['distinction', 'pass', 'fail']:
     """Return a label for the score.
 
     score of 9 or more   -> 'distinction'
@@ -51,7 +51,7 @@ def grade(state: QuizState) -> Literal['distinction', 'pass', 'fail']:
 
 
 def build_graph() -> CompiledStateGraph:
-    """Add a conditional edge from 'mark' using grade, with a path map:
+    """Add a conditional edge from 'mark' using route_by_grade, with a path map:
 
     'distinction' -> 'award_medal'
     'pass'        -> 'award_certificate'

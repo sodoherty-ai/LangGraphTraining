@@ -9,7 +9,7 @@ action nodes from adventure.py, and adds walking around the map:
                                               | not_understood | start_walk
     start_walk -> walk
     walk -> enter_room or end_turn                      (walk returns a Command)
-    enter_room -> (after_room) -> walk | wander | escape | fall
+    enter_room -> (route_after_room) -> walk | wander | escape | fall
     wander -> wander or enter_room                      (wander returns a Command)
     every action node, escape and fall -> end_turn -> END
 """
@@ -159,7 +159,7 @@ def enter_room(state: ExploreState) -> dict:
     raise NotImplementedError
 
 
-def after_room(state: ExploreState) -> Literal['fall', 'escape', 'wander', 'walk']:
+def route_after_room(state: ExploreState) -> Literal['fall', 'escape', 'wander', 'walk']:
     """Step 5. The router after enter_room. Check in this order:
 
     hp is 0 or less             -> 'fall'
@@ -206,7 +206,7 @@ def build_graph() -> CompiledStateGraph:
       - a conditional edge from read_action, using route_action
       - buy, search, use_item, rest, not_understood, escape and fall -> end_turn
       - start_walk -> walk
-      - a conditional edge from enter_room, using after_room
+      - a conditional edge from enter_room, using route_after_room
       - end_turn -> END
     walk and wander need no edges: their Commands say where to go.
     """
