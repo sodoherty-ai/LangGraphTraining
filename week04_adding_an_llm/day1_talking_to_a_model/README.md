@@ -34,6 +34,7 @@ You only need **one** of these. Pick whichever suits you:
 | Claude (Anthropic) | Pay per use, a few cents for this course | An API key from [console.anthropic.com](https://console.anthropic.com) |
 | GPT (OpenAI) | Pay per use, a few cents for this course | An API key from [platform.openai.com](https://platform.openai.com) |
 | Ollama | Free, runs on your computer | [Ollama](https://ollama.com) installed, about 2 GB of disk, and a reasonably recent computer |
+| Any OpenAI-compatible server | Depends on the server | Its address. LM Studio, vLLM, llama.cpp, LiteLLM and many others work this way |
 
 **An API key is a password for your account.** Anyone who has it can spend your money. So it never goes in your code, and it never goes into git.
 
@@ -68,6 +69,16 @@ ollama pull llama3.2
 ```
 LLM_PROVIDER=ollama
 ```
+
+**For an OpenAI-compatible server:** many servers, local or hosted, accept the same requests as OpenAI. Use the `openai` provider, and give the server's address (usually ending in `/v1`) and a model it has:
+
+```
+LLM_PROVIDER=openai
+OPENAI_BASE_URL=http://localhost:1234/v1
+LLM_MODEL=the-model-name-your-server-uses
+```
+
+If the server needs a key, put it in `OPENAI_API_KEY`. If not, leave that empty. Not every server supports every feature: if day 3's structured output fails on yours, try a different model on the server, or another provider for that day.
 
 Then check git can't see your key. From the top of the repo, run `git status`. `.env` should **not** be in the list. If it is, stop and ask for help before you commit anything.
 

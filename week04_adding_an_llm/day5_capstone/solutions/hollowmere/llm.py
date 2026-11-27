@@ -30,6 +30,11 @@ DEFAULT_MODELS = {
 # your own computer, so it doesn't need one.
 KEY_NAMES = {'anthropic': 'ANTHROPIC_API_KEY', 'openai': 'OPENAI_API_KEY'}
 
+# Many other servers speak the same language as OpenAI (LM Studio, vLLM,
+# llama.cpp, LiteLLM and others). Set OPENAI_BASE_URL to use one of them.
+# A local server usually doesn't check the key, so this one is sent instead.
+LOCAL_KEY = 'not-needed'
+
 # Replies are capped at this many tokens, so a runaway answer can't cost much.
 MAX_TOKENS = 1000
 
@@ -47,8 +52,10 @@ def get_model() -> BaseChatModel:
         raise ValueError(f'Set LLM_PROVIDER in your .env file to one of: {choices}.')
 
     # 3. Check the key is there now, rather than failing later on the first call.
+    #    An OpenAI-compatible server (OPENAI_BASE_URL) doesn't need one.
+    base_url = os.getenv('OPENAI_BASE_URL') if provider == 'openai' else None
     key_name = KEY_NAMES.get(provider)
-    if key_name and not os.getenv(key_name):
+    if key_name and not os.getenv(key_name) and not base_url:
         raise ValueError(f'Set {key_name} in your .env file to use {provider}.')
 
     # 4. Build the model. Each provider has its own class, but they all share
@@ -57,5 +64,10 @@ def get_model() -> BaseChatModel:
     if provider == 'anthropic':
         return ChatAnthropic(model=model, max_tokens=MAX_TOKENS)
     if provider == 'openai':
+        if base_url:
+            api_key = os.getenv('OPENAI_API_KEY') or LOCAL_KEY
+            return ChatOpenAI(
+                model=model, base_url=base_url, api_key=api_key, max_tokens=MAX_TOKENS
+            )
         return ChatOpenAI(model=model, max_tokens=MAX_TOKENS)
     return ChatOllama(model=model, num_predict=MAX_TOKENS)
