@@ -19,11 +19,11 @@ if __name__ == '__main__':
         HumanMessage('Have you got a room for the night?'),
     ]
     reply = model.invoke(messages)
-    print('Section 1:', reply.text)
+    print('Section 1 (in character):', reply.text)
 
     # 2. A second call knows nothing about the first one.
     reply = model.invoke([HumanMessage('What did I just ask you for?')])
-    print('Section 2:', reply.text)
+    print("Section 2 (no history sent, so it can't know):", reply.text)
 
     # 3. To carry on a conversation, send the whole history every time,
     #    including the model's own earlier replies as AIMessages.
@@ -34,4 +34,4 @@ if __name__ == '__main__':
         HumanMessage('What did I just ask you for?'),
     ]
     reply = model.invoke(history)
-    print('Section 3:', reply.text)
+    print('Section 3 (history sent, so it knows):', reply.text)

@@ -66,6 +66,8 @@ OPENAI_API_KEY=sk-...your key...
 ollama pull llama3.2
 ```
 
+`llama3.2` is the default: small (about 2 GB) and quick on most laptops, and it can use tools, which you'll need in week 5. If your computer has 16 GB of memory or more and you'd like better answers, try `llama3.1:8b` or `qwen3:8b` instead, and put its name in `LLM_MODEL`. Bigger models are slower, often much slower without a graphics card. Small models sometimes lose track of a conversation even when they're sent all of it, so if a reply looks odd, try a different model before suspecting your code.
+
 ```
 LLM_PROVIDER=ollama
 ```
@@ -135,13 +137,13 @@ uv run demos/messages.py
 ```
 
 ```
-Section 1: Aye, one room left, and you'll pay up front.
-Section 2: I'm sorry, but I don't have any record of a previous question.
-Section 3: A room for the night, and I already told you it's five gold.
+Section 1 (in character): Aye, one room left, and you'll pay up front.
+Section 2 (no history sent, so it can't know): I'm sorry, but I don't have any record of a previous question.
+Section 3 (history sent, so it knows): A room for the night, and I already told you it's five gold.
 ```
 
 1. **Section 1.** The `SystemMessage` turns the model into Brom, a grumpy innkeeper, and it stays in character.
-2. **Section 2.** A new call knows **nothing** about the last one. The model has no memory at all.
+2. **Section 2.** A new call knows **nothing** about the last one. The model has no memory at all. This section is **meant** to fail: some models say they don't know, and some guess or make something up. Either way, it isn't remembering.
 3. **Section 3.** To carry on a conversation, you send the whole history every time, including the model's own earlier replies as `AIMessage`s. That's how every chatbot works, under the hood. It also means a long chat costs more and more, because every call sends everything again.
 
 ## Do: exercise 1, ask the innkeeper
