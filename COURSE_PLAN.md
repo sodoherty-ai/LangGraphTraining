@@ -59,6 +59,8 @@ Use descriptive names everywhere, including loop variables, tests and helpers: `
 
 Every router (a function passed to `add_conditional_edges`) has a name starting with `route_`, such as `route_by_weather` or `route_after_room`. Routers don't appear as boxes in the graph drawing, so the prefix is how a learner tells them apart from nodes. Nodes that return a `Command` are still nodes and keep plain names.
 
+From week 4, a node that calls a model gets it from the graph's context (`runtime.context.model`), never from `get_model()` inside the node, so every test can pass in a fake model. Tests never call a real model.
+
 In exercise files, the top docstring is a one or two line overview plus the test command. Each function's own instructions go in that function's docstring, right above where the learner writes the code.
 
 When a week changes `hollowmere/__main__.py`, the learner copies the new version from that week's `solutions/hollowmere/` folder, so the game at the repo root always works with whatever weeks they have finished.
@@ -97,8 +99,11 @@ No AI at all, so the mechanics are clear before anything gets unpredictable.
 
 ### Week 4: Adding an LLM (Claude, OpenAI and Ollama)
 
-- **Days 1 to 4.** What an LLM call is, and message types. Setting up Claude, OpenAI and Ollama, including API keys, `.env` and keeping keys out of git. One `get_model()` helper. Differences between providers that matter. Structured output with Pydantic. Prompts inside nodes. Testing with fake chat models.
-- **Capstone: the narrator.** An LLM describes each room in a consistent style, and structured output turns free text like "pick up the rusty key" into an `Action(verb, target)` the game understands. The map logic from week 3 stays in charge of what's actually possible.
+- **Day 1, talking to a model.** What an LLM call is. Choosing a provider, API keys in `.env` (git ignores it), and `get_model()` in `hollowmere/llm.py`, which reads `.env` and returns `ChatAnthropic`, `ChatOpenAI` or `ChatOllama`. `SystemMessage`, `HumanMessage` and `AIMessage`, and sending the whole history because the model has no memory.
+- **Day 2, an LLM inside a node.** Passing the model in the graph's context (`context_schema`, `Runtime[Context]`, `invoke(..., context=...)`) so tests can swap in a fake. Prompt templates. `MessagesState` chat graphs with the system prompt added in the node. Provider differences that matter.
+- **Day 3, structured output.** `with_structured_output()` with Pydantic classes, descriptions as part of the prompt, `Literal` fields. A model's judgement stored in the state and acted on by a plain router.
+- **Day 4, testing and failures.** `GenericFakeChatModel`, and the course's `fake_model` fixture (prompt recording, structured output, failing calls). Writing checks that catch broken code. `RetryPolicy` for failed calls, `include_raw=True` for bad replies, and keeping facts in code.
+- **Day 5, capstone: the narrator.** A new `narrator.py`, four steps. An `Action` class and an `understand` node turn free text into a command for week 3's `explore.py`, a `play` node runs the turn, and a `narrate` node retells the log in a consistent style. The map logic stays in charge of what's possible.
 
 ### Week 5: Tools and the agent loop
 

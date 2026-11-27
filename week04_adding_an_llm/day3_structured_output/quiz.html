@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 3 quiz: structured output</title>
+<style>
+:root {
+  --bg: #f7f6f2; --card: #ffffff; --text: #1f2328; --muted: #5d6470; --line: #dcd9d0;
+  --accent: #3b5bdb; --ok: #1f7a3d; --ok-bg: #e6f4ea; --bad: #b4232c; --bad-bg: #fbe9ea;
+  --code-bg: #f0eee8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16181c; --card: #1f2227; --text: #e6e6e6; --muted: #9aa1ad; --line: #343840;
+    --accent: #8ea6ff; --ok: #6fd18f; --ok-bg: #1b3324; --bad: #ff8a8f; --bad-bg: #3a1e21;
+    --code-bg: #2a2e35;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.6rem; margin: 0 0 4px; }
+.sub { color: var(--muted); margin: 0 0 24px; }
+.progress { position: sticky; top: 0; background: var(--bg); padding: 10px 0; z-index: 1;
+  color: var(--muted); font-size: .95rem; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 18px 18px 14px; margin-bottom: 18px; }
+.num { color: var(--muted); font-size: .85rem; margin-bottom: 4px; }
+.q { font-weight: 600; margin: 0 0 12px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em;
+  background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre { background: var(--code-bg); padding: 12px 14px; border-radius: 8px; overflow-x: auto;
+  margin: 0 0 14px; font-size: .9rem; }
+pre code { background: none; padding: 0; }
+.opt { display: block; width: 100%; text-align: left; font: inherit; color: inherit;
+  background: transparent; border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 12px; margin: 0 0 8px; cursor: pointer; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.opt:disabled { cursor: default; }
+.opt.right { border-color: var(--ok); background: var(--ok-bg); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.opt .why { display: none; margin-top: 6px; font-size: .93rem; color: var(--text); }
+.card.done .opt.right .why, .card.done .opt.picked .why { display: block; }
+.verdict { font-weight: 600; margin: 4px 0 0; }
+.verdict.ok { color: var(--ok); } .verdict.bad { color: var(--bad); }
+.result { text-align: center; padding: 24px 18px; }
+.result h2 { margin: 0 0 8px; }
+button.again { font: inherit; padding: 8px 18px; border-radius: 8px; border: 1px solid var(--accent);
+  background: var(--accent); color: var(--card); cursor: pointer; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Day 3 quiz: structured output</h1>
+  <p class="sub">Six quick questions on structured output. Pick an answer to see if you were right, and why.</p>
+  <div class="progress" id="progress"></div>
+  <div id="quiz"></div>
+  <div class="card result" id="result" hidden></div>
+</main>
+<script>
+const QUESTIONS = [{"q": "What does <code>model.with_structured_output(RoomBooking).invoke(text)<\/code> return?", "code": "", "options": ["A <code>RoomBooking<\/code> object", "An <code>AIMessage<\/code> holding JSON", "A dict of strings"], "why": ["Right. Its fields have the types you declared.", "No. The wrapped model parses and checks the reply for you.", "No. You get a real Pydantic object."], "answer": 0}, {"q": "Who reads a field's <code>Field(description=...)<\/code>?", "code": "", "options": ["The model. It is part of the prompt.", "Nobody. It is only a comment.", "Only Pydantic, when it checks the value"], "why": ["Right. So write descriptions for the model to read.", "No. It is sent to the model with the schema.", "No. Pydantic checks types and limits like <code>ge=1<\/code>. The description is for the model."], "answer": 0}, {"q": "You want the model to pick one of three desks. Which type should the field have?", "code": "", "options": ["<code>Literal['taxes', 'complaints', 'weddings']<\/code>", "<code>str<\/code>, with the choices in the description", "<code>int<\/code>, numbered 1 to 3"], "why": ["Right. The model can only pick from the list, and a router can trust it.", "It might work, but nothing stops the model inventing a fourth desk.", "It works, but names are clearer for the model and for you."], "answer": 0}, {"q": "Where should a model's decision about the next node be made?", "code": "", "options": ["In a node, which stores the judgement in the state for a router to read", "Inside the router itself", "In <code>build_graph()<\/code>"], "why": ["Right. The router stays plain and testable, and you can see the judgement in the state.", "No. Routers should be quick and should not do costly work.", "No. That runs once, before any input arrives."], "answer": 0}, {"q": "Why did the gate guard ask for a <code>reason<\/code> field that the graph never uses?", "code": "", "options": ["It makes the judgement easier to check, and often better", "Pydantic needs at least two fields", "The router reads it"], "why": ["Right. Asking a model to explain itself helps both.", "No. One field is fine.", "No. The router only reads <code>intent<\/code>."], "answer": 0}, {"q": "What does structured output let a model do that plain text can not?", "code": "", "options": ["Give your code data it can trust: the right types, from a fixed set of choices", "Remember earlier calls", "Run without a key"], "why": ["Right. Messy words become clean data.", "No. It still has no memory.", "No. It is still a normal model call."], "answer": 0}];
+const quiz = document.getElementById('quiz');
+const progress = document.getElementById('progress');
+const result = document.getElementById('result');
+let answered = 0, correct = 0;
+
+function updateProgress() {
+  progress.textContent = `Answered ${answered} of ${QUESTIONS.length}  ·  Correct ${correct}`;
+  if (answered === QUESTIONS.length) {
+    const all = correct === QUESTIONS.length;
+    result.innerHTML = `<h2>${correct} out of ${QUESTIONS.length}</h2>` +
+      `<p>${all ? 'Every one right. You are ready for the next day.' :
+        'Read the explanations on the ones you missed, then try again. ' +
+        'If one still feels unclear, go back to that part of the lesson.'}</p>` +
+      '<button class="again" type="button">Try again</button>';
+    result.hidden = false;
+    result.querySelector('button').addEventListener('click', render);
+  }
+}
+
+function choose(card, q, picked) {
+  if (card.classList.contains('done')) return;
+  card.classList.add('done');
+  card.querySelectorAll('.opt').forEach(b => {
+    const i = Number(b.dataset.i);
+    b.disabled = true;
+    if (i === q.answer) b.classList.add('right');
+    if (i === picked) { b.classList.add('picked'); if (i !== q.answer) b.classList.add('wrong'); }
+  });
+  const ok = picked === q.answer;
+  const v = document.createElement('p');
+  v.className = 'verdict ' + (ok ? 'ok' : 'bad');
+  v.textContent = ok ? 'Correct.' : 'Not quite. The right answer is highlighted in green.';
+  card.appendChild(v);
+  answered += 1; if (ok) correct += 1;
+  updateProgress();
+}
+
+// Answers appear in a new order each time, so a retry is a real retry.
+function shuffle(items) {
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+  return items;
+}
+
+function render() {
+  answered = 0; correct = 0; quiz.innerHTML = ''; result.hidden = true;
+  QUESTIONS.forEach((q, n) => {
+    const card = document.createElement('section');
+    card.className = 'card';
+    card.innerHTML = `<div class="num">Question ${n + 1}</div><p class="q">${q.q}</p>` +
+      (q.code ? `<pre><code>${q.code}</code></pre>` : '');
+    const order = shuffle(q.options.map((_, i) => i));
+    order.forEach(i => {
+      const text = q.options[i];
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.dataset.i = i;
+      b.innerHTML = `<span>${text}</span><span class="why">${q.why[i]}</span>`;
+      b.addEventListener('click', () => choose(card, q, i));
+      card.appendChild(b);
+    });
+    quiz.appendChild(card);
+  });
+  updateProgress();
+  window.scrollTo(0, 0);
+}
+render();
+</script>
+</body>
+</html>

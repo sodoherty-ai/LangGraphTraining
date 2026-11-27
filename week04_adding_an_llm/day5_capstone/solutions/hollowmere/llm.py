@@ -1,0 +1,61 @@
+"""Choose the chat model for the whole course, in one place.
+
+You don't need to change this file. Week 4, day 1 walks through it.
+
+Your choices live in a file called .env at the top of the repo (copy
+.env.example to start). Then any code can do:
+
+    from hollowmere.llm import get_model
+
+    model = get_model()
+"""
+
+import os
+
+from dotenv import load_dotenv
+from langchain_anthropic import ChatAnthropic
+from langchain_core.language_models import BaseChatModel
+from langchain_ollama import ChatOllama
+from langchain_openai import ChatOpenAI
+
+# The model each provider uses unless LLM_MODEL in .env says otherwise.
+# Small, cheap models are plenty for this course.
+DEFAULT_MODELS = {
+    'anthropic': 'claude-haiku-5-5',
+    'openai': 'gpt-5-mini',
+    'ollama': 'llama3.2',
+}
+
+# The setting in .env that holds each provider's API key. Ollama runs on
+# your own computer, so it doesn't need one.
+KEY_NAMES = {'anthropic': 'ANTHROPIC_API_KEY', 'openai': 'OPENAI_API_KEY'}
+
+# Replies are capped at this many tokens, so a runaway answer can't cost much.
+MAX_TOKENS = 1000
+
+
+def get_model() -> BaseChatModel:
+    """Return a chat model for the provider named in .env."""
+    # 1. Copy the settings from .env into the environment. Settings that are
+    #    already in the environment win, so .env never overwrites them.
+    load_dotenv()
+
+    # 2. Which provider? Stop with a clear message if it's missing or unknown.
+    provider = os.getenv('LLM_PROVIDER', '').strip().lower()
+    if provider not in DEFAULT_MODELS:
+        choices = ', '.join(DEFAULT_MODELS)
+        raise ValueError(f'Set LLM_PROVIDER in your .env file to one of: {choices}.')
+
+    # 3. Check the key is there now, rather than failing later on the first call.
+    key_name = KEY_NAMES.get(provider)
+    if key_name and not os.getenv(key_name):
+        raise ValueError(f'Set {key_name} in your .env file to use {provider}.')
+
+    # 4. Build the model. Each provider has its own class, but they all share
+    #    the same methods, so the rest of your code never needs to know which.
+    model = os.getenv('LLM_MODEL') or DEFAULT_MODELS[provider]
+    if provider == 'anthropic':
+        return ChatAnthropic(model=model, max_tokens=MAX_TOKENS)
+    if provider == 'openai':
+        return ChatOpenAI(model=model, max_tokens=MAX_TOKENS)
+    return ChatOllama(model=model, num_predict=MAX_TOKENS)

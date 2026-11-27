@@ -30,6 +30,8 @@ You do **not** need to know:
 - pytest (it's explained below)
 - web frameworks, databases or Docker (they come up later and are explained when they do)
 
+**From week 4 you'll also need a model to talk to.** That's an API key for Claude (Anthropic) or OpenAI, which costs a few cents a week with the small models the course uses, or [Ollama](https://ollama.com), which is free and runs on your own computer. Week 4 walks you through setting it up. Weeks 1 to 3 need nothing but Python.
+
 If you're new to Python itself, do a beginner Python course first and come back. This course moves fast through plain Python so it can spend its time on LangGraph.
 
 ## How the course works

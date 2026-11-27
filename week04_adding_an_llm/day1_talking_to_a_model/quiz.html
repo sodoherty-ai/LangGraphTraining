@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 1 quiz: talking to a model</title>
+<style>
+:root {
+  --bg: #f7f6f2; --card: #ffffff; --text: #1f2328; --muted: #5d6470; --line: #dcd9d0;
+  --accent: #3b5bdb; --ok: #1f7a3d; --ok-bg: #e6f4ea; --bad: #b4232c; --bad-bg: #fbe9ea;
+  --code-bg: #f0eee8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16181c; --card: #1f2227; --text: #e6e6e6; --muted: #9aa1ad; --line: #343840;
+    --accent: #8ea6ff; --ok: #6fd18f; --ok-bg: #1b3324; --bad: #ff8a8f; --bad-bg: #3a1e21;
+    --code-bg: #2a2e35;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.6rem; margin: 0 0 4px; }
+.sub { color: var(--muted); margin: 0 0 24px; }
+.progress { position: sticky; top: 0; background: var(--bg); padding: 10px 0; z-index: 1;
+  color: var(--muted); font-size: .95rem; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 18px 18px 14px; margin-bottom: 18px; }
+.num { color: var(--muted); font-size: .85rem; margin-bottom: 4px; }
+.q { font-weight: 600; margin: 0 0 12px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em;
+  background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre { background: var(--code-bg); padding: 12px 14px; border-radius: 8px; overflow-x: auto;
+  margin: 0 0 14px; font-size: .9rem; }
+pre code { background: none; padding: 0; }
+.opt { display: block; width: 100%; text-align: left; font: inherit; color: inherit;
+  background: transparent; border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 12px; margin: 0 0 8px; cursor: pointer; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.opt:disabled { cursor: default; }
+.opt.right { border-color: var(--ok); background: var(--ok-bg); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.opt .why { display: none; margin-top: 6px; font-size: .93rem; color: var(--text); }
+.card.done .opt.right .why, .card.done .opt.picked .why { display: block; }
+.verdict { font-weight: 600; margin: 4px 0 0; }
+.verdict.ok { color: var(--ok); } .verdict.bad { color: var(--bad); }
+.result { text-align: center; padding: 24px 18px; }
+.result h2 { margin: 0 0 8px; }
+button.again { font: inherit; padding: 8px 18px; border-radius: 8px; border: 1px solid var(--accent);
+  background: var(--accent); color: var(--card); cursor: pointer; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Day 1 quiz: talking to a model</h1>
+  <p class="sub">Six quick questions on LLM calls, keys and messages. Pick an answer to see if you were right, and why.</p>
+  <div class="progress" id="progress"></div>
+  <div id="quiz"></div>
+  <div class="card result" id="result" hidden></div>
+</main>
+<script>
+const QUESTIONS = [{"q": "You ask a model a question, then call it again with a new question. What does the second call know about the first?", "code": "", "options": ["Nothing. Each call stands alone.", "Everything. The model remembers your session.", "Only the last answer it gave"], "why": ["Right. To carry on a conversation, you send the whole history every time.", "No. The model has no memory between calls.", "No. It knows nothing you do not send it."], "answer": 0}, {"q": "Where should your API key go?", "code": "", "options": ["In <code>.env<\/code>, which git ignores", "In <code>hollowmere/llm.py<\/code>, next to the model names", "In <code>.env.example<\/code>, so others can see how it works"], "why": ["Right. Your code reads it from there, and it never gets committed.", "No. Anything in your code gets committed, and anyone who sees it can spend your money.", "No. <code>.env.example<\/code> is committed. It should only ever hold empty settings."], "answer": 0}, {"q": "Which message sets the rules, like who the model is and how to answer?", "code": "", "options": ["<code>SystemMessage<\/code>", "<code>HumanMessage<\/code>", "<code>AIMessage<\/code>"], "why": ["Right. It goes first, and the model follows it for the whole call.", "No. That is what the user says.", "No. That is something the model said earlier."], "answer": 0}, {"q": "What does <code>model.invoke(...)<\/code> return?", "code": "", "options": ["An <code>AIMessage<\/code>. Its <code>.text<\/code> is what the model wrote.", "A plain string", "A dict with a <code>reply<\/code> key"], "why": ["Right. The message also carries extras, like <code>usage_metadata<\/code>.", "No. It is a message object. Use <code>.text<\/code> to get the string.", "No. That is what a node returns, not a model."], "answer": 0}, {"q": "Why does <code>ask()<\/code> take the model as an argument, instead of calling <code>get_model()<\/code> itself?", "code": "", "options": ["So a test can pass in a fake model", "Because <code>get_model()<\/code> can only be called once", "It makes the call faster"], "why": ["Right. The tests are free, need no key, and give the same result every time.", "No. You can call it as often as you like.", "No. It makes the code testable."], "answer": 0}, {"q": "What are you charged for when you call Claude or OpenAI?", "code": "", "options": ["Tokens: small chunks of words, both sent and received", "The number of seconds the call takes", "Nothing, as long as you use <code>get_model()<\/code>"], "why": ["Right. <code>usage_metadata<\/code> shows the count for each call.", "No. You pay for tokens, not time.", "No. <code>get_model()<\/code> only chooses the model. Ollama is the free option."], "answer": 0}];
+const quiz = document.getElementById('quiz');
+const progress = document.getElementById('progress');
+const result = document.getElementById('result');
+let answered = 0, correct = 0;
+
+function updateProgress() {
+  progress.textContent = `Answered ${answered} of ${QUESTIONS.length}  ·  Correct ${correct}`;
+  if (answered === QUESTIONS.length) {
+    const all = correct === QUESTIONS.length;
+    result.innerHTML = `<h2>${correct} out of ${QUESTIONS.length}</h2>` +
+      `<p>${all ? 'Every one right. You are ready for the next day.' :
+        'Read the explanations on the ones you missed, then try again. ' +
+        'If one still feels unclear, go back to that part of the lesson.'}</p>` +
+      '<button class="again" type="button">Try again</button>';
+    result.hidden = false;
+    result.querySelector('button').addEventListener('click', render);
+  }
+}
+
+function choose(card, q, picked) {
+  if (card.classList.contains('done')) return;
+  card.classList.add('done');
+  card.querySelectorAll('.opt').forEach(b => {
+    const i = Number(b.dataset.i);
+    b.disabled = true;
+    if (i === q.answer) b.classList.add('right');
+    if (i === picked) { b.classList.add('picked'); if (i !== q.answer) b.classList.add('wrong'); }
+  });
+  const ok = picked === q.answer;
+  const v = document.createElement('p');
+  v.className = 'verdict ' + (ok ? 'ok' : 'bad');
+  v.textContent = ok ? 'Correct.' : 'Not quite. The right answer is highlighted in green.';
+  card.appendChild(v);
+  answered += 1; if (ok) correct += 1;
+  updateProgress();
+}
+
+// Answers appear in a new order each time, so a retry is a real retry.
+function shuffle(items) {
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+  return items;
+}
+
+function render() {
+  answered = 0; correct = 0; quiz.innerHTML = ''; result.hidden = true;
+  QUESTIONS.forEach((q, n) => {
+    const card = document.createElement('section');
+    card.className = 'card';
+    card.innerHTML = `<div class="num">Question ${n + 1}</div><p class="q">${q.q}</p>` +
+      (q.code ? `<pre><code>${q.code}</code></pre>` : '');
+    const order = shuffle(q.options.map((_, i) => i));
+    order.forEach(i => {
+      const text = q.options[i];
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.dataset.i = i;
+      b.innerHTML = `<span>${text}</span><span class="why">${q.why[i]}</span>`;
+      b.addEventListener('click', () => choose(card, q, i));
+      card.appendChild(b);
+    });
+    quiz.appendChild(card);
+  });
+  updateProgress();
+  window.scrollTo(0, 0);
+}
+render();
+</script>
+</body>
+</html>

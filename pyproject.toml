@@ -5,7 +5,11 @@ description = "LangGraph newbie to expert course"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
+    "langchain-anthropic>=1.7.13",
+    "langchain-ollama>=1.2.0",
+    "langchain-openai>=1.8.5",
     "langgraph>=1.2.24",
+    "python-dotenv>=1.2.4",
 ]
 
 [build-system]

@@ -8,6 +8,9 @@ folder, and the hollowmere/ package at the top of the repo. Pass
 
     uv run pytest              # your work
     uv run pytest --solutions  # the reference answers
+
+From week 4 it also gives tests a fake_model fixture, so tests never
+call a real LLM.
 """
 
 import importlib
@@ -16,6 +19,9 @@ import sys
 from pathlib import Path
 
 import pytest
+from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
+from langchain_core.messages import AIMessage, BaseMessage
+from pydantic import BaseModel, Field
 
 REPO_ROOT = Path(__file__).resolve().parent
 
@@ -39,12 +45,22 @@ def _day_dir(request) -> Path:
     return Path(request.path).resolve().parent.parent
 
 
+def _forget_hollowmere() -> None:
+    """Remove every hollowmere module Python has already imported."""
+    stale = [loaded for loaded in sys.modules if loaded.split('.')[0] == 'hollowmere']
+    for loaded in stale:
+        del sys.modules[loaded]
+
+
 @pytest.fixture
 def load(request, use_solutions):
     """Load one of this day's exercises by file name, e.g. load('ex1_welcome')."""
     folder = _day_dir(request) / ('solutions' if use_solutions else 'exercises')
 
     def _load(stem: str):
+        # Exercises import the hollowmere at the top of the repo. Forget any
+        # other copy a capstone test loaded, such as a solutions/ one.
+        _forget_hollowmere()
         path = folder / f'{stem}.py'
         name = '_course_' + '_'.join(path.relative_to(REPO_ROOT).with_suffix('').parts)
         spec = importlib.util.spec_from_file_location(name, path)
@@ -65,9 +81,7 @@ def capstone(request, use_solutions):
     root = _day_dir(request) / 'solutions' if use_solutions else REPO_ROOT
 
     def _import(module_name: str):
-        stale = [loaded for loaded in sys.modules if loaded.split('.')[0] == 'hollowmere']
-        for loaded in stale:
-            del sys.modules[loaded]
+        _forget_hollowmere()
         sys.path.insert(0, str(root))
         try:
             return importlib.import_module(module_name)
@@ -75,3 +89,78 @@ def capstone(request, use_solutions):
             sys.path.remove(str(root))
 
     return _import
+
+
+# ---------- Fake chat models (from week 4) ----------
+#
+# Real models cost money, need a key, and give a different answer each
+# time. Tests use a fake instead: it gives the replies you list, in order.
+# Week 4, day 4 explains how this works.
+
+
+class FakeModel(GenericFakeChatModel):
+    """A fake chat model with three extras the course needs:
+
+    - it remembers every list of messages it was sent, in .prompts
+    - it supports with_structured_output(), using fake tool calls
+    - it says clearly when it has run out of replies
+    """
+
+    prompts: list[list[BaseMessage]] = Field(default_factory=list)
+
+    def bind_tools(self, tools, **kwargs):
+        # with_structured_output() calls this. The replies are already
+        # written, so there's nothing to bind.
+        return self
+
+    def _generate(self, messages, stop=None, run_manager=None, **kwargs):
+        self.prompts.append(messages)
+        try:
+            return super()._generate(messages, stop=stop, run_manager=run_manager, **kwargs)
+        except StopIteration:
+            raise AssertionError('The fake model has run out of replies.') from None
+
+
+def as_message(reply) -> AIMessage:
+    """Turn one reply into the AIMessage a real model would send back."""
+    if isinstance(reply, AIMessage):
+        return reply
+    if isinstance(reply, BaseModel):
+        # Structured output arrives as a tool call named after the class.
+        tool_call = {'name': type(reply).__name__, 'args': reply.model_dump(), 'id': 'call_1'}
+        return AIMessage(content='', tool_calls=[tool_call])
+    return AIMessage(content=reply)
+
+
+class Replies:
+    """Hands out the replies one at a time. An exception is raised instead
+    of returned, so a test can make a call fail."""
+
+    def __init__(self, replies: list):
+        self.replies = replies
+
+    def __iter__(self):
+        return self
+
+    def __next__(self) -> AIMessage:
+        if not self.replies:
+            raise StopIteration
+        reply = self.replies.pop(0)
+        if isinstance(reply, Exception):
+            raise reply
+        return as_message(reply)
+
+
+@pytest.fixture
+def fake_model():
+    """Make a fake model. Each reply can be text, a Pydantic object (for
+    structured output) or an AIMessage. An exception is raised when that
+    reply's turn comes.
+
+    Usage in a test: model = fake_model('Hello!', 'Goodbye!')
+    """
+
+    def _make(*replies) -> FakeModel:
+        return FakeModel(messages=Replies(list(replies)))
+
+    return _make
