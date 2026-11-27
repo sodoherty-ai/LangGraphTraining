@@ -38,6 +38,13 @@ The numbered comments match these points:
 
 Notice the node only returns `rumour`. The rest of the state is untouched, just like every node you've written before. A node that calls a model is still just a node.
 
+**Is this how real projects do it?** Yes. Passing the model in the context is a normal production pattern, and it's what makes LLM code testable. Two things to know for later:
+
+- **The context isn't saved.** In week 6 you'll meet checkpointers, which save the state between runs. They don't save the context. So you pass the context on **every** `invoke()`, including when you resume a paused run in week 7.
+- **Over a web API, the context arrives as JSON.** When the graph runs behind a server (week 16), callers can't send a Python model object. They send settings instead, like a model name, and the node builds the model from them (and keeps it, rather than building a new one on every call).
+
+There's another common way to do the same job: `build_graph(model)` takes the model as an argument, and the nodes are defined inside it so they can use it. That's fine too, when a graph always uses one model. This course uses the context, because it keeps every node a plain top-level function, and it's the same mechanism you'll use for things like the player's id.
+
 ## Do: exercise 1, name the quest
 
 **Open `exercises/ex1_name_the_quest.py`.** Write `name_quest()`, and add the context schema in `build_graph()`. Both have their instructions in their docstrings.
