@@ -10,7 +10,8 @@ folder, and the hollowmere/ package at the top of the repo. Pass
     uv run pytest --solutions  # the reference answers
 
 From week 4 it also gives tests a fake_model fixture, so tests never
-call a real LLM.
+call a real LLM, and from week 5 a tool_call fixture, for fake replies
+that ask for a tool.
 """
 
 import importlib
@@ -99,18 +100,21 @@ def capstone(request, use_solutions):
 
 
 class FakeModel(GenericFakeChatModel):
-    """A fake chat model with three extras the course needs:
+    """A fake chat model with four extras the course needs:
 
     - it remembers every list of messages it was sent, in .prompts
+    - it remembers the names of the tools it was given, in .tool_names
     - it supports with_structured_output(), using fake tool calls
     - it says clearly when it has run out of replies
     """
 
     prompts: list[list[BaseMessage]] = Field(default_factory=list)
+    tool_names: list[str] = Field(default_factory=list)
 
     def bind_tools(self, tools, **kwargs):
-        # with_structured_output() calls this. The replies are already
-        # written, so there's nothing to bind.
+        # bind_tools() and with_structured_output() call this. The replies
+        # are already written, so it only notes the tools' names.
+        self.tool_names = [getattr(tool, 'name', getattr(tool, '__name__', '')) for tool in tools]
         return self
 
     def _generate(self, messages, stop=None, run_manager=None, **kwargs):
@@ -162,5 +166,21 @@ def fake_model():
 
     def _make(*replies) -> FakeModel:
         return FakeModel(messages=Replies(list(replies)))
+
+    return _make
+
+
+@pytest.fixture
+def tool_call():
+    """Make a reply that calls a tool, for fake_model() (from week 5).
+
+    Usage in a test:
+        model = fake_model(tool_call('roll_dice', sides=6), 'You rolled a 4.')
+    """
+    counter = iter(range(1, 1000))
+
+    def _make(name: str, **args) -> AIMessage:
+        call = {'name': name, 'args': args, 'id': f'call_{next(counter)}'}
+        return AIMessage(content='', tool_calls=[call])
 
     return _make

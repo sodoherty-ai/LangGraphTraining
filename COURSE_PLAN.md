@@ -105,10 +105,13 @@ No AI at all, so the mechanics are clear before anything gets unpredictable.
 - **Day 4, testing and failures.** `GenericFakeChatModel`, and the course's `fake_model` fixture (prompt recording, structured output, failing calls). Writing checks that catch broken code. `RetryPolicy` for failed calls, `include_raw=True` for bad replies, and keeping facts in code.
 - **Day 5, capstone: the narrator.** A new `narrator.py`, four steps. An `Action` class and an `understand` node turn free text into a command for week 3's `explore.py`, a `play` node runs the turn, and a `narrate` node retells the log in a consistent style. The map logic stays in charge of what's possible.
 
-### Week 5: Tools and the agent loop
+### Week 5: Tools and agents
 
-- **Days 1 to 4.** Defining tools. `bind_tools` and reading tool calls. `ToolNode` and `tools_condition`. Building the agent loop by hand, then with the prebuilt agent. Handling tool errors. Passing runtime context (like the player's id) to tools without the model seeing it.
-- **Capstone: the game master.** An agent with tools for `roll_dice`, `check_inventory`, `move`, `attack` and `use_item`. The player types anything, and the game master decides which rules to apply.
+- **Day 1, tools.** `@tool` (the docstring and type hints are the model's description), `bind_tools`, reading `tool_calls`, running a tool with a tool call to get a `ToolMessage`, and one round by hand. Tool descriptions reach every provider, Ollama included, but the task still goes in a system prompt.
+- **Day 2, the agent loop.** An agent node, `ToolNode`, a hand-written router, and the edge back. Then `tools_condition`, and a recursion limit with `GraphRecursionError` for a model that never stops.
+- **Day 3, the prebuilt agent.** `create_agent()` from `langchain.agents` (it takes the model when built, so it goes in `build_agent(model)`). When to build the loop yourself. `ToolRuntime[Context]` gives tools the context (like the player) without the model seeing it.
+- **Day 4, changing state, and when tools go wrong.** Tools read `runtime.state` and change it by returning a `Command` with a `ToolMessage`. Expected failures are messages, bad arguments go back to the model, bugs crash (or `handle_tool_errors=True`). Testing agents with fake tool calls, with checks run on mutants.
+- **Day 5, capstone: the game master.** A new `game_master.py`, four steps. A `look` tool reads the explorer from the state. Five action tools (`go`, `search`, `buy`, `use`, `rest`) each call a given `play()` helper that runs week 3's `explore.py` and returns a `Command`, playing only the first action in a reply. A `game_master` agent node, and a hand-built loop with `tools_condition` and a retry policy. The model chooses, the tools decide.
 
 ---
 

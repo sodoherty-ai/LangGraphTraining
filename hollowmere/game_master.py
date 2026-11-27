@@ -1,0 +1,168 @@
+"""Week 5 capstone: the game master.
+
+The player types anything. The game master, a model with tools, decides
+which actions to take. Each tool plays one action with last week's
+explore.py, so the rules stay in your code:
+
+    START -> game_master -> (tools_condition) -> tools or END
+    tools -> game_master
+
+Each step says what to do. The README in week05_tools_and_agents/day5_capstone/
+explains every step in more detail.
+
+Check your work, from week05_tools_and_agents/day5_capstone:
+    uv run pytest
+"""
+
+from dataclasses import dataclass
+
+from langchain.tools import ToolRuntime, tool
+from langchain_core.language_models import BaseChatModel
+from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
+from langgraph.errors import GraphRecursionError
+from langgraph.graph import START, MessagesState, StateGraph
+from langgraph.graph.state import CompiledStateGraph
+from langgraph.prebuilt import ToolNode, tools_condition
+from langgraph.runtime import Runtime
+from langgraph.types import Command, RetryPolicy
+
+from hollowmere.adventure import SHOP
+from hollowmere.explore import MAP, Explorer
+from hollowmere.explore import take_turn as explore_turn
+
+GAME_MASTER_PROMPT = (
+    'You are the game master of Hollowmere, a misty fantasy text adventure. '
+    'The player says what they want to do, and you use your tools to do it. '
+    'Use look to see where the hero is and what they carry. '
+    'Use go, search, buy, use and rest to act, one tool call at a time. '
+    'Only the tools decide what happens: never invent exits, items or results. '
+    "If the player asks for something the tools can't do, say so. "
+    'When you have finished, tell the player what happened in two or three vivid '
+    'sentences, in the second person.'
+)
+RECURSION_LIMIT = 12
+LOST_THREAD = 'The game master loses the thread. Try again, one thing at a time.'
+ACTIONS = ['go', 'search', 'buy', 'use', 'rest']
+
+
+class GameState(MessagesState):
+    explorer: Explorer  # the game so far, from week 3
+
+
+@dataclass
+class Context:
+    model: BaseChatModel
+
+
+# ---------- Step 1: look ----------
+
+
+# TODO: make this a tool
+def look(runtime: ToolRuntime[Context, GameState]) -> str:
+    """Look around: where the hero is, the ways out, their HP, gold and
+    bag, and what the shop sells."""
+    # TODO: a tool's docstring is for the model, so your instructions are here.
+    # Using the explorer in runtime.state, return three lines:
+    #     The hero is at <room name>. Ways out: <exits joined by ', ', or none>.
+    #     HP <hp>, gold <gold>. Bag: <item xcount, joined by ', ', or empty>.
+    #     The shop sells: <item (price gold), joined by ', '>.
+    # For example:
+    #     The hero is at the North Gate. Ways out: north.
+    #     HP 20, gold 30. Bag: potion x1, rope x2.
+    #     The shop sells: torch (5 gold), rope (8 gold), potion (12 gold).
+    # The room's name and exits are in MAP, and the prices are in SHOP.
+    return ''
+
+
+# ---------- Step 2: the action tools ----------
+
+
+def play(command: str, runtime: ToolRuntime[Context, GameState]) -> Command | str:
+    """Done for you. Play one command, like 'go north east', with last
+    week's explore.py, and return a Command that saves the explorer and
+    sends the new log lines back to the model."""
+    explorer = runtime.state['explorer']
+    if explorer['status'] != 'exploring':
+        return 'The adventure is over. Nothing more can happen.'
+
+    # ToolNode runs a reply's tool calls side by side, all starting from the
+    # same state. Two actions at once would each miss the other's changes,
+    # so only the first action in a reply is played.
+    calls = runtime.state['messages'][-1].tool_calls
+    first_action = next(call for call in calls if call['name'] in ACTIONS)
+    if first_action['id'] != runtime.tool_call_id:
+        return 'Not played: one action at a time. Try this again now.'
+
+    after = explore_turn(explorer, command)
+    events = '\n'.join(after['log'][len(explorer['log']) :])
+    return Command(
+        update={
+            'explorer': after,
+            'messages': [ToolMessage(events, tool_call_id=runtime.tool_call_id)],
+        }
+    )
+
+
+# TODO: write the five action tools here: go, search, buy, use and rest.
+# Each one is a tool that returns play(<command>, runtime), where the
+# command is what you'd type in week 3's game, like 'go north east',
+# 'buy torch' or 'rest'.
+#
+#     go(directions: str)   play 'go <directions>'
+#     search()              play 'search'
+#     buy(item: str)        play 'buy <item>'
+#     use(item: str)        play 'use <item>'
+#     rest()                play 'rest'
+#
+# Every tool also takes runtime: ToolRuntime[Context, GameState], and
+# returns Command | str. Give each a docstring for the model: what it
+# does, and what its argument should hold.
+
+
+TOOLS = [look]  # TODO: add go, search, buy, use and rest, in that order
+
+
+# ---------- Step 3: game_master ----------
+
+
+def game_master(state: GameState, runtime: Runtime[Context]) -> dict:
+    """Bind TOOLS to the model, and invoke it with
+    SystemMessage(GAME_MASTER_PROMPT) in front of state['messages'].
+    Return the reply in the messages key."""
+    # TODO
+    return {}
+
+
+# ---------- Step 4: build_graph ----------
+
+
+def build_graph() -> CompiledStateGraph:
+    """The agent loop, with context_schema=Context:
+
+        START -> game_master
+        game_master -> (tools_condition) -> tools or END
+        tools -> game_master
+
+    The tools node is ToolNode(TOOLS). Give game_master a
+    RetryPolicy(max_attempts=3, initial_interval=0.1).
+    """
+    # TODO
+    builder = StateGraph(GameState)
+    return builder.compile()
+
+
+def take_turn(explorer: Explorer, text: str, model: BaseChatModel) -> tuple[Explorer, str]:
+    """Done for you. Play one turn. Returns the explorer after the turn,
+    and what the game master says.
+
+    Each turn starts a new conversation with just what the player typed,
+    so the messages (and the cost) don't pile up. If the game master goes
+    round the loop too many times, nothing changes this turn."""
+    start = {'explorer': explorer, 'messages': [HumanMessage(text)]}
+    try:
+        result = build_graph().invoke(
+            start, {'recursion_limit': RECURSION_LIMIT}, context=Context(model=model)
+        )
+    except GraphRecursionError:
+        return explorer, LOST_THREAD
+    return result['explorer'], result['messages'][-1].text

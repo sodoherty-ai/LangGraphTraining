@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 5 quiz: tools and agents</title>
+<style>
+:root {
+  --bg: #f7f6f2; --card: #ffffff; --text: #1f2328; --muted: #5d6470; --line: #dcd9d0;
+  --accent: #3b5bdb; --ok: #1f7a3d; --ok-bg: #e6f4ea; --bad: #b4232c; --bad-bg: #fbe9ea;
+  --code-bg: #f0eee8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16181c; --card: #1f2227; --text: #e6e6e6; --muted: #9aa1ad; --line: #343840;
+    --accent: #8ea6ff; --ok: #6fd18f; --ok-bg: #1b3324; --bad: #ff8a8f; --bad-bg: #3a1e21;
+    --code-bg: #2a2e35;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.6rem; margin: 0 0 4px; }
+.sub { color: var(--muted); margin: 0 0 24px; }
+.progress { position: sticky; top: 0; background: var(--bg); padding: 10px 0; z-index: 1;
+  color: var(--muted); font-size: .95rem; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 18px 18px 14px; margin-bottom: 18px; }
+.num { color: var(--muted); font-size: .85rem; margin-bottom: 4px; }
+.q { font-weight: 600; margin: 0 0 12px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em;
+  background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre { background: var(--code-bg); padding: 12px 14px; border-radius: 8px; overflow-x: auto;
+  margin: 0 0 14px; font-size: .9rem; }
+pre code { background: none; padding: 0; }
+.opt { display: block; width: 100%; text-align: left; font: inherit; color: inherit;
+  background: transparent; border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 12px; margin: 0 0 8px; cursor: pointer; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.opt:disabled { cursor: default; }
+.opt.right { border-color: var(--ok); background: var(--ok-bg); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.opt .why { display: none; margin-top: 6px; font-size: .93rem; color: var(--text); }
+.card.done .opt.right .why, .card.done .opt.picked .why { display: block; }
+.verdict { font-weight: 600; margin: 4px 0 0; }
+.verdict.ok { color: var(--ok); } .verdict.bad { color: var(--bad); }
+.result { text-align: center; padding: 24px 18px; }
+.result h2 { margin: 0 0 8px; }
+button.again { font: inherit; padding: 8px 18px; border-radius: 8px; border: 1px solid var(--accent);
+  background: var(--accent); color: var(--card); cursor: pointer; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Week 5 quiz: tools and agents</h1>
+  <p class="sub">Six questions on the whole week and the capstone. Pick an answer to see if you were right, and why.</p>
+  <div class="progress" id="progress"></div>
+  <div id="quiz"></div>
+  <div class="card result" id="result" hidden></div>
+</main>
+<script>
+const QUESTIONS = [{"q": "In the game master, who decides whether the crypt door opens?", "code": "", "options": ["<code>explore.py<\/code>, when the <code>go<\/code> tool plays the move", "The model, if the player asks nicely", "The system prompt"], "why": ["Right. The model can only try. Your week 3 rules decide.", "No. The model never changes the game directly.", "No. The prompt asks the model not to invent results, but the code is what enforces it."], "answer": 0}, {"q": "Why are the action tools' docstrings the real work in step 2?", "code": "", "options": ["They tell the model what each tool does and what its argument should hold", "Python needs them to run the tool", "The tests read them"], "why": ["Right. Each tool's code is one line. The description is how the model chooses.", "No. They are for the model.", "The tests only check there is one. The model is who reads them."], "answer": 0}, {"q": "Why does <code>play()<\/code> only play the first action in a reply?", "code": "", "options": ["<code>ToolNode<\/code> runs a reply's calls side by side from the same state, so two moves would each miss the other's changes", "Models can only ask for one tool at a time", "To save tokens"], "why": ["Right. The second gets a message, and the model tries it again next time round.", "No. They can ask for several in one reply.", "No. It keeps the game's state correct."], "answer": 0}, {"q": "Where does <code>look<\/code> get the hero's room and gold from?", "code": "", "options": ["<code>runtime.state['explorer']<\/code>", "Arguments the model fills in", "The last message"], "why": ["Right. The tool reads the graph's state through its runtime.", "No. <code>look<\/code> takes none, so the model can't make anything up.", "No. The explorer is its own key in the state."], "answer": 0}, {"q": "Why does <code>take_turn()<\/code> start each turn with only what the player typed?", "code": "", "options": ["So the conversation, and the cost, don't grow forever. The model can call <code>look<\/code> to catch up.", "Because the graph can't hold more messages", "Because tools can't see old messages"], "why": ["Right. The explorer in the state holds everything that matters.", "No. It could, but every call would send them all again.", "No. That isn't the reason."], "answer": 0}, {"q": "Why does the capstone build its own loop instead of using <code>create_agent()<\/code>?", "code": "", "options": ["The game keeps its own state, and the graph will grow in later weeks", "<code>create_agent()<\/code> can't use tools that return a <code>Command<\/code>", "<code>create_agent()<\/code> doesn't work with Ollama"], "why": ["Right. Building it yourself keeps every part in view.", "Not the reason. It is about the state and what comes next.", "No. It works with every provider."], "answer": 0}];
+const quiz = document.getElementById('quiz');
+const progress = document.getElementById('progress');
+const result = document.getElementById('result');
+let answered = 0, correct = 0;
+
+function updateProgress() {
+  progress.textContent = `Answered ${answered} of ${QUESTIONS.length}  ·  Correct ${correct}`;
+  if (answered === QUESTIONS.length) {
+    const all = correct === QUESTIONS.length;
+    result.innerHTML = `<h2>${correct} out of ${QUESTIONS.length}</h2>` +
+      `<p>${all ? 'Every one right. You are ready for the next day.' :
+        'Read the explanations on the ones you missed, then try again. ' +
+        'If one still feels unclear, go back to that part of the lesson.'}</p>` +
+      '<button class="again" type="button">Try again</button>';
+    result.hidden = false;
+    result.querySelector('button').addEventListener('click', render);
+  }
+}
+
+function choose(card, q, picked) {
+  if (card.classList.contains('done')) return;
+  card.classList.add('done');
+  card.querySelectorAll('.opt').forEach(b => {
+    const i = Number(b.dataset.i);
+    b.disabled = true;
+    if (i === q.answer) b.classList.add('right');
+    if (i === picked) { b.classList.add('picked'); if (i !== q.answer) b.classList.add('wrong'); }
+  });
+  const ok = picked === q.answer;
+  const v = document.createElement('p');
+  v.className = 'verdict ' + (ok ? 'ok' : 'bad');
+  v.textContent = ok ? 'Correct.' : 'Not quite. The right answer is highlighted in green.';
+  card.appendChild(v);
+  answered += 1; if (ok) correct += 1;
+  updateProgress();
+}
+
+// Answers appear in a new order each time, so a retry is a real retry.
+function shuffle(items) {
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+  return items;
+}
+
+function render() {
+  answered = 0; correct = 0; quiz.innerHTML = ''; result.hidden = true;
+  QUESTIONS.forEach((q, n) => {
+    const card = document.createElement('section');
+    card.className = 'card';
+    card.innerHTML = `<div class="num">Question ${n + 1}</div><p class="q">${q.q}</p>` +
+      (q.code ? `<pre><code>${q.code}</code></pre>` : '');
+    const order = shuffle(q.options.map((_, i) => i));
+    order.forEach(i => {
+      const text = q.options[i];
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.dataset.i = i;
+      b.innerHTML = `<span>${text}</span><span class="why">${q.why[i]}</span>`;
+      b.addEventListener('click', () => choose(card, q, i));
+      card.appendChild(b);
+    });
+    quiz.appendChild(card);
+  });
+  updateProgress();
+  window.scrollTo(0, 0);
+}
+render();
+</script>
+</body>
+</html>
