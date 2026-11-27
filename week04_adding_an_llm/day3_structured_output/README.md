@@ -30,13 +30,15 @@ Tam stays 2 nights. Breakfast: True
 
 The numbered comments match these points:
 
-1. **The shape, as a Pydantic class.** Each field has a type, and a `Field(description=...)`. The class docstring and the descriptions are **sent to the model**, so write them for the model to read. They're part of your prompt.
-2. **`with_structured_output(RoomBooking)`** wraps the model. The wrapped model takes the same input, but returns a `RoomBooking` instead of a message.
+1. **The shape, as a Pydantic class.** Each field has a type, and a `Field(description=...)`. The class docstring and the descriptions describe the shape to the provider, so write them for the model to read.
+2. **`with_structured_output(RoomBooking)`** wraps the model. The wrapped model takes the same input, but returns a `RoomBooking` instead of a message. It's sent a short `SystemMessage` saying what to do, then the guest's message.
 3. **A real Python object.** `booking.nights` is an `int`, so you can do sums with it. `booking.room` is one of three words, so you can compare it. Nobody had to write code to pick through the text.
 
 Look at how much the model worked out: "a big room" became `'double'`, "eggs in the morning" became `breakfast=True`, and "the weekend" became `2`. That's the real power of an LLM in your code: turning messy human words into clean data.
 
 **How it works.** Under the hood, the model classes (from LangChain, the library LangGraph is built on) ask the provider to reply in a fixed format that matches your class, using a feature called tool calling or JSON schema mode (Claude uses the first, OpenAI and Ollama the second by default). Then Pydantic checks the result, exactly like it checked your state in week 2. You don't need to know which method is used, because `with_structured_output()` handles it.
+
+**Always say what you want in the prompt too.** With Claude and OpenAI, the model reads your class and its descriptions. Ollama is different: it uses the class only to force the reply into the right shape, and the model **never sees the descriptions**. If the prompt is just the guest's message, an Ollama model has no idea what you're asking, and fills the fields with guesses. So every structured call in this course sends a short `SystemMessage` saying what the job is, and the descriptions add the detail. That works the same on every provider.
 
 **Tips for a good schema:**
 
@@ -78,7 +80,7 @@ complaints: Your complaint has been noted, and filed.
 ```
 
 1. **`Sorting` has one `Literal` field.** The model can only answer `'taxes'`, `'complaints'` or `'weddings'`.
-2. **The `sort_letter` node** asks the model, and stores the `Sorting` in the state.
+2. **The `sort_letter` node** asks the model, with a system prompt naming the three desks, and stores the `Sorting` in the state.
 3. **The router** just returns `state['sorting'].desk`. Because of the `Literal`, it's always a real node name. The router is as simple and testable as any in week 3.
 
 Why not ask the model for the node name directly, inside the router? Because a router shouldn't do slow, costly work, and it shouldn't change the state. This way the judgement is saved in the state, where you can see it, stream it and test it.
@@ -114,7 +116,7 @@ xdg-open quiz.html    # Linux
 ## Today you learned
 
 1. `model.with_structured_output(MyClass)` returns a `MyClass` object instead of a message.
-2. The class docstring and the field descriptions are sent to the model. They're part of the prompt.
+2. The class and its field descriptions describe the shape. Always say what you want in a system prompt too, because some providers (Ollama) never show the descriptions to the model.
 3. `Literal` fields limit the answer to a fixed list, and Pydantic checks catch nonsense.
 4. To let a model make a decision: a node stores its structured judgement in the state, and a plain router reads it.
 

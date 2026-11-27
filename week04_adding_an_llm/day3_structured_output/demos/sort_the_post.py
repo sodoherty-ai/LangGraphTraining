@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from typing import Literal, TypedDict
 
 from langchain_core.language_models import BaseChatModel
+from langchain_core.messages import HumanMessage, SystemMessage
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
@@ -18,12 +19,20 @@ from pydantic import BaseModel, Field
 
 from hollowmere.llm import get_model
 
+SORT_PROMPT = (
+    'You sort the post at the Hollowmere town hall. Read the letter and choose the desk '
+    'that should deal with it: taxes, complaints or weddings.'
+)
+
 
 # 1. A Literal field means the model can only pick from this list.
 class Sorting(BaseModel):
     """Which desk at the town hall should deal with a letter."""
 
-    desk: Literal['taxes', 'complaints', 'weddings'] = Field(description='The right desk')
+    desk: Literal['taxes', 'complaints', 'weddings'] = Field(
+        description='taxes for money owed or paid, complaints for problems, '
+        'weddings for anything about getting married'
+    )
 
 
 class PostState(TypedDict, total=False):
@@ -38,9 +47,11 @@ class Context:
 
 
 # 2. The model makes the decision, and the node stores it in the state.
+#    The system prompt says what the job is. Don't rely on the class alone.
 def sort_letter(state: PostState, runtime: Runtime[Context]) -> dict:
     sorter = runtime.context.model.with_structured_output(Sorting)
-    return {'sorting': sorter.invoke(state['letter'])}
+    messages = [SystemMessage(SORT_PROMPT), HumanMessage(state['letter'])]
+    return {'sorting': sorter.invoke(messages)}
 
 
 # 3. The router is plain Python, exactly like week 3. It can trust the

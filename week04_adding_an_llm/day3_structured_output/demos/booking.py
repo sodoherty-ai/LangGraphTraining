@@ -9,13 +9,14 @@ numbered comments match the lesson.
 
 from typing import Literal
 
+from langchain_core.messages import HumanMessage, SystemMessage
 from pydantic import BaseModel, Field
 
 from hollowmere.llm import get_model
 
 
 # 1. The shape you want, as a Pydantic class. The docstring and each
-#    Field's description are sent to the model, so write them for it.
+#    Field's description describe the shape, so write them for the model.
 class RoomBooking(BaseModel):
     """A booking for a room at the inn."""
 
@@ -36,7 +37,9 @@ if __name__ == '__main__':
         "Evening! It's Tam here. Me and my wife need somewhere for the weekend, "
         "so two nights, and a big room please. Oh, and we'll want eggs in the morning."
     )
-    booking = booking_model.invoke(message)
+    booking = booking_model.invoke(
+        [SystemMessage('Fill in the room booking from this message.'), HumanMessage(message)]
+    )
 
     # 3. A real Python object. Your code can trust every field's type.
     print(repr(booking))

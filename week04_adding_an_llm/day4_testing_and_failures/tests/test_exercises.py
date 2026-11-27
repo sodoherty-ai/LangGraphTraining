@@ -95,9 +95,14 @@ def cast(exercise, model, words='Burn the goblin'):
 def test_ex2_a_good_spell(load, fake_model):
     exercise = load('ex2_cast_a_spell')
     spell = exercise.Spell(name='fireball', target='the goblin')
-    result = cast(exercise, fake_model(spell))
+    model = fake_model(spell)
+    result = cast(exercise, model)
     assert result['spell'] == spell
     assert result['result'] == 'You cast fireball at the goblin!'
+    system, human = model.prompts[0]
+    assert system.type == 'system', 'send SPELL_PROMPT first, as a SystemMessage'
+    assert system.text == exercise.SPELL_PROMPT
+    assert human.text == 'Burn the goblin', 'send the words to the model'
 
 
 def test_ex2_text_instead_of_a_spell_fizzles(load, fake_model):

@@ -10,12 +10,15 @@ from dataclasses import dataclass
 from typing import Literal, TypedDict
 
 from langchain_core.language_models import BaseChatModel
+from langchain_core.messages import HumanMessage, SystemMessage
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
 from pydantic import BaseModel, Field
 
 from hollowmere.llm import get_model
+
+ORDER_PROMPT = 'Read the order for the potion shop from this customer message.'
 
 PRICES = {'healing': 12, 'strength': 20, 'invisibility': 50}
 
@@ -46,8 +49,9 @@ class Context:
 
 
 def read_order(state: ShopState, runtime: Runtime[Context]) -> dict:
-    """Wrap the model with with_structured_output(PotionOrder), invoke it
-    with the message, and return the result as {'order': ...}."""
+    """Wrap the model with with_structured_output(PotionOrder). Invoke it
+    with two messages: ORDER_PROMPT as a SystemMessage, then the customer's
+    message as a HumanMessage. Return the result as {'order': ...}."""
     # TODO
     return {}
 

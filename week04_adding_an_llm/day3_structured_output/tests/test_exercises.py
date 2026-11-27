@@ -48,7 +48,10 @@ def test_ex1_graph_reads_the_order(load, fake_model):
     )
     assert result['order'] == order
     assert result['total'] == 38
-    assert model.prompts[0][-1].text == 'Three healing, wrapped', 'send the message to the model'
+    system, human = model.prompts[0]
+    assert system.type == 'system', 'send ORDER_PROMPT first, as a SystemMessage'
+    assert system.text == exercise.ORDER_PROMPT
+    assert human.text == 'Three healing, wrapped', 'send the message to the model'
 
 
 # ---------- Exercise 2: the gate guard ----------
@@ -81,4 +84,7 @@ def test_ex2_graph_acts_on_the_judgement(load, fake_model, intent, response):
     )
     assert result['judgement'] == judgement
     assert result['response'] == response
-    assert model.prompts[0][-1].text == 'Hello there', "send the traveller's words to the model"
+    system, human = model.prompts[0]
+    assert system.type == 'system', 'send GUARD_PROMPT first, as a SystemMessage'
+    assert system.text == exercise.GUARD_PROMPT
+    assert human.text == 'Hello there', "send the traveller's words to the model"

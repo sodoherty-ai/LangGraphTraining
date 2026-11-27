@@ -10,12 +10,18 @@ from dataclasses import dataclass
 from typing import Literal, TypedDict
 
 from langchain_core.language_models import BaseChatModel
+from langchain_core.messages import HumanMessage, SystemMessage
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
 from pydantic import BaseModel, Field
 
 from hollowmere.llm import get_model
+
+GUARD_PROMPT = (
+    'You are the guard at the Hollowmere gate. Judge what this traveller says: '
+    'are they friendly, a trader, or hostile?'
+)
 
 
 class Judgement(BaseModel):
@@ -39,10 +45,12 @@ class Context:
 
 
 def judge(state: GateState, runtime: Runtime[Context]) -> dict:
-    """Ask the model for a Judgement of the traveller's words, and return
-    it as {'judgement': ...}."""
+    """Ask the model for a Judgement of the traveller's words. Send
+    GUARD_PROMPT as a SystemMessage, then the words as a HumanMessage.
+    Return the result as {'judgement': ...}."""
     judge_model = runtime.context.model.with_structured_output(Judgement)
-    return {'judgement': judge_model.invoke(state['words'])}
+    messages = [SystemMessage(GUARD_PROMPT), HumanMessage(state['words'])]
+    return {'judgement': judge_model.invoke(messages)}
 
 
 def route_by_intent(state: GateState) -> Literal['welcome', 'send_to_market', 'raise_alarm']:

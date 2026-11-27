@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from typing import Literal, TypedDict
 
 from langchain_core.language_models import BaseChatModel
+from langchain_core.messages import HumanMessage, SystemMessage
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
@@ -18,6 +19,8 @@ from langgraph.types import RetryPolicy
 from pydantic import BaseModel, Field
 
 from hollowmere.llm import get_model
+
+SPELL_PROMPT = 'Work out which spell the player wants to cast, and at what.'
 
 FIZZLE = 'The magic fizzles. Try naming a spell and a target.'
 
@@ -44,12 +47,13 @@ def understand(state: SpellState, runtime: Runtime[Context]) -> dict:
     """Turn the words into a Spell, safely.
 
     1. Wrap the model with with_structured_output(Spell, include_raw=True)
-    2. Invoke it with the words
+    2. Invoke it with SPELL_PROMPT as a SystemMessage, then the words as
+       a HumanMessage
     3. If the result's 'parsed' is None, return {'spell': None}
        Otherwise return {'spell': result['parsed']}
     """
     reader = runtime.context.model.with_structured_output(Spell, include_raw=True)
-    result = reader.invoke(state['words'])
+    result = reader.invoke([SystemMessage(SPELL_PROMPT), HumanMessage(state['words'])])
     if result['parsed'] is None:
         return {'spell': None}
     return {'spell': result['parsed']}

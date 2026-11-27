@@ -28,6 +28,8 @@ from hollowmere.explore import take_turn as explore_turn
 
 UNDERSTAND_PROMPT = (
     'You turn what a player types in a text adventure into a game action. '
+    'The actions are: go (in one or more directions), buy (an item), search, '
+    'use (an item) and rest. '
     'The player is at {room}. The ways out are: {exits}. '
     "If the player's words don't match any action, use the verb 'unknown'."
 )
