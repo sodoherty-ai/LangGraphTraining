@@ -31,6 +31,8 @@ from hollowmere.game_master import ACTIONS, GameState
 from hollowmere.saves import Context, SaveState, slot_config
 
 YES_OR_NO = ['yes', 'no']
+MAX_ATTEMPTS = 3
+NO_ANSWER = 'The player gave no clear answer. Do not choose for them.'
 STAYED_PUT = 'The player decided not to risk it. The hero stays where they are.'
 ONE_AT_A_TIME = 'Not done: one thing at a time. Try this again now.'
 CHOICES_PROMPT = game_master.GAME_MASTER_PROMPT + (
@@ -68,14 +70,17 @@ def trapped_rooms(explorer: Explorer, directions: str) -> list[str]:
 # ---------- Step 1: ask ----------
 
 
-def ask(question: str, choices: list[str]) -> str:
+def ask(question: str, choices: list[str]) -> str | None:
     """Step 1. Ask the player a question, and return their choice.
 
     Pause with interrupt({'question': question, 'choices': choices}).
     The answer is whatever the player typed. Compare it with each choice,
     ignoring case and spaces at either end, and return the choice it
     matches, written as it is in choices. If it matches none of them,
-    ask again, the same way, until it does."""
+    ask again, the same way, until it does.
+
+    Ask at most MAX_ATTEMPTS times in all. If no answer matches, stop
+    asking and return None."""
     # TODO
     return ''
 
@@ -91,7 +96,8 @@ def ask_player(question: str, choices: list[str], runtime: GameRuntime) -> str:
     # The docstring above is for the model, so your instructions are here.
     #
     # If may_ask(runtime) is False, return ONE_AT_A_TIME.
-    # Otherwise ask the player with ask(), and return
+    # Otherwise ask the player with ask(). If it returns None, return
+    # NO_ANSWER. If not, return
     #     f'The player chose: {choice}'
     # TODO
     return ''
@@ -108,7 +114,7 @@ def go(directions: str, runtime: GameRuntime) -> Command | str:
     # ask the player, with YES_OR_NO as the choices:
     #     f'There is a trap in {name}. You will lose {trap} HP. Go in anyway?'
     # where name is MAP[room]['name'], and trap is MAP[room]['trap'].
-    # If they say 'no', return STAYED_PUT.
+    # If the answer is anything but 'yes' (a no, or None), return STAYED_PUT.
     # Then play the move as week 5 did: game_master.play(f'go {directions}', runtime)
     # TODO
     return game_master.play(f'go {directions}', runtime)

@@ -94,7 +94,7 @@ def explorer_now(graph):
 
 
 class WayState(TypedDict):
-    way: str
+    way: str | None
 
 
 def way_graph(choices):
@@ -131,6 +131,15 @@ def test_step1_ask_again_until_it_matches(choices):
     assert asked(result) == {'question': 'Which way?', 'choices': ['Left', 'Right']}
     result = graph.invoke(Command(resume='RIGHT'), config())
     assert result['way'] == 'Right'
+
+
+def test_step1_ask_gives_up_after_max_attempts(choices):
+    graph = way_graph(choices)
+    result = graph.invoke({'way': ''}, config())
+    for answer in ['up', 'down', 'sideways']:
+        result = graph.invoke(Command(resume=answer), config())
+    assert '__interrupt__' not in result, f'stop asking after {choices.MAX_ATTEMPTS} answers'
+    assert result['way'] is None, 'return None when no answer matched'
 
 
 # ---------- Step 2: the tools that ask ----------

@@ -50,6 +50,16 @@ def test_ex1_keeps_asking_until_it_makes_sense(load):
     assert result['paid'] == 3
 
 
+def test_ex1_gives_up_after_max_attempts(load):
+    exercise = load('ex1_the_ferryman')
+    graph = exercise.build_graph(InMemorySaver())
+    result = graph.invoke({'paid': 0}, config('bo'))
+    for answer in ['lots', '1', 'two']:
+        result = graph.invoke(Command(resume=answer), config('bo'))
+    assert '__interrupt__' not in result, f'stop asking after {exercise.MAX_ATTEMPTS} answers'
+    assert result['paid'] == 0, 'give up with 0 when no answer was good'
+
+
 # ---------- Exercise 2: fix the merchant ----------
 
 

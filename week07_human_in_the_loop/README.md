@@ -34,4 +34,4 @@ There's nothing new to install this week. From the top of the repo, check everyt
 uv run pytest week07_human_in_the_loop --solutions
 ```
 
-The last line of the output should say `47 passed`. Then start with [day 1](day1_pausing_for_a_human/README.md).
+The last line of the output should say `49 passed`. Then start with [day 1](day1_pausing_for_a_human/README.md).

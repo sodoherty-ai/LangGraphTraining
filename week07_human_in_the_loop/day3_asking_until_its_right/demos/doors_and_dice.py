@@ -18,6 +18,8 @@ from langgraph.graph.state import CompiledStateGraph
 from langgraph.types import Command, interrupt
 
 DOORS = ['1', '2', '3']
+MAX_ATTEMPTS = 3
+FALLBACK_DOOR = '1'
 
 
 class DoorState(TypedDict):
@@ -35,12 +37,15 @@ class DiceState(TypedDict):
 def choose_door(state: DoorState) -> dict:
     print('  (choose_door starts)')
     question = 'Pick a door: 1, 2 or 3.'
-    # 1. Keep asking until the answer is one you can use.
-    while True:
+    # 1. Keep asking until the answer is one you can use, up to a limit.
+    for attempt in range(MAX_ATTEMPTS):
         answer = interrupt(question)
         if answer in DOORS:
             return {'door': answer}
         question = f'There is no door {answer!r}. Pick 1, 2 or 3.'
+    # Out of attempts: stop asking, and fall back to a safe choice.
+    print(f'  (no good answer after {MAX_ATTEMPTS} tries, so door {FALLBACK_DOOR})')
+    return {'door': FALLBACK_DOOR}
 
 
 def build_door_graph(checkpointer: BaseCheckpointSaver) -> CompiledStateGraph:
@@ -98,6 +103,15 @@ if __name__ == '__main__':
     config = {'configurable': {'thread_id': 'doors'}}
     result = graph.invoke({'door': ''}, config)
     for answer in ['blue', '7', '2']:
+        print('Asked:', result['__interrupt__'][0].value, '| You say:', answer)
+        result = graph.invoke(Command(resume=answer), config)
+    print('You open door', result['door'])
+
+    # The limit: three wrong answers, and the node stops asking.
+    print('\nPart 1b: too many wrong answers')
+    config = {'configurable': {'thread_id': 'stubborn'}}
+    result = graph.invoke({'door': ''}, config)
+    for answer in ['blue', 'red', 'green']:
         print('Asked:', result['__interrupt__'][0].value, '| You say:', answer)
         result = graph.invoke(Command(resume=answer), config)
     print('You open door', result['door'])

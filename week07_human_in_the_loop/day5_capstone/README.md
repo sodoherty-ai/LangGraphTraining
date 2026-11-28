@@ -59,7 +59,7 @@ It **reuses** week 6's `saves.py` (for `new_game()`, `load_game()` and `undo()`)
 
 ## Step 1: ask
 
-Write `ask()`, which every question in the game goes through. It pauses with the question and its choices, and keeps asking until the answer is one of the choices: day 3's loop.
+Write `ask()`, which every question in the game goes through. It pauses with the question and its choices, and keeps asking until the answer is one of the choices: day 3's loop, with its limit. After three answers that match nothing, it returns `None`. The tools treat that as "no clear answer": `go` stays put, and `ask_player` tells the game master not to choose for the player.
 
 ```bash
 uv run pytest -k step1
@@ -139,7 +139,7 @@ xdg-open quiz.html    # Linux
 1. `interrupt(value)` pauses a graph inside a node or tool, and needs a checkpointer. The question is in `result['__interrupt__']`.
 2. `Command(resume=answer)` carries on. The node runs again from the top, and `interrupt()` returns the answer.
 3. A review node lets a person approve, edit or reject before anything happens.
-4. Ask again in a loop until the answer makes sense. Keep side effects away from code that runs again.
+4. Ask again in a loop until the answer makes sense, with a limit on the tries. Keep side effects away from code that runs again.
 5. Breakpoints (`interrupt_before`, `interrupt_after`) pause a graph for debugging, and `invoke(None, config)` carries on.
 
 **Next week:** long-term memory. Characters remember you, even in a new save.

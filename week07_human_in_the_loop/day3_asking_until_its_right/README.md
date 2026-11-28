@@ -32,6 +32,17 @@ Asked: There is no door '7'. Pick 1, 2 or 3. | You say: 2
   (choose_door starts)
 You open door 2
 
+Part 1b: too many wrong answers
+  (choose_door starts)
+Asked: Pick a door: 1, 2 or 3. | You say: blue
+  (choose_door starts)
+Asked: There is no door 'blue'. Pick 1, 2 or 3. | You say: red
+  (choose_door starts)
+Asked: There is no door 'red'. Pick 1, 2 or 3. | You say: green
+  (choose_door starts)
+  (no good answer after 3 tries, so door 1)
+You open door 1
+
 Part 2: roll and ask in one node
   (rolling... 4)
 Asked: You rolled a 4. Keep it?
@@ -46,14 +57,16 @@ You kept a 2
 
 Your dice will differ. Part 1 is about asking again. The numbered comments 1 and 2 match these points:
 
-1. **Put `interrupt()` in a loop.** If the answer is no good, ask again, with a question that says what was wrong. The loop ends when the answer is one you can use. A `while True` loop that returns from inside is the simplest way to write it.
+1. **Put `interrupt()` in a loop, with a limit.** If the answer is no good, ask again, with a question that says what was wrong. The loop returns as soon as an answer is one you can use. `for attempt in range(MAX_ATTEMPTS)` stops it after three tries, and the code after the loop decides what happens then. Here it falls back to a safe choice, door 1. Part 1b shows it.
 2. **Every resume starts the node again, and the answers it already had come back in order.** Look at `(choose_door starts)`: it's printed four times. On the second run, the first `interrupt()` returns `'blue'` straight away, without stopping, because that answer is saved. The second `interrupt()` is the new one, so it stops. On the last run, all three answers are saved, and the loop gets to `'2'`.
+
+**Why the limit matters.** It's tempting to write `while True` and ask until the answer is good. With a person typing, that's mostly harmless: they get bored and type something sensible. But the answers don't always come from a person. A script, a test or another agent can be on the other end, and if it keeps sending the same bad answer, an endless loop never stops. Every lap is another save in the checkpointer, too. So always give the loop a limit, and decide what happens when it runs out: fall back to a safe default, as the doors do, or give up cleanly, as the ferryman will.
 
 That's how a node can have more than one `interrupt()`: LangGraph matches answers to interrupts **by their order** in the node. So the interrupts have to come in the same order every time the node runs. Don't put one inside an `if` whose answer could change between runs, such as one that depends on a dice roll or the time.
 
 ## Do: exercise 1, the ferryman
 
-**Open `exercises/ex1_the_ferryman.py`.** The ferryman wants a proper fare: a number, and at least three coins. Write `ask_fare()`, which keeps asking until he gets one.
+**Open `exercises/ex1_the_ferryman.py`.** The ferryman wants a proper fare: a number, and at least three coins. Write `ask_fare()`, which keeps asking until he gets one. After three bad answers he gives up and pushes off without you.
 
 ```bash
 uv run pytest -k ex1
@@ -116,7 +129,7 @@ xdg-open quiz.html    # Linux
 
 ## Today you learned
 
-1. Put `interrupt()` in a loop to keep asking until the answer is one you can use.
+1. Put `interrupt()` in a loop to keep asking until the answer is one you can use. Give the loop a limit, and decide what happens when it runs out.
 2. On resume, the node runs from the top, and saved answers come back in the order the interrupts were asked.
 3. Code before an `interrupt()` runs again on every resume. Put side effects in their own node, or after the `interrupt()`.
 4. Keep a node's interrupts in the same order on every run.
