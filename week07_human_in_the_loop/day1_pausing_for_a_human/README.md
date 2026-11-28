@@ -23,31 +23,42 @@ This week a graph learns to **pause** and wait for a person. It uses last week's
 uv run demos/troll_bridge.py
 ```
 
+The demo has two parts. In part 1 the troll asks for the password and the graph waits. Type `mellow` and press Enter:
+
 ```
-First invoke:
+Part 1: a graph with a checkpointer
+
   (the troll clears its throat)
 The troll asks: Halt! What is the password?
 Waiting at:     ('ask_password',)
 The question:   Halt! What is the password?
+Your answer:    mellow
 
 Resuming:
   (the troll clears its throat)
   (the troll hears 'mellow')
 The troll steps aside. You cross the bridge.
-  (the troll clears its throat)
+```
 
-No checkpointer: Cannot use Command(resume=...) without checkpointer
+Part 2 builds the same graph without a checkpointer, and fails on purpose. The graph still pauses and asks, but the answer has nothing to carry on from:
+
+```
+Part 2: the same graph without a checkpointer (this fails on purpose)
+
+  (the troll clears its throat)
+The troll asks: Halt! What is the password?
+Resuming fails: Cannot use Command(resume=...) without checkpointer
 ```
 
 The numbered comments match these points:
 
 1. **`interrupt(value)`** stops the graph inside the node, and `invoke()` returns straight away. The value is the question. It's in the result under `'__interrupt__'`, a list of `Interrupt` objects: `result['__interrupt__'][0].value`. The value can be anything you can save, such as a string or a dict.
-2. **A graph that pauses needs a checkpointer.** The pause is a save, like last week's, and the answer goes to the thread that's waiting. Without a checkpointer the graph still stops, but there's nothing to carry on from. That's the error at the end.
+2. **A graph that pauses needs a checkpointer.** The pause is a save, like last week's, and the answer goes to the thread that's waiting. Without a checkpointer the graph still stops, but there's nothing to carry on from. That's the error in part 2.
 3. **The pause is saved.** `get_state(config)` shows it: `.next` is the node that's waiting, and `.interrupts` holds the question. With last week's `SqliteSaver`, the question would still be waiting after a restart.
-4. **`invoke(Command(resume=answer), config)`** carries on. The answer comes out of `interrupt()`, as if it had been a normal function call that returned it. `Command` is the same class you used in week 3, with a different job here.
+4. **`invoke(Command(resume=answer), config)`** carries on. `interrupt()` never reads the keyboard itself: the demo asks you with `input()` once the graph has paused, and passes your answer back. The answer comes out of `interrupt()`, as if it had been a normal function call that returned it. `Command` is the same class you used in week 3, with a different job here.
 5. **The node runs again from the top.** Look at the throat: it's cleared twice. LangGraph can't freeze a Python function halfway through, so on resume it runs the whole node again, and this time `interrupt()` returns the answer instead of stopping. Day 3 is about what that means for your code.
 
-`'mellow'` is the troll's password. Change the resume to something else, run it again, and you're sent back the way you came.
+`mellow` is the troll's password. Run it again and give a different answer, and you're sent back the way you came.
 
 ## Do: exercise 1, the gatekeeper
 
