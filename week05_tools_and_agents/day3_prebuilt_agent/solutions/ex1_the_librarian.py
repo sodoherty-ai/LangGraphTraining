@@ -13,6 +13,7 @@ from langchain_core.messages import HumanMessage
 from langgraph.graph.state import CompiledStateGraph
 
 from hollowmere.llm import get_model
+from hollowmere.show import run_and_show
 
 LIBRARIAN_PROMPT = (
     'You are Quill, the librarian of Hollowmere. Use find_books to search the shelves, '
@@ -41,5 +42,4 @@ def build_agent(model: BaseChatModel) -> CompiledStateGraph:
 if __name__ == '__main__':
     agent = build_agent(get_model())
     question = 'Have you got anything on dragons?'
-    result = agent.invoke({'messages': [HumanMessage(question)]})
-    print(result['messages'][-1].text)
+    run_and_show(agent, {'messages': [HumanMessage(question)]}, name='Quill')

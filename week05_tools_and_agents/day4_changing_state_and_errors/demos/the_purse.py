@@ -20,6 +20,7 @@ from langgraph.runtime import Runtime
 from langgraph.types import Command
 
 from hollowmere.llm import get_model
+from hollowmere.show import run_and_show
 
 SYSTEM_PROMPT = (
     "You look after the player's purse at the Hollowmere market. Use count_gold to see "
@@ -87,11 +88,6 @@ def build_graph() -> CompiledStateGraph:
 if __name__ == '__main__':
     graph = build_graph()
     request = 'Buy me a meat pie for 3 gold, and then a fur cloak for 9 gold.'
-    result = graph.invoke(
-        {'messages': [HumanMessage(request)], 'gold': 10}, context=Context(model=get_model())
-    )
-    for message in result['messages']:
-        if message.type == 'tool':
-            print('Tool says:', message.text)
-    print('Agent:    ', result['messages'][-1].text)
+    start = {'messages': [HumanMessage(request)], 'gold': 10}
+    result = run_and_show(graph, start, context=Context(model=get_model()))
     print('Gold left:', result['gold'])

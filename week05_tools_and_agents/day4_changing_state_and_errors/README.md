@@ -22,10 +22,14 @@ uv run demos/the_purse.py
 ```
 
 ```
-Tool says: The purse holds 10 gold.
-Tool says: Paid 3 gold for the meat pie. 7 gold left.
-Tool says: Not enough gold for the fur cloak. The purse holds 7 gold.
-Agent:     You bought a meat pie, but the fur cloak costs 9 gold and you only have 7 left.
+You:        Buy me a meat pie for 3 gold, and then a fur cloak for 9 gold.
+Agent asks: [('count_gold', {})]
+Tool says:  The purse holds 10 gold.
+Agent asks: [('spend', {'item': 'meat pie', 'amount': 3})]
+Tool says:  Paid 3 gold for the meat pie. 7 gold left.
+Agent asks: [('spend', {'item': 'fur cloak', 'amount': 9})]
+Tool says:  Not enough gold for the fur cloak. The purse holds 7 gold.
+Agent:      You bought a meat pie, but the fur cloak costs 9 gold and you only have 7 left.
 Gold left: 7
 ```
 

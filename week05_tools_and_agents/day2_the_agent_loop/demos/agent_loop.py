@@ -21,6 +21,7 @@ from langgraph.prebuilt import ToolNode
 from langgraph.runtime import Runtime
 
 from hollowmere.llm import get_model
+from hollowmere.show import run_and_show
 
 SYSTEM_PROMPT = (
     'You are the dice keeper at the Sleeping Fox. Use the roll_dice tool for every roll, '
@@ -74,17 +75,7 @@ def build_graph() -> CompiledStateGraph:
 if __name__ == '__main__':
     graph = build_graph()
     question = 'Roll a d20. If it comes up under 10, roll it again. Then tell me how I did.'
-    result = graph.invoke(
-        {'messages': [HumanMessage(question)]}, context=Context(model=get_model())
-    )
 
-    # 5. Every step of the loop is in the messages.
-    for message in result['messages']:
-        if message.type == 'ai' and message.tool_calls:
-            print('Agent asks:', [(call['name'], call['args']) for call in message.tool_calls])
-        elif message.type == 'tool':
-            print('Tool says: ', message.text)
-        elif message.type == 'human':
-            print('You:       ', message.text)
-        else:
-            print('Agent:     ', message.text)
+    # 5. Every step of the loop is in the messages. run_and_show() prints
+    #    each new one as soon as its step is done, so you can watch the loop.
+    run_and_show(graph, {'messages': [HumanMessage(question)]}, context=Context(model=get_model()))

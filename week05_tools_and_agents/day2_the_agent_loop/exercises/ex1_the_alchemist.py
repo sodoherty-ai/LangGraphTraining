@@ -19,6 +19,7 @@ from langgraph.prebuilt import ToolNode
 from langgraph.runtime import Runtime
 
 from hollowmere.llm import get_model
+from hollowmere.show import run_and_show
 
 ALCHEMIST_PROMPT = (
     'You are Esk, the alchemist of Hollowmere. Use list_ingredients to see what is on '
@@ -87,15 +88,5 @@ def build_graph() -> CompiledStateGraph:
 if __name__ == '__main__':
     graph = build_graph()
     question = 'I need something to see in the dark. Can you make it?'
-    result = graph.invoke(
-        {'messages': [HumanMessage(question)]}, context=Context(model=get_model())
-    )
-    for message in result['messages']:
-        if message.type == 'ai' and message.tool_calls:
-            print('Esk asks:  ', [(call['name'], call['args']) for call in message.tool_calls])
-        elif message.type == 'tool':
-            print('Tool says: ', message.text)
-        elif message.type == 'human':
-            print('You:       ', message.text)
-        else:
-            print('Esk:       ', message.text)
+    inputs = {'messages': [HumanMessage(question)]}
+    run_and_show(graph, inputs, name='Esk', context=Context(model=get_model()))

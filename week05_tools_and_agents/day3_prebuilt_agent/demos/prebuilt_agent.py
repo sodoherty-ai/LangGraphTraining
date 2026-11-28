@@ -16,6 +16,7 @@ from langchain_core.messages import HumanMessage
 from langgraph.graph.state import CompiledStateGraph
 
 from hollowmere.llm import get_model
+from hollowmere.show import run_and_show
 
 SYSTEM_PROMPT = (
     'You are the dice keeper at the Sleeping Fox. Use the roll_dice tool for every roll, '
@@ -45,5 +46,5 @@ if __name__ == '__main__':
 
     # 3. It takes messages in, and gives them back, like any chat graph.
     question = 'Roll a d20. If it comes up under 10, roll it again. Then tell me how I did.'
-    result = agent.invoke({'messages': [HumanMessage(question)]})
-    print(result['messages'][-1].text)
+    #    run_and_show() runs it and prints each step, as yesterday.
+    run_and_show(agent, {'messages': [HumanMessage(question)]})

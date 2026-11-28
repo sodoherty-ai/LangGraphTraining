@@ -18,6 +18,7 @@ from langgraph.runtime import Runtime
 from langgraph.types import Command
 
 from hollowmere.llm import get_model
+from hollowmere.show import run_and_show
 
 SATCHEL_PROMPT = (
     "You help a player pack their satchel. Use pick_up and drop to change what's in it, "
@@ -93,6 +94,5 @@ if __name__ == '__main__':
     graph = build_graph()
     request = 'Swap the rope for a lantern, and pack some bread too.'
     start = {'messages': [HumanMessage(request)], 'satchel': ['rope', 'map']}
-    result = graph.invoke(start, context=Context(model=get_model()))
-    print(result['messages'][-1].text)
+    result = run_and_show(graph, start, context=Context(model=get_model()))
     print('Satchel:', result['satchel'])

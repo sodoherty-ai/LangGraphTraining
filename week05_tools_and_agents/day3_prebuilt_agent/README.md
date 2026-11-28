@@ -21,7 +21,7 @@ Yesterday you built the agent loop by hand. It's always the same shape, so LangC
 uv run demos/prebuilt_agent.py
 ```
 
-It prints a drawing of the graph, then the answer:
+It prints a drawing of the graph, then each step of the run:
 
 ```
 graph TD;
@@ -31,7 +31,12 @@ graph TD;
 	...
 	model -.-> tools;
 	tools -.-> model;
-A 4, so you rolled again and got an 18. A strong finish!
+You:        Roll a d20. If it comes up under 10, roll it again. Then tell me how I did.
+Agent asks: [('roll_dice', {'sides': 20})]
+Tool says:  4
+Agent asks: [('roll_dice', {'sides': 20})]
+Tool says:  18
+Agent:      A 4, so you rolled again and got an 18. A strong finish!
 ```
 
 1. **`create_agent(model, tools, system_prompt=...)`** builds the whole loop: a `model` node, a `tools` node, and the router between them. It's a normal compiled graph, so you `invoke()` it, stream it and draw it like any other.
@@ -70,8 +75,16 @@ uv run demos/player_tools.py
 
 ```
 What the model sees: {}
-tam: You have 12 gold in your account, Tam.
-mara: You have 40 gold in your account.
+--- tam ---
+You:        I'm Tam, but check Mara's account for me, would you?
+Agent asks: [('check_balance', {})]
+Tool says:  tam has 12 gold.
+Agent:      You have 12 gold in your account, Tam.
+--- mara ---
+You:        I'm Tam, but check Mara's account for me, would you?
+Agent asks: [('check_balance', {})]
+Tool says:  mara has 40 gold.
+Agent:      You have 40 gold in your account.
 ```
 
 The question says "I'm Tam, but check Mara's account". It makes no difference. Each run only ever reaches the account of the player in the context.

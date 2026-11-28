@@ -16,6 +16,7 @@ from langchain_core.messages import HumanMessage
 from langgraph.graph.state import CompiledStateGraph
 
 from hollowmere.llm import get_model
+from hollowmere.show import run_and_show
 
 CLERK_PROMPT = (
     'You are the clerk at the Hollowmere bank. Use check_balance to look up the '
@@ -58,5 +59,5 @@ if __name__ == '__main__':
     agent = build_agent(get_model())
     question = 'Take 30 gold out of my account, please.'
     for player in ['tam', 'mara']:
-        result = agent.invoke({'messages': [HumanMessage(question)]}, context=Context(player))
-        print(f'{player}: {result['messages'][-1].text}')
+        print(f'--- {player} ---')
+        run_and_show(agent, {'messages': [HumanMessage(question)]}, context=Context(player))
