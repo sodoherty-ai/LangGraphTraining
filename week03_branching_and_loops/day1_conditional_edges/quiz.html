@@ -33,6 +33,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
   background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
 pre { background: var(--code-bg); padding: 12px 14px; border-radius: 8px; overflow-x: auto;
   margin: 0 0 14px; font-size: .9rem; }
+p code, button code, h2 code { overflow-wrap: anywhere; }
 pre code { background: none; padding: 0; }
 .opt { display: block; width: 100%; text-align: left; font: inherit; color: inherit;
   background: transparent; border: 1px solid var(--line); border-radius: 8px;
@@ -45,6 +46,8 @@ pre code { background: none; padding: 0; }
 .opt .why { display: none; margin-top: 6px; font-size: .93rem; color: var(--text); }
 .card.done .opt.right .why, .card.done .opt.picked .why { display: block; }
 .verdict { font-weight: 600; margin: 4px 0 0; }
+.recap { margin: 8px 0 0; padding: 10px 12px; border-left: 3px solid var(--accent);
+  background: var(--code-bg); border-radius: 0 8px 8px 0; font-size: .93rem; }
 .verdict.ok { color: var(--ok); } .verdict.bad { color: var(--bad); }
 .result { text-align: center; padding: 24px 18px; }
 .result h2 { margin: 0 0 8px; }
@@ -61,7 +64,7 @@ button.again { font: inherit; padding: 8px 18px; border-radius: 8px; border: 1px
   <div class="card result" id="result" hidden></div>
 </main>
 <script>
-const QUESTIONS = [{"q": "What does a router return?", "code": "", "options": ["A dict of state changes", "The name of the next node, or <code>END<\/code>", "A list of every node it could go to"], "why": ["No. That is what a node returns. A router only makes a decision.", "Right. LangGraph runs whichever node it names.", "No. That list goes in its <code>Literal<\/code> type hint. It returns just one name."], "answer": 1}, {"q": "Which line runs <code>route_by_weather<\/code> after <code>check_weather<\/code> and goes wherever it says?", "code": "", "options": ["<code>builder.add_edge('check_weather', route_by_weather)<\/code>", "<code>builder.add_conditional_edges('check_weather', route_by_weather)<\/code>", "<code>builder.add_node('check_weather', route_by_weather)<\/code>"], "why": ["No. <code>add_edge<\/code> always goes to one fixed node.", "Right. A conditional edge asks the router where to go.", "No. That would add <code>route_by_weather<\/code> as a node called check_weather."], "answer": 1}, {"q": "A router needs to count how many times it has run. Where should it store the count?", "code": "", "options": ["In the state, by returning it from the router", "In a node that runs before the router", "In a global variable"], "why": ["No. A router cannot change the state. Whatever it returns is used as a node name.", "Right. Nodes change the state, and routers only read it.", "No. Keep everything a graph needs in its state."], "answer": 1}, {"q": "A router has no <code>Literal<\/code> hint and no path map. It returns <code>'open_dor'<\/code>, but the node is called <code>'open_door'<\/code>. What happens?", "code": "", "options": ["A KeyError", "A warning is printed, and the graph stops quietly", "LangGraph guesses the closest node name"], "why": ["No. Without a hint or a path map, LangGraph cannot tell the name is wrong.", "Right. That is why every router should have a <code>Literal<\/code> hint or a path map.", "No. It never guesses."], "answer": 1}, {"q": "What is a path map?", "code": "", "options": ["A drawing of the graph", "A dict that turns a router's labels into node names", "A list of the nodes a graph visited"], "why": ["No. The drawing comes from <code>draw_mermaid()<\/code>.", "Right. The router can return <code>'pass'<\/code>, and the path map sends it to <code>award_certificate<\/code>.", "No. Streaming shows that."], "answer": 1}, {"q": "Why give a router a <code>Literal<\/code> return type?", "code": "", "options": ["Python refuses to run it otherwise", "So the graph is drawn with every branch, and a typo becomes an error", "It makes the router run faster"], "why": ["No. Python ignores type hints when it runs code. LangGraph is what reads them.", "Right. Both come from LangGraph knowing exactly which names are allowed.", "No. It makes no difference to speed."], "answer": 1}];
+const QUESTIONS = [{"q": "What does a router return?", "code": "", "options": ["A dict of state changes", "The name of the next node, or <code>END<\/code>", "A list of every node it could go to"], "why": ["A dict of changes is what a node returns. A router only makes a decision: it returns the name of the next node, or <code>END<\/code>.", "Right. LangGraph runs whichever node it names.", "The list of every possible node goes in its <code>Literal<\/code> type hint. The router returns just one name, the one to go to."], "answer": 1, "recap": "the 'Learn: routers and conditional edges' section of this day's README, and <code>demos/weather.py<\/code>."}, {"q": "Which line runs <code>route_by_weather<\/code> after <code>check_weather<\/code> and goes wherever it says?", "code": "", "options": ["<code>builder.add_edge('check_weather', route_by_weather)<\/code>", "<code>builder.add_conditional_edges('check_weather', route_by_weather)<\/code>", "<code>builder.add_node('check_weather', route_by_weather)<\/code>"], "why": ["<code>add_edge<\/code> always goes to one fixed node. To ask a router where to go, use <code>add_conditional_edges('check_weather', route_by_weather)<\/code>.", "Right. A conditional edge asks the router where to go.", "That adds the router as a node called check_weather. A router is wired in with <code>add_conditional_edges<\/code>."], "answer": 1, "recap": "the 'Learn: routers and conditional edges' section of this day's README, and <code>demos/weather.py<\/code>."}, {"q": "A router needs to count how many times it has run. Where should it store the count?", "code": "", "options": ["In the state, by returning it from the router", "In a node that runs before the router", "In a global variable"], "why": ["A router cannot change the state: whatever it returns is used as a node name. Count in a node that runs before it.", "Right. Nodes change the state, and routers only read it.", "Keep everything a graph needs in its state. Count in a node that runs before the router, and let the router read it."], "answer": 1, "recap": "the 'Learn: routers and conditional edges' section of this day's README, where it says routers only read."}, {"q": "A router has no <code>Literal<\/code> hint and no path map. It returns <code>'open_dor'<\/code>, but the node is called <code>'open_door'<\/code>. What happens?", "code": "", "options": ["A KeyError", "A warning is printed, and the graph stops quietly", "LangGraph guesses the closest node name"], "why": ["Without a hint or a path map, LangGraph cannot tell the name is wrong, so there is no KeyError. It prints a warning and the run stops quietly.", "Right. That is why every router should have a <code>Literal<\/code> hint or a path map.", "LangGraph never guesses. It prints a warning and stops, which is why every router should have a <code>Literal<\/code> hint or a path map."], "answer": 1, "recap": "the 'Learn: path maps, and typos' section of this day's README, and <code>demos/path_maps.py<\/code>."}, {"q": "What is a path map?", "code": "", "options": ["A drawing of the graph", "A dict that turns a router's labels into node names", "A list of the nodes a graph visited"], "why": ["The drawing comes from <code>draw_mermaid()<\/code>. A path map is a dict that turns a router's labels into node names.", "Right. The router can return <code>'pass'<\/code>, and the path map sends it to <code>award_certificate<\/code>.", "Streaming shows the nodes a graph visited. A path map turns a router's labels, like <code>'pass'<\/code>, into node names."], "answer": 1, "recap": "the 'Learn: path maps, and typos' section of this day's README, then exercise 2."}, {"q": "Why give a router a <code>Literal<\/code> return type?", "code": "", "options": ["Python refuses to run it otherwise", "So the graph is drawn with every branch, and a typo becomes an error", "It makes the router run faster"], "why": ["Python ignores type hints when it runs code. LangGraph reads the <code>Literal<\/code> hint, to draw every branch and to catch a typo.", "Right. Both come from LangGraph knowing exactly which names are allowed.", "It makes no difference to speed. It tells LangGraph exactly which names are allowed, so it can draw the branches and catch typos."], "answer": 1, "recap": "the 'Learn: path maps, and typos' section of this day's README."}];
 const quiz = document.getElementById('quiz');
 const progress = document.getElementById('progress');
 const result = document.getElementById('result');
@@ -73,8 +76,7 @@ function updateProgress() {
     const all = correct === QUESTIONS.length;
     result.innerHTML = `<h2>${correct} out of ${QUESTIONS.length}</h2>` +
       `<p>${all ? 'Every one right. You are ready for the next day.' :
-        'Read the explanations on the ones you missed, then try again. ' +
-        'If one still feels unclear, go back to that part of the lesson.'}</p>` +
+        'Each one you missed says where to recap. Have a look, then try again.'}</p>` +
       '<button class="again" type="button">Try again</button>';
     result.hidden = false;
     result.querySelector('button').addEventListener('click', render);
@@ -93,8 +95,15 @@ function choose(card, q, picked) {
   const ok = picked === q.answer;
   const v = document.createElement('p');
   v.className = 'verdict ' + (ok ? 'ok' : 'bad');
-  v.textContent = ok ? 'Correct.' : 'Not quite. The right answer is highlighted in green.';
+  v.textContent = ok ? 'Correct.' :
+    'Not quite. Read why above, and the right answer is in green with its explanation.';
   card.appendChild(v);
+  if (!ok) {
+    const r = document.createElement('p');
+    r.className = 'recap';
+    r.innerHTML = '<strong>To recap:</strong> ' + q.recap;
+    card.appendChild(r);
+  }
   answered += 1; if (ok) correct += 1;
   updateProgress();
 }

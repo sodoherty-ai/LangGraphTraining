@@ -33,6 +33,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
   background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
 pre { background: var(--code-bg); padding: 12px 14px; border-radius: 8px; overflow-x: auto;
   margin: 0 0 14px; font-size: .9rem; }
+p code, button code, h2 code { overflow-wrap: anywhere; }
 pre code { background: none; padding: 0; }
 .opt { display: block; width: 100%; text-align: left; font: inherit; color: inherit;
   background: transparent; border: 1px solid var(--line); border-radius: 8px;
@@ -45,6 +46,8 @@ pre code { background: none; padding: 0; }
 .opt .why { display: none; margin-top: 6px; font-size: .93rem; color: var(--text); }
 .card.done .opt.right .why, .card.done .opt.picked .why { display: block; }
 .verdict { font-weight: 600; margin: 4px 0 0; }
+.recap { margin: 8px 0 0; padding: 10px 12px; border-left: 3px solid var(--accent);
+  background: var(--code-bg); border-radius: 0 8px 8px 0; font-size: .93rem; }
 .verdict.ok { color: var(--ok); } .verdict.bad { color: var(--bad); }
 .result { text-align: center; padding: 24px 18px; }
 .result h2 { margin: 0 0 8px; }
@@ -61,7 +64,7 @@ button.again { font: inherit; padding: 8px 18px; border-radius: 8px; border: 1px
   <div class="card result" id="result" hidden></div>
 </main>
 <script>
-const QUESTIONS = [{"q": "In the narrator, what two jobs does the model do?", "code": "", "options": ["Understand what the player typed, and retell the turn's events", "Decide what happens, and keep score", "Draw the map, and roll the dice"], "why": ["Right. Everything in between stays in <code>explore.py<\/code>.", "No. That is exactly what the game keeps for itself.", "No. The map and the dice are plain Python."], "answer": 0}, {"q": "The player types 'fly to the tower'. What happens?", "code": "", "options": ["The model can only pick one of the game's verbs, so it picks <code>unknown<\/code>, and the game says it doesn't know how", "The hero flies to the tower and escapes", "The game crashes"], "why": ["Right. The <code>Literal<\/code> and the fallback keep the game in charge.", "No. The model cannot move the hero. Only <code>explore.py<\/code> can.", "No. <code>include_raw=True<\/code> turns a bad reply into <code>unknown<\/code>."], "answer": 0}, {"q": "Why does <code>understand<\/code> tell the model which room the player is in, and its exits?", "code": "", "options": ["So words like 'the path to the trees' can become a direction", "So the model can decide if the move is allowed", "It is required by <code>with_structured_output()<\/code>"], "why": ["Right. The model needs the context to understand the player.", "No. <code>explore.py<\/code> decides that.", "No. It is there to help the model understand."], "answer": 0}, {"q": "Why does <code>NARRATOR_STYLE<\/code> say 'never invent exits, items, people or results'?", "code": "", "options": ["Telling a model what not to do matters as much as what to do", "It makes the reply shorter", "The fake model needs it"], "why": ["Right. Otherwise it may describe a door that is not on the map.", "No. It is about accuracy, not length.", "No. The fake ignores the prompt."], "answer": 0}, {"q": "Which nodes in the narrator graph get a retry policy?", "code": "", "options": ["<code>understand<\/code> and <code>narrate<\/code>, the two that call the model", "Only <code>play<\/code>", "None. Retries are only for tests."], "why": ["Right. Model calls are the ones that can fail for reasons outside your code.", "No. <code>play<\/code> is plain Python. Retrying a bug would not fix it.", "No. They matter most with a real model."], "answer": 0}, {"q": "How do you switch the whole game from Claude to Ollama?", "code": "", "options": ["Change <code>LLM_PROVIDER<\/code> in <code>.env<\/code>", "Edit every node that calls the model", "Write a new narrator for each provider"], "why": ["Right. <code>get_model()<\/code> reads it, and nothing else needs to change.", "No. The nodes never know which provider they use.", "No. That is what <code>get_model()<\/code> saves you from."], "answer": 0}];
+const QUESTIONS = [{"q": "In the narrator, what two jobs does the model do?", "code": "", "options": ["Understand what the player typed, and retell the turn's events", "Decide what happens, and keep score", "Draw the map, and roll the dice"], "why": ["Right. Everything in between stays in <code>explore.py<\/code>.", "That is exactly what the game keeps for itself, in <code>explore.py<\/code>. The model only understands what the player typed and retells the turn's events.", "The map and the dice are plain Python in <code>explore.py<\/code>. The model understands what the player typed, and retells what happened."], "answer": 0, "recap": "'The big idea: the model understands, the game decides' in this day's README."}, {"q": "The player types 'fly to the tower'. What happens?", "code": "", "options": ["The model can only pick one of the game's verbs, so it picks <code>unknown<\/code>, and the game says it doesn't know how", "The hero flies to the tower and escapes", "The game crashes"], "why": ["Right. The <code>Literal<\/code> and the fallback keep the game in charge.", "The model cannot move the hero. Only <code>explore.py<\/code> can, and flying isn't one of its verbs. The <code>Literal<\/code> makes the model pick <code>unknown<\/code>.", "It doesn't crash. The <code>Literal<\/code> limits the model to the game's verbs, and <code>include_raw=True<\/code> turns a bad reply into <code>unknown<\/code>, so the game just says it doesn't understand."], "answer": 0, "recap": "'Step 1: Action' and 'Step 2: understand' in this day's README."}, {"q": "Why does <code>understand<\/code> tell the model which room the player is in, and its exits?", "code": "", "options": ["So words like 'the path to the trees' can become a direction", "So the model can decide if the move is allowed", "It is required by <code>with_structured_output()<\/code>"], "why": ["Right. The model needs the context to understand the player.", "<code>explore.py<\/code> decides if a move is allowed. The room and exits are there so words like 'the path to the trees' can become a direction.", "<code>with_structured_output()<\/code> doesn't need it. The room and exits are context, so the model can turn the player's words into a direction."], "answer": 0, "recap": "'Step 2: understand' in this day's README."}, {"q": "Why does <code>NARRATOR_STYLE<\/code> say 'never invent exits, items, people or results'?", "code": "", "options": ["Telling a model what not to do matters as much as what to do", "It makes the reply shorter", "The fake model needs it"], "why": ["Right. Otherwise it may describe a door that is not on the map.", "It is about accuracy, not length. Telling a model what not to do matters as much as what to do, or it may describe a door that isn't on the map.", "The fake ignores the prompt completely. The line is for real models, which may describe a door that isn't on the map unless told not to."], "answer": 0, "recap": "'Step 3: narrate' in this day's README."}, {"q": "Which nodes in the narrator graph get a retry policy?", "code": "", "options": ["<code>understand<\/code> and <code>narrate<\/code>, the two that call the model", "Only <code>play<\/code>", "None. Retries are only for tests."], "why": ["Right. Model calls are the ones that can fail for reasons outside your code.", "<code>play<\/code> is plain Python, so if it fails it's a bug, and retrying would not fix it. The retries go on <code>understand<\/code> and <code>narrate<\/code>, the two nodes that call the model.", "Retries matter most with a real model, where a call can fail for reasons outside your code. <code>understand<\/code> and <code>narrate<\/code> get them."], "answer": 0, "recap": "'Step 4: build_graph' in this day's README. Day 4's 'Learn: when things fail' explains retry policies."}, {"q": "How do you switch the whole game from Claude to Ollama?", "code": "", "options": ["Change <code>LLM_PROVIDER<\/code> in <code>.env<\/code>", "Edit every node that calls the model", "Write a new narrator for each provider"], "why": ["Right. <code>get_model()<\/code> reads it, and nothing else needs to change.", "The nodes never know which provider they use. They get the model from the context, and <code>get_model()<\/code> picks it from <code>LLM_PROVIDER<\/code> in <code>.env<\/code>.", "That is what <code>get_model()<\/code> saves you from. Change <code>LLM_PROVIDER<\/code> in <code>.env<\/code>, and nothing else needs to change."], "answer": 0, "recap": "day 1's 'Learn: one helper for every provider'. The capstone uses the same <code>get_model()<\/code>."}];
 const quiz = document.getElementById('quiz');
 const progress = document.getElementById('progress');
 const result = document.getElementById('result');
@@ -73,8 +76,7 @@ function updateProgress() {
     const all = correct === QUESTIONS.length;
     result.innerHTML = `<h2>${correct} out of ${QUESTIONS.length}</h2>` +
       `<p>${all ? 'Every one right. You are ready for the next day.' :
-        'Read the explanations on the ones you missed, then try again. ' +
-        'If one still feels unclear, go back to that part of the lesson.'}</p>` +
+        'Each one you missed says where to recap. Have a look, then try again.'}</p>` +
       '<button class="again" type="button">Try again</button>';
     result.hidden = false;
     result.querySelector('button').addEventListener('click', render);
@@ -93,8 +95,15 @@ function choose(card, q, picked) {
   const ok = picked === q.answer;
   const v = document.createElement('p');
   v.className = 'verdict ' + (ok ? 'ok' : 'bad');
-  v.textContent = ok ? 'Correct.' : 'Not quite. The right answer is highlighted in green.';
+  v.textContent = ok ? 'Correct.' :
+    'Not quite. Read why above, and the right answer is in green with its explanation.';
   card.appendChild(v);
+  if (!ok) {
+    const r = document.createElement('p');
+    r.className = 'recap';
+    r.innerHTML = '<strong>To recap:</strong> ' + q.recap;
+    card.appendChild(r);
+  }
   answered += 1; if (ok) correct += 1;
   updateProgress();
 }

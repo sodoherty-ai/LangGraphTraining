@@ -76,7 +76,7 @@ uv run pytest -k step2
 
 ## Step 3: undo
 
-Undo goes back to the save from before the last turn, using day 3's history and day 4's fork. One player turn can be several saves, because the game master may take several actions, so the docstring tells you how to find the right one: the newest finished save from an earlier turn number.
+Undo goes back to the save from before the last turn, using day 3's history and day 4's fork. One player turn makes several saves (one when the input arrives, one before `play_turn` and one after it), and the game master can move the turn number on by more than one, so the docstring tells you how to find the right one: the newest finished save from an earlier turn number.
 
 Then it forks from that save with a new reply. The fork becomes the newest save, so the next `play()` carries on from there. The turn you undid is still in the history, but the game never goes back to it.
 

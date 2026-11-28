@@ -33,6 +33,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
   background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
 pre { background: var(--code-bg); padding: 12px 14px; border-radius: 8px; overflow-x: auto;
   margin: 0 0 14px; font-size: .9rem; }
+p code, button code, h2 code { overflow-wrap: anywhere; }
 pre code { background: none; padding: 0; }
 .opt { display: block; width: 100%; text-align: left; font: inherit; color: inherit;
   background: transparent; border: 1px solid var(--line); border-radius: 8px;
@@ -45,6 +46,8 @@ pre code { background: none; padding: 0; }
 .opt .why { display: none; margin-top: 6px; font-size: .93rem; color: var(--text); }
 .card.done .opt.right .why, .card.done .opt.picked .why { display: block; }
 .verdict { font-weight: 600; margin: 4px 0 0; }
+.recap { margin: 8px 0 0; padding: 10px 12px; border-left: 3px solid var(--accent);
+  background: var(--code-bg); border-radius: 0 8px 8px 0; font-size: .93rem; }
 .verdict.ok { color: var(--ok); } .verdict.bad { color: var(--bad); }
 .result { text-align: center; padding: 24px 18px; }
 .result h2 { margin: 0 0 8px; }
@@ -61,7 +64,7 @@ button.again { font: inherit; padding: 8px 18px; border-radius: 8px; border: 1px
   <div class="card result" id="result" hidden></div>
 </main>
 <script>
-const QUESTIONS = [{"q": "How does a node get the model?", "code": "def hear_rumour(state: RumourState, runtime: Runtime[Context]) -&gt; dict:\n    reply = ???.invoke(prompt)", "options": ["<code>runtime.context.model<\/code>", "<code>state['model']<\/code>", "<code>get_model()<\/code>"], "why": ["Right. The context is passed to <code>invoke()<\/code>, and LangGraph hands it to the node.", "No. The model is not part of the state. It goes in the context.", "It would work, but then a test could not swap in a fake model."], "answer": 0}, {"q": "What belongs in the context, rather than the state?", "code": "", "options": ["Things nodes use but never change, like the model", "Anything a node returns", "The chat history"], "why": ["Right. The context stays the same for the whole run.", "No. What nodes return goes in the state.", "No. The history changes every turn, so it is state."], "answer": 0}, {"q": "How do you run a graph with a context?", "code": "", "options": ["<code>graph.invoke(state, context=Context(model=model))<\/code>", "<code>graph.invoke({**state, 'model': model})<\/code>", "<code>builder.compile(model=model)<\/code>"], "why": ["Right. The context goes next to the state.", "No. That puts the model in the state.", "No. The context is given each time the graph runs, not when it is compiled."], "answer": 0}, {"q": "In a <code>MessagesState<\/code> chat graph, where should the system prompt go?", "code": "", "options": ["Added in the node, just for the call", "Saved in the state, as the first message", "Nowhere. Chat graphs do not use system prompts"], "why": ["Right. It stays out of the history, and the user cannot change it.", "It works, but it ends up in the history, where it can pile up or be changed.", "No. They usually need one."], "answer": 0}, {"q": "Why use <code>reply.text<\/code> rather than <code>reply.content<\/code>?", "code": "", "options": ["<code>.content<\/code> is sometimes a list of blocks, but <code>.text<\/code> is always a string", "<code>.content<\/code> is empty for Claude", "They are always identical"], "why": ["Right. Claude in particular can send content as blocks.", "No. It is there, but not always as a string.", "Not always. That is why <code>.text<\/code> is safer."], "answer": 0}, {"q": "How should you test a node that calls a model?", "code": "", "options": ["Run it with a fake model, and check what your code did with the reply", "Run it with a real model, and check for an exact reply", "You cannot test it"], "why": ["Right. You test your code, not the model.", "No. A real model gives a different answer each time.", "You can. Fake models make it easy."], "answer": 0}];
+const QUESTIONS = [{"q": "How does a node get the model?", "code": "def hear_rumour(state: RumourState, runtime: Runtime[Context]) -&gt; dict:\n    reply = ???.invoke(prompt)", "options": ["<code>runtime.context.model<\/code>", "<code>state['model']<\/code>", "<code>get_model()<\/code>"], "why": ["Right. The context is passed to <code>invoke()<\/code>, and LangGraph hands it to the node.", "The model is not part of the state, because the state is for things that change. It goes in the context, and the node reads <code>runtime.context.model<\/code>.", "It would work, but then a test could not swap in a fake model. Read it from <code>runtime.context.model<\/code> instead."], "answer": 0, "recap": "the 'Learn: a model inside a node' section of this day's README, and <code>demos/tavern_rumour.py<\/code>."}, {"q": "What belongs in the context, rather than the state?", "code": "", "options": ["Things nodes use but never change, like the model", "Anything a node returns", "The chat history"], "why": ["Right. The context stays the same for the whole run.", "What nodes return goes in the state. The context is for things nodes use but never change, like the model.", "The history changes every turn, so it is state. The context holds things that stay the same for the whole run, like the model."], "answer": 0, "recap": "the 'Learn: a model inside a node' section of this day's README, and <code>demos/tavern_rumour.py<\/code>."}, {"q": "How do you run a graph with a context?", "code": "", "options": ["<code>graph.invoke(state, context=Context(model=model))<\/code>", "<code>graph.invoke({**state, 'model': model})<\/code>", "<code>builder.compile(model=model)<\/code>"], "why": ["Right. The context goes next to the state.", "That puts the model in the state. The context goes next to the state: <code>graph.invoke(state, context=Context(model=model))<\/code>.", "The context is given each time the graph runs, not when it is compiled. Pass it to <code>invoke()<\/code> with <code>context=<\/code>."], "answer": 0, "recap": "the 'Learn: a model inside a node' section of this day's README, and <code>demos/tavern_rumour.py<\/code>."}, {"q": "In a <code>MessagesState<\/code> chat graph, where should the system prompt go?", "code": "", "options": ["Added in the node, just for the call", "Saved in the state, as the first message", "Nowhere. Chat graphs do not use system prompts"], "why": ["Right. It stays out of the history, and the user cannot change it.", "It works, but the prompt ends up in the history, where it can pile up or be changed. Add it in the node, just for the call.", "Chat graphs usually need one, to tell the model who it is. Add it in the node, just for the call, so it stays out of the history."], "answer": 0, "recap": "the 'Learn: a chat graph' section of this day's README, and <code>demos/chat_graph.py<\/code>."}, {"q": "Why use <code>reply.text<\/code> rather than <code>reply.content<\/code>?", "code": "", "options": ["<code>.content<\/code> is sometimes a list of blocks, but <code>.text<\/code> is always a string", "<code>.content<\/code> is empty for Claude", "They are always identical"], "why": ["Right. Claude in particular can send content as blocks.", "<code>.content<\/code> is there for Claude, but not always as a string. Sometimes it is a list of blocks. <code>.text<\/code> is always a string.", "Not always. <code>.content<\/code> is sometimes a list of blocks, especially from Claude. <code>.text<\/code> always gives a string, so it is safer."], "answer": 0, "recap": "the 'Learn: provider differences that matter' section of this day's README."}, {"q": "How should you test a node that calls a model?", "code": "", "options": ["Run it with a fake model, and check what your code did with the reply", "Run it with a real model, and check for an exact reply", "You cannot test it"], "why": ["Right. You test your code, not the model.", "A real model gives a different answer each time, so an exact check would fail at random, and it costs money. Use a fake model and test what your code did with the reply.", "You can. A fake model gives a fixed reply, so you test what your code does with it."], "answer": 0, "recap": "the 'Learn: a model inside a node' section of this day's README, and the tests for <code>exercises/ex1_name_the_quest.py<\/code>."}];
 const quiz = document.getElementById('quiz');
 const progress = document.getElementById('progress');
 const result = document.getElementById('result');
@@ -73,8 +76,7 @@ function updateProgress() {
     const all = correct === QUESTIONS.length;
     result.innerHTML = `<h2>${correct} out of ${QUESTIONS.length}</h2>` +
       `<p>${all ? 'Every one right. You are ready for the next day.' :
-        'Read the explanations on the ones you missed, then try again. ' +
-        'If one still feels unclear, go back to that part of the lesson.'}</p>` +
+        'Each one you missed says where to recap. Have a look, then try again.'}</p>` +
       '<button class="again" type="button">Try again</button>';
     result.hidden = false;
     result.querySelector('button').addEventListener('click', render);
@@ -93,8 +95,15 @@ function choose(card, q, picked) {
   const ok = picked === q.answer;
   const v = document.createElement('p');
   v.className = 'verdict ' + (ok ? 'ok' : 'bad');
-  v.textContent = ok ? 'Correct.' : 'Not quite. The right answer is highlighted in green.';
+  v.textContent = ok ? 'Correct.' :
+    'Not quite. Read why above, and the right answer is in green with its explanation.';
   card.appendChild(v);
+  if (!ok) {
+    const r = document.createElement('p');
+    r.className = 'recap';
+    r.innerHTML = '<strong>To recap:</strong> ' + q.recap;
+    card.appendChild(r);
+  }
   answered += 1; if (ok) correct += 1;
   updateProgress();
 }

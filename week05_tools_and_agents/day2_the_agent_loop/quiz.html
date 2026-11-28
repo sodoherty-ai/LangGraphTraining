@@ -33,6 +33,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
   background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
 pre { background: var(--code-bg); padding: 12px 14px; border-radius: 8px; overflow-x: auto;
   margin: 0 0 14px; font-size: .9rem; }
+p code, button code, h2 code { overflow-wrap: anywhere; }
 pre code { background: none; padding: 0; }
 .opt { display: block; width: 100%; text-align: left; font: inherit; color: inherit;
   background: transparent; border: 1px solid var(--line); border-radius: 8px;
@@ -45,6 +46,8 @@ pre code { background: none; padding: 0; }
 .opt .why { display: none; margin-top: 6px; font-size: .93rem; color: var(--text); }
 .card.done .opt.right .why, .card.done .opt.picked .why { display: block; }
 .verdict { font-weight: 600; margin: 4px 0 0; }
+.recap { margin: 8px 0 0; padding: 10px 12px; border-left: 3px solid var(--accent);
+  background: var(--code-bg); border-radius: 0 8px 8px 0; font-size: .93rem; }
 .verdict.ok { color: var(--ok); } .verdict.bad { color: var(--bad); }
 .result { text-align: center; padding: 24px 18px; }
 .result h2 { margin: 0 0 8px; }
@@ -61,7 +64,7 @@ button.again { font: inherit; padding: 8px 18px; border-radius: 8px; border: 1px
   <div class="card result" id="result" hidden></div>
 </main>
 <script>
-const QUESTIONS = [{"q": "What makes a model an agent?", "code": "", "options": ["It runs in a loop: it calls tools, sees the results, and decides what to do next", "It has a long system prompt", "It uses structured output"], "why": ["Right. The model decides how many times round the loop to go.", "No. A prompt alone doesn't let it act.", "No. Structured output shapes one reply. An agent loops."], "answer": 0}, {"q": "What does <code>ToolNode(TOOLS)<\/code> do?", "code": "", "options": ["Runs every tool call in the last message, and adds a <code>ToolMessage<\/code> for each", "Calls the model with the tools bound", "Decides whether to run the tools"], "why": ["Right. It is day 1's <code>run_tool_calls()<\/code>, as a node.", "No. That is the agent node's job.", "No. That is the router's job."], "answer": 0}, {"q": "Which edge makes the loop?", "code": "", "options": ["<code>tools -&gt; agent<\/code>", "<code>START -&gt; agent<\/code>", "<code>agent -&gt; END<\/code>"], "why": ["Right. After the tools run, the model sees the results and decides again.", "No. That edge only runs once, at the start.", "No. That is the way out of the loop."], "answer": 0}, {"q": "The router after the agent sees a last message with no tool calls. Where does it go?", "code": "", "options": ["<code>END<\/code>", "<code>'tools'<\/code>", "Back to the agent"], "why": ["Right. No tool calls means the model has answered.", "No. There is nothing for the tools node to run.", "No. That would ask the model the same thing again."], "answer": 0}, {"q": "What does <code>tools_condition<\/code> expect the tool node to be called?", "code": "", "options": ["<code>'tools'<\/code>", "Anything you like", "<code>'ToolNode'<\/code>"], "why": ["Right. It returns <code>'tools'<\/code> or <code>END<\/code>, so the node must have that name.", "No. It returns a fixed name.", "No. It returns <code>'tools'<\/code>."], "answer": 0}, {"q": "A model keeps calling the same tool and never answers. What stops the run?", "code": "", "options": ["The recursion limit, which raises <code>GraphRecursionError<\/code>", "<code>ToolNode<\/code> notices and stops", "Nothing, it runs forever"], "why": ["Right. Catch it and give the player a sensible message.", "No. It runs whatever it is asked to.", "No. The recursion limit from week 3 always applies."], "answer": 0}];
+const QUESTIONS = [{"q": "What makes a model an agent?", "code": "", "options": ["It runs in a loop: it calls tools, sees the results, and decides what to do next", "It has a long system prompt", "It uses structured output"], "why": ["Right. The model decides how many times round the loop to go.", "A prompt alone doesn't let a model act. An agent runs in a loop: it calls tools, sees the results, and decides what to do next.", "Structured output shapes one reply. An agent loops: it calls tools, sees the results, and decides again."], "answer": 0, "recap": "the 'Learn: the loop as a graph' section of this day's README, and <code>demos/agent_loop.py<\/code>."}, {"q": "What does <code>ToolNode(TOOLS)<\/code> do?", "code": "", "options": ["Runs every tool call in the last message, and adds a <code>ToolMessage<\/code> for each", "Calls the model with the tools bound", "Decides whether to run the tools"], "why": ["Right. It is day 1's <code>run_tool_calls()<\/code>, as a node.", "Calling the model is the agent node's job. <code>ToolNode<\/code> runs every tool call in the last message and adds a <code>ToolMessage<\/code> for each.", "Deciding is the router's job. <code>ToolNode<\/code> just runs every tool call in the last message, and adds a <code>ToolMessage<\/code> for each."], "answer": 0, "recap": "the 'Learn: the loop as a graph' section of this day's README, and <code>demos/agent_loop.py<\/code>."}, {"q": "Which edge makes the loop?", "code": "", "options": ["<code>tools -&gt; agent<\/code>", "<code>START -&gt; agent<\/code>", "<code>agent -&gt; END<\/code>"], "why": ["Right. After the tools run, the model sees the results and decides again.", "<code>START -&gt; agent<\/code> only runs once, at the start. The loop is <code>tools -&gt; agent<\/code>: after the tools run, the model sees the results and decides again.", "<code>agent -&gt; END<\/code> is the way out of the loop. The edge that goes round again is <code>tools -&gt; agent<\/code>."], "answer": 0, "recap": "the 'Learn: the loop as a graph' section of this day's README, and <code>demos/agent_loop.py<\/code>."}, {"q": "The router after the agent sees a last message with no tool calls. Where does it go?", "code": "", "options": ["<code>END<\/code>", "<code>'tools'<\/code>", "Back to the agent"], "why": ["Right. No tool calls means the model has answered.", "There is nothing for the tools node to run. No tool calls means the model has answered, so the router goes to <code>END<\/code>.", "That would ask the model the same thing again. No tool calls means it has answered, so the run ends."], "answer": 0, "recap": "the 'Learn: tools_condition, and a step limit' section of this day's README."}, {"q": "What does <code>tools_condition<\/code> expect the tool node to be called?", "code": "", "options": ["<code>'tools'<\/code>", "Anything you like", "<code>'ToolNode'<\/code>"], "why": ["Right. It returns <code>'tools'<\/code> or <code>END<\/code>, so the node must have that name.", "<code>tools_condition<\/code> returns a fixed name, <code>'tools'<\/code> or <code>END<\/code>, so your tool node must be called <code>'tools'<\/code>.", "It returns <code>'tools'<\/code>, not the class name. Name your node <code>'tools'<\/code> to match."], "answer": 0, "recap": "the 'Learn: tools_condition, and a step limit' section of this day's README."}, {"q": "A model keeps calling the same tool and never answers. What stops the run?", "code": "", "options": ["The recursion limit, which raises <code>GraphRecursionError<\/code>", "<code>ToolNode<\/code> notices and stops", "Nothing, it runs forever"], "why": ["Right. Catch it and give the player a sensible message.", "<code>ToolNode<\/code> runs whatever it is asked to, and never notices a pattern. The recursion limit stops the run with <code>GraphRecursionError<\/code>.", "The recursion limit from week 3 always applies, so the run stops with <code>GraphRecursionError<\/code>. Catch it and give the player a sensible message."], "answer": 0, "recap": "the 'Learn: tools_condition, and a step limit' section of this day's README. Week 3's recursion limit works the same way."}];
 const quiz = document.getElementById('quiz');
 const progress = document.getElementById('progress');
 const result = document.getElementById('result');
@@ -73,8 +76,7 @@ function updateProgress() {
     const all = correct === QUESTIONS.length;
     result.innerHTML = `<h2>${correct} out of ${QUESTIONS.length}</h2>` +
       `<p>${all ? 'Every one right. You are ready for the next day.' :
-        'Read the explanations on the ones you missed, then try again. ' +
-        'If one still feels unclear, go back to that part of the lesson.'}</p>` +
+        'Each one you missed says where to recap. Have a look, then try again.'}</p>` +
       '<button class="again" type="button">Try again</button>';
     result.hidden = false;
     result.querySelector('button').addEventListener('click', render);
@@ -93,8 +95,15 @@ function choose(card, q, picked) {
   const ok = picked === q.answer;
   const v = document.createElement('p');
   v.className = 'verdict ' + (ok ? 'ok' : 'bad');
-  v.textContent = ok ? 'Correct.' : 'Not quite. The right answer is highlighted in green.';
+  v.textContent = ok ? 'Correct.' :
+    'Not quite. Read why above, and the right answer is in green with its explanation.';
   card.appendChild(v);
+  if (!ok) {
+    const r = document.createElement('p');
+    r.className = 'recap';
+    r.innerHTML = '<strong>To recap:</strong> ' + q.recap;
+    card.appendChild(r);
+  }
   answered += 1; if (ok) correct += 1;
   updateProgress();
 }
