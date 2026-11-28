@@ -119,8 +119,11 @@ No AI at all, so the mechanics are clear before anything gets unpredictable.
 
 ### Week 6: Persistence and time travel
 
-- **Days 1 to 4.** Checkpointers (in memory, SQLite, Postgres). Threads. `get_state` and state history. Replaying from a checkpoint. Forking. `update_state`.
-- **Capstone: save, load and rewind.** Save slots per player that survive a restart, an "undo last move" command built on checkpoint history, and "what if?" forks.
+- **Day 1, checkpointers and threads.** `compile(checkpointer=InMemorySaver())`, `thread_id` in the config, input going on top of the saved state through the reducers, and `get_state()`. No model this week until the capstone.
+- **Day 2, saving to disk.** `SqliteSaver` on a `sqlite3` connection, saves that survive a restart, `checkpointer.list(None)` and `delete_thread()`. What can be saved, and why the model stays in the context. `PostgresSaver` mentioned for later.
+- **Day 3, history and replay.** `get_state_history()`, snapshot fields (`values`, `next`, `metadata['step']`, `config`), and replaying with `invoke(None, snapshot.config)`.
+- **Day 4, changing the past.** `update_state()` on the newest save (through the reducers), forking from an old save, and `as_node`.
+- **Capstone: save, load and undo.** A new `saves.py`: a one-node `play_turn` graph with a checkpointer, wrapping week 5's game master (or week 3's plain commands). Save slots are threads in a SQLite file, `new_game()` uses `update_state(as_node=...)`, and undo forks from the newest finished save of an earlier turn. "What if?" forks are an optional extra.
 
 ### Week 7: Human in the loop
 

@@ -12,8 +12,8 @@ Learn LangGraph by building a game, a little at a time, every day. You start wit
 | 2 | [State in depth](week02_state_in_depth/README.md) | An inventory and adventure log | Ready |
 | 3 | [Branching and loops](week03_branching_and_loops/README.md) | A map to explore | Ready |
 | 4 | [Adding an LLM](week04_adding_an_llm/README.md) | An AI narrator | Ready |
-| 5 | [Tools and agents](week05_tools_and_agents/README.md) | A game master with tools | Ready for review |
-| 6 | Persistence and time travel | Save, load and rewind | Coming |
+| 5 | [Tools and agents](week05_tools_and_agents/README.md) | A game master with tools | Ready |
+| 6 | [Persistence and time travel](week06_persistence/README.md) | Save slots and undo | Ready for review |
 | 7 | Human in the loop | The game asks you what to do | Coming |
 | 8 | Long-term memory | Characters who remember you | Coming |
 | 9 | Streaming and async | Live narration in a web page | Coming |
