@@ -127,8 +127,11 @@ No AI at all, so the mechanics are clear before anything gets unpredictable.
 
 ### Week 7: Human in the loop
 
-- **Days 1 to 4.** `interrupt()` and why it needs a checkpointer. Resuming with `Command(resume=...)`. Approve, edit and reject patterns. Asking for missing input. Rules for code that runs again after a resume. Static breakpoints for debugging.
-- **Capstone: the game asks you.** The game master pauses for real choices ("the door is trapped: disarm, force or leave?"), and anything risky (drinking an unknown potion) needs confirmation.
+- **Day 1, pausing for a human.** `interrupt()` and why it needs a checkpointer, `result['__interrupt__']`, resuming with `Command(resume=...)`, the node running again from the top, and reading a waiting thread with `get_state().interrupts`. No model on days 1 to 3.
+- **Day 2, approve, edit or reject.** The prepare, review, act shape. Dicts as the interrupt value and the resume answer, a review node returning a `Command`, and sending a draft back with a note (a loop that pauses every round).
+- **Day 3, asking until it's right.** `interrupt()` in a loop to validate answers, several interrupts matched by order, and the rules for code that runs again on resume: side effects in their own node, the same order every time, no `except Exception` around `interrupt()`.
+- **Day 4, agents that ask first.** `interrupt()` inside a tool, `create_agent(checkpointer=...)`, resuming with `run_and_show()`. Static breakpoints (`interrupt_before`, `interrupt_after`) for debugging, carried on with `invoke(None, config)`.
+- **Capstone: the game asks you.** A new `choices.py`: an `ask()` helper that loops until the answer is a choice, an `ask_player` tool for real decisions, and a `go` tool that asks before walking into a trap. The interrupt pauses the whole week 6 turn graph, so a question waiting when you quit is still there next time.
 
 ### Week 8: Long-term memory
 
