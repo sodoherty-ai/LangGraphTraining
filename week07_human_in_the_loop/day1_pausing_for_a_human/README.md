@@ -23,7 +23,7 @@ This week a graph learns to **pause** and wait for a person. It uses last week's
 uv run demos/troll_bridge.py
 ```
 
-The demo has two parts. In part 1 the troll asks for the password and the graph waits. Type `mellow` and press Enter:
+One run does two things. Part 1 asks for the password and waits for you. Type `mellow` and press Enter. Part 2 then runs on its own, and **the run ends with an error. That's expected**: part 2 fails on purpose. Here is the whole run:
 
 ```
 Part 1: a graph with a checkpointer
@@ -38,17 +38,15 @@ Resuming:
   (the troll clears its throat)
   (the troll hears 'mellow')
 The troll steps aside. You cross the bridge.
-```
 
-Part 2 builds the same graph without a checkpointer, and fails on purpose. The graph still pauses and asks, but the answer has nothing to carry on from:
-
-```
 Part 2: the same graph without a checkpointer (this fails on purpose)
 
   (the troll clears its throat)
 The troll asks: Halt! What is the password?
 Resuming fails: Cannot use Command(resume=...) without checkpointer
 ```
+
+Part 1 pauses, saves where it stopped, and carries on with your answer. Part 2 builds the same graph without a checkpointer. It still pauses and asks, but when the answer comes there's nothing saved to carry on from, so resuming fails. Point 2 below explains why.
 
 The numbered comments match these points:
 
