@@ -38,17 +38,17 @@ def run_and_show(graph: CompiledStateGraph, inputs, name: str = 'Agent', **optio
     arrives. Returns the final state, just as invoke() would. Any options,
     like context=..., are passed on to the graph.
 
-    From week 7, inputs can also be a Command(resume=...). Then the first
-    state is the saved one, and its messages were already shown, so they
-    aren't printed again."""
-    resuming = not isinstance(inputs, dict)
-    shown = 0
+    From week 7, inputs can also be a Command(resume=...), and the thread
+    can already have messages from earlier turns. Messages that were saved
+    before this run were shown then, so they aren't printed again."""
+    shown = set()
+    if graph.checkpointer and 'config' in options:
+        saved = graph.get_state(options['config']).values.get('messages', [])
+        shown = {message.id for message in saved}
     state = inputs
     for state in graph.stream(inputs, stream_mode='values', **options):
-        if resuming:
-            # The saved state comes first. Its messages were shown last time.
-            shown, resuming = len(state['messages']), False
-        for message in state['messages'][shown:]:
-            print(describe(message, name))
-        shown = len(state['messages'])
+        for message in state['messages']:
+            if message.id not in shown:
+                print(describe(message, name))
+                shown.add(message.id)
     return state

@@ -15,14 +15,17 @@ In week 5 the model chose which tools to use, and your code decided what each to
 
 ## Learn: a tool that asks
 
-**Open `demos/careful_bank.py` in your editor.** Run it, and ask for 50 gold:
+**Open `demos/careful_bank.py` in your editor.** Run it, and talk to the clerk. Ask for something specific, like `I need 50 gold, please.` The clerk remembers the conversation, so if it asks you something, just answer. Press Enter on an empty line to leave:
 
 ```bash
 uv run demos/careful_bank.py
 ```
 
 ```
-What would you like from the bank? I need 50 gold, please.
+Talk to the clerk, for example: I need 50 gold, please.
+Press Enter on an empty line to leave. The bank closes after 5 turns.
+
+You say: I need 50 gold, please.
 You:        I need 50 gold, please.
 Clerk asks: [('withdraw', {'amount': 50})]
 
@@ -30,10 +33,11 @@ The clerk asks: Take 50 gold out of your account? (yes or no) yes
 Tool says:  Took out 50 gold. 50 gold is left.
 Clerk:      Here are your 50 gold. You have 50 left in your account.
 
+You say:
 Gold left in the bank: 50
 ```
 
-Your clerk's words will differ, and it may check your balance first. Run it again and answer `no`, then ask for 10 gold. The numbered comments match these points:
+Your clerk's words will differ, and it may check your balance first. If you only say `money`, it will probably ask how much: type an amount on the next line. Run it again and answer `no`, then ask for 10 gold. The conversation stops after five turns, so it can't run for ever (day 3's rule). The numbered comments match these points:
 
 1. **`interrupt()` works inside a tool**, just as it does in a node. A tool runs inside the agent's tools node, so the pause is in that node. Ask before anything that can't be taken back, and only when it matters: 10 gold goes ahead without a question.
 2. **The agent needs a checkpointer.** `create_agent()` takes `checkpointer=`, just like `compile()`.
@@ -51,7 +55,7 @@ Remember yesterday's rules: the tool runs again from its first line on resume. H
 uv run pytest -k ex1
 ```
 
-Then order something:
+Then order something, like `A sword, please.` As at the bank, you can keep talking until you press Enter on an empty line:
 
 ```bash
 uv run exercises/ex1_the_smithy.py

@@ -26,6 +26,7 @@ SYSTEM_PROMPT = (
 )
 PRICES = {'nail': 1, 'horseshoe': 5, 'dagger': 25, 'sword': 40, 'shield': 30}
 ASK_ABOVE = 20
+MAX_TURNS = 5
 
 
 @tool
@@ -59,9 +60,15 @@ def build_agent(model: BaseChatModel, checkpointer: BaseCheckpointSaver) -> Comp
 if __name__ == '__main__':
     agent = build_agent(get_model(), InMemorySaver())
     config = {'configurable': {'thread_id': 'customer-1'}}
-    request = input('What shall the smith make? ').strip() or 'A sword, please.'
-    start = {'messages': [HumanMessage(request)]}
-    result = run_and_show(agent, start, name='Apprentice', config=config)
-    while '__interrupt__' in result:
-        answer = input(f'\n{result['__interrupt__'][0].value} (yes or no) ').strip().lower()
-        result = run_and_show(agent, Command(resume=answer), name='Apprentice', config=config)
+    print('Talk to the apprentice, for example: A sword, please.')
+    print(f'Press Enter on an empty line to leave. The smithy closes after {MAX_TURNS} turns.\n')
+    for turn in range(MAX_TURNS):
+        request = input('You say: ').strip()
+        if not request:
+            break
+        start = {'messages': [HumanMessage(request)]}
+        result = run_and_show(agent, start, name='Apprentice', config=config)
+        while '__interrupt__' in result:
+            answer = input(f'\n{result['__interrupt__'][0].value} (yes or no) ').strip().lower()
+            result = run_and_show(agent, Command(resume=answer), name='Apprentice', config=config)
+        print()

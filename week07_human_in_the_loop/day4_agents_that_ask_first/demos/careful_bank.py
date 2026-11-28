@@ -25,6 +25,7 @@ SYSTEM_PROMPT = (
     'help the customer. Answer in one or two short sentences.'
 )
 ASK_ABOVE = 20
+MAX_TURNS = 5
 VAULT = {'gold': 100}
 
 
@@ -60,13 +61,21 @@ def build_agent(model: BaseChatModel, checkpointer: BaseCheckpointSaver) -> Comp
 if __name__ == '__main__':
     agent = build_agent(get_model(), InMemorySaver())
     config = {'configurable': {'thread_id': 'tam'}}
-    request = input('What would you like from the bank? ').strip() or 'I need 50 gold, please.'
+    print('Talk to the clerk, for example: I need 50 gold, please.')
+    print(f'Press Enter on an empty line to leave. The bank closes after {MAX_TURNS} turns.\n')
 
-    # 3. The run stops inside the tools node, and returns the question.
-    result = run_and_show(agent, {'messages': [HumanMessage(request)]}, name='Clerk', config=config)
-    while '__interrupt__' in result:
-        answer = input(f'\nThe clerk asks: {result['__interrupt__'][0].value} ')
-        # 4. Resume. Only the tools node runs again. The model isn't asked twice.
-        result = run_and_show(agent, Command(resume=answer), name='Clerk', config=config)
+    # A short conversation on one thread, so you can answer the clerk.
+    for turn in range(MAX_TURNS):
+        request = input('You say: ').strip()
+        if not request:
+            break
+        # 3. The run stops inside the tools node, and returns the question.
+        start = {'messages': [HumanMessage(request)]}
+        result = run_and_show(agent, start, name='Clerk', config=config)
+        while '__interrupt__' in result:
+            answer = input(f'\nThe clerk asks: {result['__interrupt__'][0].value} ')
+            # 4. Resume. Only the tools node runs again. The model isn't asked twice.
+            result = run_and_show(agent, Command(resume=answer), name='Clerk', config=config)
+        print()
 
-    print(f'\nGold left in the bank: {VAULT['gold']}')
+    print(f'Gold left in the bank: {VAULT['gold']}')
