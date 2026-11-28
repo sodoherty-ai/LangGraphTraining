@@ -104,6 +104,7 @@ Each provider has a default model, set in `hollowmere/llm.py`. Models get replac
 2. It checks `LLM_PROVIDER`, and stops with a clear message if it's missing.
 3. It checks the API key is there **now**, rather than failing on the first call with a confusing error.
 4. It builds the model. Claude, OpenAI and Ollama each have their own class (`ChatAnthropic`, `ChatOpenAI`, `ChatOllama`), but they all share the same methods. So the rest of your code never needs to know which one it's talking to.
+5. It switches on a ticking timer, `⠹ Waiting for llama3.2... 4s`, which shows while the model works and disappears when the reply arrives. A big local model can take a while, and this way you can tell it's busy rather than stuck. The timer lives in `hollowmere/waiting.py`, and you don't need to read it yet. Week 9 goes further, and streams the reply word by word.
 
 That last point is why the course has one `get_model()`. To switch provider, you change one line in `.env`, and nothing else.
 

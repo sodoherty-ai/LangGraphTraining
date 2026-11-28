@@ -18,6 +18,8 @@ from langchain_core.language_models import BaseChatModel
 from langchain_ollama import ChatOllama
 from langchain_openai import ChatOpenAI
 
+from hollowmere.waiting import WaitingTimer
+
 # The model each provider uses unless LLM_MODEL in .env says otherwise.
 # Small, cheap models are plenty for this course.
 DEFAULT_MODELS = {
@@ -62,12 +64,18 @@ def get_model() -> BaseChatModel:
     #    the same methods, so the rest of your code never needs to know which.
     model = os.getenv('LLM_MODEL') or DEFAULT_MODELS[provider]
     if provider == 'anthropic':
-        return ChatAnthropic(model=model, max_tokens=MAX_TOKENS)
-    if provider == 'openai':
-        if base_url:
-            api_key = os.getenv('OPENAI_API_KEY') or LOCAL_KEY
-            return ChatOpenAI(
-                model=model, base_url=base_url, api_key=api_key, max_tokens=MAX_TOKENS
-            )
-        return ChatOpenAI(model=model, max_tokens=MAX_TOKENS)
-    return ChatOllama(model=model, num_predict=MAX_TOKENS)
+        chat_model = ChatAnthropic(model=model, max_tokens=MAX_TOKENS)
+    elif provider == 'openai' and base_url:
+        api_key = os.getenv('OPENAI_API_KEY') or LOCAL_KEY
+        chat_model = ChatOpenAI(
+            model=model, base_url=base_url, api_key=api_key, max_tokens=MAX_TOKENS
+        )
+    elif provider == 'openai':
+        chat_model = ChatOpenAI(model=model, max_tokens=MAX_TOKENS)
+    else:
+        chat_model = ChatOllama(model=model, num_predict=MAX_TOKENS)
+
+    # 5. Show a ticking timer while the model works, so a slow model never
+    #    looks stuck. It's in waiting.py, and you don't need to read it yet.
+    chat_model.callbacks = [WaitingTimer(model)]
+    return chat_model
