@@ -114,7 +114,7 @@ uv run -m hollowmere
 
 Try asking for several things at once. Try "rest until I'm healthy". Try heading east from the crypt without the key, however you ask.
 
-**On Ollama:** small models find agents harder than single calls. They sometimes call a tool they don't need, or keep calling `look`. The game copes, because the tools and the recursion limit keep it safe, but the story may wander. If it does, try a bigger model like `qwen3:8b`, or another provider.
+**On Ollama:** small models find agents harder than single calls. They sometimes call a tool they don't need, or keep calling `look`. The game copes, because the tools and the recursion limit keep it safe, but the story may wander. If it does, check you've switched to a bigger model, as the [week overview](../README.md#before-you-start) suggests, or try another provider.
 
 ## Quiz: check what stuck
 

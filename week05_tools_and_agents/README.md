@@ -39,3 +39,15 @@ uv run pytest week05_tools_and_agents --solutions
 ```
 
 The last line of the output should say `63 passed`. Then start with [day 1](day1_tools/README.md).
+
+**If you use Ollama, switch to a bigger model this week.** The default, `llama3.2`, can call one tool, but in an agent loop it often stops halfway: after seeing a tool's result, it writes the next tool call out as text instead of making it, so the loop ends early. `granite4.2` (about 5 GB) handles this week well. Download it once, and put its name in `.env`:
+
+```bash
+ollama pull granite4.2
+```
+
+```
+LLM_MODEL=granite4.2
+```
+
+`qwen3:8b` and `llama3.1:8b` are other good choices. Bigger models are slower, especially without a graphics card. Claude and OpenAI's small models handle agents without trouble.

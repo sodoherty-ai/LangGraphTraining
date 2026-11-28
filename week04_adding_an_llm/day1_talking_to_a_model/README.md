@@ -66,7 +66,7 @@ OPENAI_API_KEY=sk-...your key...
 ollama pull llama3.2
 ```
 
-`llama3.2` is the default: small (about 2 GB) and quick on most laptops, and it can use tools, which you'll need in week 5. If your computer has 16 GB of memory or more and you'd like better answers, try `llama3.1:8b` or `qwen3:8b` instead, and put its name in `LLM_MODEL`. Bigger models are slower, often much slower without a graphics card. Small models sometimes lose track of a conversation even when they're sent all of it, so if a reply looks odd, try a different model before suspecting your code.
+`llama3.2` is the default: small (about 2 GB) and quick on most laptops, and fine for this week. It struggles with week 5's agents, so that week suggests a bigger model. If your computer has 16 GB of memory or more and you'd like better answers, try `llama3.1:8b` or `qwen3:8b` instead, and put its name in `LLM_MODEL`. Bigger models are slower, often much slower without a graphics card. Small models sometimes lose track of a conversation even when they're sent all of it, so if a reply looks odd, try a different model before suspecting your code.
 
 ```
 LLM_PROVIDER=ollama
