@@ -15,7 +15,7 @@ from dataclasses import dataclass
 
 from langchain.tools import ToolRuntime, tool
 from langchain_core.language_models import BaseChatModel
-from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
+from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage, ToolMessage
 from langgraph.errors import GraphRecursionError
 from langgraph.graph import START, MessagesState, StateGraph
 from langgraph.graph.state import CompiledStateGraph
@@ -167,18 +167,43 @@ def build_graph() -> CompiledStateGraph:
     return builder.compile()
 
 
-def take_turn(explorer: Explorer, text: str, model: BaseChatModel) -> tuple[Explorer, str]:
+def show_step(message: BaseMessage) -> None:
+    """Done for you. Print one step of the game master's turn as it happens:
+    each action it tries, and what the game says back. Looking around is
+    shown, but its answer isn't, because the status line already says it."""
+    if message.type == 'ai':
+        for call in message.tool_calls:
+            details = ' '.join(str(value) for value in call['args'].values())
+            print(f'  > {call['name']} {details}'.rstrip())
+    elif message.type == 'tool' and message.name != 'look':
+        for line in message.text.splitlines():
+            print(f'    {line}')
+
+
+def take_turn(
+    explorer: Explorer, text: str, model: BaseChatModel, show_steps: bool = False
+) -> tuple[Explorer, str]:
     """Done for you. Play one turn. Returns the explorer after the turn,
     and what the game master says.
 
     Each turn starts a new conversation with just what the player typed,
     so the messages (and the cost) don't pile up. If the game master goes
-    round the loop too many times, nothing changes this turn."""
+    round the loop too many times, nothing changes this turn.
+
+    With show_steps=True, each action is printed as soon as it's played,
+    using stream(stream_mode='values') as on day 2."""
     start = {'explorer': explorer, 'messages': [HumanMessage(text)]}
+    config = {'recursion_limit': RECURSION_LIMIT}
+    result = start
+    shown = 1
     try:
-        result = build_graph().invoke(
-            start, {'recursion_limit': RECURSION_LIMIT}, context=Context(model=model)
-        )
+        for result in build_graph().stream(
+            start, config, context=Context(model=model), stream_mode='values'
+        ):
+            if show_steps:
+                for message in result['messages'][shown:]:
+                    show_step(message)
+            shown = len(result['messages'])
     except GraphRecursionError:
         return explorer, LOST_THREAD
     return result['explorer'], result['messages'][-1].text

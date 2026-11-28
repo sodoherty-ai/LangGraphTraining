@@ -17,6 +17,10 @@ When you're done, you can play something like this (your game master's words wil
 You are at the North Gate. Ways out: north.
 HP 24 | Gold 34 | sword x1, potion x1
 > buy a torch, then head into the woods and look for anything useful
+  > buy torch
+    You buy a torch for 5 gold.
+  > go north
+    You go north to the Whispering Wood.
 You hand over five gold for a torch, then slip beneath the whispering trees.
 The path forks east towards the Old Ruins, where something metal glints
 among the fallen stones.
@@ -90,7 +94,7 @@ Day 2's loop, with `tools_condition`, `context_schema=Context`, and a `RetryPoli
 uv run pytest -k step4
 ```
 
-`take_turn()` is done. It starts each turn with only what the player typed, so the conversation (and the cost) doesn't grow forever. The game master can always call `look` to see where things stand. It also sets a recursion limit, so a game master that never stops gives up politely. One of the step 4 tests checks that.
+`take_turn()` is done. It streams the graph, as on day 2, and with `show_steps=True` it prints each action the moment it's played (the lines starting with `>`), before the game master tells the story. It starts each turn with only what the player typed, so the conversation (and the cost) doesn't grow forever. The game master can always call `look` to see where things stand. It also sets a recursion limit, so a game master that never stops gives up politely. One of the step 4 tests checks that.
 
 When every test passes:
 

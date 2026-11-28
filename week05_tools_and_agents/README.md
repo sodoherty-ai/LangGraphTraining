@@ -38,7 +38,7 @@ Then check everything works:
 uv run pytest week05_tools_and_agents --solutions
 ```
 
-The last line of the output should say `63 passed`. Then start with [day 1](day1_tools/README.md).
+The last line of the output should say `64 passed`. Then start with [day 1](day1_tools/README.md).
 
 **If you use Ollama, switch to `granite4.2` this week.** The default, `llama3.2`, can call one tool, but in an agent loop it often stops halfway: after seeing a tool's result, it writes the next tool call out as text instead of making it, so the loop ends early. In our tests `granite4.2` (about 5 GB) got every agent run right. Download it once, and put its name in `.env`:
 

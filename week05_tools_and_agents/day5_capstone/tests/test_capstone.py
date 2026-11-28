@@ -198,3 +198,12 @@ def test_step4_a_game_master_that_never_stops(gm, fake_model, tool_call):
     explorer = make_explorer()
     after, reply = gm.take_turn(explorer, 'look and look and look', model)
     assert (after, reply) == (explorer, gm.LOST_THREAD)
+
+
+def test_step4_shows_each_action_as_it_happens(gm, fake_model, tool_call, capsys):
+    model = fake_model(tool_call('look'), tool_call('go', directions='north'), 'Trees close in.')
+    gm.take_turn(make_explorer(), 'into the woods', model, show_steps=True)
+    printed = capsys.readouterr().out
+    assert '> go north' in printed
+    assert 'You go north' in printed
+    assert 'The hero is at' not in printed, "look's answer isn't shown"
