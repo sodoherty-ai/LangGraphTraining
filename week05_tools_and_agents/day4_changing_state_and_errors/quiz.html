@@ -44,10 +44,13 @@ pre code { background: none; padding: 0; }
 .opt.right { border-color: var(--ok); background: var(--ok-bg); }
 .opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
 .opt .why { display: none; margin-top: 6px; font-size: .93rem; color: var(--text); }
-.card.done .opt.right .why, .card.done .opt.picked .why { display: block; }
+.card.done .opt.right .why { display: block; }
 .verdict { font-weight: 600; margin: 4px 0 0; }
-.recap { margin: 8px 0 0; padding: 10px 12px; border-left: 3px solid var(--accent);
+.feedback { margin: 6px 0 0; padding: 10px 12px; border-left: 3px solid var(--bad);
   background: var(--code-bg); border-radius: 0 8px 8px 0; font-size: .93rem; }
+.feedback p { margin: 0; }
+.feedback p + p { margin-top: 8px; }
+.feedback .miss { color: var(--bad); }
 .verdict.ok { color: var(--ok); } .verdict.bad { color: var(--bad); }
 .result { text-align: center; padding: 24px 18px; }
 .result h2 { margin: 0 0 8px; }
@@ -89,20 +92,21 @@ function choose(card, q, picked) {
   card.querySelectorAll('.opt').forEach(b => {
     const i = Number(b.dataset.i);
     b.disabled = true;
-    if (i === q.answer) b.classList.add('right');
-    if (i === picked) { b.classList.add('picked'); if (i !== q.answer) b.classList.add('wrong'); }
+    if (i === picked) b.classList.add('picked', i === q.answer ? 'right' : 'wrong');
   });
   const ok = picked === q.answer;
-  const v = document.createElement('p');
-  v.className = 'verdict ' + (ok ? 'ok' : 'bad');
-  v.textContent = ok ? 'Correct.' :
-    'Not quite. Read why above, and the right answer is in green with its explanation.';
-  card.appendChild(v);
-  if (!ok) {
-    const r = document.createElement('p');
-    r.className = 'recap';
-    r.innerHTML = '<strong>To recap:</strong> ' + q.recap;
-    card.appendChild(r);
+  if (ok) {
+    const v = document.createElement('p');
+    v.className = 'verdict ok';
+    v.textContent = 'Correct.';
+    card.appendChild(v);
+  } else {
+    // Only the wrong pick is marked. One box says why, then where to recap.
+    const box = document.createElement('div');
+    box.className = 'feedback';
+    box.innerHTML = `<p><strong class="miss">Not quite.</strong> ${q.why[picked]}</p>` +
+      `<p><strong>To recap:</strong> ${q.recap}</p>`;
+    card.appendChild(box);
   }
   answered += 1; if (ok) correct += 1;
   updateProgress();
