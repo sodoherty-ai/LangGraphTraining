@@ -4,9 +4,9 @@ Run it from this day's folder. It doesn't need .env:
     uv run demos/troll_bridge.py
 
 The troll's node stops the graph to ask you for the password, and waits.
-Type an answer, and the graph carries on with it. Part 2 then shows the
-error you get when the graph has no checkpointer. The numbered comments
-match the lesson.
+Type an answer, and the graph carries on with it. The numbered comments
+match the lesson. demos/forgetful_troll.py shows what goes wrong without
+a checkpointer.
 """
 
 from typing import TypedDict
@@ -56,7 +56,6 @@ if __name__ == '__main__':
     config = {'configurable': {'thread_id': 'tam'}}
 
     # 1. The run stops at the interrupt. The question is in '__interrupt__'.
-    print('Part 1: a graph with a checkpointer\n')
     result = graph.invoke({'password': '', 'outcome': ''}, config)
     print('The troll asks:', result['__interrupt__'][0].value)
 
@@ -74,14 +73,3 @@ if __name__ == '__main__':
     print('\nResuming:')
     result = graph.invoke(Command(resume=answer), config)
     print(result['outcome'])
-
-    # 2. Without a checkpointer, there is nothing to resume.
-    # This part fails on purpose, to show the error you get.
-    print('\nPart 2: the same graph without a checkpointer (this fails on purpose)\n')
-    forgetful = build_graph()
-    result = forgetful.invoke({'password': '', 'outcome': ''})
-    print('The troll asks:', result['__interrupt__'][0].value)
-    try:
-        forgetful.invoke(Command(resume=answer))
-    except RuntimeError as error:
-        print('Resuming fails:', error)
