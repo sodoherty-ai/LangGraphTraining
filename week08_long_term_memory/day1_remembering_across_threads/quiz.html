@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 1 quiz: remembering across threads</title>
+<style>
+:root {
+  --bg: #f7f6f2; --card: #ffffff; --text: #1f2328; --muted: #5d6470; --line: #dcd9d0;
+  --accent: #3b5bdb; --ok: #1f7a3d; --ok-bg: #e6f4ea; --bad: #b4232c; --bad-bg: #fbe9ea;
+  --code-bg: #f0eee8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16181c; --card: #1f2227; --text: #e6e6e6; --muted: #9aa1ad; --line: #343840;
+    --accent: #8ea6ff; --ok: #6fd18f; --ok-bg: #1b3324; --bad: #ff8a8f; --bad-bg: #3a1e21;
+    --code-bg: #2a2e35;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.6rem; margin: 0 0 4px; }
+.sub { color: var(--muted); margin: 0 0 24px; }
+.progress { position: sticky; top: 0; background: var(--bg); padding: 10px 0; z-index: 1;
+  color: var(--muted); font-size: .95rem; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 18px 18px 14px; margin-bottom: 18px; }
+.num { color: var(--muted); font-size: .85rem; margin-bottom: 4px; }
+.q { font-weight: 600; margin: 0 0 12px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em;
+  background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre { background: var(--code-bg); padding: 12px 14px; border-radius: 8px; overflow-x: auto;
+  margin: 0 0 14px; font-size: .9rem; }
+p code, button code, h2 code { overflow-wrap: anywhere; }
+pre code { background: none; padding: 0; }
+.opt { display: block; width: 100%; text-align: left; font: inherit; color: inherit;
+  background: transparent; border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 12px; margin: 0 0 8px; cursor: pointer; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.opt:disabled { cursor: default; }
+.opt.right { border-color: var(--ok); background: var(--ok-bg); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.opt .why { display: none; margin-top: 6px; font-size: .93rem; color: var(--text); }
+.card.done .opt.right .why { display: block; }
+.verdict { font-weight: 600; margin: 4px 0 0; }
+.feedback { margin: 6px 0 0; padding: 10px 12px; border-left: 3px solid var(--bad);
+  background: var(--code-bg); border-radius: 0 8px 8px 0; font-size: .93rem; }
+.feedback p { margin: 0; }
+.feedback p + p { margin-top: 8px; }
+.feedback .miss { color: var(--bad); }
+.verdict.ok { color: var(--ok); } .verdict.bad { color: var(--bad); }
+.result { text-align: center; padding: 24px 18px; }
+.result h2 { margin: 0 0 8px; }
+button.again { font: inherit; padding: 8px 18px; border-radius: 8px; border: 1px solid var(--accent);
+  background: var(--accent); color: var(--card); cursor: pointer; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Day 1 quiz: remembering across threads</h1>
+  <p class="sub">Six quick questions on the store. Pick an answer to see if you were right, and why.</p>
+  <div class="progress" id="progress"></div>
+  <div id="quiz"></div>
+  <div class="card result" id="result" hidden></div>
+</main>
+<script>
+const QUESTIONS = [{"q": "A graph has a checkpointer. You start a new thread for the same person. What does the new thread see from their earlier threads?", "code": "", "options": ["Their last state, because the checkpointer knows who they are", "All of their earlier messages, joined together", "Nothing. A new thread starts empty, so memories that should last need a store"], "why": ["A checkpointer only knows threads, by <code>thread_id<\/code>. It has no idea which person a thread belongs to, so a new thread starts empty.", "Each thread's state is kept apart. Nothing from one thread appears in another, so a new thread starts empty.", "Right. The checkpointer is short-term memory, one thread at a time. The store is shared by every thread."], "answer": 2, "recap": "the table at the top of this day's README, and the 'Learn: a store in a graph' section of this day's README, and <code>demos/innkeeper.py<\/code>."}, {"q": "What is a store's namespace?", "code": "", "options": ["A tuple of strings, like a folder path, that groups items", "The thread's <code>thread_id<\/code>", "The name of the Python class used for the store"], "why": ["Right. <code>('guests', 'ada')<\/code> holds Ada's items. Give each person their own, and their memories stay apart.", "The store doesn't use threads at all. A namespace is a tuple of strings that you choose, like <code>('guests', 'ada')<\/code>.", "A namespace is part of where an item is saved: a tuple of strings, like a folder path, such as <code>('guests', 'ada')<\/code>."], "answer": 0, "recap": "the 'Learn: the store' section of this day's README, and <code>demos/store_basics.py<\/code>."}, {"q": "You call <code>put()<\/code> twice with the same namespace and key, but different values. What does the store hold afterwards?", "code": "", "options": ["Both values, as a list under that key", "Only the second value, which replaced the first", "Only the first value. The second <code>put()<\/code> is ignored"], "why": ["A key holds one value. The second <code>put()<\/code> replaces the first. For many items, give each its own key, such as <code>str(uuid4())<\/code>.", "Right. A namespace and key together name one item. To keep several, use a new key for each.", "<code>put()<\/code> always saves. The second one replaces the first, so only the newest value is kept."], "answer": 1, "recap": "the 'Learn: the store' section of this day's README, and <code>demos/store_basics.py<\/code>."}, {"q": "A namespace holds 25 items. You call <code>search()<\/code> on it with no other arguments. What comes back?", "code": "", "options": ["All 25 items, oldest first", "An error, because there are too many", "At most 10 items, in no promised order"], "why": ["<code>search()<\/code> stops at 10 items unless you pass <code>limit=<\/code>, and it promises no order. Sort by <code>.created_at<\/code> when order matters.", "<code>search()<\/code> never fails for having too many. It returns the first 10 it finds, unless you pass a bigger <code>limit=<\/code>.", "Right. Pass <code>limit=<\/code> for more, and sort by <code>.created_at<\/code> if you need them in order. A store that saves to a file may list the newest first."], "answer": 2, "recap": "the 'Learn: the store' section of this day's README, and <code>demos/store_basics.py<\/code>. The paragraph after the numbered points is about this."}, {"q": "How does a node get to the store?", "code": "", "options": ["<code>runtime.store<\/code>, after you pass <code>store=<\/code> to <code>compile()<\/code>", "It's in the state, under a <code>'store'<\/code> key", "Import it at the top of the file, as a global"], "why": ["Right. It sits on the same <code>runtime<\/code> as <code>runtime.context<\/code>, in every node.", "The store isn't part of the state, and isn't saved by the checkpointer. Pass <code>store=<\/code> to <code>compile()<\/code>, and nodes reach it through <code>runtime.store<\/code>.", "A global would work in one program, but LangGraph hands the store to each node for you: pass <code>store=<\/code> to <code>compile()<\/code>, and use <code>runtime.store<\/code>."], "answer": 0, "recap": "the 'Learn: a store in a graph' section of this day's README, and <code>demos/innkeeper.py<\/code>."}, {"q": "A graph is compiled with a checkpointer and a store. A node returns a new value for a state key. Where is that value saved?", "code": "", "options": ["In both, so every thread can see it", "In the checkpointer, for this thread only. The store only holds what a node <code>put()<\/code>s", "In the store, because it is long-term"], "why": ["The store only holds what your code <code>put()<\/code>s into it. A returned state value goes to the checkpointer, for this thread only.", "Right. The checkpointer saves state automatically. The store is yours to fill: you decide what's worth remembering.", "State updates never go into the store by themselves. The checkpointer saves them for this thread. Use <code>runtime.store.put()<\/code> for long-term memories."], "answer": 1, "recap": "the 'Learn: a store in a graph' section of this day's README, and <code>demos/innkeeper.py<\/code>."}];
+const quiz = document.getElementById('quiz');
+const progress = document.getElementById('progress');
+const result = document.getElementById('result');
+let answered = 0, correct = 0;
+
+function updateProgress() {
+  progress.textContent = `Answered ${answered} of ${QUESTIONS.length}  ·  Correct ${correct}`;
+  if (answered === QUESTIONS.length) {
+    const all = correct === QUESTIONS.length;
+    result.innerHTML = `<h2>${correct} out of ${QUESTIONS.length}</h2>` +
+      `<p>${all ? 'Every one right. You are ready for the next day.' :
+        'Each one you missed says where to recap. Have a look, then try again.'}</p>` +
+      '<button class="again" type="button">Try again</button>';
+    result.hidden = false;
+    result.querySelector('button').addEventListener('click', render);
+  }
+}
+
+function choose(card, q, picked) {
+  if (card.classList.contains('done')) return;
+  card.classList.add('done');
+  card.querySelectorAll('.opt').forEach(b => {
+    const i = Number(b.dataset.i);
+    b.disabled = true;
+    if (i === picked) b.classList.add('picked', i === q.answer ? 'right' : 'wrong');
+  });
+  const ok = picked === q.answer;
+  if (ok) {
+    const v = document.createElement('p');
+    v.className = 'verdict ok';
+    v.textContent = 'Correct.';
+    card.appendChild(v);
+  } else {
+    // Only the wrong pick is marked. One box says why, then where to recap.
+    const box = document.createElement('div');
+    box.className = 'feedback';
+    box.innerHTML = `<p><strong class="miss">Not quite.</strong> ${q.why[picked]}</p>` +
+      `<p><strong>To recap:</strong> ${q.recap}</p>`;
+    card.appendChild(box);
+  }
+  answered += 1; if (ok) correct += 1;
+  updateProgress();
+}
+
+// Answers appear in a new order each time, so a retry is a real retry.
+function shuffle(items) {
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+  return items;
+}
+
+function render() {
+  answered = 0; correct = 0; quiz.innerHTML = ''; result.hidden = true;
+  QUESTIONS.forEach((q, n) => {
+    const card = document.createElement('section');
+    card.className = 'card';
+    card.innerHTML = `<div class="num">Question ${n + 1}</div><p class="q">${q.q}</p>` +
+      (q.code ? `<pre><code>${q.code}</code></pre>` : '');
+    const order = shuffle(q.options.map((_, i) => i));
+    order.forEach(i => {
+      const text = q.options[i];
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.dataset.i = i;
+      b.innerHTML = `<span>${text}</span><span class="why">${q.why[i]}</span>`;
+      b.addEventListener('click', () => choose(card, q, i));
+      card.appendChild(b);
+    });
+    quiz.appendChild(card);
+  });
+  updateProgress();
+  window.scrollTo(0, 0);
+}
+render();
+</script>
+</body>
+</html>

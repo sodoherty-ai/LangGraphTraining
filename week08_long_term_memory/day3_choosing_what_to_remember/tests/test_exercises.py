@@ -1,0 +1,128 @@
+"""Tests for day 3's exercises.
+
+These use fake models, so they're free and need no .env.
+
+From this day's folder:
+
+    uv run pytest          # every exercise for today
+    uv run pytest -k ex1   # just exercise 1
+"""
+
+from langchain_core.messages import HumanMessage
+from langgraph.store.memory import InMemoryStore
+
+
+def say(graph, text, context, thread='test'):
+    config = {'configurable': {'thread_id': thread}}
+    return graph.invoke({'messages': [HumanMessage(text)]}, config, context=context)
+
+
+# ---------- Exercise 1: the tailor ----------
+
+
+def test_ex1_update_card_fills_in_new_fields(load):
+    exercise = load('ex1_the_tailor')
+    card = {'name': 'Ada'}
+    news = exercise.Card(colour='green')
+    assert exercise.update_card(card, news) == {'name': 'Ada', 'colour': 'green'}
+    assert card == {'name': 'Ada'}, "don't change the card you were given"
+
+
+def test_ex1_update_card_writes_over_old_values(load):
+    exercise = load('ex1_the_tailor')
+    card = {'name': 'Ada', 'size': 'small', 'colour': 'green'}
+    news = exercise.Card(size='medium')
+    assert exercise.update_card(card, news) == {'name': 'Ada', 'size': 'medium', 'colour': 'green'}
+
+
+def test_ex1_take_measure_saves_a_card(load, fake_model):
+    exercise = load('ex1_the_tailor')
+    store = InMemoryStore()
+    model = fake_model(exercise.Card(name='Ada', colour='green'), 'Green suits you, Ada.')
+    graph = exercise.build_graph(store)
+    result = say(graph, 'I am Ada and I love green.', exercise.Context('Ada', model))
+    card = store.get(('tailor', 'ada'), 'card')
+    assert card is not None, 'put the card in the store under the key CARD'
+    assert card.value == {'name': 'Ada', 'colour': 'green'}
+    assert result['messages'][-1].text == 'Green suits you, Ada.'
+
+
+def test_ex1_the_model_sees_what_was_said(load, fake_model):
+    exercise = load('ex1_the_tailor')
+    model = fake_model(exercise.Card(), 'Hello.')
+    graph = exercise.build_graph(InMemoryStore())
+    say(graph, 'Good morning!', exercise.Context('Ada', model))
+    system, said = model.prompts[0]
+    assert system.text == exercise.CARD_PROMPT
+    assert said.text == 'Good morning!'
+
+
+def test_ex1_the_card_grows_across_threads(load, fake_model):
+    exercise = load('ex1_the_tailor')
+    store = InMemoryStore()
+    graph = exercise.build_graph(store)
+    model = fake_model(
+        exercise.Card(name='Ada'), 'Welcome, Ada.', exercise.Card(size='large'), 'Large it is.'
+    )
+    context = exercise.Context('Ada', model)
+    say(graph, 'I am Ada.', context, thread='monday')
+    say(graph, 'I wear large.', context, thread='tuesday')
+    assert store.get(('tailor', 'ada'), 'card').value == {'name': 'Ada', 'size': 'large'}
+    assert "'size': 'large'" in model.prompts[-1][0].text, 'the tailor sees the whole card'
+
+
+# ---------- Exercise 2: the quartermaster's notebook ----------
+
+
+def test_ex2_build_agent_has_the_store(load, fake_model):
+    exercise = load('ex2_the_notebook')
+    store = InMemoryStore()
+    agent = exercise.build_agent(fake_model('Hello.'), store)
+    assert agent.store is store, 'pass store= to create_agent()'
+    assert agent.checkpointer is not None, 'pass checkpointer=InMemorySaver()'
+
+
+def test_ex2_write_note(load, fake_model, tool_call):
+    exercise = load('ex2_the_notebook')
+    store = InMemoryStore()
+    model = fake_model(tool_call('write_note', note='Two ropes to the east camp.'), 'Done.')
+    agent = exercise.build_agent(model, store)
+    result = say(agent, 'Send two ropes east.', exercise.Context('Wren'))
+    notes = [item.value for item in store.search(('quartermaster', 'wren', 'notes'))]
+    assert notes == [{'text': 'Two ropes to the east camp.'}]
+    tool_results = [message.text for message in result['messages'] if message.type == 'tool']
+    assert tool_results == ['Written down: Two ropes to the east camp.']
+
+
+def test_ex2_read_notes_on_a_new_thread(load, fake_model, tool_call):
+    exercise = load('ex2_the_notebook')
+    store = InMemoryStore()
+    model = fake_model(
+        tool_call('write_note', note='Two ropes to the east camp.'),
+        'Done.',
+        tool_call('write_note', note='Wolves seen by the river.'),
+        'Noted.',
+        tool_call('read_notes'),
+        'You asked for two ropes.',
+    )
+    agent = exercise.build_agent(model, store)
+    context = exercise.Context('Wren')
+    say(agent, 'Send two ropes east.', context, thread='monday')
+    say(agent, 'Wolves by the river.', context, thread='monday')
+    say(agent, 'What did I tell you?', context, thread='tuesday')
+    assert model.prompts[-1][-1].text == 'Two ropes to the east camp.\nWolves seen by the river.'
+
+
+def test_ex2_each_scout_has_their_own_notebook(load, fake_model, tool_call):
+    exercise = load('ex2_the_notebook')
+    store = InMemoryStore()
+    model = fake_model(
+        tool_call('write_note', note='Wolves seen by the river.'),
+        'Noted.',
+        tool_call('read_notes'),
+        'Nothing yet.',
+    )
+    agent = exercise.build_agent(model, store)
+    say(agent, 'Wolves by the river.', exercise.Context('Wren'), thread='wren')
+    say(agent, 'Any news?', exercise.Context('Rook'), thread='rook')
+    assert model.prompts[-1][-1].text == exercise.EMPTY
