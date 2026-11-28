@@ -66,7 +66,17 @@ OPENAI_API_KEY=sk-...your key...
 ollama pull llama3.2
 ```
 
-`llama3.2` is the default: small (about 2 GB) and quick on most laptops, and fine for this week. It struggles with week 5's agents, so that week suggests a bigger model. If your computer has 16 GB of memory or more and you'd like better answers, try `llama3.1:8b` or `qwen3:8b` instead, and put its name in `LLM_MODEL`. Bigger models are slower, often much slower without a graphics card. Small models sometimes lose track of a conversation even when they're sent all of it, so if a reply looks odd, try a different model before suspecting your code.
+`llama3.2` is the default. To use a different model, download it the same way, and put its name in `LLM_MODEL` in `.env`. These are the models we tested on this course's demos:
+
+| Model | Download | Speed | Weeks 1 to 4 | Week 5 agents | Notes |
+|---|---|---|---|---|---|
+| `llama3.2` (default) | 2 GB | Fastest | Good | Unreliable | Often stops an agent loop halfway |
+| `granite4.2` | 5 GB | Medium | Good | Good | **Recommended from week 5.** Got every agent run right |
+| `qwen3:8b` | 5 GB | Slow | Good | Mostly good | It "thinks" before answering, and about 1 reply in 4 came back empty |
+| `qwen3:4b` | 2.5 GB | Slow | Good | Unreliable | Same thinking delay as `qwen3:8b`, with more empty replies |
+| `llama3.1:8b` | 5 GB | Fast | Good | Unreliable | Sometimes calls tools in the wrong order |
+
+So start with `llama3.2`, and switch to `granite4.2` when you reach week 5. The 5 GB models need a computer with 16 GB of memory or more. On a laptop without a graphics card, every model is slower than on the Mac we tested on, the bigger ones most of all. Small models sometimes lose track of a conversation even when they're sent all of it, so if a reply looks odd, try a different model before suspecting your code.
 
 ```
 LLM_PROVIDER=ollama
