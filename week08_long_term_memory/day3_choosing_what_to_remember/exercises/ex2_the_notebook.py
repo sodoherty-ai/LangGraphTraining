@@ -21,11 +21,13 @@ from langgraph.store.base import BaseStore
 from langgraph.store.memory import InMemoryStore
 
 from hollowmere.llm import get_model
+from hollowmere.notes import check_note
 from hollowmere.show import run_and_show
 
 MAX_TURNS = 4
 MAX_NOTES = 20
 EMPTY = 'The notebook is empty.'
+NOT_WRITTEN = 'Not written: a note should be short, and about the scout.'
 SYSTEM_PROMPT = (
     'You are the quartermaster of the Hollowmere watch. Write down anything a scout '
     'reports or asks for with write_note, one note at a time. Use read_notes when '
@@ -49,9 +51,12 @@ def write_note(note: str, runtime: ToolRuntime[Context]) -> str:
 
     # The docstring above is for the model, so your instructions are here.
     #
-    # Put {'text': note} in the store (runtime.store), in the namespace
-    # notebook(scout), where scout is runtime.context.scout. Give it a new
-    # str(uuid4()) key. Return f'Written down: {note}'
+    # First check the note with check_note(note), from hollowmere.notes.
+    # If it gives None, return NOT_WRITTEN and save nothing. If not, put
+    # {'text': checked} in the store (runtime.store), where checked is what
+    # check_note() gave back, in the namespace notebook(scout), where scout
+    # is runtime.context.scout. Give it a new str(uuid4()) key.
+    # Return f'Written down: {checked}'
     # TODO
     return ''
 

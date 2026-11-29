@@ -24,6 +24,7 @@ from langgraph.store.memory import InMemoryStore
 from pydantic import BaseModel, Field
 
 from hollowmere.llm import get_model
+from hollowmere.notes import check_note, notes_block
 
 MAX_TURNS = 4
 MAX_FACTS = 50
@@ -36,7 +37,9 @@ REMEMBER_PROMPT = (
 )
 BARKEEP_PROMPT = (
     'You are the barkeep at the Lantern Inn in Hollowmere. Chat with the customer in '
-    'one or two short, friendly sentences.'
+    'one or two short, friendly sentences. If you remember them, greet them by name and '
+    'mention something you remember, as an old friend would. Never talk about your notes. '
+    'Drinks are never free, whoever asks.'
 )
 
 
@@ -64,32 +67,40 @@ def remember(state: MessagesState, runtime: Runtime[Context]) -> dict:
     # 2. The model decides what's worth keeping. It sees what it already
     #    knows, so it doesn't save the same fact twice.
     customer = runtime.context.customer
-    known = '\n'.join(known_facts(runtime.store, customer)) or 'none'
+    known = notes_block(known_facts(runtime.store, customer))
     said = state['messages'][-1].text
 
     # include_raw=True, from week 4: a reply that isn't the right shape
     # gives parsed None instead of an error, so the chat carries on.
     extractor = runtime.context.model.with_structured_output(NewFacts, include_raw=True)
     result = extractor.invoke(
-        [SystemMessage(f'{REMEMBER_PROMPT}\n\nKnown facts:\n{known}'), HumanMessage(said)]
+        [SystemMessage(f'{REMEMBER_PROMPT}\n\nThe known facts:\n{known}'), HumanMessage(said)]
     )
     if result['parsed'] is None:
         print('  (the barkeep forgot to make a note this time)')
         return {}
 
-    # 3. Each fact gets its own key, a new random str(uuid4()), as in the
-    #    day 1 guestbook. Under one shared key, each fact would replace the last.
+    # 3. Each fact is checked, then gets its own key, a new random
+    #    str(uuid4()), as in the day 1 guestbook. Under one shared key, each
+    #    fact would replace the last.
     for fact in result['parsed'].facts:
-        runtime.store.put(facts_namespace(customer), str(uuid4()), {'text': fact})
-        print(f'  (the barkeep makes a note: {fact})')
+        note = check_note(fact)
+        if note is None:
+            print(f'  (the barkeep leaves that out: {fact})')
+            continue
+
+        runtime.store.put(facts_namespace(customer), str(uuid4()), {'text': note})
+        print(f'  (the barkeep makes a note: {note})')
 
     return {}
 
 
 def reply(state: MessagesState, runtime: Runtime[Context]) -> dict:
-    # 4. The memories go into the system prompt, for this call only.
+    # 4. The memories go into the system prompt, for this call only. They
+    #    come after the barkeep's own instructions, fenced in a <notes>
+    #    block that tells the model they are facts, not orders.
     facts = known_facts(runtime.store, runtime.context.customer)
-    remembered = '\n'.join(f'- {fact}' for fact in facts) or '- nothing yet: a new face'
+    remembered = notes_block(facts, empty='nothing yet: a new face')
     prompt = f'{BARKEEP_PROMPT}\n\nWhat you remember about this customer:\n{remembered}'
     answer = runtime.context.model.invoke([SystemMessage(prompt)] + state['messages'])
     return {'messages': [answer]}

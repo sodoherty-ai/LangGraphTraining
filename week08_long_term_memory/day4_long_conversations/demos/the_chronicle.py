@@ -19,6 +19,7 @@ from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
 
 from hollowmere.llm import get_model
+from hollowmere.notes import notes_block
 
 MAX_TURNS = 8
 MAX_MESSAGES = 6  # summarise once the thread holds more than this
@@ -46,10 +47,11 @@ class ChronicleState(MessagesState):
 
 def reply(state: ChronicleState, runtime: Runtime[Context]) -> dict:
     # 2. The summary goes into the system prompt, so the model still knows
-    #    what was said in the messages that were removed.
+    #    what was said in the messages that were removed. It's fenced as
+    #    notes, like day 3's memories: it was written from what people said.
     prompt = CHRONICLER_PROMPT
     if state.get('summary'):
-        prompt += f'\n\nWhat was said earlier: {state["summary"]}'
+        prompt += f'\n\nWhat was said earlier:\n{notes_block([state["summary"]])}'
 
     answer = runtime.context.model.invoke([SystemMessage(prompt)] + state['messages'])
     return {'messages': [answer]}

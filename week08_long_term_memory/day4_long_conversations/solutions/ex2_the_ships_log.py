@@ -18,6 +18,7 @@ from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
 
 from hollowmere.llm import get_model
+from hollowmere.notes import notes_block
 
 MAX_TURNS = 8
 MAX_MESSAGES = 6
@@ -39,10 +40,11 @@ class LogState(MessagesState):
 
 
 def reply(state: LogState, runtime: Runtime[Context]) -> dict:
-    """Done for you. The captain answers, with the log in the system prompt."""
+    """Done for you. The captain answers, with the log in the system prompt,
+    fenced as notes as on day 3."""
     prompt = CAPTAIN_PROMPT
     if state.get('log'):
-        prompt += f'\n\nThe log so far: {state["log"]}'
+        prompt += f'\n\nThe log so far:\n{notes_block([state["log"]])}'
 
     answer = runtime.context.model.invoke([SystemMessage(prompt)] + state['messages'])
     return {'messages': [answer]}

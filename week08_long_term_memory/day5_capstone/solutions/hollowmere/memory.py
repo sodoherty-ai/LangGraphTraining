@@ -34,6 +34,7 @@ from hollowmere import choices, game_master
 from hollowmere.explore import MAP, Explorer
 from hollowmere.explore import take_turn as explore_turn
 from hollowmere.game_master import GameState
+from hollowmere.notes import check_note, notes_block
 from hollowmere.saves import Context, SaveState, slot_config
 
 MEMORY_FILE = 'hollowmere_memories.sqlite'
@@ -41,6 +42,7 @@ MAX_MEMORIES = 20
 MAX_STORY = 6  # turns kept word for word, before the oldest are summarised
 KEEP = 2  # the newest turns, kept word for word after a summary
 NOTED = 'Noted. You will remember this next time.'
+NOT_NOTED = 'Not noted: a memory should be a short fact about the hero.'
 MEMORY_PROMPT = choices.CHOICES_PROMPT + (
     ' When the player tells you something about their hero worth remembering in '
     'future adventures, like a fear, a friend or a vow, save it with remember_this.'
@@ -121,12 +123,12 @@ def remember_ending(store: BaseStore, hero: str, explorer: Explorer) -> None:
 
 
 def innkeeper_prompt(memories: list[str]) -> str:
-    """Done for you. The innkeeper's system prompt, with what she remembers."""
+    """Done for you. The innkeeper's system prompt, with what she remembers,
+    fenced as notes as on day 3."""
     if not memories:
         return INNKEEPER_PROMPT + '\n\nYou have never met this hero before.'
 
-    remembered = '\n'.join(f'- {memory}' for memory in memories)
-    return f'{INNKEEPER_PROMPT}\n\nWhat you remember about this hero:\n{remembered}'
+    return f'{INNKEEPER_PROMPT}\n\nWhat you remember about this hero:\n{notes_block(memories)}'
 
 
 def greet(store: BaseStore, hero: str, model: BaseChatModel | None) -> str:
@@ -167,9 +169,15 @@ def remember_this(fact: str, runtime: MemoryRuntime) -> str:
 
     # The docstring above is for the model, so your instructions are here.
     #
-    # Remember the fact for the hero in runtime.context.hero, in the store
-    # (runtime.store), with your remember(). Return NOTED.
-    remember(runtime.store, runtime.context.hero, fact)
+    # Check the fact first with check_note(fact), as on day 3. If it gives
+    # None, return NOT_NOTED. If not, remember what check_note() gave back,
+    # for the hero in runtime.context.hero, in the store (runtime.store),
+    # with your remember(). Return NOTED.
+    note = check_note(fact)
+    if note is None:
+        return NOT_NOTED
+
+    remember(runtime.store, runtime.context.hero, note)
     return NOTED
 
 
@@ -181,18 +189,20 @@ def memory_prompt(memories: list[str], story: str) -> str:
 
         '\\n\\nWhat you remember about this hero from earlier adventures:\\n'
 
-    and one line per memory, each starting with '- ', if there are any
-    memories. Then, if story isn't empty,
+    followed by notes_block(memories), if there are any memories. Then, if
+    story isn't empty,
 
-        f'\\n\\nThe story so far:\\n{story}'
+        f'\\n\\nThe story so far:\\n{notes_block([story])}'
+
+    Both are fenced as notes, as on day 3: the player wrote part of them.
     """
     prompt = MEMORY_PROMPT
     if memories:
-        remembered = '\n'.join(f'- {memory}' for memory in memories)
+        remembered = notes_block(memories)
         prompt += f'\n\nWhat you remember about this hero from earlier adventures:\n{remembered}'
 
     if story:
-        prompt += f'\n\nThe story so far:\n{story}'
+        prompt += f'\n\nThe story so far:\n{notes_block([story])}'
 
     return prompt
 

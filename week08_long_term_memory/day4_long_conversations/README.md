@@ -118,7 +118,7 @@ You say:
 Your chronicler's words will differ. The graph is `START -> reply`, then `route_after_reply` goes to `summarise` or `END`. The numbered comments match these points:
 
 1. **The summary lives in the state**, in a `summary` key next to `messages`, so the checkpointer saves it on the thread.
-2. **The summary goes into the system prompt**, so the model still knows what the removed messages said. In the run above, the promise was long gone from the thread, but not from the summary.
+2. **The summary goes into the system prompt**, fenced with `notes_block()` like day 3's memories, so the model still knows what the removed messages said, and treats it as notes, not instructions. In the run above, the promise was long gone from the thread, but not from the summary.
 3. **The old summary goes into the new one**, so each summary covers everything from the start.
 4. **`RemoveMessage(id=message.id)`** deletes a message from the state. `MessagesState`'s reducer, `add_messages`, understands it: return a list of them in `'messages'`, and those messages are gone. Every message gets an id when it's added, so you can always name the one to remove.
 

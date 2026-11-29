@@ -22,6 +22,7 @@ from langgraph.store.memory import InMemoryStore
 
 from hollowmere.embeddings import memory_index
 from hollowmere.llm import get_model
+from hollowmere.notes import check_note
 from hollowmere.show import run_and_show
 
 MAX_TURNS = 4
@@ -48,8 +49,14 @@ def notes_namespace(listener: str) -> tuple[str, ...]:
 @tool
 def remember(fact: str, runtime: ToolRuntime[Context]) -> str:
     """Save one short fact about the listener, to use in a song later."""
-    runtime.store.put(notes_namespace(runtime.context.listener), str(uuid4()), {'text': fact})
-    return f'Noted: {fact}'
+
+    # Checked before it's saved, as in the barkeep: no orders, nothing long.
+    note = check_note(fact)
+    if note is None:
+        return 'Not noted: a fact should be short, and about the listener.'
+
+    runtime.store.put(notes_namespace(runtime.context.listener), str(uuid4()), {'text': note})
+    return f'Noted: {note}'
 
 
 @tool

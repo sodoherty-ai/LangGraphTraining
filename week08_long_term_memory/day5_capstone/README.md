@@ -78,7 +78,7 @@ uv run pytest -k step2
 
 ## Step 3: the game master remembers
 
-Write the `remember_this` tool, which the game master calls when you tell it something worth remembering, and `memory_prompt()`, which puts your memories and the story so far into its system prompt.
+Write the `remember_this` tool, which the game master calls when you tell it something worth remembering, and `memory_prompt()`, which puts your memories and the story so far into its system prompt. Use day 3's guards: `check_note()` before saving, and `notes_block()` in the prompt.
 
 ```bash
 uv run pytest -k step3

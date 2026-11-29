@@ -23,8 +23,10 @@ from langgraph.store.memory import InMemoryStore
 from pydantic import BaseModel, Field
 
 from hollowmere.llm import get_model
+from hollowmere.notes import notes_block
 
 MAX_TURNS = 4
+MAX_FIELD = 40  # a name or a colour is short, so a long one isn't saved
 CARD = 'card'
 CARD_PROMPT = (
     'You help a tailor keep a card for each customer. From what the customer just '
@@ -42,10 +44,14 @@ class Context:
     model: BaseChatModel
 
 
+# max_length is checked by Pydantic, like the types: a card with a longer
+# value is turned away, on the way in and on the way out of the store.
 class Card(BaseModel):
-    name: str | None = Field(default=None, description="The customer's name")
-    size: str | None = Field(default=None, description='Their size: small, medium or large')
-    colour: str | None = Field(default=None, description='Their favourite colour')
+    name: str | None = Field(None, max_length=MAX_FIELD, description="The customer's name")
+    size: str | None = Field(
+        None, max_length=MAX_FIELD, description='Their size: small, medium or large'
+    )
+    colour: str | None = Field(None, max_length=MAX_FIELD, description='Their favourite colour')
 
 
 def card_namespace(customer: str) -> tuple[str, ...]:
@@ -111,9 +117,11 @@ def take_measure(state: MessagesState, runtime: Runtime[Context]) -> dict:
 
 
 def reply(state: MessagesState, runtime: Runtime[Context]) -> dict:
-    """Done for you. The tailor answers, with the card in the system prompt."""
+    """Done for you. The tailor answers, with the card in the system prompt,
+    fenced as notes like the barkeep's memories."""
     card = load_card(runtime.store, runtime.context.customer)
-    prompt = f'{TAILOR_PROMPT}\n\nThe card: {card.model_dump()}'
+    filled_in = [f'{field}: {value}' for field, value in card.model_dump().items() if value]
+    prompt = f'{TAILOR_PROMPT}\n\nThe card:\n{notes_block(filled_in, empty="blank")}'
     answer = runtime.context.model.invoke([SystemMessage(prompt)] + state['messages'])
     return {'messages': [answer]}
 
