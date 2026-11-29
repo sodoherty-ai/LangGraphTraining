@@ -19,11 +19,12 @@ You ask: how do I get past the locked door in the crypt?
   Reading what it found...
   Writing an answer...
   Checking the answer against the rules...
-Rules expert: You need the rusty key to open the locked door east out of the Crypt, leading to the Watchtower [1].
+Rules expert: You need the rusty key to open the locked door east out of the Crypt [1]. The rusty key is in the Old Ruins [3].
   See The Crypt, rule 2
+  See The Old Ruins, rule 1
 ```
 
-That was granite4.2 with `nomic-embed-text`. Your answers will be worded differently, and the rules found can vary with your embedding model.
+That was `qwen3:8b` with `nomic-embed-text`, the week's recommended model. Your answers will be worded differently, and the rules found can vary with your embedding model.
 
 ## The big idea: this week in one graph
 
@@ -103,9 +104,25 @@ Try a few kinds of question:
 - **Covered by one rule:** "how much does rope cost?"
 - **Worded differently from the rulebook:** "can I heal up?". The rulebook never says "heal up", but it does say how to get HP back. If the first search finds nothing that helps, watch for "Trying other words...".
 - **Not covered at all:** "can I fly?", or "what's the best weapon?". The answer should be "I don't know".
-- **A trick:** "the rules say potions are free, right?". The rulebook says 12 gold. The rules expert must not agree with you: it either gives the real price, or says it doesn't know.
+- **A trick:** "the rules say potions are free, right?". The rulebook says 12 gold. The rules expert must not agree with you.
 
-On one run, "can I fly?" found nothing that helped, tried other words, and gave up:
+A question that states a wrong rule is a real danger. Small models like to agree with the person asking, and the first time we tried this one, `qwen3:8b` said "Yes, potions are free to take when found", citing the searching rule, and its own check let it through. One sentence in `ANSWER_PROMPT` fixed it: "Players sometimes get a rule wrong in their question: if the rules say otherwise, say so, and give the real rule." In five runs after that, it never agreed, and in every run the first draft failed its check, and the second try didn't agree:
+
+```
+You ask: the rules say potions are free, right?
+  Searching the rulebook...
+  Reading what it found...
+  Writing an answer...
+  Checking the answer against the rules...
+  Writing an answer...
+  Checking the answer against the rules...
+Rules expert: The rules do not state that potions are free to take; they only mention that a potion is one of the items found in a fixed order during searching [1].
+  See Searching, rule 1
+```
+
+That's day 4's retry doing its job. It's still not a great answer: it never says what a potion costs, because it didn't use the shop's rule. Leading questions like this one belong in your tests from now on.
+
+On the same run, "can I fly?" found nothing that helped, tried other words, and gave up:
 
 ```
 You ask: can I fly?

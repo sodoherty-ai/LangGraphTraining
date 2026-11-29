@@ -49,24 +49,22 @@ Press Enter on an empty line to leave.
 
 You ask: why did the mill stop working?
   Searching for: why did the mill stop working?
-  0 of 2 records help
-  Searching for: when did the mill stop operating and why
   1 of 2 records help
-Archivist: The mill stood still for a month because the river froze, according to the weather records [1].
+Archivist: The mill stopped working because the river froze during the long winter, as recorded in the weather logs [1].
 
 You ask: who is the king of hollowmere?
   Searching for: who is the king of hollowmere?
   0 of 2 records help
-  Searching for: find out who rules hollowmere
+  Searching for: king of hollowmere
   0 of 2 records help
-  Searching for: find the name of the ruler or king of the place called Hollowmere
+  Searching for: who rules hollowmere?
   0 of 2 records help
 Archivist: I don't know. Nothing in the archive covers that.
 
 You ask:
 ```
 
-That was granite4.2 with `nomic-embed-text`. The first search for the mill found two records, but neither helped, so the archivist tried other words. The king isn't in the archive at all, so after three searches she gives up.
+That was `qwen3:8b` with `nomic-embed-text`. The mill was found on the first search, and only one of the two records helped. The king isn't in the archive at all, so the archivist tried other words twice, and after three searches she gives up. On another run, the first search for the mill may miss too, and you'll see a rewrite there as well.
 
 Each node prints what it's doing, so you can watch the loop. Your searches will be worded differently. The numbered comments match these points:
 

@@ -47,26 +47,24 @@ Ask the healer, like: what helps a headache?
 Press Enter on an empty line to leave.
 
 You ask: what helps a headache?
-  Draft answer: Willow bark eases a headache [1].
+  Draft answer: Willow bark eases a headache. Chew a strip, or brew it as a tea [1].
   Check: every fact is in the sources
-Healer: Willow bark eases a headache [1].
+Healer: Willow bark eases a headache. Chew a strip, or brew it as a tea [1].
   [1] Herbal: Willow
 
 You ask: can I eat moonpetal?
-  Draft answer: No, because Moonpetal must never be eaten: it brings on days of fever [1].
+  Draft answer: No, you must never eat moonpetal as it brings on days of fever [1].
   Check: every fact is in the sources
-Healer: No, because Moonpetal must never be eaten: it brings on days of fever [1].
+Healer: No, you must never eat moonpetal as it brings on days of fever [1].
   [1] Herbal: Moonpetal
 
 You ask: how do I cure a cold?
   Draft answer: I don't know.
   Citations: none needed
 Healer: I don't know.
-
-You ask:
 ```
 
-On this run, every draft passed first time. Ask a few more, and you may see one rejected and tried again. Each step prints as it happens, so you can see each draft and each check. The numbered comments match these points:
+That was `qwen3:8b`. On this run, every draft passed first time. Ask a few more, and you may see one rejected and tried again. Each step prints as it happens, so you can see each draft and each check. The numbered comments match these points:
 
 1. **On a second try**, `answer` adds what was wrong to the prompt: "Your last answer was rejected: ...". The model gets the reason, not just another go. `answers` counts the tries.
 2. **`check_citations()`** is plain Python. It finds the numbers with `cited_numbers()` from day 2, and returns a list of problems: none cited, or numbers with no source. An empty list means it passed.

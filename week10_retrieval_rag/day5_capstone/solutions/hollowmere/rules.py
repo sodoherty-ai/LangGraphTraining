@@ -64,6 +64,8 @@ ANSWER_PROMPT = (
     'You are the rules expert for Hollowmere, a text adventure. Answer the player in '
     'one to three sentences, using only the numbered rules below. After each fact, put '
     'the number of its rule in square brackets, like [2]. Never add a rule of your own. '
+    'Players sometimes get a rule wrong in their question: if the rules say otherwise, '
+    'say so, and give the real rule. '
     f'If the rules do not answer the question, say only: {DONT_KNOW}.'
 )
 CHECK_PROMPT = (

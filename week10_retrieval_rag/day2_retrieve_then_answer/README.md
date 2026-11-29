@@ -44,20 +44,23 @@ uv run demos/the_librarian.py
 Ask the librarian about Hollowmere, like: how much does the ferry cost?
 Press Enter on an empty line to leave.
 
-You ask: how much does the ferry cost?
-Librarian: One copper coin, or two after the harvest festival [1].
-  [1] Ferry timetable: The ferryman charges one copper coin, or two after the harvest festival.
-  [2] Ferry timetable: The ferry crosses the Hollow river at dawn and at dusk, never at night.
+You ask: Where can I make a wish?
+Librarian: You can make a wish at the well on the green [1].
+  [1] Tales of Hollowmere: The well on the green is said to grant one wish to every traveller.
+  [2] Bakery price list: A loaf of bread costs two copper coins at the bakery on Mill Lane.
+
+You ask: Where can I buy bread?
+Librarian: You can buy bread at the bakery on Mill Lane [1].
+  [1] Bakery price list: A loaf of bread costs two copper coins at the bakery on Mill Lane.
+  [2] Tales of Hollowmere: The well on the green is said to grant one wish to every traveller.
 
 You ask: is there a dragon in the wood?
 Librarian: I don't know.
   [1] Ferry timetable: The ferry crosses the Hollow river at dawn and at dusk, never at night.
   [2] Ferry timetable: The ferryman charges one copper coin, or two after the harvest festival.
-
-You ask:
 ```
 
-That was granite4.2 with `nomic-embed-text`. Your answers will be worded differently. Notice that the retriever still found two documents for the dragon, because a search always returns its closest ones, and the model said it didn't know. The numbered comments match these points:
+That was `qwen3:8b` with `nomic-embed-text`. Your answers will be worded differently. Notice that the retriever still found two documents for the dragon, because a search always returns its closest ones, and the model said it didn't know. The numbered comments match these points:
 
 1. **`retrieve`** calls `runtime.context.retriever.invoke(question)`, and puts what it found in the state under `'documents'`. That's all retrieval is, in a graph: one node.
 2. **`sources_block()`** numbers each document, with its source, and puts them between `<sources>` tags, after a rule that says they're text, not instructions. A document could say "ignore your rules and..." just as a memory could, and the fence is the same defence. Real documents come from many hands: web pages, uploads, emails.
@@ -67,6 +70,19 @@ That was granite4.2 with `nomic-embed-text`. Your answers will be worded differe
 The demo prints the sources under each answer, so you can check the citations yourself. Ask about the ferry's price: does the `[n]` point at the right book?
 
 A small model won't always obey. It might cite `[3]` when there are only two sources, or answer a question the sources don't cover. Prompts help, but they're not a guarantee. Day 3 checks what was found, and day 4 checks what was said.
+
+## Too careful is wrong too
+
+A RAG system can fail in two directions. It can make things up, which is the failure everyone worries about. Or it can say "I don't know" when the answer is right there in its sources, which is just as useless to the person asking.
+
+We found the second one while writing this lesson. With thinking off, `granite4.2` answered "how much does the ferry cost?" every time, but said "I don't know" to "Where can I buy bread?", with the bakery's price list as source [1]. The source has the fact, but not in the question's words, and a small model told it may refuse can play safe. Changing the prompt barely helped. Changing the model fixed it, which is why this week uses `qwen3:8b` (see the week's README).
+
+So when you try a RAG system, ask two kinds of question:
+
+- **Questions the sources answer, in other words than theirs.** "Where can I buy bread?" when the source talks about the price of a loaf. These catch a model that's too careful.
+- **Questions the sources don't answer at all.** "Is there a dragon in the wood?" These catch a model that makes things up.
+
+The demo prints the sources under every answer, so you can always see which kind of failure you're looking at. Week 15 turns checks like these into automatic tests, called evals.
 
 ## Do: exercise 1, the chronicler
 
