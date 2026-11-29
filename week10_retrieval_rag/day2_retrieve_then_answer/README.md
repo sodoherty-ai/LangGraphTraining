@@ -75,7 +75,7 @@ A small model won't always obey. It might cite `[3]` when there are only two sou
 
 A RAG system can fail in two directions. It can make things up, which is the failure everyone worries about. Or it can say "I don't know" when the answer is right there in its sources, which is just as useless to the person asking.
 
-We found the second one while writing this lesson. With thinking off, `granite4.2` answered "how much does the ferry cost?" every time, but said "I don't know" to "Where can I buy bread?", with the bakery's price list as source [1]. The source has the fact, but not in the question's words, and a small model told it may refuse can play safe. Changing the prompt barely helped. Changing the model fixed it, which is why this week uses `qwen3:8b` (see the week's README).
+Smaller models are more prone to it. A model told it may refuse can answer "how much does the ferry cost?" every time, yet say "I don't know" to "Where can I buy bread?", with the bakery's price list as source [1]. The source has the fact, but not in the question's words, and the model plays safe. Rewording the prompt rarely fixes this. Trying another model usually does, which is why each week names the model it was tested with.
 
 So when you try a RAG system, ask two kinds of question:
 

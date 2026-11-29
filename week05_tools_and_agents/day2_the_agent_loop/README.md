@@ -48,7 +48,7 @@ Your rolls will differ, and so might the model's choices. The numbered comments 
 4. **The edge from `tools` back to `agent`** makes the loop. The model sees the results, and decides again.
 5. **Every step is in the messages.** The state is the whole conversation: the question, each request, each result, and the answer. `run_and_show()`, from `hollowmere/show.py`, prints each new message as soon as its step finishes, so you watch the loop happen instead of waiting for the end. It's `stream(stream_mode='values')` from week 1, day 3, and the rest of this week uses it too.
 
-**If the agent stops after one roll** and its answer ends with something like `{"name": "roll_dice", ...}`, the model wrote the tool call as text instead of making it. Your code is fine: a reply with no real tool calls ends the loop, exactly as it should. Small models like `llama3.2` do this a lot, so switch to a bigger one, as the [week overview](../README.md#before-you-start) explains.
+**If the agent stops after one roll** and its answer ends with something like `{"name": "roll_dice", ...}`, the model wrote the tool call as text instead of making it. Your code is fine: a reply with no real tool calls ends the loop, exactly as it should. Smaller models do this more often, so switch to the one recommended in the [week overview](../README.md#before-you-start) explains.
 
 Notice the system prompt asks the model to roll "one roll at a time". The model can ask for several tools in one reply, and `ToolNode` runs them all. But here the second roll depends on the first, so they mustn't happen together.
 

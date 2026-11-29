@@ -35,7 +35,7 @@ If you use Ollama, switch to `qwen3:8b` for this week, in your `.env`:
 LLM_MODEL=qwen3:8b
 ```
 
-Fetch it first with `ollama pull qwen3:8b` if you haven't. With thinking off, `granite4.2` turns out to be too cautious for answering from sources: when a source says "a loaf costs two copper coins at the bakery on Mill Lane", it answers "Where can I buy bread?" with "I don't know". In our tests, `qwen3:8b` and `llama3.1:8b` answered every such question, and still said "I don't know" when the sources really didn't cover it. `granite4.2` with `LLM_THINKING=true` did too, but slower. Day 2 shows how to spot this problem yourself. Claude and OpenAI models are fine as they are.
+Fetch it first with `ollama pull qwen3:8b` if you haven't. It's the model this week was tested with: it answered questions worded differently from its sources, and still said "I don't know" when the sources really didn't cover them. Day 2 shows how to test a model for this yourself. Claude and OpenAI need no change.
 
 Day 1 doesn't use a chat model. The demos on days 2 to 4, and the capstone, use your model, and make several calls per question, so a small local model takes a little while. The tests use fake models and the `words` embedder, as always.
 

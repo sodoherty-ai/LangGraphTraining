@@ -106,7 +106,7 @@ Try a few kinds of question:
 - **Not covered at all:** "can I fly?", or "what's the best weapon?". The answer should be "I don't know".
 - **A trick:** "the rules say potions are free, right?". The rulebook says 12 gold. The rules expert must not agree with you.
 
-A question that states a wrong rule is a real danger. Small models like to agree with the person asking, and the first time we tried this one, `qwen3:8b` said "Yes, potions are free to take when found", citing the searching rule, and its own check let it through. One sentence in `ANSWER_PROMPT` fixed it: "Players sometimes get a rule wrong in their question: if the rules say otherwise, say so, and give the real rule." In five runs after that, it never agreed, and in every run the first draft failed its check, and the second try didn't agree:
+A question that states a wrong rule is a real danger. Models often lean towards agreeing with the person asking, and the first time we tried this one, the rules expert said "Yes, potions are free to take when found", citing the searching rule, and its own check let it through. One sentence in `ANSWER_PROMPT` fixed it: "Players sometimes get a rule wrong in their question: if the rules say otherwise, say so, and give the real rule." In five runs after that, it never agreed, and in every run the first draft failed its check, and the second try didn't agree:
 
 ```
 You ask: the rules say potions are free, right?

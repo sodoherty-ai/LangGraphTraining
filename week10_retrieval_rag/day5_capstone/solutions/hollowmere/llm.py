@@ -44,7 +44,7 @@ MAX_TOKENS = 1000
 # Left unset, they think anyway but the thinking is thrown away, and it can
 # use up all of MAX_TOKENS so the reply comes back empty. So thinking is
 # off unless LLM_THINKING=true in .env. Only turn it on for a model that
-# can think: llama3.2 can't, and Ollama refuses the call.
+# can think: llama3.2 has no thinking mode, and Ollama refuses the call.
 
 
 def get_model() -> BaseChatModel:
