@@ -5,12 +5,12 @@ llm.py switches it on, so a slow model never looks stuck:
 
     ⠹ Waiting for granite4.2... 4s
 
-The line disappears when the reply arrives. It's written to stderr, the
-terminal's second output, so it never mixes with what your code prints.
+The line disappears when the reply arrives, or as soon as the first word
+of it does, when the reply is streamed (week 9). It's written to stderr,
+the terminal's second output, so it never mixes with what your code prints.
 
-It uses a callback: an object the model calls when a request starts and
-when it ends. Week 9 goes further, and streams the reply word by word as
-the model writes it.
+It uses a callback: an object the model calls when a request starts, when
+each streamed word arrives, and when it ends.
 """
 
 import sys
@@ -43,6 +43,10 @@ class WaitingTimer(BaseCallbackHandler):
             self.ticker = threading.Thread(target=self.tick, daemon=True)
             self.ticker.start()
 
+    def on_llm_new_token(self, token, **kwargs) -> None:
+        # The reply is streaming in, so the words themselves show it's working.
+        self.stop_ticking()
+
     def on_llm_end(self, response, **kwargs) -> None:
         self.finish()
 
@@ -52,10 +56,17 @@ class WaitingTimer(BaseCallbackHandler):
     def finish(self) -> None:
         with self.lock:
             self.calls_running = max(0, self.calls_running - 1)
-            if self.calls_running or self.ticker is None:
+            if self.calls_running:
                 return
 
+        self.stop_ticking()
+
+    def stop_ticking(self) -> None:
+        with self.lock:
             ticker, self.ticker = self.ticker, None
+
+        if ticker is None:
+            return
 
         self.stopped.set()
         ticker.join()

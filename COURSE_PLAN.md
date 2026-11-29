@@ -143,8 +143,11 @@ No AI at all, so the mechanics are clear before anything gets unpredictable.
 
 ### Week 9: Streaming and async
 
-- **Days 1 to 4.** All stream modes, and combining them. Streaming LLM tokens from inside nodes. Custom progress events. Async nodes. Serving a graph from FastAPI with server-sent events. Interrupts while streaming.
-- **Capstone: live narration.** Narration types itself out live in a simple web page, with progress messages like "The game master is rolling dice...". Choices from week 7 still work over the web.
+- **Day 1, stream modes.** Generators and `yield`. A recap of `values` and `updates` from week 1, then `runtime.stream_writer()` with `stream_mode='custom'` (a no-op when nobody listens), and several modes at once with `version='v2'` parts (`type`, `data`). No model on day 1.
+- **Day 2, streaming a model's words.** `stream_mode='messages'` gives `(chunk, metadata)` with no change to the node, `print(end='', flush=True)`, `metadata['langgraph_node']` to keep one node's words, skipping empty tool-call pieces, and mixing `messages` with `updates` into simple dicts for a front end.
+- **Day 3, async.** `async def` nodes, `ainvoke()`, `astream()` with `async for`, `asyncio.gather()` and `asyncio.run()`. A graph with an async node needs the async methods. Never block inside `async def` (a separate demo shows `time.sleep()` undoing it all). Async generators.
+- **Day 4, serving a graph on the web.** FastAPI routes, server-sent events with `EventSourceResponse` and `ServerSentEvent`, `EventSource` in a page (close it on a `done` event), `curl -N`, `TestClient` for tests, and interrupts over the web as two requests (`__interrupt__` in `updates`, then `Command(resume=...)` on the same thread).
+- **Capstone: live narration.** A new `live.py` and `page.html`: an `announce` node before the game master's tools sends progress through `custom`, and one stream of the turn graph with `messages`, `custom`, `updates` and `subgraphs=True` feeds the page (words from the game master only, questions from the turn graph's own namespace). Plain `def` routes, because the SQLite checkpointer is sync. Week 7's questions become buttons, and the saves and memories are week 8's.
 
 ---
 

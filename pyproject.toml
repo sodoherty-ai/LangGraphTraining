@@ -5,6 +5,7 @@ description = "LangGraph newbie to expert course"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
+    "fastapi>=0.165.0",
     "langchain>=1.5.2",
     "langchain-anthropic>=1.7.13",
     "langchain-ollama>=1.2.0",
@@ -13,6 +14,7 @@ dependencies = [
     "langgraph-checkpoint-sqlite>=3.1.3",
     "numpy>=2.5.5",
     "python-dotenv>=1.2.4",
+    "uvicorn>=0.55.0",
 ]
 
 [build-system]
@@ -27,6 +29,7 @@ module-root = ""
 
 [dependency-groups]
 dev = [
+    "httpx>=0.28.1",
     "pytest>=9.2.0",
 ]
 

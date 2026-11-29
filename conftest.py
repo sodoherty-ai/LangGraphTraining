@@ -16,12 +16,15 @@ that ask for a tool.
 
 import importlib
 import importlib.util
+import json
+import re
 import sys
 from pathlib import Path
 
 import pytest
 from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
-from langchain_core.messages import AIMessage, BaseMessage
+from langchain_core.messages import AIMessage, AIMessageChunk, BaseMessage
+from langchain_core.outputs import ChatGenerationChunk
 from pydantic import BaseModel, Field
 
 REPO_ROOT = Path(__file__).resolve().parent
@@ -100,12 +103,13 @@ def capstone(request, use_solutions):
 
 
 class FakeModel(GenericFakeChatModel):
-    """A fake chat model with four extras the course needs:
+    """A fake chat model with five extras the course needs:
 
     - it remembers every list of messages it was sent, in .prompts
     - it remembers the names of the tools it was given, in .tool_names
     - it supports with_structured_output(), using fake tool calls
     - it says clearly when it has run out of replies
+    - when streamed (week 9), a reply that calls tools keeps its calls
     """
 
     prompts: list[list[BaseMessage]] = Field(default_factory=list)
@@ -123,6 +127,33 @@ class FakeModel(GenericFakeChatModel):
             return super()._generate(messages, stop=stop, run_manager=run_manager, **kwargs)
         except StopIteration:
             raise AssertionError('The fake model has run out of replies.') from None
+
+    def _stream(self, messages, stop=None, run_manager=None, **kwargs):
+        # Like a real model, the reply comes one word or space at a time.
+        # A reply that calls tools comes in one piece, with its calls.
+        result = self._generate(messages, stop=stop, run_manager=run_manager, **kwargs)
+        message = result.generations[0].message
+        if message.tool_calls:
+            calls = [
+                {
+                    'name': call['name'],
+                    'args': json.dumps(call['args']),
+                    'id': call['id'],
+                    'index': index,
+                }
+                for index, call in enumerate(message.tool_calls)
+            ]
+            pieces = [AIMessageChunk(content=message.content, tool_call_chunks=calls)]
+        else:
+            pieces = [AIMessageChunk(content=piece) for piece in re.split(r'(\s)', message.content)]
+
+        pieces[-1].chunk_position = 'last'
+        for piece in pieces:
+            piece.id = message.id
+            if run_manager:
+                run_manager.on_llm_new_token(piece.text, chunk=ChatGenerationChunk(message=piece))
+
+            yield ChatGenerationChunk(message=piece)
 
 
 def as_message(reply) -> AIMessage:

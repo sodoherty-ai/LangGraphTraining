@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 9 quiz: streaming and async</title>
+<style>
+:root {
+  --bg: #f7f6f2; --card: #ffffff; --text: #1f2328; --muted: #5d6470; --line: #dcd9d0;
+  --accent: #3b5bdb; --ok: #1f7a3d; --ok-bg: #e6f4ea; --bad: #b4232c; --bad-bg: #fbe9ea;
+  --code-bg: #f0eee8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16181c; --card: #1f2227; --text: #e6e6e6; --muted: #9aa1ad; --line: #343840;
+    --accent: #8ea6ff; --ok: #6fd18f; --ok-bg: #1b3324; --bad: #ff8a8f; --bad-bg: #3a1e21;
+    --code-bg: #2a2e35;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.6rem; margin: 0 0 4px; }
+.sub { color: var(--muted); margin: 0 0 24px; }
+.progress { position: sticky; top: 0; background: var(--bg); padding: 10px 0; z-index: 1;
+  color: var(--muted); font-size: .95rem; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 18px 18px 14px; margin-bottom: 18px; }
+.num { color: var(--muted); font-size: .85rem; margin-bottom: 4px; }
+.q { font-weight: 600; margin: 0 0 12px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em;
+  background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre { background: var(--code-bg); padding: 12px 14px; border-radius: 8px; overflow-x: auto;
+  margin: 0 0 14px; font-size: .9rem; }
+p code, button code, h2 code { overflow-wrap: anywhere; }
+pre code { background: none; padding: 0; }
+.opt { display: block; width: 100%; text-align: left; font: inherit; color: inherit;
+  background: transparent; border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 12px; margin: 0 0 8px; cursor: pointer; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.opt:disabled { cursor: default; }
+.opt.right { border-color: var(--ok); background: var(--ok-bg); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.opt .why { display: none; margin-top: 6px; font-size: .93rem; color: var(--text); }
+.card.done .opt.right .why { display: block; }
+.verdict { font-weight: 600; margin: 4px 0 0; }
+.feedback { margin: 6px 0 0; padding: 10px 12px; border-left: 3px solid var(--bad);
+  background: var(--code-bg); border-radius: 0 8px 8px 0; font-size: .93rem; }
+.feedback p { margin: 0; }
+.feedback p + p { margin-top: 8px; }
+.feedback .miss { color: var(--bad); }
+.verdict.ok { color: var(--ok); } .verdict.bad { color: var(--bad); }
+.result { text-align: center; padding: 24px 18px; }
+.result h2 { margin: 0 0 8px; }
+button.again { font: inherit; padding: 8px 18px; border-radius: 8px; border: 1px solid var(--accent);
+  background: var(--accent); color: var(--card); cursor: pointer; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Week 9 quiz: streaming and async</h1>
+  <p class="sub">Six questions on the whole week. Pick an answer to see if you were right, and why.</p>
+  <div class="progress" id="progress"></div>
+  <div id="quiz"></div>
+  <div class="card result" id="result" hidden></div>
+</main>
+<script>
+const QUESTIONS = [{"q": "A graph runs inside a node of another graph. You stream the outer graph with <code>'messages'<\/code>. When do you see the inner graph's words?", "code": "", "options": ["Always: every model call anywhere is streamed", "Only with <code>subgraphs=True<\/code> on the outer stream", "Never: an inner graph can only be streamed on its own"], "why": ["Parts from a graph running inside a node only reach the outer stream if you ask for them, with <code>subgraphs=True<\/code>.", "Right. Each part then has a namespace, <code>part['ns']<\/code>, that says where it came from.", "You can. Pass <code>subgraphs=True<\/code> to the outer stream, and the inner graph's parts come through too."], "answer": 1, "recap": "the 'The big idea: one stream, three kinds of news' section of this day's README."}, {"q": "With <code>subgraphs=True<\/code>, how do you tell the outer graph's own parts from the inner graph's?", "code": "", "options": ["<code>part['ns']<\/code> is empty for the outer graph's own parts", "<code>part['type']<\/code> is <code>'subgraph'<\/code> for the inner graph's", "You can't: the parts look the same"], "why": ["Right. That's how the game keeps only the turn graph's question, which would otherwise arrive twice.", "<code>part['type']<\/code> is still the stream mode. Where a part came from is in its namespace, <code>part['ns']<\/code>: empty for the outer graph.", "Each part has a namespace, <code>part['ns']<\/code>. It's empty for the outer graph's own parts, and names the path to the inner graph for the others."], "answer": 0, "recap": "the 'The big idea: one stream, three kinds of news' section of this day's README."}, {"q": "Which stream mode gives you the \"The game master checks the path ahead...\" lines, and where do they come from?", "code": "", "options": ["<code>'messages'<\/code>, from the model's reply", "<code>'updates'<\/code>, from what the tools return", "<code>'custom'<\/code>, from a node that calls <code>runtime.stream_writer()<\/code> before the tools run"], "why": ["The model writes the story, not these lines. They come from a node that calls <code>runtime.stream_writer()<\/code>, and arrive in the <code>'custom'<\/code> mode.", "A tool result only arrives once the tool is done. These lines are sent before the tools run, by a node calling <code>runtime.stream_writer()<\/code>.", "Right. The node returns nothing: it only tells the player what is about to happen."], "answer": 2, "recap": "the 'Step 1: say what's happening' section of this day's README, and day 1."}, {"q": "The game's checkpointer only works the ordinary way, not with <code>astream()<\/code>. How do the web routes still serve many players at once?", "code": "", "options": ["They are plain <code>def<\/code>, and FastAPI runs each one in a separate thread", "They can't: players have to take turns", "They are <code>async def<\/code>, and call <code>stream()<\/code> inside"], "why": ["Right. Much as LangGraph runs a plain <code>def<\/code> node in a thread under <code>ainvoke()<\/code>.", "They can. FastAPI runs a plain <code>def<\/code> route in a separate thread, so one slow turn doesn't hold up the others.", "That would block every other player while one turn runs. Ordinary code that waits belongs in a plain <code>def<\/code> route, which FastAPI runs in a thread."], "answer": 0, "recap": "the 'Step 3: the web game' section of this day's README, and day 3."}, {"q": "Without a model, the game's replies come in one piece. Why?", "code": "", "options": ["The plain commands aren't allowed to stream", "There's no model writing a reply a token at a time, so <code>'messages'<\/code> has nothing to stream", "The server turns streaming off when there is no model"], "why": ["Nothing stops them. There is just no model writing words a piece at a time, so the only text is the finished reply in <code>'updates'<\/code>.", "Right. The page shows the reply from the turn graph's update instead.", "The stream runs the same way. It's just that <code>'messages'<\/code> only has words when a model writes them, so the reply arrives in one update."], "answer": 1, "recap": "the 'Play it' section of this day's README, and day 2."}, {"q": "A player leaves a question unanswered, and the server is restarted. Why is the question still waiting when they come back?", "code": "", "options": ["The browser remembers it", "The server keeps it in memory until the next restart", "The checkpointer saved the paused turn, question and all, in the saves file"], "why": ["The page starts fresh. The question is in the save: the checkpointer stored the paused turn, and the game reads it back.", "A restart would lose that. The checkpointer saved the paused turn to the saves file, as in week 7.", "Right. Streaming changes how the turn is shown, not how it is saved."], "answer": 2, "recap": "the 'Play it' section of this day's README, and week 7's capstone."}];
+const quiz = document.getElementById('quiz');
+const progress = document.getElementById('progress');
+const result = document.getElementById('result');
+let answered = 0, correct = 0;
+
+function updateProgress() {
+  progress.textContent = `Answered ${answered} of ${QUESTIONS.length}  ·  Correct ${correct}`;
+  if (answered === QUESTIONS.length) {
+    const all = correct === QUESTIONS.length;
+    result.innerHTML = `<h2>${correct} out of ${QUESTIONS.length}</h2>` +
+      `<p>${all ? 'Every one right. You are ready for the next day.' :
+        'Each one you missed says where to recap. Have a look, then try again.'}</p>` +
+      '<button class="again" type="button">Try again</button>';
+    result.hidden = false;
+    result.querySelector('button').addEventListener('click', render);
+  }
+}
+
+function choose(card, q, picked) {
+  if (card.classList.contains('done')) return;
+  card.classList.add('done');
+  card.querySelectorAll('.opt').forEach(b => {
+    const i = Number(b.dataset.i);
+    b.disabled = true;
+    if (i === picked) b.classList.add('picked', i === q.answer ? 'right' : 'wrong');
+  });
+  const ok = picked === q.answer;
+  if (ok) {
+    const v = document.createElement('p');
+    v.className = 'verdict ok';
+    v.textContent = 'Correct.';
+    card.appendChild(v);
+  } else {
+    // Only the wrong pick is marked. One box says why, then where to recap.
+    const box = document.createElement('div');
+    box.className = 'feedback';
+    box.innerHTML = `<p><strong class="miss">Not quite.</strong> ${q.why[picked]}</p>` +
+      `<p><strong>To recap:</strong> ${q.recap}</p>`;
+    card.appendChild(box);
+  }
+  answered += 1; if (ok) correct += 1;
+  updateProgress();
+}
+
+// Answers appear in a new order each time, so a retry is a real retry.
+function shuffle(items) {
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+  return items;
+}
+
+function render() {
+  answered = 0; correct = 0; quiz.innerHTML = ''; result.hidden = true;
+  QUESTIONS.forEach((q, n) => {
+    const card = document.createElement('section');
+    card.className = 'card';
+    card.innerHTML = `<div class="num">Question ${n + 1}</div><p class="q">${q.q}</p>` +
+      (q.code ? `<pre><code>${q.code}</code></pre>` : '');
+    const order = shuffle(q.options.map((_, i) => i));
+    order.forEach(i => {
+      const text = q.options[i];
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.dataset.i = i;
+      b.innerHTML = `<span>${text}</span><span class="why">${q.why[i]}</span>`;
+      b.addEventListener('click', () => choose(card, q, i));
+      card.appendChild(b);
+    });
+    quiz.appendChild(card);
+  });
+  updateProgress();
+  window.scrollTo(0, 0);
+}
+render();
+</script>
+</body>
+</html>

@@ -15,8 +15,8 @@ Learn LangGraph by building a game, a little at a time, every day. You start wit
 | 5 | [Tools and agents](week05_tools_and_agents/README.md) | A game master with tools | Ready |
 | 6 | [Persistence and time travel](week06_persistence/README.md) | Save slots and undo | Ready |
 | 7 | [Human in the loop](week07_human_in_the_loop/README.md) | The game asks you what to do | Ready |
-| 8 | [Long-term memory](week08_long_term_memory/README.md) | Characters who remember you | Ready for review |
-| 9 | Streaming and async | Live narration in a web page | Coming |
+| 8 | [Long-term memory](week08_long_term_memory/README.md) | Characters who remember you | Ready |
+| 9 | [Streaming and async](week09_streaming_and_async/README.md) | Live narration in a web page | Ready for review |
 | 10 | Retrieval (RAG) | A rules expert for players | Coming |
 | 11 | Subgraphs | A cleaner, modular game | Coming |
 | 12 | Multi-agent systems | A cast of AI characters | Coming |
