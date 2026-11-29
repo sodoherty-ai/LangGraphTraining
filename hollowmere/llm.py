@@ -40,6 +40,12 @@ LOCAL_KEY = 'not-needed'
 # Replies are capped at this many tokens, so a runaway answer can't cost much.
 MAX_TOKENS = 1000
 
+# Some Ollama models (granite4.2, qwen3) can "think" before they answer.
+# Left unset, they think anyway but the thinking is thrown away, and it can
+# use up all of MAX_TOKENS so the reply comes back empty. So thinking is
+# off unless LLM_THINKING=true in .env. Only turn it on for a model that
+# can think: llama3.2 can't, and Ollama refuses the call.
+
 
 def get_model() -> BaseChatModel:
     """Return a chat model for the provider named in .env."""
@@ -73,7 +79,8 @@ def get_model() -> BaseChatModel:
     elif provider == 'openai':
         chat_model = ChatOpenAI(model=model, max_tokens=MAX_TOKENS)
     else:
-        chat_model = ChatOllama(model=model, num_predict=MAX_TOKENS)
+        thinking = os.getenv('LLM_THINKING', '').strip().lower() == 'true'
+        chat_model = ChatOllama(model=model, num_predict=MAX_TOKENS, reasoning=thinking)
 
     # 5. Show a ticking timer while the model works, so a slow model never
     #    looks stuck. It's in waiting.py, and you don't need to read it yet.

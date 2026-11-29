@@ -31,8 +31,8 @@ REMEMBER_PROMPT = (
     'You help a barkeep remember regular customers. Read what the customer just said, '
     'and list any new facts about them worth remembering next time: their name, where '
     'they are from, what they like, what they are doing. Each fact is one short sentence. '
-    'Leave out anything already in the known facts, and small talk. Usually there is '
-    'nothing new, and the list is empty.'
+    'Leave out anything already in the known facts. If they only make small talk, like '
+    'a greeting or a word about the weather, the list is empty.'
 )
 BARKEEP_PROMPT = (
     'You are the barkeep at the Lantern Inn in Hollowmere. Chat with the customer in '

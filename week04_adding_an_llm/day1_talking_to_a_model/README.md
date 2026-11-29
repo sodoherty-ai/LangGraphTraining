@@ -76,6 +76,8 @@ ollama pull llama3.2
 | `qwen3:4b` | 2.5 GB | Slow | Good | Unreliable | Same thinking delay as `qwen3:8b`, with more empty replies |
 | `llama3.1:8b` | 5 GB | Fast | Good | Unreliable | Sometimes calls tools in the wrong order |
 
+Models that can "think", like `granite4.2` and the `qwen3` models, have thinking turned off by `get_model()`. Left on with nobody reading it, the thinking can use up the whole reply limit, and the reply comes back empty. To let one think, set `LLM_THINKING=true` in `.env`: replies get slower, and sometimes better. Leave it off for `llama3.2`, which can't think at all.
+
 So start with `llama3.2`, and switch to `granite4.2` when you reach week 5. The 5 GB models need a computer with 16 GB of memory or more. On a laptop without a graphics card, every model is slower than on the Mac we tested on, the bigger ones most of all. Small models sometimes lose track of a conversation even when they're sent all of it, so if a reply looks odd, try a different model before suspecting your code.
 
 ```
