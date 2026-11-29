@@ -64,6 +64,16 @@ Two things about `search()` catch people out. It returns **at most 10 items** un
 
 **Open `exercises/ex1_the_guestbook.py`.** The Lantern Inn's guestbook: write `sign()`, `read_guestbook()` and `tear_out()`. Each one's instructions are in its docstring.
 
+Every entry in the guestbook needs a key of its own. Put two entries under the same key, and the second replaces the first, as Ada's cider became mulled wine. You don't want to invent a name for every entry, so let Python make one up. `uuid4()`, from Python's built-in `uuid` module, makes a random id like `'3f2b8c1e-9d4a-4e6f-b7a0-5c1d2e3f4a5b'`. It's so long and so random that two of them are never the same in practice. A key must be a string, so wrap it in `str()`:
+
+```python
+from uuid import uuid4
+
+store.put(('guestbook',), str(uuid4()), {'guest': 'Ada', 'message': 'Lovely fire!'})
+```
+
+You'll use `str(uuid4())` all week, whenever a memory is one of many, like a guestbook entry or a fact about someone.
+
 ```bash
 uv run pytest -k ex1
 ```

@@ -77,7 +77,8 @@ def remember(state: MessagesState, runtime: Runtime[Context]) -> dict:
         print('  (the barkeep forgot to make a note this time)')
         return {}
 
-    # 3. Each fact gets its own key, as in the day 1 guestbook.
+    # 3. Each fact gets its own key, a new random str(uuid4()), as in the
+    #    day 1 guestbook. Under one shared key, each fact would replace the last.
     for fact in result['parsed'].facts:
         runtime.store.put(facts_namespace(customer), str(uuid4()), {'text': fact})
         print(f'  (the barkeep makes a note: {fact})')

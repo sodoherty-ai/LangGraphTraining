@@ -20,8 +20,9 @@ def sign(store: BaseStore, guest: str, message: str) -> None:
     """Save one entry in the GUESTBOOK namespace.
 
     Every entry needs its own key, or each one would replace the last.
-    Use str(uuid4()), which makes a new random id every time. The value
-    is {'guest': guest, 'message': message}."""
+    Use str(uuid4()): uuid4() makes a new random id every time, and
+    str() turns it into the string a key must be. The value is
+    {'guest': guest, 'message': message}."""
     store.put(GUESTBOOK, str(uuid4()), {'guest': guest, 'message': message})
 
 

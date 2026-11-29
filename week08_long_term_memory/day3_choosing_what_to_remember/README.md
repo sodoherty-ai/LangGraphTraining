@@ -55,7 +55,7 @@ Your barkeep's words, and its notes, will differ. A small model may save too muc
 
 1. **Structured output** (week 4, day 3) makes the model hand back a list of facts, not chatty text. An empty list is a fine answer: most things people say aren't worth remembering. With `include_raw=True`, from week 4, a reply that isn't the right shape gives `parsed` as `None` instead of an error, so the barkeep skips that note and carries on talking. Small local models do this now and then, sometimes with an empty reply.
 2. **The model sees what it already knows**, in its system prompt, so it doesn't save "Their name is Ada" on every turn.
-3. **Each fact gets its own key**, like the day 1 guestbook, so new facts add to the old ones.
+3. **Each fact gets its own key**, a new random `str(uuid4())` like the day 1 guestbook, so new facts add to the old ones instead of replacing them.
 4. **The memories go into the reply's system prompt**, for that call only, as in week 4. The state never holds them, so they can't pile up on the thread. They're read fresh from the store every turn.
 
 Notice the two kinds of memory working together. Within a visit, the checkpointer keeps the conversation (the thread). Across visits, the store keeps the facts. On the second visit, the thread is empty, but the facts are there.
