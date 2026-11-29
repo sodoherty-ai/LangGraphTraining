@@ -47,5 +47,6 @@ def build_pipeline(steps: list[tuple[str, Step]]) -> CompiledStateGraph:
     builder.add_edge(START, names[0])
     for current, following in zip(names, names[1:]):
         builder.add_edge(current, following)
+
     builder.add_edge(names[-1], END)
     return builder.compile()

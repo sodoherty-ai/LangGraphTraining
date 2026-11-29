@@ -46,6 +46,7 @@ def route_by_grade(state: QuizState) -> Literal['distinction', 'pass', 'fail']:
     score of 5 to 8      -> 'pass'
     anything lower       -> 'fail'
     """
+
     # TODO
     raise NotImplementedError
 
@@ -63,6 +64,7 @@ def build_graph() -> CompiledStateGraph:
     builder.add_node(award_certificate)
     builder.add_node(offer_retry)
     builder.add_edge(START, 'mark')
+
     # TODO: the conditional edge, with its path map
     builder.add_edge('award_medal', END)
     builder.add_edge('award_certificate', END)

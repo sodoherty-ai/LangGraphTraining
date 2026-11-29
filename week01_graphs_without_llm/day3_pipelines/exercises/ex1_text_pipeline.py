@@ -33,6 +33,7 @@ def clean(state: TextState) -> dict:
 
         '  The   quick\\nFox '  ->  'the quick fox'
     """
+
     # TODO
     raise NotImplementedError
 
@@ -45,6 +46,7 @@ def count(state: TextState) -> dict:
     longest_word  the longest word. On a tie, the one that appears first.
                   Empty string if there are no words.
     """
+
     # TODO
     raise NotImplementedError
 
@@ -64,6 +66,7 @@ def summarise(state: TextState) -> dict:
 def build_graph() -> CompiledStateGraph:
     """Add the three nodes, wire START -> clean -> count -> summarise -> END,
     and return the COMPILED graph."""
+
     # TODO
     raise NotImplementedError
 

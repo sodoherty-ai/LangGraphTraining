@@ -32,6 +32,7 @@ def guard(state: GateState) -> Command[Literal['courtyard', 'moat']]:
     """
     if state['password'].strip().lower() == PASSWORD:
         return Command(update={'message': 'The gate opens.'}, goto='courtyard')
+
     return Command(update={'message': 'Wrong!'}, goto='moat')
 
 

@@ -48,6 +48,7 @@ def waiting_for(graph: CompiledStateGraph, customer: str) -> str | None:
     it isn't waiting. Read it with get_state(): the snapshot's .interrupts
     is a tuple of the interrupts it's waiting on, empty if there are none.
     Don't invoke the graph."""
+
     # TODO
     return None
 
@@ -56,6 +57,7 @@ def sign_all(graph: CompiledStateGraph, customers: list[str], signature: str) ->
     """Sign for every customer whose thread is waiting, by resuming it with
     Command(resume=signature). Skip the ones that aren't waiting. Return
     the customers you signed for, in the same order."""
+
     # TODO
     return []
 

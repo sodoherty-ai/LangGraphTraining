@@ -23,6 +23,7 @@ def walk(turns):
     messages = []
     for number in range(1, turns + 1):
         messages += [HumanMessage(f'Question {number}'), AIMessage(f'Answer {number}')]
+
     return messages
 
 
@@ -51,6 +52,7 @@ def test_ex1_the_model_only_sees_the_end(load, fake_model):
     model = fake_model(*[f'Rumour {number}' for number in range(1, 7)])
     for number in range(1, 7):
         result = say(graph, f'Hello {number}', model, exercise)
+
     assert len(result['messages']) == 12, 'the thread keeps every message'
     sent = model.prompts[-1]
     assert len(sent) <= exercise.MAX_MESSAGES, 'send the model recent(...), not everything'
@@ -73,6 +75,7 @@ def test_ex2_short_conversations_are_not_logged(load, fake_model):
     model = fake_model('Aye.', 'Aye aye.', 'Calm waters.')
     for number in range(3):
         result = say(graph, f'Hello {number}', model, exercise)
+
     assert len(result['messages']) == 6
     assert not result.get('log')
 
@@ -83,6 +86,7 @@ def test_ex2_old_messages_are_logged_and_removed(load, fake_model):
     model = fake_model('One.', 'Two.', 'Three.', 'Four.', 'Ada crossed with a goat.')
     for number in range(1, 5):
         result = say(graph, f'Hello {number}', model, exercise)
+
     assert result['log'] == 'Ada crossed with a goat.'
     assert [message.text for message in result['messages']] == ['Hello 4', 'Four.'], (
         'remove all but the last KEEP messages with RemoveMessage'
@@ -100,6 +104,7 @@ def test_ex2_the_log_grows(load, fake_model):
     model = fake_model(*replies, '8.')
     for number in range(1, 8):
         result = say(graph, f'Hello {number}', model, exercise)
+
     assert result['log'] == 'Ada and Bram crossed.'
     written = model.prompts[-1][-1].text
     assert written.startswith('The log so far: Ada crossed.\n\n'), 'pass the old log in too'

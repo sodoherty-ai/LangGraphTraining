@@ -39,6 +39,7 @@ class Context:
 @tool
 def pick_up(item: str, runtime: ToolRuntime[Context, SatchelState]) -> Command | str:
     """Put one item in the satchel. item is what to pick up."""
+
     # TODO: a tool's docstring is for the model, so your instructions are here.
     # If the satchel (runtime.state['satchel']) already holds SATCHEL_SIZE
     # items, change nothing, and return the message
@@ -53,6 +54,7 @@ def pick_up(item: str, runtime: ToolRuntime[Context, SatchelState]) -> Command |
 @tool
 def drop(item: str, runtime: ToolRuntime[Context, SatchelState]) -> Command | str:
     """Take one item out of the satchel. item is what to drop."""
+
     # TODO: if the item isn't in the satchel, change nothing, and return
     #     "There's no <item> in the satchel."
     # Otherwise return a Command that updates:

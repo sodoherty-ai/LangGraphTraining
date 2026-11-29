@@ -56,6 +56,7 @@ def test_ex1_gives_up_after_max_attempts(load):
     result = graph.invoke({'paid': 0}, config('bo'))
     for answer in ['lots', '1', 'two']:
         result = graph.invoke(Command(resume=answer), config('bo'))
+
     assert '__interrupt__' not in result, f'stop asking after {exercise.MAX_ATTEMPTS} answers'
     assert result['paid'] == 0, 'give up with 0 when no answer was good'
 

@@ -80,6 +80,7 @@ def understand(state: NarratorState, runtime: Runtime[Context]) -> dict:
     3. If 'parsed' is None, the command is 'unknown'. Otherwise it's the
        verb and target joined by a space, with any spare space stripped.
     """
+
     # TODO
     return {}
 
@@ -100,6 +101,7 @@ def narrate(state: NarratorState, runtime: Runtime[Context]) -> dict:
     now) and the events, one per line. Return the reply's text, stripped,
     as {'narration': ...}.
     """
+
     # TODO
     return {}
 
@@ -108,6 +110,7 @@ def build_graph() -> CompiledStateGraph:
     """Step 4. START -> understand -> play -> narrate -> END, with
     context_schema=Context. Give the two nodes that call the model a
     RetryPolicy(max_attempts=3, initial_interval=0.1)."""
+
     # TODO
     builder = StateGraph(NarratorState)
     return builder.compile()

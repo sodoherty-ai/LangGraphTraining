@@ -30,6 +30,7 @@ def draft_announcement(state: HeraldState) -> dict:
     draft = f'Hear ye, hear ye! {state['news']}'
     if state['note']:
         draft = f'{draft} ({state['note']})'
+
     return {'draft': draft, 'drafts': state['drafts'] + 1}
 
 
@@ -54,8 +55,10 @@ def review(state: HeraldState) -> Command[Literal['announce', 'draft_announcemen
     )
     if decision['action'] == 'approve':
         return Command(goto='announce')
+
     if decision['action'] == 'edit':
         return Command(update={'draft': decision['text']}, goto='announce')
+
     return Command(update={'note': decision['note']}, goto='draft_announcement')
 
 

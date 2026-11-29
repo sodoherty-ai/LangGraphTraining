@@ -52,8 +52,10 @@ def route_ticket(state: TicketState) -> Literal['refunds', 'engineering', 'gener
     ticket = state['ticket']
     if 'refund' in ticket:
         return 'refunds'
+
     if 'error' in ticket or 'crash' in ticket:
         return 'engineering'
+
     return 'general'
 
 

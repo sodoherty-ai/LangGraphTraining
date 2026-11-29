@@ -57,6 +57,7 @@ def waiting_calls(agent: CompiledStateGraph, config: dict) -> list[str]:
     snapshot = agent.get_state(config)
     if snapshot.next != ('tools',):
         return []
+
     calls = snapshot.values['messages'][-1].tool_calls
     return [' '.join([call['name'], *map(str, call['args'].values())]) for call in calls]
 

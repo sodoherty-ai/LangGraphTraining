@@ -32,6 +32,7 @@ MAX_TURNS = 5
 @tool
 def forge(item: str) -> str:
     """Forge one item for the customer, like a horseshoe or a sword."""
+
     # The docstring above is for the model, so your instructions are here.
     #
     # If the item isn't in PRICES, return
@@ -43,11 +44,13 @@ def forge(item: str) -> str:
     # Otherwise, return f'The smith forges a {item} for {price} gold.'
     if item not in PRICES:
         return f'The smith does not make a {item}.'
+
     price = PRICES[item]
     if price > ASK_ABOVE:
         answer = interrupt(f'A {item} costs {price} gold. Shall the smith forge it?')
         if answer != 'yes':
             return f'The customer changed their mind. No {item} was forged.'
+
     return f'The smith forges a {item} for {price} gold.'
 
 

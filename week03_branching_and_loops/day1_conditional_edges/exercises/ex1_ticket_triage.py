@@ -49,6 +49,7 @@ def route_ticket(state: TicketState) -> Literal['refunds', 'engineering', 'gener
     The ticket is already lowercase by the time this runs. Refunds win,
     so 'refund please, the app crashed' goes to refunds.
     """
+
     # TODO
     raise NotImplementedError
 
@@ -62,6 +63,7 @@ def build_graph() -> CompiledStateGraph:
     builder.add_node(engineering)
     builder.add_node(general)
     builder.add_edge(START, 'read_ticket')
+
     # TODO: the conditional edge
     builder.add_edge('refunds', END)
     builder.add_edge('engineering', END)

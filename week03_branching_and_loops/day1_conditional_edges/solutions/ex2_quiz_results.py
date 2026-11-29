@@ -48,8 +48,10 @@ def route_by_grade(state: QuizState) -> Literal['distinction', 'pass', 'fail']:
     """
     if state['score'] >= 9:
         return 'distinction'
+
     if state['score'] >= 5:
         return 'pass'
+
     return 'fail'
 
 

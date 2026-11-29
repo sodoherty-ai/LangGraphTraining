@@ -26,6 +26,7 @@ class GateState(TypedDict):
 def ask_name(state: GateState) -> dict:
     """Pause the graph with interrupt(QUESTION). When it carries on,
     interrupt() returns the answer: return it as the visitor."""
+
     # TODO
     return {}
 
@@ -50,6 +51,7 @@ def arrive(graph: CompiledStateGraph, config: dict) -> str:
     """Start a run with {'visitor': '', 'greeting': ''} on the config's
     thread. It stops at the question: return the question, which is the
     value of the first interrupt in the result's '__interrupt__' list."""
+
     # TODO
     return ''
 
@@ -57,6 +59,7 @@ def arrive(graph: CompiledStateGraph, config: dict) -> str:
 def give_name(graph: CompiledStateGraph, config: dict, name: str) -> str:
     """Carry on the paused run on the config's thread, with the name as
     the answer: invoke Command(resume=name). Return the greeting."""
+
     # TODO
     return ''
 

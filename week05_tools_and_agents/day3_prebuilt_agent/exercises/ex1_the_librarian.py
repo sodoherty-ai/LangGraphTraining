@@ -36,6 +36,7 @@ def find_books(topic: str) -> list[str]:
 def build_agent(model: BaseChatModel) -> CompiledStateGraph:
     """Return create_agent() with the model, a list holding find_books,
     and LIBRARIAN_PROMPT as the system_prompt."""
+
     # TODO
     return None
 

@@ -51,6 +51,7 @@ def waiting_for(graph: CompiledStateGraph, customer: str) -> str | None:
     snapshot = graph.get_state({'configurable': {'thread_id': customer}})
     if not snapshot.interrupts:
         return None
+
     return snapshot.interrupts[0].value
 
 
@@ -62,9 +63,11 @@ def sign_all(graph: CompiledStateGraph, customers: list[str], signature: str) ->
     for customer in customers:
         if waiting_for(graph, customer) is None:
             continue
+
         config = {'configurable': {'thread_id': customer}}
         graph.invoke(Command(resume=signature), config)
         signed.append(customer)
+
     return signed
 
 

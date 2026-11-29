@@ -21,6 +21,7 @@ def nodes_in_order(graph: CompiledStateGraph, inputs: dict) -> list[str]:
     Each item that stream(..., stream_mode='updates') yields is a dict with
     ONE key (the node name) whose value is what that node returned.
     """
+
     # TODO
     raise NotImplementedError
 
@@ -35,5 +36,6 @@ def changes_made_by(graph: CompiledStateGraph, inputs: dict, node_name: str) -> 
     If that node never ran, return None. (If it ran but changed nothing,
     stream() already gives you None for it, so you return None then too.)
     """
+
     # TODO
     raise NotImplementedError

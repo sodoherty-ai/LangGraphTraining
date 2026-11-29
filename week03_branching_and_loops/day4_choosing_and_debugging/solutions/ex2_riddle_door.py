@@ -47,9 +47,11 @@ def check_guess(state: RiddleState) -> Command[Literal['check_guess', 'open_door
             update={'tries': tries, 'log': [f'You say "{guess}". The door rumbles.']},
             goto='open_door',
         )
+
     update = {'tries': tries, 'log': [f'You say "{guess}". Nothing happens.']}
     if tries >= MAX_TRIES or tries >= len(state['guesses']):
         return Command(update=update, goto='seal_door')
+
     return Command(update=update, goto='check_guess')
 
 

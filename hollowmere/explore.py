@@ -122,6 +122,7 @@ def start_walk(state: ExploreState) -> dict:
     Return {'route': [...], 'wander_steps': 0}.
     If the route is empty, also log 'Go where? Try go north, or go n e.'
     """
+
     # TODO
     raise NotImplementedError
 
@@ -141,6 +142,7 @@ def walk(state: ExploreState) -> Command[Literal['enter_room', 'end_turn']]:
         set room to the new room, keep the REST of the route,
         log 'You go <direction> to <new room name>.', go to 'enter_room'
     """
+
     # TODO
     raise NotImplementedError
 
@@ -155,6 +157,7 @@ def enter_room(state: ExploreState) -> dict:
         log 'You find a <item>.'
     Return only what changed (it can be {}).
     """
+
     # TODO
     raise NotImplementedError
 
@@ -181,6 +184,7 @@ def wander(state: ExploreState) -> Command[Literal['wander', 'enter_room']]:
     the route, log 'You find a way through the maze!', and go to 'enter_room'.
     Otherwise add 1 to wander_steps and go to 'wander' again. (Log nothing.)
     """
+
     # TODO
     raise NotImplementedError
 
@@ -210,6 +214,7 @@ def build_graph() -> CompiledStateGraph:
       - end_turn -> END
     walk and wander need no edges: their Commands say where to go.
     """
+
     # TODO
     raise NotImplementedError
 
@@ -232,5 +237,6 @@ def take_turn(explorer: Explorer, action: str) -> Explorer:
         log  gets one more line, LOST_LINE
         turn goes up by 1
     """
+
     # TODO
     raise NotImplementedError

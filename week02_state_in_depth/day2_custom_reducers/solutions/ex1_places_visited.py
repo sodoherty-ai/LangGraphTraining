@@ -26,6 +26,7 @@ def add_unique(current: list[str], update: list[str]) -> list[str]:
     for place in update:
         if place not in places:
             places.append(place)
+
     return places
 
 

@@ -61,6 +61,7 @@ def build_graph(with_schemas: bool) -> CompiledStateGraph:
         builder = StateGraph(QuoteState, input_schema=QuoteInput, output_schema=QuoteOutput)
     else:
         builder = StateGraph(QuoteState)
+
     builder.add_sequence([look_up_distance, price_each, write_quote])
     builder.add_edge(START, 'look_up_distance')
     builder.add_edge('write_quote', END)

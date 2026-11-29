@@ -42,6 +42,7 @@ def name_quest(state: QuestState, runtime: Runtime[Context]) -> dict:
        Return the reply's text with those trimmed off both ends:
        reply.text.strip().strip('"')
     """
+
     # TODO
     return {}
 

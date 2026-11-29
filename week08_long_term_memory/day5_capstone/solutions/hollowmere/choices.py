@@ -62,8 +62,10 @@ def trapped_rooms(explorer: Explorer, directions: str) -> list[str]:
         room = MAP[room]['exits'].get(DIRECTIONS.get(word, word))
         if room is None:
             break
+
         if 'trap' in MAP[room]:
             trapped.append(room)
+
     return trapped
 
 
@@ -86,6 +88,7 @@ def ask(question: str, choices: list[str]) -> str | None:
         for choice in choices:
             if answer.strip().lower() == choice.lower():
                 return choice
+
     return None
 
 
@@ -97,6 +100,7 @@ def ask_player(question: str, choices: list[str], runtime: GameRuntime) -> str:
     """Ask the player to choose, when the story needs a real decision.
     question is one short sentence, and choices are two to four short
     answers, like ['force the door', 'look for a key', 'leave']."""
+
     # The docstring above is for the model, so your instructions are here.
     #
     # If may_ask(runtime) is False, return ONE_AT_A_TIME.
@@ -105,9 +109,11 @@ def ask_player(question: str, choices: list[str], runtime: GameRuntime) -> str:
     #     f'The player chose: {choice}'
     if not may_ask(runtime):
         return ONE_AT_A_TIME
+
     choice = ask(question, choices)
     if choice is None:
         return NO_ANSWER
+
     return f'The player chose: {choice}'
 
 
@@ -115,6 +121,7 @@ def ask_player(question: str, choices: list[str], runtime: GameRuntime) -> str:
 def go(directions: str, runtime: GameRuntime) -> Command | str:
     """Walk the hero along a route. directions is one or more of north,
     south, east and west, separated by spaces, like 'north east'."""
+
     # This replaces week 5's go tool. Your instructions:
     #
     # If may_ask(runtime) is False, return ONE_AT_A_TIME.
@@ -126,11 +133,13 @@ def go(directions: str, runtime: GameRuntime) -> Command | str:
     # Then play the move as week 5 did: game_master.play(f'go {directions}', runtime)
     if not may_ask(runtime):
         return ONE_AT_A_TIME
+
     for room in trapped_rooms(runtime.state['explorer'], directions):
         name, trap = MAP[room]['name'], MAP[room]['trap']
         question = f'There is a trap in {name}. You will lose {trap} HP. Go in anyway?'
         if ask(question, YES_OR_NO) != 'yes':
             return STAYED_PUT
+
     return game_master.play(f'go {directions}', runtime)
 
 
@@ -186,11 +195,14 @@ def take_turn(explorer: Explorer, text: str, model: BaseChatModel) -> tuple[Expl
                 # The first state is the input, or the save from before a
                 # question. Either way, nothing in it needs printing.
                 shown = len(result['messages'])
+
             for message in result['messages'][shown:]:
                 game_master.show_step(message)
+
             shown = len(result['messages'])
     except GraphRecursionError:
         return explorer, game_master.LOST_THREAD
+
     return result['explorer'], result['messages'][-1].text
 
 
@@ -201,6 +213,7 @@ def play_turn(state: SaveState, runtime: Runtime[Context]) -> dict:
     if model:
         explorer, reply = take_turn(explorer, action, model)
         return {'explorer': explorer, 'reply': reply}
+
     lines_before = len(explorer['log'])
     explorer = explore_turn(explorer, action)
     return {'explorer': explorer, 'reply': '\n'.join(explorer['log'][lines_before:])}
@@ -234,6 +247,7 @@ def play(graph: CompiledStateGraph, slot: str, action: str, model: BaseChatModel
     result = graph.invoke({'action': action}, slot_config(slot), context=Context(model=model))
     if '__interrupt__' in result:
         return show_question(result['__interrupt__'][0].value)
+
     return result['reply']
 
 
@@ -244,6 +258,7 @@ def answer(graph: CompiledStateGraph, slot: str, reply: str, model: BaseChatMode
     result = graph.invoke(Command(resume=reply), slot_config(slot), context=Context(model=model))
     if '__interrupt__' in result:
         return show_question(result['__interrupt__'][0].value)
+
     return result['reply']
 
 
@@ -259,4 +274,5 @@ def waiting_question(graph: CompiledStateGraph, slot: str) -> dict | None:
     snapshot = graph.get_state(slot_config(slot))
     if not snapshot.interrupts:
         return None
+
     return snapshot.interrupts[0].value

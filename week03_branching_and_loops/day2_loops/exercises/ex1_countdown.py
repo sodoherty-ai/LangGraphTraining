@@ -32,6 +32,7 @@ def launch(state: RocketState) -> dict:
 
 def route_countdown(state: RocketState) -> Literal['tick', 'launch']:
     """While count is more than 0, go round again ('tick'). Then 'launch'."""
+
     # TODO
     raise NotImplementedError
 
@@ -46,6 +47,7 @@ def build_graph() -> CompiledStateGraph:
     builder.add_node(tick)
     builder.add_node(launch)
     builder.add_edge(START, 'tick')
+
     # TODO: the conditional edge
     builder.add_edge('launch', END)
     return builder.compile()

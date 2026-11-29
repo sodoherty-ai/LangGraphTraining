@@ -47,6 +47,7 @@ def brew(first: str, second: str) -> str:
     potion = RECIPES.get(frozenset({first, second}))
     if potion is None:
         return f'{first} and {second} fizzle into a grey sludge.'
+
     return f'{first} and {second} make {potion}.'
 
 
@@ -70,6 +71,7 @@ def route_after_alchemist(state: MessagesState) -> Literal['tools', '__end__']:
     """Return 'tools' if the last message has tool calls, otherwise END."""
     if state['messages'][-1].tool_calls:
         return 'tools'
+
     return END
 
 

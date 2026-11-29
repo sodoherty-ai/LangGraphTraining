@@ -34,6 +34,7 @@ def route_countdown(state: RocketState) -> Literal['tick', 'launch']:
     """While count is more than 0, go round again ('tick'). Then 'launch'."""
     if state['count'] > 0:
         return 'tick'
+
     return 'launch'
 
 

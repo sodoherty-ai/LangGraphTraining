@@ -116,6 +116,7 @@ def is_full_but_quiet(exercise):
         """Put one item in the satchel."""
         if len(runtime.state['satchel']) >= exercise.SATCHEL_SIZE:
             return 'Done.'
+
         return added(item, runtime)
 
     return pick_up

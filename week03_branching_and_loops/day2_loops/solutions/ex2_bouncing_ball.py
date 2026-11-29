@@ -27,6 +27,7 @@ def bounce(state: BallState) -> dict:
 def route_bounce(state: BallState) -> Literal['bounce', '__end__']:
     if state['height'] > 0:
         return 'bounce'
+
     return END
 
 
@@ -54,6 +55,7 @@ def drop_ball(height: int, max_steps: int) -> int | None:
         )
     except GraphRecursionError:
         return None
+
     return result['bounces']
 
 

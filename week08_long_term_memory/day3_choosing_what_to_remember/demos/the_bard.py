@@ -79,6 +79,7 @@ def visit(agent: CompiledStateGraph, thread: str) -> None:
         said = input('You say: ').strip()
         if not said:
             break
+
         start = {'messages': [HumanMessage(said)]}
         run_and_show(agent, start, name='Bard', config=config, context=context)
         print()

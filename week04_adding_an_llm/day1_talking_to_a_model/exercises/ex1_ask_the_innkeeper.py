@@ -28,6 +28,7 @@ def build_messages(name: str, question: str) -> list[BaseMessage]:
 def ask(model: BaseChatModel, name: str, question: str) -> str:
     """Send build_messages(name, question) to the model, and return the
     text of its reply."""
+
     # TODO: invoke the model and return reply.text
     return ''
 

@@ -61,6 +61,7 @@ def load_card(store: BaseStore, customer: str) -> Card:
     is none, return an empty Card(). If there is, return
     Card.model_validate(item.value), which raises a ValidationError if
     the saved card has the wrong shape."""
+
     # TODO
     return Card()
 
@@ -68,6 +69,7 @@ def load_card(store: BaseStore, customer: str) -> Card:
 def save_card(store: BaseStore, customer: str, card: Card) -> None:
     """Put the card in the store, under card_namespace(customer) and the
     key CARD. The store only takes dicts, so save card.model_dump()."""
+
     # TODO
 
 
@@ -79,6 +81,7 @@ def update_card(card: Card, news: Card) -> Card:
     value, like {'colour': 'green'}. Build the new card with
     Card.model_validate(), from card.model_dump() with those fields
     written over it, so the new card is checked too."""
+
     # TODO
     return Card()
 
@@ -95,6 +98,7 @@ def take_measure(state: MessagesState, runtime: Runtime[Context]) -> dict:
        result['parsed']. If it's None, the reply wasn't a Card (week 4,
        day 4), so leave the card as it is and return {}.
     3. Save update_card(card, news) with save_card()."""
+
     # TODO
     return {}
 
@@ -128,6 +132,7 @@ def main() -> None:
         said = input('You say: ').strip()
         if not said:
             break
+
         result = graph.invoke({'messages': [HumanMessage(said)]}, config, context=context)
         print(f'Tailor: {result["messages"][-1].text}')
         print(f'  (the card: {load_card(graph.store, context.customer).model_dump()})\n')

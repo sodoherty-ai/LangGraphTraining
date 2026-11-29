@@ -26,6 +26,7 @@ def convert(state: TemperatureState) -> dict:
 
     Read state['celsius'] and return {'fahrenheit': <the answer>}.
     """
+
     # TODO
     raise NotImplementedError
 
@@ -43,6 +44,7 @@ def build_graph() -> CompiledStateGraph:
 
     The node MUST be called 'convert'. The tests look for that name.
     """
+
     # TODO
     raise NotImplementedError
 

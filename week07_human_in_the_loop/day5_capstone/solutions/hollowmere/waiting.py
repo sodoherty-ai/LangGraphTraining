@@ -38,6 +38,7 @@ class WaitingTimer(BaseCallbackHandler):
             self.calls_running += 1
             if self.calls_running > 1:
                 return
+
             self.stopped.clear()
             self.ticker = threading.Thread(target=self.tick, daemon=True)
             self.ticker.start()
@@ -53,7 +54,9 @@ class WaitingTimer(BaseCallbackHandler):
             self.calls_running = max(0, self.calls_running - 1)
             if self.calls_running or self.ticker is None:
                 return
+
             ticker, self.ticker = self.ticker, None
+
         self.stopped.set()
         ticker.join()
 
@@ -67,6 +70,7 @@ class WaitingTimer(BaseCallbackHandler):
             sys.stderr.write('\r' + line)
             sys.stderr.flush()
             frame += 1
+
         # Rub the line out, so the next print starts on a clean line.
         if line:
             sys.stderr.write('\r' + ' ' * len(line) + '\r')

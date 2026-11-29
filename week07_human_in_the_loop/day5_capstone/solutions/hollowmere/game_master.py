@@ -203,7 +203,9 @@ def take_turn(
             if show_steps:
                 for message in result['messages'][shown:]:
                     show_step(message)
+
             shown = len(result['messages'])
     except GraphRecursionError:
         return explorer, LOST_THREAD
+
     return result['explorer'], result['messages'][-1].text

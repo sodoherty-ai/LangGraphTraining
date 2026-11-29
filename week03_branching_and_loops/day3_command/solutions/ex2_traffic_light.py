@@ -41,6 +41,7 @@ def change_light(state: LightState) -> Command[Literal['change_light', '__end__'
     update = {'light': colour, 'changes': changes, 'history': [colour]}
     if changes >= state['max_changes']:
         return Command(update=update, goto=END)
+
     return Command(update=update, goto='change_light')
 
 

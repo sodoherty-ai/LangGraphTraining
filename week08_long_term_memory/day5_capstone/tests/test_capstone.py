@@ -107,6 +107,7 @@ def test_step1_recall_oldest_first(memory):
     store = NewestFirstStore()
     for number in range(1, 13):
         memory.remember(store, 'Ada', f'Memory {number}.')
+
     memories = memory.recall(store, 'ADA')
     assert len(memories) == 12, 'search() stops at 10 unless you pass limit=MAX_MEMORIES'
     assert memories[0] == 'Memory 1.', 'sort by .created_at'
@@ -250,6 +251,7 @@ def test_step4_the_story_grows_in_play(memory, fake_model):
     model = fake_model(*replies[:-1], replies[-1], 'The story so far.')
     for number in range(1, memory.MAX_STORY + 2):
         result = turn(memory, graph, f'rest {number}', model)
+
     assert result['summary'] == 'The story so far.'
     assert (
         result['story'][-1]
@@ -265,6 +267,7 @@ def test_memories_survive_a_restart(memory, tmp_path):
     path = str(tmp_path / 'memories.sqlite')
     store = memory.open_memories(path)
     memory.remember(store, 'Ada', 'Ada is afraid of spiders.')
+
     # A brand new store on the same file, as if the game had restarted.
     again = SqliteStore(sqlite3.connect(path, check_same_thread=False, isolation_level=None))
     assert memory.recall(again, 'Ada') == ['Ada is afraid of spiders.']

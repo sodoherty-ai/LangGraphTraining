@@ -41,6 +41,7 @@ def pick_up(item: str, runtime: ToolRuntime[Context, SatchelState]) -> Command |
     satchel = runtime.state['satchel']
     if len(satchel) >= SATCHEL_SIZE:
         return f'The satchel is full. Drop something before picking up the {item}.'
+
     message = f'You put the {item} in your satchel.'
     return Command(
         update={
@@ -110,6 +111,7 @@ def check_pick_up_fills_the_satchel(build_graph) -> None:
     Start with an empty satchel. The fake model asks to pick up a rope,
     then says anything. Assert the result's satchel is ['rope'].
     """
+
     # TODO
 
 
@@ -120,4 +122,5 @@ def check_a_full_satchel_says_so(build_graph) -> None:
     more. Assert the satchel hasn't changed, and that the ToolMessage
     (the last message with type 'tool') has 'full' in its text.
     """
+
     # TODO

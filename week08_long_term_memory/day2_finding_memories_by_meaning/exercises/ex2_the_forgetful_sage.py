@@ -32,6 +32,7 @@ LESSONS = [
 def learn(store: BaseStore, text: str, topic: str) -> None:
     """Save one memory in the SAGE namespace, under a new str(uuid4()) key,
     as {'text': text, 'topic': topic}."""
+
     # TODO
 
 
@@ -42,6 +43,7 @@ def recall(store: BaseStore, question: str, topic: str | None = None) -> list[st
     If a topic is given, pass filter={'topic': topic}, so only memories
     on that topic are searched. Keep only the items whose .score is at
     least MIN_SCORE, closest first, as search() returns them."""
+
     # TODO
     return []
 
@@ -50,6 +52,7 @@ def answer(store: BaseStore, question: str, topic: str | None = None) -> str:
     """The sage's answer. Recall the memories for the question (and topic).
     If there are none, return NOTHING. Otherwise return 'I remember: '
     followed by the memories joined with a space."""
+
     # TODO
     return ''
 
@@ -60,12 +63,14 @@ def main() -> None:
     store = InMemoryStore(index=memory_index(embeddings))
     for text, topic in LESSONS:
         learn(store, text, topic)
+
     print('Ask the sage, like: Who built the Watchtower?')
     print('Press Enter on an empty line to leave.\n')
     for question_number in range(MAX_QUESTIONS):
         question = input('You ask: ').strip()
         if not question:
             break
+
         print(f'Sage: {answer(store, question)}\n')
 
 

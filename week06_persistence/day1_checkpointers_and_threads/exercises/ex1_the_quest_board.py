@@ -28,6 +28,7 @@ def pin_quest(state: BoardState) -> dict:
 
 def build_graph(checkpointer: BaseCheckpointSaver) -> CompiledStateGraph:
     """START -> pin_quest -> END, compiled with the checkpointer."""
+
     # TODO
     builder = StateGraph(BoardState)
     return builder.compile()
@@ -36,6 +37,7 @@ def build_graph(checkpointer: BaseCheckpointSaver) -> CompiledStateGraph:
 def take_quest(graph: CompiledStateGraph, adventurer: str, quest: str) -> list[str]:
     """Run the graph with the quest, on the adventurer's own thread (use
     their name as the thread_id). Return every quest they've taken."""
+
     # TODO
     return []
 

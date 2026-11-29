@@ -41,6 +41,7 @@ def pick_up(item: str, runtime: ToolRuntime[Context, SatchelState]) -> Command |
     satchel = runtime.state['satchel']
     if len(satchel) >= SATCHEL_SIZE:
         return f'The satchel is full. Drop something before picking up the {item}.'
+
     message = f'You put the {item} in your satchel.'
     return Command(
         update={

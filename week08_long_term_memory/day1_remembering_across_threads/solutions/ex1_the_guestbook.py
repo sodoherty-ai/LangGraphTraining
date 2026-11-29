@@ -46,6 +46,7 @@ def tear_out(store: BaseStore, guest: str) -> int:
         if item.value['guest'] == guest:
             store.delete(GUESTBOOK, item.key)
             torn_out += 1
+
     return torn_out
 
 

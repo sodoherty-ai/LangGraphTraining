@@ -87,6 +87,7 @@ def understand(state: NarratorState, runtime: Runtime[Context]) -> dict:
     action = result['parsed']
     if action is None:
         return {'command': 'unknown'}
+
     return {'command': f'{action.verb} {action.target}'.strip()}
 
 

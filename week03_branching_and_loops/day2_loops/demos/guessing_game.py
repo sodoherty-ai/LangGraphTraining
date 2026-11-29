@@ -28,8 +28,10 @@ def guess(state: GuessState) -> dict:
     middle = (state['low'] + state['high']) // 2
     if middle < state['secret']:
         return {'guesses': [middle], 'low': middle + 1}
+
     if middle > state['secret']:
         return {'guesses': [middle], 'high': middle - 1}
+
     return {'guesses': [middle]}
 
 
@@ -37,6 +39,7 @@ def guess(state: GuessState) -> dict:
 def route_guess(state: GuessState) -> Literal['guess', '__end__']:
     if state['guesses'][-1] == state['secret']:
         return END
+
     return 'guess'
 
 
@@ -44,6 +47,7 @@ def build_graph() -> CompiledStateGraph:
     builder = StateGraph(GuessState)
     builder.add_node(guess)
     builder.add_edge(START, 'guess')
+
     # 3. The router can send the graph BACK to guess. That makes the loop.
     builder.add_conditional_edges('guess', route_guess)
     return builder.compile()

@@ -26,6 +26,7 @@ def price_of(item: str) -> str:
     like torch, rope or potion."""
     if item not in PRICES:
         return f"The shop doesn't sell {item}."
+
     return f'A {item} costs {PRICES[item]} gold.'
 
 
@@ -35,6 +36,7 @@ def total_cost(item: str, quantity: int) -> str:
     item's name, and quantity is how many the customer wants."""
     if item not in PRICES:
         return f"The shop doesn't sell {item}."
+
     return f'{quantity} x {item} costs {PRICES[item] * quantity} gold.'
 
 
@@ -66,6 +68,7 @@ def ask(model: BaseChatModel, question: str) -> str:
     reply = shopkeeper.invoke(messages)
     if not reply.tool_calls:
         return reply.text
+
     messages = messages + [reply] + run_tool_calls(reply)
     return shopkeeper.invoke(messages).text
 

@@ -41,6 +41,7 @@ def merge_counts(current: dict[str, int], update: dict[str, int]) -> dict[str, i
 
     Don't change `current` or `update`.
     """
+
     # TODO
     raise NotImplementedError
 
@@ -97,6 +98,7 @@ def read_action(state: TurnState) -> dict:
 
     Return {'verb': ..., 'target': ...}, plus 'log' when needed.
     """
+
     # TODO
     raise NotImplementedError
 
@@ -113,6 +115,7 @@ def buy(state: TurnState) -> dict:
     With the reducers, a purchase returns only the CHANGES:
         {'gold': -price, 'inventory': {target: 1}, 'log': [...]}
     """
+
     # TODO
     raise NotImplementedError
 
@@ -128,6 +131,7 @@ def search(state: TurnState) -> dict:
     anything else is an item: add one to the inventory, and
                log 'You find a <item>.'
     """
+
     # TODO
     raise NotImplementedError
 
@@ -144,6 +148,7 @@ def use_item(state: TurnState) -> dict:
 
     hp has no reducer, so return the NEW hp: state['hp'] + POTION_HP.
     """
+
     # TODO
     raise NotImplementedError
 
@@ -152,6 +157,7 @@ def rest(state: TurnState) -> dict:
     """Done for you, as an example of an action node."""
     if state['verb'] != 'rest':
         return {}
+
     return {'hp': state['hp'] + REST_HP, 'log': [f'You rest for a while. (+{REST_HP} HP)']}
 
 
@@ -166,6 +172,7 @@ def build_graph() -> CompiledStateGraph:
     Use TurnState as the overall state, TurnInput as the input schema and
     Adventurer as the output schema. Return the COMPILED graph.
     """
+
     # TODO
     raise NotImplementedError
 
@@ -177,6 +184,7 @@ def start_adventure(hero: dict) -> Adventurer:
     STARTING_KIT for the hero's class. The log starts with one line,
     '<name> <title> sets out from Hollowmere.', and turn starts at 0.
     """
+
     # TODO
     raise NotImplementedError
 
@@ -187,5 +195,6 @@ def take_turn(adventurer: Adventurer, action: str) -> Adventurer:
     Invoke the graph with everything in `adventurer`, plus 'action'.
     {**adventurer, 'action': action} builds that dict.
     """
+
     # TODO
     raise NotImplementedError

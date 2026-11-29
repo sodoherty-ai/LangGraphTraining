@@ -36,13 +36,16 @@ def review(state: DecreeState) -> Command[Literal['proclaim', 'tear_up']]:
             'actions': ['approve', 'edit', 'reject'],
         }
     )
+
     # 2. The answer is a dict too. Its 'action' says what to do.
     # 3. A Command chooses the next node, as in week 3.
     if decision['action'] == 'approve':
         return Command(goto='proclaim')
+
     if decision['action'] == 'edit':
         # 4. An edit replaces the draft with the reviewer's own words.
         return Command(update={'draft': decision['text']}, goto='proclaim')
+
     return Command(update={'outcome': f'Torn up: {decision['reason']}'}, goto='tear_up')
 
 
@@ -63,6 +66,7 @@ def build_graph(checkpointer: BaseCheckpointSaver) -> CompiledStateGraph:
     builder.add_node(tear_up)
     builder.add_edge(START, 'write_decree')
     builder.add_edge('write_decree', 'review')
+
     # review returns a Command, so it has no edges out of it.
     builder.add_edge('proclaim', END)
     builder.add_edge('tear_up', END)

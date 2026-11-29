@@ -40,6 +40,7 @@ def build_agent(model: BaseChatModel, checkpointer: BaseCheckpointSaver) -> Comp
     """Make the agent with create_agent(): the model, [scout], the
     SYSTEM_PROMPT, the checkpointer, and a breakpoint before the 'tools'
     node (interrupt_before=['tools'])."""
+
     # TODO
     return create_agent(model, [scout], system_prompt=SYSTEM_PROMPT)
 
@@ -49,6 +50,7 @@ def waiting_calls(agent: CompiledStateGraph, config: dict) -> list[str]:
     ('tools',)), return the tool calls it's about to make, from the last
     message's .tool_calls, as strings like 'scout north' (the tool's name,
     then the values of its args, separated by spaces). Otherwise, return []."""
+
     # TODO
     return []
 

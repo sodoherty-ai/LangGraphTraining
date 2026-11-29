@@ -32,6 +32,7 @@ def build_graph(checkpointer: BaseCheckpointSaver | None = None) -> CompiledStat
     builder.add_node(serve)
     builder.add_edge(START, 'serve')
     builder.add_edge('serve', END)
+
     # 2. Pass a checkpointer when you compile.
     return builder.compile(checkpointer=checkpointer)
 

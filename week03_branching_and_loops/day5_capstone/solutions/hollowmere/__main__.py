@@ -54,6 +54,7 @@ def main() -> None:
         action = input('> ').strip()
         if action.lower() in ('quit', 'q'):
             break
+
         lines_before = len(explorer['log'])
         explorer = take_turn(explorer, action)
         for line in explorer['log'][lines_before:]:

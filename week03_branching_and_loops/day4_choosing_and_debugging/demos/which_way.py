@@ -35,6 +35,7 @@ def weigh_again(state: ParcelState) -> Command[Literal['weigh_again', 'by_van']]
     reading = state['readings'][len(state['weighings'])]
     if reading == state['weighings'][-1]:
         return Command(update={'weighings': [reading]}, goto='by_van')
+
     return Command(update={'weighings': [reading]}, goto='weigh_again')
 
 
@@ -50,6 +51,7 @@ def build_graph() -> CompiledStateGraph:
     builder = StateGraph(ParcelState)
     for node in [weigh, weigh_again, by_post, by_van]:
         builder.add_node(node)
+
     builder.add_edge(START, 'weigh')
     builder.add_conditional_edges('weigh', route_by_size)
     builder.add_edge('by_post', END)
@@ -62,6 +64,7 @@ def path_taken(graph: CompiledStateGraph, start: dict) -> list[str]:
     path = []
     for update in graph.stream(start, stream_mode='updates'):
         path.extend(update)
+
     return path
 
 

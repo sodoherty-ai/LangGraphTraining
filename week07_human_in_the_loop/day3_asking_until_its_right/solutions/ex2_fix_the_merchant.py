@@ -35,6 +35,7 @@ def old_sell(state: SaleState) -> dict:
     answer = interrupt(f'A fine sword, {PRICE} gold. Will you buy it?')
     if answer == 'yes':
         return {'outcome': f'{state['customer']} buys the sword.'}
+
     return {'outcome': f'{state['customer']} walks away.'}
 
 
@@ -45,6 +46,7 @@ def confirm(state: SaleState) -> Command[Literal['take_payment', 'walk_away']]:
     answer = interrupt(f'A fine sword, {PRICE} gold. Will you buy it?')
     if answer == 'yes':
         return Command(goto='take_payment')
+
     return Command(goto='walk_away')
 
 

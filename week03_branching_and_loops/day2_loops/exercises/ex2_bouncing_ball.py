@@ -27,6 +27,7 @@ def bounce(state: BallState) -> dict:
 def route_bounce(state: BallState) -> Literal['bounce', '__end__']:
     if state['height'] > 0:
         return 'bounce'
+
     return END
 
 
@@ -48,6 +49,7 @@ def drop_ball(height: int, max_steps: int) -> int | None:
         drop_ball(100, 30)  ->  14
         drop_ball(100, 10)  ->  None
     """
+
     # TODO
     raise NotImplementedError
 

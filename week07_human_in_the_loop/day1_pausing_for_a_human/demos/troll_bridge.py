@@ -27,6 +27,7 @@ class BridgeState(TypedDict):
 
 def ask_password(state: BridgeState) -> dict:
     print('  (the troll clears its throat)')
+
     # 1. interrupt() stops the graph here, and hands the question to the caller.
     # 4. When the run carries on, interrupt() returns the answer.
     password = interrupt('Halt! What is the password?')
@@ -37,6 +38,7 @@ def ask_password(state: BridgeState) -> dict:
 def cross(state: BridgeState) -> dict:
     if state['password'] == PASSWORD:
         return {'outcome': 'The troll steps aside. You cross the bridge.'}
+
     return {'outcome': 'The troll shakes its head. You go back the way you came.'}
 
 
@@ -47,6 +49,7 @@ def build_graph(checkpointer: BaseCheckpointSaver | None = None) -> CompiledStat
     builder.add_edge(START, 'ask_password')
     builder.add_edge('ask_password', 'cross')
     builder.add_edge('cross', END)
+
     # 2. A graph that pauses needs a checkpointer, to save where it stopped.
     return builder.compile(checkpointer=checkpointer)
 

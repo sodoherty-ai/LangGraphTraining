@@ -26,6 +26,7 @@ def price_of(item: str) -> str:
     like torch, rope or potion."""
     if item not in PRICES:
         return f"The shop doesn't sell {item}."
+
     return f'A {item} costs {PRICES[item]} gold.'
 
 
@@ -35,6 +36,7 @@ def total_cost(item: str, quantity: int) -> str:
     item's name, and quantity is how many the customer wants."""
     if item not in PRICES:
         return f"The shop doesn't sell {item}."
+
     return f'{quantity} x {item} costs {PRICES[item] * quantity} gold.'
 
 
@@ -49,6 +51,7 @@ def run_tool_calls(reply: AIMessage) -> list[ToolMessage]:
     For each call in reply.tool_calls, find the tool with
     TOOLS_BY_NAME[call['name']], and invoke it with the whole call.
     """
+
     # TODO
     return []
 
@@ -62,6 +65,7 @@ def ask(model: BaseChatModel, question: str) -> str:
     4. Otherwise add the reply, then run_tool_calls(reply), to the
        messages, invoke the model again, and return that reply's text
     """
+
     # TODO
     return ''
 

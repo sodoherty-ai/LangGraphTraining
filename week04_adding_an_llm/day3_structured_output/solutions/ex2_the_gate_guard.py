@@ -63,8 +63,10 @@ def route_by_intent(state: GateState) -> Literal['welcome', 'send_to_market', 'r
     intent = state['judgement'].intent
     if intent == 'trader':
         return 'send_to_market'
+
     if intent == 'hostile':
         return 'raise_alarm'
+
     return 'welcome'
 
 

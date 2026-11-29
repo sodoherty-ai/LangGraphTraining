@@ -24,8 +24,10 @@ def build(*nodes, edges) -> StateGraph:
     builder = StateGraph(State)
     for node in nodes:
         builder.add_node(node.__name__, node)
+
     for from_node, to_node in edges:
         builder.add_edge(from_node, to_node)
+
     return builder
 
 

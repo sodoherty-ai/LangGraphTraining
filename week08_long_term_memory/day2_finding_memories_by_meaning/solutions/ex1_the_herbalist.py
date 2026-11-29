@@ -33,6 +33,7 @@ def stock_shelf(embeddings: Embeddings) -> InMemoryStore:
     store = InMemoryStore(index=memory_index(embeddings))
     for herb, description in HERBS.items():
         store.put(SHELF, herb, {'text': description})
+
     return store
 
 
@@ -53,6 +54,7 @@ def main() -> None:
         ailment = input('What ails you? ').strip()
         if not ailment:
             break
+
         print(f'Herbalist: Try some {find_cure(store, ailment)}.\n')
 
 

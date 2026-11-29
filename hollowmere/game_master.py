@@ -61,6 +61,7 @@ class Context:
 def look(runtime: ToolRuntime[Context, GameState]) -> str:
     """Look around: where the hero is, the ways out, their HP, gold and
     bag, and what the shop sells."""
+
     # TODO: a tool's docstring is for the model, so your instructions are here.
     # Using the explorer in runtime.state, return three lines:
     #     The hero is at <room name>. Ways out: <exits joined by ', ', or none>.
@@ -129,6 +130,7 @@ def game_master(state: GameState, runtime: Runtime[Context]) -> dict:
     """Bind TOOLS to the model, and invoke it with
     SystemMessage(GAME_MASTER_PROMPT) in front of state['messages'].
     Return the reply in the messages key."""
+
     # TODO
     return {}
 
@@ -187,7 +189,9 @@ def take_turn(
             if show_steps:
                 for message in result['messages'][shown:]:
                     show_step(message)
+
             shown = len(result['messages'])
     except GraphRecursionError:
         return explorer, LOST_THREAD
+
     return result['explorer'], result['messages'][-1].text

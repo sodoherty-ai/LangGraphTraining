@@ -36,6 +36,7 @@ def change_light(state: LightState) -> Command[Literal['change_light', '__end__'
       - goes to END if changes has now reached max_changes,
         otherwise goes to 'change_light' again
     """
+
     # TODO
     raise NotImplementedError
 

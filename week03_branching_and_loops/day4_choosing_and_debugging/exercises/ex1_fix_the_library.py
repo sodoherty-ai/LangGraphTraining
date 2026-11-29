@@ -41,8 +41,10 @@ def route_request(state: LibraryState):
     here, and fixing one turns the silence into an error.)"""
     if state['request'] == 'borrow':
         return 'borrow'
+
     if state['request'] == 'return':
         return 'return_books'
+
     return 'ask_librarian'
 
 
@@ -54,6 +56,7 @@ def borrow(state: LibraryState) -> Command[Literal['stamp_card', 'waitlist']]:
     function. Look at the drawing."""
     if state['on_shelf']:
         return Command(goto='stamp_card')
+
     return Command(goto='waitlist')
 
 
@@ -75,6 +78,7 @@ def return_book(state: LibraryState) -> dict:
 def route_returns(state: LibraryState) -> Literal['return_book', '__end__']:
     if state['books']:
         return 'return_book'
+
     return END
 
 
@@ -86,6 +90,7 @@ def build_graph() -> CompiledStateGraph:
     builder = StateGraph(LibraryState)
     for node in [read_request, borrow, stamp_card, waitlist, return_book, ask_librarian]:
         builder.add_node(node)
+
     builder.add_edge(START, 'read_request')
     builder.add_conditional_edges('read_request', route_request)
     builder.add_edge('borrow', 'stamp_card')

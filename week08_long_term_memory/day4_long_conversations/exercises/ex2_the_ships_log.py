@@ -43,6 +43,7 @@ def reply(state: LogState, runtime: Runtime[Context]) -> dict:
     prompt = CAPTAIN_PROMPT
     if state.get('log'):
         prompt += f'\n\nThe log so far: {state["log"]}'
+
     answer = runtime.context.model.invoke([SystemMessage(prompt)] + state['messages'])
     return {'messages': [answer]}
 
@@ -50,6 +51,7 @@ def reply(state: LogState, runtime: Runtime[Context]) -> dict:
 def route_after_reply(state: LogState) -> str:
     """Return 'write_log' if the state holds more than MAX_MESSAGES
     messages, and END if not."""
+
     # TODO
     return END
 
@@ -66,6 +68,7 @@ def write_log(state: LogState, runtime: Runtime[Context]) -> dict:
        [SystemMessage(LOG_PROMPT), HumanMessage(text)].
     3. Return the reply's text as the new 'log', and in 'messages', a
        RemoveMessage(id=message.id) for each old message."""
+
     # TODO
     return {}
 
@@ -73,6 +76,7 @@ def write_log(state: LogState, runtime: Runtime[Context]) -> dict:
 def build_graph() -> CompiledStateGraph:
     """START -> reply, then route_after_reply goes to write_log or END.
     write_log -> END. Compile with InMemorySaver() as the checkpointer."""
+
     # TODO
     builder = StateGraph(LogState, context_schema=Context)
     builder.add_node(reply)
@@ -90,11 +94,13 @@ def main() -> None:
         said = input('You say: ').strip()
         if not said:
             break
+
         result = graph.invoke({'messages': [HumanMessage(said)]}, config, context=context)
         print(f'Captain: {result["messages"][-1].text}')
         print(f'  (the thread holds {len(result["messages"])} messages)')
         if result.get('log'):
             print(f'  (the log: {result["log"]})')
+
         print()
 
 

@@ -29,6 +29,7 @@ def pack(state: JourneyState) -> dict:
 def travel(state: JourneyState) -> dict:
     if state['path'] == 'left':
         return {'gold': -10, 'ending': 'A troll blocks the left path. You pay it 10 gold.'}
+
     return {'gold': 20, 'ending': 'The right path leads to a chest with 20 gold in it.'}
 
 

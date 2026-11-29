@@ -40,6 +40,7 @@ def guests(checkpointer: BaseCheckpointSaver) -> list[str]:
     checkpointer.list(None) gives every save from every thread. Each save
     has a .config, and its thread id is in config['configurable']['thread_id'].
     A guest has many saves, so collect the names in a set first."""
+
     # TODO
     return []
 
@@ -47,6 +48,7 @@ def guests(checkpointer: BaseCheckpointSaver) -> list[str]:
 def forget(checkpointer: BaseCheckpointSaver, guest: str) -> None:
     """Delete every save on the guest's thread, with
     checkpointer.delete_thread(thread_id)."""
+
     # TODO
 
 

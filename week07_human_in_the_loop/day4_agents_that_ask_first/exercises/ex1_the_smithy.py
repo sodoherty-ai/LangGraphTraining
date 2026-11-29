@@ -32,6 +32,7 @@ MAX_TURNS = 5
 @tool
 def forge(item: str) -> str:
     """Forge one item for the customer, like a horseshoe or a sword."""
+
     # The docstring above is for the model, so your instructions are here.
     #
     # If the item isn't in PRICES, return
@@ -48,6 +49,7 @@ def forge(item: str) -> str:
 def build_agent(model: BaseChatModel, checkpointer: BaseCheckpointSaver) -> CompiledStateGraph:
     """Make the agent with create_agent(): the model, [forge], the
     SYSTEM_PROMPT, and the checkpointer."""
+
     # TODO
     return create_agent(model, [forge], system_prompt=SYSTEM_PROMPT)
 

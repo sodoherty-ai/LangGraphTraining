@@ -124,6 +124,7 @@ def innkeeper_prompt(memories: list[str]) -> str:
     """Done for you. The innkeeper's system prompt, with what she remembers."""
     if not memories:
         return INNKEEPER_PROMPT + '\n\nYou have never met this hero before.'
+
     remembered = '\n'.join(f'- {memory}' for memory in memories)
     return f'{INNKEEPER_PROMPT}\n\nWhat you remember about this hero:\n{remembered}'
 
@@ -146,8 +147,10 @@ def greet(store: BaseStore, hero: str, model: BaseChatModel | None) -> str:
             [SystemMessage(innkeeper_prompt(memories)), HumanMessage(f'{hero} walks in.')]
         )
         return greeting.text
+
     if not memories:
         return f'Welcome to the Lantern Inn, {hero}. A new face!'
+
     return f'Welcome back, {hero}. Last I heard: {memories[-1]}'
 
 
@@ -161,6 +164,7 @@ MemoryRuntime = ToolRuntime[MemoryContext, GameState]
 def remember_this(fact: str, runtime: MemoryRuntime) -> str:
     """Remember one short fact about the player's hero for future
     adventures, like 'Ada is afraid of spiders.'"""
+
     # The docstring above is for the model, so your instructions are here.
     #
     # Remember the fact for the hero in runtime.context.hero, in the store
@@ -186,8 +190,10 @@ def memory_prompt(memories: list[str], story: str) -> str:
     if memories:
         remembered = '\n'.join(f'- {memory}' for memory in memories)
         prompt += f'\n\nWhat you remember about this hero from earlier adventures:\n{remembered}'
+
     if story:
         prompt += f'\n\nThe story so far:\n{story}'
+
     return prompt
 
 
@@ -230,11 +236,14 @@ def take_turn(
         ):
             if shown is None:
                 shown = len(result['messages'])
+
             for message in result['messages'][shown:]:
                 game_master.show_step(message)
+
             shown = len(result['messages'])
     except GraphRecursionError:
         return explorer, game_master.LOST_THREAD
+
     return result['explorer'], result['messages'][-1].text
 
 
@@ -258,9 +267,11 @@ def update_story(summary: str, story: list[str], model: BaseChatModel) -> tuple[
     3. Return the reply's text as the summary, and the last KEEP turns."""
     if len(story) <= MAX_STORY:
         return summary, story
+
     text = '\n\n'.join(story[:-KEEP])
     if summary:
         text = f'Earlier: {summary}\n\n{text}'
+
     written = model.invoke([SystemMessage(STORY_PROMPT), HumanMessage(text)])
     return written.text, story[-KEEP:]
 
@@ -275,6 +286,7 @@ def play_turn(state: MemoryState, runtime: Runtime[Context]) -> dict:
     far, and the turn is added to the story. Either way, if the
     adventure ends this turn, the ending is remembered."""
     explorer, action = state['explorer'], state['action']
+
     # A save from before week 8 has no hero key, but the name starts the log.
     hero = state.get('hero') or explorer['log'][0].split(' the ')[0]
     model = runtime.context.model
@@ -290,8 +302,10 @@ def play_turn(state: MemoryState, runtime: Runtime[Context]) -> dict:
         explorer = explore_turn(explorer, action)
         reply = '\n'.join(explorer['log'][lines_before:])
         update = {'explorer': explorer, 'reply': reply}
+
     if state['explorer']['status'] == 'exploring':
         remember_ending(runtime.store, hero, explorer)
+
     return update
 
 

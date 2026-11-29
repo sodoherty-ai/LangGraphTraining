@@ -45,6 +45,7 @@ def run(label: str, fork_node, with_edge_to_right: bool) -> None:
     builder.add_edge(START, 'fork')
     if with_edge_to_right:
         builder.add_edge('fork', 'right')
+
     builder.add_edge('left', END)
     builder.add_edge('right', END)
     print(f'{label}:', builder.compile().invoke({}))

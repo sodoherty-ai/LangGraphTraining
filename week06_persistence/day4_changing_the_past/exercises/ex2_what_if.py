@@ -52,6 +52,7 @@ def what_if(graph: CompiledStateGraph, config: dict, node: str, changes: dict) -
     2. graph.update_state(snapshot.config, changes) makes the fork, and
        returns its config.
     3. Invoke the graph with None and the fork's config."""
+
     # TODO
     return {}
 

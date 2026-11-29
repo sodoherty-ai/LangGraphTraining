@@ -78,6 +78,7 @@ class MemoryContext(game_master.Context):
 def hero_namespace(hero: str) -> tuple[str, ...]:
     """Step 1a. Where a hero's memories live: ('heroes', name, 'memories'),
     with the name in lower case and no spaces at either end."""
+
     # TODO
     return ()
 
@@ -88,6 +89,7 @@ def remember(store: BaseStore, hero: str, text: str) -> None:
     Use the text itself as the key. Then saving the same memory twice
     (when a tool runs again after a question, as in week 7) replaces it,
     instead of adding a copy."""
+
     # TODO
 
 
@@ -97,6 +99,7 @@ def recall(store: BaseStore, hero: str) -> list[str]:
     Search the hero's namespace with limit=MAX_MEMORIES, and sort the
     items by .created_at: the store this game saves to lists the newest
     first."""
+
     # TODO
     return []
 
@@ -113,6 +116,7 @@ def remember_ending(store: BaseStore, hero: str, explorer: Explorer) -> None:
         f'{hero} died in {place}, on turn {turn}.'
     where place is MAP[room]['name'] for the explorer's room.
     While they're still 'exploring', remember nothing."""
+
     # TODO
 
 
@@ -120,6 +124,7 @@ def innkeeper_prompt(memories: list[str]) -> str:
     """Done for you. The innkeeper's system prompt, with what she remembers."""
     if not memories:
         return INNKEEPER_PROMPT + '\n\nYou have never met this hero before.'
+
     remembered = '\n'.join(f'- {memory}' for memory in memories)
     return f'{INNKEEPER_PROMPT}\n\nWhat you remember about this hero:\n{remembered}'
 
@@ -136,6 +141,7 @@ def greet(store: BaseStore, hero: str, model: BaseChatModel | None) -> str:
     if there are no memories, and if there are,
         f'Welcome back, {hero}. Last I heard: {memory}'
     where memory is the newest one (the last in the list)."""
+
     # TODO
     return ''
 
@@ -150,6 +156,7 @@ MemoryRuntime = ToolRuntime[MemoryContext, GameState]
 def remember_this(fact: str, runtime: MemoryRuntime) -> str:
     """Remember one short fact about the player's hero for future
     adventures, like 'Ada is afraid of spiders.'"""
+
     # The docstring above is for the model, so your instructions are here.
     #
     # Remember the fact for the hero in runtime.context.hero, in the store
@@ -171,6 +178,7 @@ def memory_prompt(memories: list[str], story: str) -> str:
 
         f'\\n\\nThe story so far:\\n{story}'
     """
+
     # TODO
     return MEMORY_PROMPT
 
@@ -214,11 +222,14 @@ def take_turn(
         ):
             if shown is None:
                 shown = len(result['messages'])
+
             for message in result['messages'][shown:]:
                 game_master.show_step(message)
+
             shown = len(result['messages'])
     except GraphRecursionError:
         return explorer, game_master.LOST_THREAD
+
     return result['explorer'], result['messages'][-1].text
 
 
@@ -240,6 +251,7 @@ def update_story(summary: str, story: list[str], model: BaseChatModel) -> tuple[
        summary already, put f'Earlier: {summary}\\n\\n' in front.
     2. Invoke the model with [SystemMessage(STORY_PROMPT), HumanMessage(text)].
     3. Return the reply's text as the summary, and the last KEEP turns."""
+
     # TODO
     return summary, story
 
@@ -254,6 +266,7 @@ def play_turn(state: MemoryState, runtime: Runtime[Context]) -> dict:
     far, and the turn is added to the story. Either way, if the
     adventure ends this turn, the ending is remembered."""
     explorer, action = state['explorer'], state['action']
+
     # A save from before week 8 has no hero key, but the name starts the log.
     hero = state.get('hero') or explorer['log'][0].split(' the ')[0]
     model = runtime.context.model
@@ -269,8 +282,10 @@ def play_turn(state: MemoryState, runtime: Runtime[Context]) -> dict:
         explorer = explore_turn(explorer, action)
         reply = '\n'.join(explorer['log'][lines_before:])
         update = {'explorer': explorer, 'reply': reply}
+
     if state['explorer']['status'] == 'exploring':
         remember_ending(runtime.store, hero, explorer)
+
     return update
 
 

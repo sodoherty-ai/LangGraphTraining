@@ -39,6 +39,7 @@ def build_graph() -> CompiledStateGraph:
 def guest_config(guest: str) -> dict:
     """Return the config for the guest's thread. The guest's name is the
     thread_id."""
+
     # TODO
     return {}
 
@@ -48,6 +49,7 @@ def nights_stayed(graph: CompiledStateGraph, guest: str) -> int:
 
     A guest who has never stayed has a thread with no values at all: an
     empty dict. Return 0 for them."""
+
     # TODO
     return 0
 

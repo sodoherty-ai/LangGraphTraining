@@ -38,6 +38,7 @@ def add_ten(state: CalcState) -> dict:
 def check(state: CalcState) -> dict:
     if state['value'] > 100:
         return {'label': 'big'}
+
     return {}
 
 

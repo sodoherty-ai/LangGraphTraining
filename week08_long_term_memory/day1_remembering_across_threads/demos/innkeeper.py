@@ -36,10 +36,12 @@ def greet(state: InnState, runtime: Runtime[Context]) -> dict:
     namespace = ('guests', runtime.context.guest.lower())
     item = runtime.store.get(namespace, 'visits')
     visits = item.value['count'] + 1 if item else 1
+
     # 4. Nothing is saved to the store unless a node puts it there.
     runtime.store.put(namespace, 'visits', {'count': visits})
     if visits == 1:
         return {'greeting': f'Welcome to the Lantern Inn, {runtime.context.guest}!'}
+
     return {'greeting': f'Back again, {runtime.context.guest}? That makes {visits} visits.'}
 
 
@@ -48,12 +50,14 @@ def build_graph(store: BaseStore) -> CompiledStateGraph:
     builder.add_node(greet)
     builder.add_edge(START, 'greet')
     builder.add_edge('greet', END)
+
     # 2. compile() takes a store as well as a checkpointer.
     return builder.compile(checkpointer=InMemorySaver(), store=store)
 
 
 def visit(graph: CompiledStateGraph, guest: str, thread: str) -> None:
     config = {'configurable': {'thread_id': thread}}
+
     # 5. A new thread starts with nothing saved: the checkpointer can't help.
     saved = graph.get_state(config).values
     result = graph.invoke({'greeting': ''}, config, context=Context(guest=guest))

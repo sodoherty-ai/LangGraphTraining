@@ -27,6 +27,7 @@ def good_matches(store: InMemoryStore, query: str, kind: str | None = None) -> l
     #    The rest aren't ranked at all.
     filter_by = {'kind': kind} if kind else None
     results = store.search(BOARD, query=query, filter=filter_by, limit=3)
+
     # 1. Every search returns its closest items, even when none is close.
     #    A minimum score throws the weak ones away.
     return [f'{item.score:.2f} {item.value["text"]}' for item in results if item.score >= MIN_SCORE]

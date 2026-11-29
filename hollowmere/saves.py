@@ -60,6 +60,7 @@ def play_turn(state: SaveState, runtime: Runtime[Context]) -> dict:
     the new explorer. The reply is the new log lines, joined with '\\n'.
 
     Return the new explorer and the reply."""
+
     # TODO
     return {}
 
@@ -67,6 +68,7 @@ def play_turn(state: SaveState, runtime: Runtime[Context]) -> dict:
 def build_graph(checkpointer: BaseCheckpointSaver) -> CompiledStateGraph:
     """Step 1b. START -> play_turn -> END, with context_schema=Context,
     compiled with the checkpointer."""
+
     # TODO
     builder = StateGraph(SaveState, context_schema=Context)
     return builder.compile()
@@ -81,12 +83,14 @@ def new_game(graph: CompiledStateGraph, slot: str, explorer: Explorer) -> None:
     Use graph.update_state() with the slot's config, setting explorer to
     the new explorer, action to '' and reply to the explorer's first log
     line. Pass as_node='play_turn', so the save looks like a finished turn."""
+
     # TODO
 
 
 def load_game(graph: CompiledStateGraph, slot: str) -> Explorer | None:
     """Step 2b. Return the explorer saved in the slot, or None if the slot
     is empty. A slot is empty when its state has no values."""
+
     # TODO
     return None
 
@@ -96,6 +100,7 @@ def play(graph: CompiledStateGraph, slot: str, action: str, model: BaseChatModel
 
     The input is just {'action': action}: the checkpointer brings back the
     rest. Pass the slot's config, and context=Context(model=model)."""
+
     # TODO
     return ''
 
@@ -117,6 +122,7 @@ def undo(graph: CompiledStateGraph, slot: str) -> str:
     Return BACK_IN_TIME.
 
     If no snapshot fits, change nothing and return NOTHING_TO_UNDO."""
+
     # TODO
     return NOTHING_TO_UNDO
 
@@ -129,6 +135,7 @@ def open_saves(path: str = SAVE_FILE) -> SqliteSaver:
 
     Connect with sqlite3.connect(path, check_same_thread=False), and pass
     the connection to SqliteSaver."""
+
     # TODO
     return None
 
@@ -138,5 +145,6 @@ def save_slots(checkpointer: BaseCheckpointSaver) -> list[str]:
 
     checkpointer.list(None) gives every checkpoint of every thread. Each
     one's .config['configurable']['thread_id'] is its slot."""
+
     # TODO
     return []

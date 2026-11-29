@@ -48,6 +48,7 @@ def judge(state: GateState, runtime: Runtime[Context]) -> dict:
     """Ask the model for a Judgement of the traveller's words. Send
     GUARD_PROMPT as a SystemMessage, then the words as a HumanMessage.
     Return the result as {'judgement': ...}."""
+
     # TODO
     return {}
 
@@ -84,6 +85,7 @@ def build_graph() -> CompiledStateGraph:
     builder.add_node(send_to_market)
     builder.add_node(raise_alarm)
     builder.add_edge(START, 'judge')
+
     # TODO: the conditional edge
     builder.add_edge('welcome', END)
     builder.add_edge('send_to_market', END)

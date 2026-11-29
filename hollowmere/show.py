@@ -29,6 +29,7 @@ def describe(message: BaseMessage, name: str = 'Agent') -> str:
         label, text = f'{name} asks', str(calls)
     else:
         label, text = name, message.text
+
     width = max(len(name) + 6, len('Tool says:'))
     return f'{label + ":":<{width}} {text}'
 
@@ -45,10 +46,12 @@ def run_and_show(graph: CompiledStateGraph, inputs, name: str = 'Agent', **optio
     if graph.checkpointer and 'config' in options:
         saved = graph.get_state(options['config']).values.get('messages', [])
         shown = {message.id for message in saved}
+
     state = inputs
     for state in graph.stream(inputs, stream_mode='values', **options):
         for message in state['messages']:
             if message.id not in shown:
                 print(describe(message, name))
                 shown.add(message.id)
+
     return state

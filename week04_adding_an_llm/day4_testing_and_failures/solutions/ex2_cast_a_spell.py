@@ -56,6 +56,7 @@ def understand(state: SpellState, runtime: Runtime[Context]) -> dict:
     result = reader.invoke([SystemMessage(SPELL_PROMPT), HumanMessage(state['words'])])
     if result['parsed'] is None:
         return {'spell': None}
+
     return {'spell': result['parsed']}
 
 
@@ -64,6 +65,7 @@ def cast(state: SpellState) -> dict:
     spell = state['spell']
     if spell is None:
         return {'result': FIZZLE}
+
     return {'result': f'You cast {spell.name} at {spell.target}!'}
 
 

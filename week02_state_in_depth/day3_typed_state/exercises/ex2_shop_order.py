@@ -24,6 +24,7 @@ class OrderState(BaseModel):
     def item_is_for_sale(cls, value: str) -> str:
         """If `value` isn't a key in PRICES, raise ValueError(f'we do not sell {value}').
         Otherwise return `value`."""
+
         # TODO
         return value
 
@@ -32,6 +33,7 @@ class OrderState(BaseModel):
     def quantity_in_range(cls, value: int) -> int:
         """If `value` is less than 1 or more than 10, raise
         ValueError('quantity must be from 1 to 10'). Otherwise return `value`."""
+
         # TODO
         return value
 

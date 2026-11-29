@@ -26,6 +26,7 @@ def show(title: str, messages: list) -> None:
     print(f'{title} ({len(messages)} messages):')
     for message in messages:
         print(f'  {message.type:<6} {message.text}')
+
     print()
 
 

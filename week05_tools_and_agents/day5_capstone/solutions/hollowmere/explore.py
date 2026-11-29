@@ -113,10 +113,13 @@ def route_action(
     verb = state['verb']
     if verb == 'go':
         return 'start_walk'
+
     if verb == 'use':
         return 'use_item'
+
     if verb in ('buy', 'search', 'rest'):
         return verb
+
     return 'not_understood'
 
 
@@ -132,6 +135,7 @@ def start_walk(state: ExploreState) -> dict:
     update = {'route': route, 'wander_steps': 0}
     if not route:
         update['log'] = ['Go where? Try go north, or go n e.']
+
     return update
 
 
@@ -153,6 +157,7 @@ def walk(state: ExploreState) -> Command[Literal['enter_room', 'end_turn']]:
     route = state['route']
     if not route:
         return Command(goto='end_turn')
+
     direction = route[0]
     here = MAP[state['room']]
     if direction not in here['exits']:
@@ -160,6 +165,7 @@ def walk(state: ExploreState) -> Command[Literal['enter_room', 'end_turn']]:
             update={'route': [], 'log': [f"You can't go {direction} from here."]},
             goto='end_turn',
         )
+
     needed = here.get('locked', {}).get(direction)
     if needed and state['inventory'].get(needed, 0) < 1:
         return Command(
@@ -169,6 +175,7 @@ def walk(state: ExploreState) -> Command[Literal['enter_room', 'end_turn']]:
             },
             goto='end_turn',
         )
+
     next_room = here['exits'][direction]
     return Command(
         update={
@@ -195,12 +202,15 @@ def enter_room(state: ExploreState) -> dict:
     if 'trap' in room:
         update['hp'] = state['hp'] - room['trap']
         update['log'].append(f'A trap! You lose {room['trap']} HP.')
+
     if 'item' in room and state['room'] not in state['found']:
         update['inventory'] = {room['item']: 1}
         update['found'] = [state['room']]
         update['log'].append(f'You find a {room['item']}.')
+
     if not update['log']:
         return {}
+
     return update
 
 
@@ -214,10 +224,13 @@ def route_after_room(state: ExploreState) -> Literal['fall', 'escape', 'wander',
     """
     if state['hp'] <= 0:
         return 'fall'
+
     if state['room'] == EXIT_ROOM:
         return 'escape'
+
     if state['room'] == MAZE_ROOM:
         return 'wander'
+
     return 'walk'
 
 
@@ -241,6 +254,7 @@ def wander(state: ExploreState) -> Command[Literal['wander', 'enter_room']]:
             },
             goto='enter_room',
         )
+
     return Command(update={'wander_steps': state['wander_steps'] + 1}, goto='wander')
 
 
@@ -286,10 +300,12 @@ def build_graph() -> CompiledStateGraph:
         end_turn,
     ]:
         builder.add_node(node)
+
     builder.add_edge(START, 'read_action')
     builder.add_conditional_edges('read_action', route_action)
     for node_name in ['buy', 'search', 'use_item', 'rest', 'not_understood', 'escape', 'fall']:
         builder.add_edge(node_name, 'end_turn')
+
     builder.add_edge('start_walk', 'walk')
     builder.add_conditional_edges('enter_room', route_after_room)
     builder.add_edge('end_turn', END)

@@ -67,6 +67,7 @@ class PydanticHero(BaseModel):
     def level_is_positive(cls, value: int) -> int:
         if value < 1:
             raise ValueError('level must be 1 or more')
+
         return value
 
 

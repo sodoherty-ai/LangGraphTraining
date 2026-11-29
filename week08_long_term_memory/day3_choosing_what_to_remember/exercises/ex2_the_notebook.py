@@ -46,6 +46,7 @@ def notebook(scout: str) -> tuple[str, ...]:
 @tool
 def write_note(note: str, runtime: ToolRuntime[Context]) -> str:
     """Write one short note in the scout's notebook."""
+
     # The docstring above is for the model, so your instructions are here.
     #
     # Put {'text': note} in the store (runtime.store), in the namespace
@@ -58,6 +59,7 @@ def write_note(note: str, runtime: ToolRuntime[Context]) -> str:
 @tool
 def read_notes(runtime: ToolRuntime[Context]) -> str:
     """Read every note in the scout's notebook, oldest first."""
+
     # Search the scout's notebook, with limit=MAX_NOTES. Sort the items by
     # .created_at, and return their texts, one per line, joined with '\n'.
     # If there are none, return EMPTY.
@@ -69,6 +71,7 @@ def build_agent(model: BaseChatModel, store: BaseStore) -> CompiledStateGraph:
     """Make the agent with create_agent(): the model, [write_note, read_notes],
     the SYSTEM_PROMPT, context_schema=Context, checkpointer=InMemorySaver(),
     and the store."""
+
     # TODO
     return create_agent(model, [write_note, read_notes], system_prompt=SYSTEM_PROMPT)
 
@@ -80,6 +83,7 @@ def visit(agent: CompiledStateGraph, thread: str) -> None:
         said = input('You say: ').strip()
         if not said:
             break
+
         start = {'messages': [HumanMessage(said)]}
         run_and_show(agent, start, name='Quartermaster', config=config, context=Context('Wren'))
         print()

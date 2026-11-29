@@ -30,6 +30,7 @@ class FlakyModel(GenericFakeChatModel):
             self.failures_left -= 1
             print('  ...the call failed')
             raise ConnectionError('The server is busy')
+
         return super()._generate(messages, stop=stop, run_manager=run_manager, **kwargs)
 
 
@@ -66,11 +67,13 @@ def read_weather(state: TownState, runtime: Runtime[Context]) -> dict:
     result = reader.invoke(state['question'])
     if result['parsed'] is None:
         return {'weather': 'unknown'}
+
     return {'weather': result['parsed'].sky}
 
 
 def build_ask_graph() -> CompiledStateGraph:
     builder = StateGraph(TownState, context_schema=Context)
+
     # 1. A retry policy: if the node raises an error, run it again, up to
     #    3 attempts in all, waiting a little longer each time.
     builder.add_node(ask, retry_policy=RetryPolicy(max_attempts=3, initial_interval=0.1))

@@ -50,6 +50,7 @@ def chronicle(graph: CompiledStateGraph, config: dict) -> list[str]:
     graph.get_state_history(config) gives the saves newest first, so turn
     the list round. The very first save, from before the input arrived,
     has no place at all: skip any save whose values have no 'place'."""
+
     # TODO
     return []
 
@@ -57,6 +58,7 @@ def chronicle(graph: CompiledStateGraph, config: dict) -> list[str]:
 def place_at_step(graph: CompiledStateGraph, config: dict, step: int) -> str:
     """Return the place in the save whose step number is step. Each
     snapshot's step number is snapshot.metadata['step']."""
+
     # TODO
     return ''
 

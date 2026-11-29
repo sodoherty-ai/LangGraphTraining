@@ -34,6 +34,7 @@ def check_gate(gate: str) -> str:
     """Check one of the town's gates. gate is north, south or river."""
     if gate not in GATES:
         return f'There is no {gate} gate.'
+
     return f'The {gate} gate is {GATES[gate]}.'
 
 
@@ -60,6 +61,7 @@ def build_graph() -> CompiledStateGraph:
         watchman -> (tools_condition) -> tools or END
         tools -> watchman
     """
+
     # TODO
     builder = StateGraph(MessagesState, context_schema=Context)
     return builder.compile()
@@ -72,6 +74,7 @@ def ask(model: BaseChatModel, question: str) -> str:
     Invoke with the config {'recursion_limit': RECURSION_LIMIT}. If it
     raises GraphRecursionError, return GIVE_UP instead.
     """
+
     # TODO
     return ''
 

@@ -65,6 +65,7 @@ class WordEmbeddings(Embeddings):
             if word not in STOP_WORDS:
                 # crc32, not hash(): Python's hash() changes every run.
                 slots[zlib.crc32(word.encode()) % self.size] += 1.0
+
         length = math.sqrt(sum(value * value for value in slots)) or 1.0
         return [value / length for value in slots]
 
@@ -80,6 +81,7 @@ def get_embeddings() -> Embeddings:
         raise ValueError(
             f'Set EMBEDDINGS_PROVIDER in your .env file to one of: {", ".join(PROVIDERS)}.'
         )
+
     if provider == 'words':
         return WordEmbeddings()
 
@@ -89,6 +91,7 @@ def get_embeddings() -> Embeddings:
             f'EMBEDDINGS_MODEL is set to {model!r}, which is a provider. It should name a '
             f'model, like {DEFAULT_MODELS[provider]}. Leave it empty to use that default.'
         )
+
     if provider == 'ollama':
         return OllamaEmbeddings(model=model)
 
@@ -101,8 +104,10 @@ def get_embeddings() -> Embeddings:
         return OpenAIEmbeddings(
             model=model, base_url=base_url, api_key=api_key, check_embedding_ctx_length=False
         )
+
     if not os.getenv('OPENAI_API_KEY'):
         raise ValueError('Set OPENAI_API_KEY in your .env file to use openai embeddings.')
+
     return OpenAIEmbeddings(model=model)
 
 
@@ -111,6 +116,7 @@ def describe(embeddings: Embeddings) -> str:
     so a program can say which one it's using."""
     if isinstance(embeddings, WordEmbeddings):
         return 'words, built in'
+
     provider = 'ollama' if isinstance(embeddings, OllamaEmbeddings) else 'openai'
     return f'{provider}, {embeddings.model}'
 

@@ -56,17 +56,20 @@ def agent(state: MessagesState, runtime: Runtime[Context]) -> dict:
 def route_after_agent(state: MessagesState) -> Literal['tools', '__end__']:
     if state['messages'][-1].tool_calls:
         return 'tools'
+
     return END
 
 
 def build_graph() -> CompiledStateGraph:
     builder = StateGraph(MessagesState, context_schema=Context)
     builder.add_node(agent)
+
     # 3. ToolNode runs every tool call in the last message, and adds a
     #    ToolMessage for each. It's the loop you wrote by hand yesterday.
     builder.add_node('tools', ToolNode(TOOLS))
     builder.add_edge(START, 'agent')
     builder.add_conditional_edges('agent', route_after_agent)
+
     # 4. After the tools, back to the agent. This edge makes the loop.
     builder.add_edge('tools', 'agent')
     return builder.compile()

@@ -16,6 +16,7 @@ SYSTEM_PROMPT = 'You are Brom, the grumpy innkeeper of the Sleeping Fox. Keep an
 
 def start_chat() -> list[BaseMessage]:
     """Return a new history: a list holding one SystemMessage(SYSTEM_PROMPT)."""
+
     # TODO
     return []
 
@@ -30,6 +31,7 @@ def say(model: BaseChatModel, history: list[BaseMessage], text: str) -> list[Bas
 
     Don't change the history you were given. Build a new list instead.
     """
+
     # TODO
     return history
 

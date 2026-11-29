@@ -50,6 +50,7 @@ def reply(state: ChronicleState, runtime: Runtime[Context]) -> dict:
     prompt = CHRONICLER_PROMPT
     if state.get('summary'):
         prompt += f'\n\nWhat was said earlier: {state["summary"]}'
+
     answer = runtime.context.model.invoke([SystemMessage(prompt)] + state['messages'])
     return {'messages': [answer]}
 
@@ -60,6 +61,7 @@ def route_after_reply(state: ChronicleState) -> str:
 
 def summarise(state: ChronicleState, runtime: Runtime[Context]) -> dict:
     old = state['messages'][:-KEEP]
+
     # 3. The old summary goes in too, so nothing from before it is lost.
     earlier = f'An earlier summary: {state["summary"]}\n\n' if state.get('summary') else ''
     lines = '\n'.join(f'{message.type}: {message.text}' for message in old)
@@ -67,6 +69,7 @@ def summarise(state: ChronicleState, runtime: Runtime[Context]) -> dict:
         [SystemMessage(SUMMARY_PROMPT), HumanMessage(earlier + lines)]
     )
     print(f'  (the chronicler writes up {len(old)} old messages: {summary.text})')
+
     # 4. RemoveMessage(id=...) tells the add_messages reducer to delete that
     #    message from the state. The old messages are gone from the thread.
     return {'summary': summary.text, 'messages': [RemoveMessage(id=message.id) for message in old]}
@@ -92,6 +95,7 @@ def main() -> None:
         said = input('You say: ').strip()
         if not said:
             break
+
         result = graph.invoke({'messages': [HumanMessage(said)]}, config, context=context)
         print(f'Chronicler: {result["messages"][-1].text}')
         print(f'  (the thread now holds {len(result["messages"])} messages)\n')

@@ -52,6 +52,7 @@ def understand(state: SpellState, runtime: Runtime[Context]) -> dict:
     3. If the result's 'parsed' is None, return {'spell': None}
        Otherwise return {'spell': result['parsed']}
     """
+
     # TODO
     return {}
 
@@ -61,6 +62,7 @@ def cast(state: SpellState) -> dict:
     spell = state['spell']
     if spell is None:
         return {'result': FIZZLE}
+
     return {'result': f'You cast {spell.name} at {spell.target}!'}
 
 

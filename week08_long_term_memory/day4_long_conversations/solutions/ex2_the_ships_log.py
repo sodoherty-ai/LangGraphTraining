@@ -43,6 +43,7 @@ def reply(state: LogState, runtime: Runtime[Context]) -> dict:
     prompt = CAPTAIN_PROMPT
     if state.get('log'):
         prompt += f'\n\nThe log so far: {state["log"]}'
+
     answer = runtime.context.model.invoke([SystemMessage(prompt)] + state['messages'])
     return {'messages': [answer]}
 
@@ -69,6 +70,7 @@ def write_log(state: LogState, runtime: Runtime[Context]) -> dict:
     lines = '\n'.join(f'{message.type}: {message.text}' for message in old)
     if state.get('log'):
         lines = f'The log so far: {state["log"]}\n\n{lines}'
+
     written = runtime.context.model.invoke([SystemMessage(LOG_PROMPT), HumanMessage(lines)])
     return {'log': written.text, 'messages': [RemoveMessage(id=message.id) for message in old]}
 
@@ -94,11 +96,13 @@ def main() -> None:
         said = input('You say: ').strip()
         if not said:
             break
+
         result = graph.invoke({'messages': [HumanMessage(said)]}, config, context=context)
         print(f'Captain: {result["messages"][-1].text}')
         print(f'  (the thread holds {len(result["messages"])} messages)')
         if result.get('log'):
             print(f'  (the log: {result["log"]})')
+
         print()
 
 

@@ -60,6 +60,7 @@ def place_at_step(graph: CompiledStateGraph, config: dict, step: int) -> str:
     for snapshot in graph.get_state_history(config):
         if snapshot.metadata['step'] == step:
             return snapshot.values['place']
+
     raise ValueError(f'There is no step {step}.')
 
 

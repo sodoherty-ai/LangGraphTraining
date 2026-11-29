@@ -129,10 +129,12 @@ def as_message(reply) -> AIMessage:
     """Turn one reply into the AIMessage a real model would send back."""
     if isinstance(reply, AIMessage):
         return reply
+
     if isinstance(reply, BaseModel):
         # Structured output arrives as a tool call named after the class.
         tool_call = {'name': type(reply).__name__, 'args': reply.model_dump(), 'id': 'call_1'}
         return AIMessage(content='', tool_calls=[tool_call])
+
     return AIMessage(content=reply)
 
 
@@ -149,9 +151,11 @@ class Replies:
     def __next__(self) -> AIMessage:
         if not self.replies:
             raise StopIteration
+
         reply = self.replies.pop(0)
         if isinstance(reply, Exception):
             raise reply
+
         return as_message(reply)
 
 

@@ -35,6 +35,7 @@ def test_ex1_read_oldest_first(load):
     store = InMemoryStore()
     for number in range(1, 13):
         exercise.sign(store, 'Ada', f'Visit {number}.')
+
     entries = exercise.read_guestbook(store)
     assert len(entries) == 12, 'search() stops at 10 unless you pass limit=MAX_ENTRIES'
     assert entries[0] == 'Ada: Visit 1.'

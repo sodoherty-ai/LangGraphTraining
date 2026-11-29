@@ -69,6 +69,7 @@ def dock(state: VacuumState) -> dict:
 def route_vacuum(state: VacuumState) -> Literal['clean', 'dock']:
     if state['remaining_steps'] <= 2:
         return 'dock'
+
     return 'clean'
 
 

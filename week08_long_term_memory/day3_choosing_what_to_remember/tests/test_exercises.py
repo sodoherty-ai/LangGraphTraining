@@ -40,6 +40,7 @@ def test_ex1_save_and_load_a_card(load):
 def test_ex1_load_card_rejects_a_bad_card(load):
     exercise = load('ex1_the_tailor')
     store = InMemoryStore()
+
     # The store takes any dict, even a card with a list where a name should be.
     store.put(('tailor', 'ada'), 'card', {'name': ['Ada', 'Bram']})
     with pytest.raises(ValidationError):
@@ -88,6 +89,7 @@ def test_ex1_a_bad_reply_leaves_the_card_alone(load, fake_model):
     store = InMemoryStore()
     exercise.save_card(store, 'Ada', exercise.Card(name='Ada'))
     graph = exercise.build_graph(store)
+
     # The first reply should be a Card, but the model just chats instead.
     model = fake_model('Lovely weather today!', 'Hello again, Ada.')
     result = say(graph, 'Hello!', exercise.Context('Ada', model))

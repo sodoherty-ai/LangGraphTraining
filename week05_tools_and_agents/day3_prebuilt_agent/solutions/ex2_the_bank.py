@@ -43,6 +43,7 @@ def withdraw(amount: int, runtime: ToolRuntime[Context]) -> str:
     player = runtime.context.player
     if amount > BALANCES[player]:
         return f'Not enough gold. {player} has {BALANCES[player]} gold.'
+
     BALANCES[player] -= amount
     return f'Withdrew {amount} gold. {player} has {BALANCES[player]} gold left.'
 

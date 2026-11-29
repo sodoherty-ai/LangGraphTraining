@@ -56,6 +56,7 @@ def what_if(graph: CompiledStateGraph, config: dict, node: str, changes: dict) -
         if snapshot.next == (node,):
             fork = graph.update_state(snapshot.config, changes)
             return graph.invoke(None, fork)
+
     raise ValueError(f'No save is waiting to run {node}.')
 
 

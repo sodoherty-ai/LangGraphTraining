@@ -54,6 +54,7 @@ def answer(store: BaseStore, question: str, topic: str | None = None) -> str:
     memories = recall(store, question, topic)
     if not memories:
         return NOTHING
+
     return 'I remember: ' + ' '.join(memories)
 
 
@@ -63,12 +64,14 @@ def main() -> None:
     store = InMemoryStore(index=memory_index(embeddings))
     for text, topic in LESSONS:
         learn(store, text, topic)
+
     print('Ask the sage, like: Who built the Watchtower?')
     print('Press Enter on an empty line to leave.\n')
     for question_number in range(MAX_QUESTIONS):
         question = input('You ask: ').strip()
         if not question:
             break
+
         print(f'Sage: {answer(store, question)}\n')
 
 

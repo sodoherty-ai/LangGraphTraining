@@ -16,6 +16,7 @@ def path_taken(graph, start: dict) -> list[str]:
     path = []
     for update in graph.stream(start, LIMIT, stream_mode='updates'):
         path.extend(update)
+
     return path
 
 

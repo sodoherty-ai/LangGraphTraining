@@ -49,6 +49,7 @@ MAX_TOKENS = 1000
 
 def get_model() -> BaseChatModel:
     """Return a chat model for the provider named in .env."""
+
     # 1. Copy the settings from .env into the environment. Settings that are
     #    already in the environment win, so .env never overwrites them.
     load_dotenv()

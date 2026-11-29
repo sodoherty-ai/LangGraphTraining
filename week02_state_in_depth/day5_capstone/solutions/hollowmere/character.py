@@ -47,6 +47,7 @@ def roll_stats(state: HeroState) -> dict:
     stats = {}
     for stat in STAT_NAMES:
         stats[stat] = dice.randint(1, 6) + dice.randint(1, 6) + dice.randint(1, 6)
+
     return {'stats': stats}
 
 
@@ -74,6 +75,7 @@ def work_out_hp_and_gold(state: HeroState) -> dict:
     hp = 10 + stats['strength']
     if state['hero_class'] == 'warrior':
         hp += 5
+
     return {'hp': hp, 'gold': 10 + 2 * stats['wits']}
 
 
@@ -84,6 +86,7 @@ def choose_title(state: HeroState) -> dict:
     Return {'title': ...}, for example {'title': 'the Clever'}.
     """
     stats = state['stats']
+
     # max() returns the first stat with the top score, so ties go to
     # strength, then agility, then wits, which is the order of STAT_NAMES.
     best = max(STAT_NAMES, key=lambda stat: stats[stat])
@@ -141,5 +144,6 @@ def create_hero(name: str, hero_class: HeroClass, seed: int | None = None) -> He
     """
     if seed is None:
         seed = random.randrange(1_000_000)
+
     graph = build_graph()
     return graph.invoke({'name': name, 'hero_class': hero_class, 'seed': seed})

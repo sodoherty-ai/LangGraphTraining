@@ -30,6 +30,7 @@ def guard(state: GateState) -> Command[Literal['courtyard', 'moat']]:
     Right password: Command(update={'message': 'The gate opens.'}, goto='courtyard')
     Wrong password: Command(update={'message': 'Wrong!'}, goto='moat')
     """
+
     # TODO
     raise NotImplementedError
 

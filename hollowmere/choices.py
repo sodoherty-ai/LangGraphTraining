@@ -62,8 +62,10 @@ def trapped_rooms(explorer: Explorer, directions: str) -> list[str]:
         room = MAP[room]['exits'].get(DIRECTIONS.get(word, word))
         if room is None:
             break
+
         if 'trap' in MAP[room]:
             trapped.append(room)
+
     return trapped
 
 
@@ -81,6 +83,7 @@ def ask(question: str, choices: list[str]) -> str | None:
 
     Ask at most MAX_ATTEMPTS times in all. If no answer matches, stop
     asking and return None."""
+
     # TODO
     return ''
 
@@ -93,6 +96,7 @@ def ask_player(question: str, choices: list[str], runtime: GameRuntime) -> str:
     """Ask the player to choose, when the story needs a real decision.
     question is one short sentence, and choices are two to four short
     answers, like ['force the door', 'look for a key', 'leave']."""
+
     # The docstring above is for the model, so your instructions are here.
     #
     # If may_ask(runtime) is False, return ONE_AT_A_TIME.
@@ -107,6 +111,7 @@ def ask_player(question: str, choices: list[str], runtime: GameRuntime) -> str:
 def go(directions: str, runtime: GameRuntime) -> Command | str:
     """Walk the hero along a route. directions is one or more of north,
     south, east and west, separated by spaces, like 'north east'."""
+
     # This replaces week 5's go tool. Your instructions:
     #
     # If may_ask(runtime) is False, return ONE_AT_A_TIME.
@@ -172,11 +177,14 @@ def take_turn(explorer: Explorer, text: str, model: BaseChatModel) -> tuple[Expl
                 # The first state is the input, or the save from before a
                 # question. Either way, nothing in it needs printing.
                 shown = len(result['messages'])
+
             for message in result['messages'][shown:]:
                 game_master.show_step(message)
+
             shown = len(result['messages'])
     except GraphRecursionError:
         return explorer, game_master.LOST_THREAD
+
     return result['explorer'], result['messages'][-1].text
 
 
@@ -187,6 +195,7 @@ def play_turn(state: SaveState, runtime: Runtime[Context]) -> dict:
     if model:
         explorer, reply = take_turn(explorer, action, model)
         return {'explorer': explorer, 'reply': reply}
+
     lines_before = len(explorer['log'])
     explorer = explore_turn(explorer, action)
     return {'explorer': explorer, 'reply': '\n'.join(explorer['log'][lines_before:])}
@@ -217,6 +226,7 @@ def play(graph: CompiledStateGraph, slot: str, action: str, model: BaseChatModel
     If the turn paused to ask something, the result has an '__interrupt__'
     list. Return show_question() of the first interrupt's value. If not,
     return the reply."""
+
     # TODO
     return ''
 
@@ -225,6 +235,7 @@ def answer(graph: CompiledStateGraph, slot: str, reply: str, model: BaseChatMode
     """Step 3b. Answer the question the slot is waiting on, by invoking
     Command(resume=reply), with the slot's config and the same context.
     Return what play() would: the next question, or the reply."""
+
     # TODO
     return ''
 
@@ -238,5 +249,6 @@ def waiting_question(graph: CompiledStateGraph, slot: str) -> dict | None:
     Read it with graph.get_state(): the snapshot's .interrupts is a tuple
     of the interrupts it's waiting on. Return the first one's value (the
     dict with 'question' and 'choices'), or None if there are none."""
+
     # TODO
     return None

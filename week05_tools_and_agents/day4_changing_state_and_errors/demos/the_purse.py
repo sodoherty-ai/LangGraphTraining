@@ -53,10 +53,12 @@ def count_gold(runtime: ToolRuntime[Context, PurseState]) -> str:
 def spend(amount: int, item: str, runtime: ToolRuntime[Context, PurseState]) -> Command | str:
     """Pay for one item. amount is its price in gold, and item is what it is."""
     gold = runtime.state['gold']
+
     # 4. A failure you expect isn't an error. Return a message, and the
     #    model reads it and tells the player.
     if amount > gold:
         return f'Not enough gold for the {item}. The purse holds {gold} gold.'
+
     message = f'Paid {amount} gold for the {item}. {gold - amount} gold left.'
     return Command(
         update={

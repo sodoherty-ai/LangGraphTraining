@@ -47,6 +47,7 @@ def main() -> None:
         action = input('> ').strip()
         if action.lower() in ('quit', 'q'):
             break
+
         lines_before = len(adventurer['log'])
         adventurer = take_turn(adventurer, action)
         for line in adventurer['log'][lines_before:]:

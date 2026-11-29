@@ -37,6 +37,7 @@ def choose_hero() -> dict:
     hero_class = ''
     while hero_class not in CLASSES:
         hero_class = input(f'Choose your path ({', '.join(CLASSES)}): ').strip().lower()
+
     while True:
         hero = create_hero(name, hero_class)
         print()
@@ -54,6 +55,7 @@ def main() -> None:
     slots = save_slots(checkpointer)
     if slots:
         print('Saved games:', ', '.join(slots))
+
     slot = input('Which save slot? Type a new name to start a new game: ').strip() or 'default'
 
     explorer = load_game(graph, slot)
@@ -78,6 +80,7 @@ def main() -> None:
     if model:
         print('Or just say what you want to do, like: buy a torch, then head into the woods.')
         print('The game master will ask you before anything risky.')
+
     print('Type undo to take back a turn, and quit to stop. The game saves as you go.')
 
     # A question can still be waiting from last time you played.
@@ -92,19 +95,23 @@ def main() -> None:
             reply = input('? ').strip()
             if reply.lower() in ('quit', 'q'):
                 break
+
             print(answer(graph, slot, reply, model))
         else:
             if explorer['status'] == 'exploring':
                 print(describe(explorer))
             else:
                 print('This adventure is over. Type undo to go back a turn, or quit.')
+
             action = input('> ').strip()
             if action.lower() in ('quit', 'q'):
                 break
+
             if action.lower() == 'undo':
                 print(undo(graph, slot))
             elif explorer['status'] == 'exploring':
                 print(play(graph, slot, action, model))
+
         explorer = load_game(graph, slot)
         question = waiting_question(graph, slot)
 

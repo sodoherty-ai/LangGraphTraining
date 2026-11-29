@@ -28,6 +28,7 @@ class VisitState(TypedDict):
 def greet(state: VisitState) -> dict:
     if state['visits'] == 1:
         return {'greeting': 'Welcome, stranger.'}
+
     return {'greeting': f'Welcome back! That makes {state['visits']} visits.'}
 
 

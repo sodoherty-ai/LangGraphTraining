@@ -66,6 +66,7 @@ def remember(state: MessagesState, runtime: Runtime[Context]) -> dict:
     customer = runtime.context.customer
     known = '\n'.join(known_facts(runtime.store, customer)) or 'none'
     said = state['messages'][-1].text
+
     # include_raw=True, from week 4: a reply that isn't the right shape
     # gives parsed None instead of an error, so the chat carries on.
     extractor = runtime.context.model.with_structured_output(NewFacts, include_raw=True)
@@ -75,10 +76,12 @@ def remember(state: MessagesState, runtime: Runtime[Context]) -> dict:
     if result['parsed'] is None:
         print('  (the barkeep forgot to make a note this time)')
         return {}
+
     # 3. Each fact gets its own key, as in the day 1 guestbook.
     for fact in result['parsed'].facts:
         runtime.store.put(facts_namespace(customer), str(uuid4()), {'text': fact})
         print(f'  (the barkeep makes a note: {fact})')
+
     return {}
 
 
@@ -107,6 +110,7 @@ def visit(graph: CompiledStateGraph, context: Context, thread: str) -> None:
         said = input('You say: ').strip()
         if not said:
             break
+
         result = graph.invoke({'messages': [HumanMessage(said)]}, config, context=context)
         print(f'Barkeep: {result["messages"][-1].text}\n')
 

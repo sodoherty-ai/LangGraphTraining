@@ -36,6 +36,7 @@ def traveller_namespace(traveller: str) -> tuple[str, ...]:
     """Return ('travellers', name), where name is the traveller's name in
     lower case with no spaces at either end, so 'Ada ' and 'ada' are the
     same traveller."""
+
     # TODO
     return ()
 
@@ -52,6 +53,7 @@ def serve(state: VisitState, runtime: Runtime[Context]) -> dict:
         f'Your usual {usual}, {traveller}?'
     If it's empty and there's no usual, reply
         f'What will it be, {traveller}?'"""
+
     # TODO
     return {'reply': ''}
 
@@ -59,12 +61,14 @@ def serve(state: VisitState, runtime: Runtime[Context]) -> dict:
 def forget(store: BaseStore, traveller: str) -> None:
     """Delete the traveller's usual order from the store, if they have one.
     Deleting a key that isn't there does no harm."""
+
     # TODO
 
 
 def build_graph(store: BaseStore) -> CompiledStateGraph:
     """START -> serve -> END, with context_schema=Context, compiled with
     an InMemorySaver() checkpointer and the store."""
+
     # TODO
     builder = StateGraph(VisitState, context_schema=Context)
     builder.add_node(serve)
@@ -82,6 +86,7 @@ def main() -> None:
         traveller = input('Who walks in? ').strip()
         if not traveller:
             break
+
         config = {'configurable': {'thread_id': f'visit-{visit}'}}
         order = input('Your order: ').strip()
         result = graph.invoke({'order': order}, config, context=Context(traveller=traveller))

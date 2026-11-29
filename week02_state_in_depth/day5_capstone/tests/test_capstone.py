@@ -259,6 +259,7 @@ def test_step8_several_turns(adventure):
     adventurer = adventure.start_adventure(HERO)
     for action in ['search', 'search', 'use potion', 'dance', 'rest']:
         adventurer = adventure.take_turn(adventurer, action)
+
     assert adventurer == {
         'hp': 30,
         'gold': 54,

@@ -34,6 +34,7 @@ def check_gate(gate: str) -> str:
     """Check one of the town's gates. gate is north, south or river."""
     if gate not in GATES:
         return f'There is no {gate} gate.'
+
     return f'The {gate} gate is {GATES[gate]}.'
 
 
@@ -85,6 +86,7 @@ def ask(model: BaseChatModel, question: str) -> str:
         )
     except GraphRecursionError:
         return GIVE_UP
+
     return result['messages'][-1].text
 
 

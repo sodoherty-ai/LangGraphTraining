@@ -66,6 +66,7 @@ def main() -> None:
         action = input('> ').strip()
         if action.lower() in ('quit', 'q'):
             break
+
         if model:
             explorer, narration = narrator.take_turn(explorer, action, model)
             print(narration)

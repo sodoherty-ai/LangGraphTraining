@@ -195,6 +195,7 @@ def test_step4_games_survive_a_restart(saves, tmp_path):
     graph = saves.build_graph(saves.open_saves(path))
     saves.new_game(graph, 'ada', make_explorer())
     saves.play(graph, 'ada', 'go north', None)
+
     # A brand new saver on the same file, as if the game had restarted.
     graph = saves.build_graph(saves.open_saves(path))
     assert saves.load_game(graph, 'ada')['room'] == 'wood'
@@ -208,5 +209,6 @@ def test_step4_lists_the_slots(saves):
     assert saves.save_slots(checkpointer) == []
     for slot in ['zed', 'ada', 'mo']:
         saves.new_game(graph, slot, make_explorer())
+
     saves.play(graph, 'ada', 'go north', None)
     assert saves.save_slots(checkpointer) == ['ada', 'mo', 'zed']

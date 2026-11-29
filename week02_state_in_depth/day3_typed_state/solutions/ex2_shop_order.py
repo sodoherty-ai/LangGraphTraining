@@ -26,6 +26,7 @@ class OrderState(BaseModel):
         Otherwise return `value`."""
         if value not in PRICES:
             raise ValueError(f'we do not sell {value}')
+
         return value
 
     @field_validator('quantity')
@@ -35,6 +36,7 @@ class OrderState(BaseModel):
         ValueError('quantity must be from 1 to 10'). Otherwise return `value`."""
         if not 1 <= value <= 10:
             raise ValueError('quantity must be from 1 to 10')
+
         return value
 
 

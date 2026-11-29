@@ -38,6 +38,7 @@ def train(state: HeroState) -> dict:
     build_graph().invoke({'name': 'Ada'}) ends with
         {'name': 'Ada', 'level': 2, 'hp': 15, 'items': ['training sword']}
     """
+
     # TODO
     raise NotImplementedError
 

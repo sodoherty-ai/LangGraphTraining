@@ -57,6 +57,7 @@ def save_before(graph: CompiledStateGraph, config: dict, node: str) -> dict:
 
     A snapshot's .next is a tuple of the nodes that run next, like
     ('pick_lock',). Its .config is what you pass to go back to it."""
+
     # TODO
     return config
 
@@ -66,6 +67,7 @@ def try_again(graph: CompiledStateGraph, config: dict, node: str) -> dict:
     from there. Return the final state.
 
     Invoke with None as the input, and the config from save_before()."""
+
     # TODO
     return graph.get_state(config).values
 

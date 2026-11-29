@@ -43,6 +43,7 @@ def roll_stats(state: HeroState) -> dict:
 
     Return {'stats': {'strength': ..., 'agility': ..., 'wits': ...}}.
     """
+
     # TODO (step 1)
     raise NotImplementedError
 
@@ -54,6 +55,7 @@ def apply_class_bonus(state: HeroState) -> dict:
     replaces the old one. Copy first with dict(state['stats']) and change
     the copy. Don't change state['stats'] itself.
     """
+
     # TODO (step 2)
     raise NotImplementedError
 
@@ -66,6 +68,7 @@ def work_out_hp_and_gold(state: HeroState) -> dict:
 
     Return both in one dict: {'hp': ..., 'gold': ...}.
     """
+
     # TODO (step 3)
     raise NotImplementedError
 
@@ -76,6 +79,7 @@ def choose_title(state: HeroState) -> dict:
     On a tie, the first stat in STAT_NAMES order wins.
     Return {'title': ...}, for example {'title': 'the Clever'}.
     """
+
     # TODO (step 4)
     raise NotImplementedError
 
@@ -97,6 +101,7 @@ def write_sheet(state: HeroState) -> dict:
 
     Return {'sheet': ...}.
     """
+
     # TODO (step 5)
     raise NotImplementedError
 
@@ -105,6 +110,7 @@ def build_graph() -> CompiledStateGraph:
     """Step 6. Wire the five nodes in the order shown at the top of this
     file, and return the COMPILED graph. Node names must match the function
     names (add_sequence does that for you)."""
+
     # TODO (step 6)
     raise NotImplementedError
 
@@ -115,5 +121,6 @@ def create_hero(name: str, hero_class: HeroClass, seed: int | None = None) -> He
     If seed is None, pick one with random.randrange(1_000_000). Then call
     build_graph().invoke() with name, hero_class and seed.
     """
+
     # TODO (step 7)
     raise NotImplementedError

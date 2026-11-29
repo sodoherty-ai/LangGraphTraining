@@ -40,18 +40,21 @@ def check_guess(state: RiddleState) -> Command[Literal['check_guess', 'open_door
     (Use 'Nothing happens.' for every wrong guess. The <guess> in the log
     is the guess exactly as it was in the list.)
     """
+
     # TODO
     raise NotImplementedError
 
 
 def open_door(state: RiddleState) -> dict:
     """Set door to 'open', and log 'The door swings open.'"""
+
     # TODO
     raise NotImplementedError
 
 
 def seal_door(state: RiddleState) -> dict:
     """Set door to 'sealed', and log 'The door seals itself shut.'"""
+
     # TODO
     raise NotImplementedError
 
@@ -59,6 +62,7 @@ def seal_door(state: RiddleState) -> dict:
 def build_graph() -> CompiledStateGraph:
     """Wire it up: START -> check_guess, which loops or moves on by itself,
     then open_door and seal_door both go to END."""
+
     # TODO
     raise NotImplementedError
 
@@ -66,6 +70,7 @@ def build_graph() -> CompiledStateGraph:
 def solve(guesses: list[str]) -> RiddleState:
     """Run the graph for these guesses, starting with tries at 0, using a
     recursion limit of 10. Return the final state."""
+
     # TODO
     raise NotImplementedError
 

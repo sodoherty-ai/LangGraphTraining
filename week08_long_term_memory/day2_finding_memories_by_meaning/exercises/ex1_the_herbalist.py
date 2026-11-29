@@ -30,6 +30,7 @@ def stock_shelf(embeddings: Embeddings) -> InMemoryStore:
     Make it with InMemoryStore(index=memory_index(embeddings)). Then put
     each herb in HERBS into the SHELF namespace: the herb's name is the
     key, and the value is {'text': its description}. Return the store."""
+
     # TODO
     return InMemoryStore()
 
@@ -37,6 +38,7 @@ def stock_shelf(embeddings: Embeddings) -> InMemoryStore:
 def find_cure(store: InMemoryStore, ailment: str) -> str:
     """Search the SHELF for the herb closest in meaning to the ailment, with
     query=ailment and limit=1, and return its name (the item's key)."""
+
     # TODO
     return ''
 
@@ -51,6 +53,7 @@ def main() -> None:
         ailment = input('What ails you? ').strip()
         if not ailment:
             break
+
         print(f'Herbalist: Try some {find_cure(store, ailment)}.\n')
 
 

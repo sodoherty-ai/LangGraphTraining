@@ -44,6 +44,7 @@ def merge_counts(current: dict[str, int], update: dict[str, int]) -> dict[str, i
     counts = dict(current)
     for item, change in update.items():
         counts[item] = counts.get(item, 0) + change
+
     return {item: count for item, count in counts.items() if count > 0}
 
 
@@ -104,6 +105,7 @@ def read_action(state: TurnState) -> dict:
     update = {'verb': verb, 'target': ' '.join(words[1:])}
     if verb not in VERBS:
         update['log'] = ["You don't know how to do that. Try buy, search, use or rest."]
+
     return update
 
 
@@ -121,12 +123,15 @@ def buy(state: TurnState) -> dict:
     """
     if state['verb'] != 'buy':
         return {}
+
     target = state['target']
     if target not in SHOP:
         return {'log': [f'The shop has no {target}.']}
+
     price = SHOP[target]
     if state['gold'] < price:
         return {'log': [f'You need {price} gold for a {target}.']}
+
     return {
         'gold': -price,
         'inventory': {target: 1},
@@ -147,11 +152,14 @@ def search(state: TurnState) -> dict:
     """
     if state['verb'] != 'search':
         return {}
+
     found = FINDS[state['turn'] % len(FINDS)]
     if found == 'gold':
         return {'gold': 10, 'log': ['You find 10 gold.']}
+
     if found == 'nothing':
         return {'log': ['You find nothing.']}
+
     return {'inventory': {found: 1}, 'log': [f'You find a {found}.']}
 
 
@@ -169,15 +177,18 @@ def use_item(state: TurnState) -> dict:
     """
     if state['verb'] != 'use':
         return {}
+
     target = state['target']
     if state['inventory'].get(target, 0) < 1:
         return {'log': [f'You have no {target}.']}
+
     if target == 'potion':
         return {
             'hp': state['hp'] + POTION_HP,
             'inventory': {'potion': -1},
             'log': [f'You drink a potion. (+{POTION_HP} HP)'],
         }
+
     return {'log': [f'You wave the {target} around. Nothing happens.']}
 
 
@@ -185,6 +196,7 @@ def rest(state: TurnState) -> dict:
     """Done for you, as an example of an action node."""
     if state['verb'] != 'rest':
         return {}
+
     return {'hp': state['hp'] + REST_HP, 'log': [f'You rest for a while. (+{REST_HP} HP)']}
 
 

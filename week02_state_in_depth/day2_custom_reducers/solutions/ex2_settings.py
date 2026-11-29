@@ -31,6 +31,7 @@ def merge_settings(current: dict[str, str], update: dict[str, str | None]) -> di
             settings.pop(key, None)
         else:
             settings[key] = value
+
     return settings
 
 

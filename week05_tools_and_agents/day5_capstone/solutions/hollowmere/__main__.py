@@ -67,6 +67,7 @@ def main() -> None:
         action = input('> ').strip()
         if action.lower() in ('quit', 'q'):
             break
+
         if model:
             explorer, reply = game_master.take_turn(explorer, action, model, show_steps=True)
             print(reply)

@@ -22,6 +22,7 @@ def sign(store: BaseStore, guest: str, message: str) -> None:
     Every entry needs its own key, or each one would replace the last.
     Use str(uuid4()), which makes a new random id every time. The value
     is {'guest': guest, 'message': message}."""
+
     # TODO
 
 
@@ -31,6 +32,7 @@ def read_guestbook(store: BaseStore) -> list[str]:
     search() returns at most 10 items unless you pass limit=, so pass
     limit=MAX_ENTRIES. It doesn't promise any order either, so sort the
     items by their .created_at before you build the strings."""
+
     # TODO
     return []
 
@@ -40,6 +42,7 @@ def tear_out(store: BaseStore, guest: str) -> int:
 
     Search the GUESTBOOK (with limit=MAX_ENTRIES), and delete each item
     whose value's 'guest' is this guest, with store.delete(namespace, key)."""
+
     # TODO
     return 0
 

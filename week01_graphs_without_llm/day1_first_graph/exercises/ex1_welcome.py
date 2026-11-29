@@ -31,6 +31,7 @@ def welcome(state: WelcomeState) -> dict:
     3. Return a dict with ONE key, 'greeting', holding that string.
        (Remember: a node returns only what it changes.)
     """
+
     # TODO: replace the line below with your code.
     raise NotImplementedError
 

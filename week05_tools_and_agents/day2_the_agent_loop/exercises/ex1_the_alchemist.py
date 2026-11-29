@@ -47,6 +47,7 @@ def brew(first: str, second: str) -> str:
     potion = RECIPES.get(frozenset({first, second}))
     if potion is None:
         return f'{first} and {second} fizzle into a grey sludge.'
+
     return f'{first} and {second} make {potion}.'
 
 
@@ -61,12 +62,14 @@ class Context:
 def alchemist(state: MessagesState, runtime: Runtime[Context]) -> dict:
     """Bind TOOLS to the model, and invoke it with SystemMessage(ALCHEMIST_PROMPT)
     in front of state['messages']. Return the reply in the messages key."""
+
     # TODO
     return {}
 
 
 def route_after_alchemist(state: MessagesState) -> Literal['tools', '__end__']:
     """Return 'tools' if the last message has tool calls, otherwise END."""
+
     # TODO
     return END
 

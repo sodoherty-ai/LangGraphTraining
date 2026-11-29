@@ -65,6 +65,7 @@ def play_turn(state: SaveState, runtime: Runtime[Context]) -> dict:
     if model:
         explorer, reply = game_master.take_turn(explorer, action, model, show_steps=True)
         return {'explorer': explorer, 'reply': reply}
+
     lines_before = len(explorer['log'])
     explorer = explore_turn(explorer, action)
     return {'explorer': explorer, 'reply': '\n'.join(explorer['log'][lines_before:])}
@@ -133,6 +134,7 @@ def undo(graph: CompiledStateGraph, slot: str) -> str:
         if not snapshot.next and explorer and explorer['turn'] < now:
             graph.update_state(snapshot.config, {'reply': BACK_IN_TIME})
             return BACK_IN_TIME
+
     return NOTHING_TO_UNDO
 
 

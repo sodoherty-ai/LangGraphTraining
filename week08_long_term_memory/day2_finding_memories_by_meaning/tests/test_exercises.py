@@ -61,6 +61,7 @@ def test_ex1_find_cure(load, ailment, herb):
 def taught(exercise, store):
     for text, topic in exercise.LESSONS:
         exercise.learn(store, text, topic)
+
     return store
 
 

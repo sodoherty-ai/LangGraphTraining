@@ -46,6 +46,7 @@ def ask_fare(state: FerryState) -> dict:
             question = TOO_FEW
         else:
             return {'paid': int(answer)}
+
     return {'paid': 0}
 
 

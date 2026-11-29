@@ -42,6 +42,7 @@ def pick_up(item: str, runtime: ToolRuntime[Context, SatchelState]) -> Command |
     satchel = runtime.state['satchel']
     if len(satchel) >= SATCHEL_SIZE:
         return f'The satchel is full. Drop something before picking up the {item}.'
+
     message = f'You put the {item} in your satchel.'
     return Command(
         update={
@@ -57,6 +58,7 @@ def drop(item: str, runtime: ToolRuntime[Context, SatchelState]) -> Command | st
     satchel = runtime.state['satchel']
     if item not in satchel:
         return f"There's no {item} in the satchel."
+
     kept = list(satchel)
     kept.remove(item)
     message = f'You drop the {item}.'

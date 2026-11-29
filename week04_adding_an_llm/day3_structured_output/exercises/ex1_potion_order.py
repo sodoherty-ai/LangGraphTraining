@@ -52,6 +52,7 @@ def read_order(state: ShopState, runtime: Runtime[Context]) -> dict:
     """Wrap the model with with_structured_output(PotionOrder). Invoke it
     with two messages: ORDER_PROMPT as a SystemMessage, then the customer's
     message as a HumanMessage. Return the result as {'order': ...}."""
+
     # TODO
     return {}
 

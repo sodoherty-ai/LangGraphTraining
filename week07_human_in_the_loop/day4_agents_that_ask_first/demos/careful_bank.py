@@ -38,6 +38,7 @@ def check_balance() -> str:
 @tool
 def withdraw(amount: int) -> str:
     """Take gold out of the customer's account and give it to them."""
+
     # 1. Ask before doing anything that can't be taken back. Small amounts
     #    don't need asking, so the customer isn't pestered.
     if amount > ASK_ABOVE:
@@ -45,8 +46,10 @@ def withdraw(amount: int) -> str:
         if answer.strip().lower() != 'yes':
             # 5. A no is a tool result like any other. The model reads it.
             return 'The customer said no. Nothing was taken out.'
+
     if amount > VAULT['gold']:
         return f'There is only {VAULT['gold']} gold in the account.'
+
     VAULT['gold'] -= amount
     return f'Took out {amount} gold. {VAULT['gold']} gold is left.'
 

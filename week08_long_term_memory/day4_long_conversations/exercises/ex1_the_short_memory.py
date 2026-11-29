@@ -40,6 +40,7 @@ def recent(messages: list[BaseMessage]) -> list[BaseMessage]:
     each message as one (token_counter=len), keeping the last ones
     (strategy='last'), keeping the system prompt (include_system=True),
     and starting on a question (start_on='human')."""
+
     # TODO
     return messages
 
@@ -47,6 +48,7 @@ def recent(messages: list[BaseMessage]) -> list[BaseMessage]:
 def chat(state: MessagesState, runtime: Runtime[Context]) -> dict:
     """A node. Invoke runtime.context.model with recent(state['messages']),
     and return the reply in the messages key."""
+
     # TODO
     return {'messages': []}
 
@@ -70,6 +72,7 @@ def main() -> None:
         said = input('You say: ').strip()
         if not said:
             break
+
         result = graph.invoke({'messages': [HumanMessage(said)]}, config, context=context)
         print(f'Gossip: {result["messages"][-1].text}')
         print(f'  (the thread holds {len(result["messages"])} messages)\n')

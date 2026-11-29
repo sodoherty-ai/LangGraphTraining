@@ -38,6 +38,7 @@ def test_ex1_the_debts_survive_a_restart(load, tmp_path):
     exercise = load('ex1_the_ledger')
     path = str(tmp_path / 'ledger.sqlite')
     exercise.lend(exercise.build_graph(exercise.open_ledger(path)), 'tam', 5)
+
     # A brand new saver on the same file, as if the program had restarted.
     graph = exercise.build_graph(exercise.open_ledger(path))
     assert exercise.lend(graph, 'tam', 1) == 8
@@ -56,6 +57,7 @@ def test_ex2_lists_each_guest_once_sorted(load):
     checkpointer = InMemorySaver()
     for guest in ['tam', 'mara', 'tam', 'bram']:
         stay(exercise, checkpointer, guest)
+
     assert exercise.guests(checkpointer) == ['bram', 'mara', 'tam']
 
 
@@ -70,6 +72,7 @@ def test_ex2_forgets_one_guest(load, tmp_path):
     checkpointer = SqliteSaver(connection)
     for guest in ['tam', 'mara', 'tam']:
         stay(exercise, checkpointer, guest)
+
     exercise.forget(checkpointer, 'tam')
     assert exercise.guests(checkpointer) == ['mara']
     graph = exercise.build_graph(checkpointer)

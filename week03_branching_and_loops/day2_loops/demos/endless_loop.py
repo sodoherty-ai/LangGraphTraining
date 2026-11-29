@@ -27,6 +27,7 @@ def heat(state: KettleState) -> dict:
 def route_kettle(state: KettleState) -> Literal['heat', '__end__']:
     if state['temperature'] == 100:
         return END
+
     return 'heat'
 
 

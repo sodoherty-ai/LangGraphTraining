@@ -43,6 +43,7 @@ def test_step1_rolls_in_the_right_order(character):
     expected = {}
     for stat in ['strength', 'agility', 'wits']:
         expected[stat] = dice.randint(1, 6) + dice.randint(1, 6) + dice.randint(1, 6)
+
     assert character.roll_stats({'seed': 7}) == {'stats': expected}
 
 

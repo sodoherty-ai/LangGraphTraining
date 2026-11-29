@@ -45,6 +45,7 @@ def add(amount):
     """Make a node that adds `amount` to the value."""
     def node(state):
         return {'value': state['value'] + amount}
+
     return node
 
 
@@ -52,6 +53,7 @@ def times(factor):
     """Make a node that multiplies the value by `factor`."""
     def node(state):
         return {'value': state['value'] * factor}
+
     return node
 
 

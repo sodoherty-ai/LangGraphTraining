@@ -57,9 +57,11 @@ def serve(state: VisitState, runtime: Runtime[Context]) -> dict:
     if order:
         runtime.store.put(namespace, 'usual', {'order': order})
         return {'reply': f'One {order}, coming right up.'}
+
     usual = runtime.store.get(namespace, 'usual')
     if usual:
         return {'reply': f'Your usual {usual.value["order"]}, {traveller}?'}
+
     return {'reply': f'What will it be, {traveller}?'}
 
 
@@ -88,6 +90,7 @@ def main() -> None:
         traveller = input('Who walks in? ').strip()
         if not traveller:
             break
+
         config = {'configurable': {'thread_id': f'visit-{visit}'}}
         order = input('Your order: ').strip()
         result = graph.invoke({'order': order}, config, context=Context(traveller=traveller))

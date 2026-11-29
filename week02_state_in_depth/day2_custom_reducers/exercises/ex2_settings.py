@@ -25,6 +25,7 @@ def merge_settings(current: dict[str, str], update: dict[str, str | None]) -> di
 
     Don't change `current`. Start from a copy: dict(current).
     """
+
     # TODO
     raise NotImplementedError
 

@@ -33,12 +33,14 @@ def oracle(state: MessagesState, runtime: Runtime[Context]) -> dict:
 
     The system prompt is only for the call. Don't return it.
     """
+
     # TODO (you'll need to import SystemMessage too)
     return {}
 
 
 def build_graph() -> CompiledStateGraph:
     """Build the graph: START -> oracle -> END, with context_schema=Context."""
+
     # TODO
     builder = StateGraph(MessagesState)
     return builder.compile()

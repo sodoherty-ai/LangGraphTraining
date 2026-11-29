@@ -67,6 +67,7 @@ def check_fortune_is_the_reply(build_graph) -> None:
     Make a GenericFakeChatModel that replies 'You will find gold.', run the
     graph for any name, and assert that result['fortune'] is that text.
     """
+
     # TODO
     raise NotImplementedError('write this check')
 
@@ -77,11 +78,13 @@ def check_fortune_is_trimmed(build_graph) -> None:
     Make the fake reply '  You will find gold.\\n' and assert the fortune
     is 'You will find gold.'
     """
+
     # TODO
     raise NotImplementedError('write this check')
 
 
 def check_fortune_is_signed(build_graph) -> None:
     """result['signed'] is the fortune, a space, then SIGNATURE."""
+
     # TODO
     raise NotImplementedError('write this check')

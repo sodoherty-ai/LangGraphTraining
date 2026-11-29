@@ -44,6 +44,7 @@ def open_ledger(path: str) -> SqliteSaver:
 
     Connect with sqlite3.connect(path, check_same_thread=False), as in the
     demo, and hand the connection to SqliteSaver."""
+
     # TODO
     return None
 
@@ -51,6 +52,7 @@ def open_ledger(path: str) -> SqliteSaver:
 def lend(graph: CompiledStateGraph, borrower: str, loan: int) -> int:
     """Lend the borrower some gold, on their own thread (their name is the
     thread_id). Return everything they owe now."""
+
     # TODO
     return 0
 

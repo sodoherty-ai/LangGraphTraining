@@ -46,6 +46,7 @@ def give_potion(graph: CompiledStateGraph, config: dict) -> int:
     """Add POTION_HP to the hero's hp in the newest save, with
     graph.update_state(). hp has a reducer that adds, so send only the
     extra HP. Return the hero's hp afterwards."""
+
     # TODO
     return 0
 
@@ -55,6 +56,7 @@ def start_at_camp(graph: CompiledStateGraph, config: dict, hp: int) -> None:
     much hp, as if make_camp had just run.
 
     Pass as_node='make_camp' to update_state(), so the next node is march."""
+
     # TODO
 
 

@@ -60,6 +60,7 @@ def save_before(graph: CompiledStateGraph, config: dict, node: str) -> dict:
     for snapshot in graph.get_state_history(config):
         if snapshot.next == (node,):
             return snapshot.config
+
     raise ValueError(f'No save is waiting to run {node}.')
 
 

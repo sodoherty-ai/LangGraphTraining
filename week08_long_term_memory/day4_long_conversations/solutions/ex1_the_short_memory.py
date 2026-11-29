@@ -76,6 +76,7 @@ def main() -> None:
         said = input('You say: ').strip()
         if not said:
             break
+
         result = graph.invoke({'messages': [HumanMessage(said)]}, config, context=context)
         print(f'Gossip: {result["messages"][-1].text}')
         print(f'  (the thread holds {len(result["messages"])} messages)\n')

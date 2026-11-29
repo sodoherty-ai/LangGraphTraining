@@ -30,6 +30,7 @@ def draft_announcement(state: HeraldState) -> dict:
     draft = f'Hear ye, hear ye! {state['news']}'
     if state['note']:
         draft = f'{draft} ({state['note']})'
+
     return {'draft': draft, 'drafts': state['drafts'] + 1}
 
 
@@ -58,6 +59,7 @@ def build_graph(checkpointer: BaseCheckpointSaver) -> CompiledStateGraph:
     """START -> draft_announcement -> review. review returns a Command,
     so it needs no edges out of it. announce -> END. Compile with the
     checkpointer."""
+
     # TODO
     builder = StateGraph(HeraldState)
     return builder.compile()

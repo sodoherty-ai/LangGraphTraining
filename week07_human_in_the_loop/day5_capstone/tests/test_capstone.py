@@ -138,6 +138,7 @@ def test_step1_ask_gives_up_after_max_attempts(choices):
     result = graph.invoke({'way': ''}, config())
     for answer in ['up', 'down', 'sideways']:
         result = graph.invoke(Command(resume=answer), config())
+
     assert '__interrupt__' not in result, f'stop asking after {choices.MAX_ATTEMPTS} answers'
     assert result['way'] is None, 'return None when no answer matched'
 
@@ -264,6 +265,7 @@ def test_step4_the_question_survives_a_restart(choices, fake_model, tool_call, t
     path = str(tmp_path / 'saves.sqlite')
     graph = started(choices, open_file(path), room='ruins')
     turn(choices, graph, 'into the crypt', fake_model(tool_call('go', directions='north')))
+
     # A brand new saver on the same file, and a new model, as if the game had restarted.
     graph = choices.build_graph(open_file(path))
     assert choices.waiting_question(graph, 'ada')['choices'] == ['yes', 'no']

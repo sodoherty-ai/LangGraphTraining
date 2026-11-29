@@ -33,6 +33,7 @@ class Context:
 # TODO: make this a tool
 def check_balance(runtime: ToolRuntime[Context]) -> str:
     """Look up how much gold the customer has in the bank."""
+
     # TODO: a tool's docstring is for the model, so your instructions are here.
     # For the player in the context (runtime.context.player), return
     #     '<player> has <gold> gold.'
@@ -42,6 +43,7 @@ def check_balance(runtime: ToolRuntime[Context]) -> str:
 # TODO: make this a tool
 def withdraw(amount: int, runtime: ToolRuntime[Context]) -> str:
     """Take gold out of the customer's account. amount is how much gold."""
+
     # TODO: for the player in the context:
     # If amount is more than their balance, change nothing, and return
     #     'Not enough gold. <player> has <gold> gold.'
@@ -53,6 +55,7 @@ def withdraw(amount: int, runtime: ToolRuntime[Context]) -> str:
 def build_agent(model: BaseChatModel) -> CompiledStateGraph:
     """Return create_agent() with the model, the two tools, CLERK_PROMPT as
     the system_prompt, and context_schema=Context."""
+
     # TODO
     return None
 

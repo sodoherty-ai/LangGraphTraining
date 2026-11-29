@@ -37,6 +37,7 @@ def ask_fare(state: FerryState) -> dict:
 
     Ask at most MAX_ATTEMPTS times in all. If none of the answers is
     good, give up and return 0 as 'paid'."""
+
     # TODO
     return {'paid': 0}
 

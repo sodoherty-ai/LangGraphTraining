@@ -31,6 +31,7 @@ def troll(state: BridgeState) -> Command[Literal['cross', 'turn_back']]:
             update={'coins': state['coins'] - TOLL, 'message': 'The troll takes 3 coins.'},
             goto='cross',
         )
+
     return Command(update={'message': 'The troll laughs at your empty purse.'}, goto='turn_back')
 
 
@@ -48,6 +49,7 @@ def build_graph() -> CompiledStateGraph:
     builder.add_node(cross)
     builder.add_node(turn_back)
     builder.add_edge(START, 'troll')
+
     # 3. No edges out of troll. Its Command says where to go.
     builder.add_edge('cross', END)
     builder.add_edge('turn_back', END)

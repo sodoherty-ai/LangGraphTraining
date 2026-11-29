@@ -42,6 +42,7 @@ def review(state: SupplyState) -> Command[Literal['send_supplies', 'refuse']]:
     )
     if decision['action'] == 'approve':
         return Command(goto='send_supplies')
+
     return Command(update={'outcome': f'Refused: {decision['reason']}'}, goto='refuse')
 
 

@@ -64,6 +64,7 @@ def load_card(store: BaseStore, customer: str) -> Card:
     saved = store.get(card_namespace(customer), CARD)
     if saved is None:
         return Card()
+
     return Card.model_validate(saved.value)
 
 
@@ -104,6 +105,7 @@ def take_measure(state: MessagesState, runtime: Runtime[Context]) -> dict:
     news = result['parsed']
     if news is None:
         return {}
+
     save_card(runtime.store, customer, update_card(card, news))
     return {}
 
@@ -137,6 +139,7 @@ def main() -> None:
         said = input('You say: ').strip()
         if not said:
             break
+
         result = graph.invoke({'messages': [HumanMessage(said)]}, config, context=context)
         print(f'Tailor: {result["messages"][-1].text}')
         print(f'  (the card: {load_card(graph.store, context.customer).model_dump()})\n')
