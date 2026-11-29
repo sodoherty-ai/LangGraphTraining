@@ -71,7 +71,9 @@ The numbered comments match these points:
 2. **`stream_mode='updates'`**, from week 1: only what each node returned, under the node's name.
 3. **`runtime.stream_writer`** sends anything you like **from inside a node**, and **`stream_mode='custom'`** hands it to you. It goes out the moment it's written, while the node is still working. `values` and `updates` can't do that: they only arrive once a step has finished.
 
-`runtime` is the same one as in week 4, the one that also holds `runtime.context` and `runtime.store`. Here the graph has no context, so the node takes plain `runtime: Runtime`. When nobody is streaming in `'custom'` mode, `stream_writer` does nothing, so a node can always call it, and `invoke()` still works.
+`runtime` is the same one as in week 4, the one that also holds `runtime.context` and `runtime.store`. Here the graph has no context, so the node takes plain `runtime: Runtime`.
+
+The writer only sends to a stream that asked for `'custom'`. And `invoke()` is a stream underneath: it runs the graph with `stream_mode='values'`, and hands you only the last state. `'custom'` isn't in its modes, so under `invoke()`, or any stream without `'custom'`, `stream_writer` quietly does nothing. That means a node can always call it, and `invoke()` still works.
 
 That's how a slow step tells the player what it's doing: "The game master is rolling dice...".
 
@@ -139,7 +141,7 @@ xdg-open quiz.html    # Linux
 
 1. Streaming is for people waiting on a graph: they see each step, or news from inside a step, as it happens.
 2. A generator, with `yield`, hands over each item the moment it's made: just what streaming needs.
-3. `runtime.stream_writer(...)` sends anything from inside a node, at once, and `stream_mode='custom'` receives it. With nobody listening, it does nothing.
+3. `runtime.stream_writer(...)` sends anything from inside a node, at once, and `stream_mode='custom'` receives it. Without `'custom'`, as under `invoke()`, it does nothing.
 4. Pass a list of modes to get several kinds of part from one run. With `version='v2'`, each part is a dict with `'type'` and `'data'`.
 
 **Tomorrow:** the mode that makes a game feel alive: a model's reply, word by word, as it's written.
