@@ -84,6 +84,11 @@ def get_embeddings() -> Embeddings:
         return WordEmbeddings()
 
     model = os.getenv('EMBEDDINGS_MODEL') or DEFAULT_MODELS[provider]
+    if model.strip().lower() in PROVIDERS:
+        raise ValueError(
+            f'EMBEDDINGS_MODEL is set to {model!r}, which is a provider. It should name a '
+            f'model, like {DEFAULT_MODELS[provider]}. Leave it empty to use that default.'
+        )
     if provider == 'ollama':
         return OllamaEmbeddings(model=model)
 
@@ -99,6 +104,15 @@ def get_embeddings() -> Embeddings:
     if not os.getenv('OPENAI_API_KEY'):
         raise ValueError('Set OPENAI_API_KEY in your .env file to use openai embeddings.')
     return OpenAIEmbeddings(model=model)
+
+
+def describe(embeddings: Embeddings) -> str:
+    """A short name for an embedding model, like 'ollama, nomic-embed-text',
+    so a program can say which one it's using."""
+    if isinstance(embeddings, WordEmbeddings):
+        return 'words, built in'
+    provider = 'ollama' if isinstance(embeddings, OllamaEmbeddings) else 'openai'
+    return f'{provider}, {embeddings.model}'
 
 
 def memory_index(embeddings: Embeddings | None = None, fields: list[str] | None = None) -> dict:

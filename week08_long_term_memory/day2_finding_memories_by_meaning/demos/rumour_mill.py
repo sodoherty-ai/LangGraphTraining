@@ -10,7 +10,7 @@ The numbered comments match the lesson.
 
 from langgraph.store.memory import InMemoryStore
 
-from hollowmere.embeddings import memory_index
+from hollowmere.embeddings import describe, get_embeddings, memory_index
 
 RUMOURS = ('inn', 'rumours')
 HEARD = [
@@ -30,7 +30,9 @@ QUESTIONS = [
 if __name__ == '__main__':
     # 1. index= tells the store to embed what you put in it. memory_index()
     #    picks the embedding model, works out its size, and embeds 'text'.
-    store = InMemoryStore(index=memory_index())
+    embeddings = get_embeddings()
+    print(f'Embedding with: {describe(embeddings)}\n')
+    store = InMemoryStore(index=memory_index(embeddings))
 
     # 2. put() works as on day 1. Now the 'text' is embedded as it's saved.
     for number, rumour in enumerate(HEARD, start=1):

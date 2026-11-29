@@ -13,7 +13,7 @@ from uuid import uuid4
 from langgraph.store.base import BaseStore
 from langgraph.store.memory import InMemoryStore
 
-from hollowmere.embeddings import memory_index
+from hollowmere.embeddings import describe, get_embeddings, memory_index
 
 SAGE = ('sage', 'memories')
 MIN_SCORE = 0.2
@@ -58,7 +58,9 @@ def answer(store: BaseStore, question: str, topic: str | None = None) -> str:
 
 
 def main() -> None:
-    store = InMemoryStore(index=memory_index())
+    embeddings = get_embeddings()
+    print(f'Embedding with: {describe(embeddings)}')
+    store = InMemoryStore(index=memory_index(embeddings))
     for text, topic in LESSONS:
         learn(store, text, topic)
     print('Ask the sage, like: Who built the Watchtower?')

@@ -10,7 +10,7 @@ the lesson.
 
 from langgraph.store.memory import InMemoryStore
 
-from hollowmere.embeddings import memory_index
+from hollowmere.embeddings import describe, get_embeddings, memory_index
 
 BOARD = ('village', 'notices')
 MIN_SCORE = 0.2
@@ -33,7 +33,9 @@ def good_matches(store: InMemoryStore, query: str, kind: str | None = None) -> l
 
 
 if __name__ == '__main__':
-    store = InMemoryStore(index=memory_index())
+    embeddings = get_embeddings()
+    print(f'Embedding with: {describe(embeddings)}, keeping scores of {MIN_SCORE} or more\n')
+    store = InMemoryStore(index=memory_index(embeddings))
     for number, (text, kind) in enumerate(NOTICES, start=1):
         # 3. Only 'text' is embedded (memory_index() says so), but every key
         #    is saved, so 'kind' can be used in a filter.

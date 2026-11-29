@@ -11,7 +11,7 @@ Check your work, from this day's folder:
 from langchain_core.embeddings import Embeddings
 from langgraph.store.memory import InMemoryStore
 
-from hollowmere.embeddings import get_embeddings, memory_index
+from hollowmere.embeddings import describe, get_embeddings, memory_index
 
 SHELF = ('herbalist', 'shelf')
 MAX_VISITORS = 5
@@ -42,7 +42,9 @@ def find_cure(store: InMemoryStore, ailment: str) -> str:
 
 
 def main() -> None:
-    store = stock_shelf(get_embeddings())
+    embeddings = get_embeddings()
+    print(f'Embedding with: {describe(embeddings)}')
+    store = stock_shelf(embeddings)
     print('Tell the herbalist what ails you, like: I cannot sleep at night.')
     print('Press Enter on an empty line to leave.\n')
     for visitor in range(MAX_VISITORS):
