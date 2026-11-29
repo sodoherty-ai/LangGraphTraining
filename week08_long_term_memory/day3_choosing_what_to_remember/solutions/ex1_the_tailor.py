@@ -89,15 +89,21 @@ def take_measure(state: MessagesState, runtime: Runtime[Context]) -> dict:
     return {}.
 
     1. Load the card with load_card(runtime.store, customer).
-    2. Ask the model for a Card: runtime.context.model.with_structured_output(Card),
+    2. Ask the model for a Card, with
+       runtime.context.model.with_structured_output(Card, include_raw=True)
        invoked with [SystemMessage(CARD_PROMPT), HumanMessage(said)], where
-       said is the text of the last message in the state.
+       said is the text of the last message in the state. The news is
+       result['parsed']. If it's None, the reply wasn't a Card (week 4,
+       day 4), so leave the card as it is and return {}.
     3. Save update_card(card, news) with save_card()."""
     customer = runtime.context.customer
     card = load_card(runtime.store, customer)
     said = state['messages'][-1].text
-    extractor = runtime.context.model.with_structured_output(Card)
-    news = extractor.invoke([SystemMessage(CARD_PROMPT), HumanMessage(said)])
+    extractor = runtime.context.model.with_structured_output(Card, include_raw=True)
+    result = extractor.invoke([SystemMessage(CARD_PROMPT), HumanMessage(said)])
+    news = result['parsed']
+    if news is None:
+        return {}
     save_card(runtime.store, customer, update_card(card, news))
     return {}
 

@@ -42,4 +42,4 @@ uv sync
 uv run pytest week08_long_term_memory --solutions
 ```
 
-The last line of the output should say `64 passed`. Then start with [day 1](day1_remembering_across_threads/README.md).
+The last line of the output should say `65 passed`. Then start with [day 1](day1_remembering_across_threads/README.md).

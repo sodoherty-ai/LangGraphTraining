@@ -53,7 +53,7 @@ You say:
 
 Your barkeep's words, and its notes, will differ. A small model may save too much, or too little: that's normal, and it's exactly what you tune with the prompt. The graph is `START -> remember -> reply -> END`. The numbered comments match these points:
 
-1. **Structured output** (week 4, day 3) makes the model hand back a list of facts, not chatty text. An empty list is a fine answer: most things people say aren't worth remembering.
+1. **Structured output** (week 4, day 3) makes the model hand back a list of facts, not chatty text. An empty list is a fine answer: most things people say aren't worth remembering. With `include_raw=True`, from week 4, a reply that isn't the right shape gives `parsed` as `None` instead of an error, so the barkeep skips that note and carries on talking. Small local models do this now and then, sometimes with an empty reply.
 2. **The model sees what it already knows**, in its system prompt, so it doesn't save "Their name is Ada" on every turn.
 3. **Each fact gets its own key**, like the day 1 guestbook, so new facts add to the old ones.
 4. **The memories go into the reply's system prompt**, for that call only, as in week 4. The state never holds them, so they can't pile up on the thread. They're read fresh from the store every turn.
@@ -69,7 +69,7 @@ The card has a known shape, so it's a Pydantic model, `Card`. Day 1 showed that 
 - **`Card.model_validate(item.value)`** turns the saved dict back into a `Card`, and raises a `ValidationError` if it has the wrong shape, like a list where the name should be. A bad card is caught the moment it's read, not three steps later.
 - **`card.model_dump()`** turns the card into the plain dict the store needs.
 
-**Open `exercises/ex1_the_tailor.py`.** Write `load_card()` and `save_card()`, which check the card on its way out and in, then `update_card()`, which writes the new values over the old card, and the `take_measure` node, which loads the card, asks the model what's new, and saves it back.
+**Open `exercises/ex1_the_tailor.py`.** Write `load_card()` and `save_card()`, which check the card on its way out and in, then `update_card()`, which writes the new values over the old card, and the `take_measure` node, which loads the card, asks the model what's new, and saves it back. Like the barkeep, it uses `include_raw=True`, so a bad reply leaves the card as it was instead of crashing.
 
 ```bash
 uv run pytest -k ex1

@@ -66,12 +66,17 @@ def remember(state: MessagesState, runtime: Runtime[Context]) -> dict:
     customer = runtime.context.customer
     known = '\n'.join(known_facts(runtime.store, customer)) or 'none'
     said = state['messages'][-1].text
-    extractor = runtime.context.model.with_structured_output(NewFacts)
+    # include_raw=True, from week 4: a reply that isn't the right shape
+    # gives parsed None instead of an error, so the chat carries on.
+    extractor = runtime.context.model.with_structured_output(NewFacts, include_raw=True)
     result = extractor.invoke(
         [SystemMessage(f'{REMEMBER_PROMPT}\n\nKnown facts:\n{known}'), HumanMessage(said)]
     )
+    if result['parsed'] is None:
+        print('  (the barkeep forgot to make a note this time)')
+        return {}
     # 3. Each fact gets its own key, as in the day 1 guestbook.
-    for fact in result.facts:
+    for fact in result['parsed'].facts:
         runtime.store.put(facts_namespace(customer), str(uuid4()), {'text': fact})
         print(f'  (the barkeep makes a note: {fact})')
     return {}

@@ -83,6 +83,20 @@ def test_ex1_the_model_sees_what_was_said(load, fake_model):
     assert said.text == 'Good morning!'
 
 
+def test_ex1_a_bad_reply_leaves_the_card_alone(load, fake_model):
+    exercise = load('ex1_the_tailor')
+    store = InMemoryStore()
+    exercise.save_card(store, 'Ada', exercise.Card(name='Ada'))
+    graph = exercise.build_graph(store)
+    # The first reply should be a Card, but the model just chats instead.
+    model = fake_model('Lovely weather today!', 'Hello again, Ada.')
+    result = say(graph, 'Hello!', exercise.Context('Ada', model))
+    assert exercise.load_card(store, 'Ada') == exercise.Card(name='Ada'), (
+        "use include_raw=True, and keep the card when result['parsed'] is None"
+    )
+    assert result['messages'][-1].text == 'Hello again, Ada.'
+
+
 def test_ex1_the_card_grows_across_threads(load, fake_model):
     exercise = load('ex1_the_tailor')
     store = InMemoryStore()
