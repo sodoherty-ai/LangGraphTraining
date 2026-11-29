@@ -157,8 +157,11 @@ From here, Hollowmere has players. The work looks like a real product team's.
 
 ### Week 10: Retrieval as a graph (agentic RAG)
 
-- **Days 1 to 4.** Embeddings and vector stores. A basic retrieve-then-answer graph. Grading retrieved documents. Rewriting the question and retrying. Checking answers against sources. Citations. Saying "I don't know".
-- **Capstone: the rules expert.** A player support assistant that answers questions from Hollowmere's rulebook and lore, with citations, and refuses to make up rules.
+- **Day 1, documents and vector stores.** What RAG is and why. `Document` with metadata, `InMemoryVectorStore` with `add_documents()` and `similarity_search_with_score()`, `as_retriever()`. Chunking by hand: one paragraph per chunk, with its heading in the metadata. No chat model on day 1.
+- **Day 2, retrieve then answer.** `retrieve -> answer`, with the retriever in the context. Numbered, fenced sources (`SOURCES_RULE` and `<sources>`, as week 8 fenced memories), `[n]` citations, "I don't know" in the prompt, and reading citations back with `re.findall()`.
+- **Day 3, grade, rewrite and retry.** A search always finds something. Grade one document at a time with structured output and `include_raw=True`, rewrite the search into its own `search` key (the question never changes), cap the searches, and give up in a node with no model call.
+- **Day 4, checking answers and citations.** Citations checked by code first (free, instant), then facts by a model with a `Verdict`. One more try with the reason, then "I don't know". A path map label (`'done'`) straight to `END`.
+- **Capstone: the rules expert.** A new `hollowmere/rules.py` and `hollowmere/rulebook.md`: the rulebook in chunks named like "The shop, rule 2", days 2 to 4 joined into one graph, progress printed with week 9's two-mode stream, and the rules cited under each answer. Learners write `split_rulebook()`, `grade` and `check`. It knows the game only through the rulebook.
 
 ### Week 11: Subgraphs and composition
 

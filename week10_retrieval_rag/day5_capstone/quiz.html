@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 10 quiz: retrieval (RAG)</title>
+<style>
+:root {
+  --bg: #f7f6f2; --card: #ffffff; --text: #1f2328; --muted: #5d6470; --line: #dcd9d0;
+  --accent: #3b5bdb; --ok: #1f7a3d; --ok-bg: #e6f4ea; --bad: #b4232c; --bad-bg: #fbe9ea;
+  --code-bg: #f0eee8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16181c; --card: #1f2227; --text: #e6e6e6; --muted: #9aa1ad; --line: #343840;
+    --accent: #8ea6ff; --ok: #6fd18f; --ok-bg: #1b3324; --bad: #ff8a8f; --bad-bg: #3a1e21;
+    --code-bg: #2a2e35;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.6rem; margin: 0 0 4px; }
+.sub { color: var(--muted); margin: 0 0 24px; }
+.progress { position: sticky; top: 0; background: var(--bg); padding: 10px 0; z-index: 1;
+  color: var(--muted); font-size: .95rem; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 18px 18px 14px; margin-bottom: 18px; }
+.num { color: var(--muted); font-size: .85rem; margin-bottom: 4px; }
+.q { font-weight: 600; margin: 0 0 12px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em;
+  background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre { background: var(--code-bg); padding: 12px 14px; border-radius: 8px; overflow-x: auto;
+  margin: 0 0 14px; font-size: .9rem; }
+p code, button code, h2 code { overflow-wrap: anywhere; }
+pre code { background: none; padding: 0; }
+.opt { display: block; width: 100%; text-align: left; font: inherit; color: inherit;
+  background: transparent; border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 12px; margin: 0 0 8px; cursor: pointer; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.opt:disabled { cursor: default; }
+.opt.right { border-color: var(--ok); background: var(--ok-bg); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.opt .why { display: none; margin-top: 6px; font-size: .93rem; color: var(--text); }
+.card.done .opt.right .why { display: block; }
+.verdict { font-weight: 600; margin: 4px 0 0; }
+.feedback { margin: 6px 0 0; padding: 10px 12px; border-left: 3px solid var(--bad);
+  background: var(--code-bg); border-radius: 0 8px 8px 0; font-size: .93rem; }
+.feedback p { margin: 0; }
+.feedback p + p { margin-top: 8px; }
+.feedback .miss { color: var(--bad); }
+.verdict.ok { color: var(--ok); } .verdict.bad { color: var(--bad); }
+.result { text-align: center; padding: 24px 18px; }
+.result h2 { margin: 0 0 8px; }
+button.again { font: inherit; padding: 8px 18px; border-radius: 8px; border: 1px solid var(--accent);
+  background: var(--accent); color: var(--card); cursor: pointer; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Week 10 quiz: retrieval (RAG)</h1>
+  <p class="sub">Six questions on the whole week. Pick an answer to see if you were right, and why.</p>
+  <div class="progress" id="progress"></div>
+  <div id="quiz"></div>
+  <div class="card result" id="result" hidden></div>
+</main>
+<script>
+const QUESTIONS = [{"q": "A player asks a plain chat model the price of a potion in your game. What is the risk?", "code": "", "options": ["It refuses, because it has never seen the game", "It makes up a price that sounds right, because it has never seen your game", "It asks the player for the rulebook"], "why": ["Models rarely refuse. The risk is worse: it answers confidently, and makes the price up, because it has never seen your game.", "Right. That is why the rules expert answers only from the rulebook.", "A chat model doesn't do that by itself. It usually just answers, and may make the answer up."], "answer": 1, "recap": "the introduction to this day's README."}, {"q": "Why does each chunk of the rulebook carry its section and rule number in its metadata?", "code": "", "options": ["So the player can be told which rule an answer came from, like \"The shop, rule 2\"", "So the search can find the section by name", "Because a vector store needs a unique id for each document"], "why": ["Right. The metadata travels with the text, so a citation can name the rule.", "Metadata isn't searched. It travels with the text, so the answer can name the rule it came from.", "The store makes its own ids. The section and rule number are there so a citation can name the rule for the player."], "answer": 0, "recap": "'Step 1: the rulebook, in chunks' in this day's README."}, {"q": "In a RAG graph, which of these finds out that the search found the wrong documents?", "code": "", "options": ["The citation check", "The retriever, through its scores", "Grading each document with the model, before answering"], "why": ["The citation check looks at the answer's numbers. Finding out that the documents don't help is the grading step's job.", "Scores say how close a document is, not whether it answers the question. Grading asks the model, one document at a time.", "Right. When none help, the graph searches again in other words."], "answer": 2, "recap": "day 3's README, and 'The big idea' in this day's README."}, {"q": "A rules question is worded nothing like the rulebook, and the first search finds nothing useful. What does the graph do?", "code": "", "options": ["Answers anyway, from the closest rules", "Asks the model for a new search in other words, and retrieves again, up to a cap", "Rewrites the question, and answers the rewritten one"], "why": ["Answering from rules that don't help is how rules get made up. The graph rewrites the search and tries again, a capped number of times.", "Right. The question itself never changes, only what is searched for.", "The rewrite goes in its own key, <code>search<\/code>. Grading and answering still use what the player really asked."], "answer": 1, "recap": "day 3's README."}, {"q": "What are the two ways the rules expert ends with \"I don't know\"?", "code": "", "options": ["The model says it when the rules do not cover the question, or the graph gives up when nothing useful was found or the answer failed twice", "Only when the vector store is empty", "Only when the model call fails with an error"], "why": ["Right. Either way, no rule is made up.", "A store always returns something. The model can say it from the rules it was given, or the graph can give up after its searches or tries run out.", "Errors aren't how it ends. The model says it when the rules don't cover the question, or the graph gives up when it runs out of searches or tries."], "answer": 0, "recap": "'The big idea' in this day's README."}, {"q": "Why does the rules expert print each step as it works?", "code": "", "options": ["Because the tests read the printed lines", "So the player can see the rules before the answer", "A question takes several model calls, so the player should see progress instead of a quiet terminal"], "why": ["One test checks a line, but that's not why. A question takes several model calls, and the player should see progress, not a quiet terminal.", "The progress lines say what's happening, not what was found. They're there because several model calls take a while.", "Right. It uses week 9's stream with <code>'updates'<\/code> and <code>'values'<\/code>."], "answer": 2, "recap": "the 'Ask it' section of this day's README."}];
+const quiz = document.getElementById('quiz');
+const progress = document.getElementById('progress');
+const result = document.getElementById('result');
+let answered = 0, correct = 0;
+
+function updateProgress() {
+  progress.textContent = `Answered ${answered} of ${QUESTIONS.length}  ·  Correct ${correct}`;
+  if (answered === QUESTIONS.length) {
+    const all = correct === QUESTIONS.length;
+    result.innerHTML = `<h2>${correct} out of ${QUESTIONS.length}</h2>` +
+      `<p>${all ? 'Every one right. You are ready for the next day.' :
+        'Each one you missed says where to recap. Have a look, then try again.'}</p>` +
+      '<button class="again" type="button">Try again</button>';
+    result.hidden = false;
+    result.querySelector('button').addEventListener('click', render);
+  }
+}
+
+function choose(card, q, picked) {
+  if (card.classList.contains('done')) return;
+  card.classList.add('done');
+  card.querySelectorAll('.opt').forEach(b => {
+    const i = Number(b.dataset.i);
+    b.disabled = true;
+    if (i === picked) b.classList.add('picked', i === q.answer ? 'right' : 'wrong');
+  });
+  const ok = picked === q.answer;
+  if (ok) {
+    const v = document.createElement('p');
+    v.className = 'verdict ok';
+    v.textContent = 'Correct.';
+    card.appendChild(v);
+  } else {
+    // Only the wrong pick is marked. One box says why, then where to recap.
+    const box = document.createElement('div');
+    box.className = 'feedback';
+    box.innerHTML = `<p><strong class="miss">Not quite.</strong> ${q.why[picked]}</p>` +
+      `<p><strong>To recap:</strong> ${q.recap}</p>`;
+    card.appendChild(box);
+  }
+  answered += 1; if (ok) correct += 1;
+  updateProgress();
+}
+
+// Answers appear in a new order each time, so a retry is a real retry.
+function shuffle(items) {
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+  return items;
+}
+
+function render() {
+  answered = 0; correct = 0; quiz.innerHTML = ''; result.hidden = true;
+  QUESTIONS.forEach((q, n) => {
+    const card = document.createElement('section');
+    card.className = 'card';
+    card.innerHTML = `<div class="num">Question ${n + 1}</div><p class="q">${q.q}</p>` +
+      (q.code ? `<pre><code>${q.code}</code></pre>` : '');
+    const order = shuffle(q.options.map((_, i) => i));
+    order.forEach(i => {
+      const text = q.options[i];
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.dataset.i = i;
+      b.innerHTML = `<span>${text}</span><span class="why">${q.why[i]}</span>`;
+      b.addEventListener('click', () => choose(card, q, i));
+      card.appendChild(b);
+    });
+    quiz.appendChild(card);
+  });
+  updateProgress();
+  window.scrollTo(0, 0);
+}
+render();
+</script>
+</body>
+</html>
