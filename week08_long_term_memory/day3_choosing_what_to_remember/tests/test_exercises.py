@@ -8,8 +8,10 @@ From this day's folder:
     uv run pytest -k ex1   # just exercise 1
 """
 
+import pytest
 from langchain_core.messages import HumanMessage
 from langgraph.store.memory import InMemoryStore
+from pydantic import ValidationError
 
 
 def say(graph, text, context, thread='test'):
@@ -20,19 +22,43 @@ def say(graph, text, context, thread='test'):
 # ---------- Exercise 1: the tailor ----------
 
 
+def test_ex1_load_card_when_there_is_none(load):
+    exercise = load('ex1_the_tailor')
+    assert exercise.load_card(InMemoryStore(), 'Ada') == exercise.Card()
+
+
+def test_ex1_save_and_load_a_card(load):
+    exercise = load('ex1_the_tailor')
+    store = InMemoryStore()
+    exercise.save_card(store, 'Ada', exercise.Card(name='Ada', colour='green'))
+    saved = store.get(('tailor', 'ada'), 'card')
+    assert saved is not None, 'put the card under card_namespace(customer) and CARD'
+    assert saved.value == {'name': 'Ada', 'size': None, 'colour': 'green'}, 'save card.model_dump()'
+    assert exercise.load_card(store, 'Ada') == exercise.Card(name='Ada', colour='green')
+
+
+def test_ex1_load_card_rejects_a_bad_card(load):
+    exercise = load('ex1_the_tailor')
+    store = InMemoryStore()
+    # The store takes any dict, even a card with a list where a name should be.
+    store.put(('tailor', 'ada'), 'card', {'name': ['Ada', 'Bram']})
+    with pytest.raises(ValidationError):
+        exercise.load_card(store, 'Ada')
+
+
 def test_ex1_update_card_fills_in_new_fields(load):
     exercise = load('ex1_the_tailor')
-    card = {'name': 'Ada'}
-    news = exercise.Card(colour='green')
-    assert exercise.update_card(card, news) == {'name': 'Ada', 'colour': 'green'}
-    assert card == {'name': 'Ada'}, "don't change the card you were given"
+    card = exercise.Card(name='Ada')
+    updated = exercise.update_card(card, exercise.Card(colour='green'))
+    assert updated == exercise.Card(name='Ada', colour='green')
+    assert card == exercise.Card(name='Ada'), "don't change the card you were given"
 
 
 def test_ex1_update_card_writes_over_old_values(load):
     exercise = load('ex1_the_tailor')
-    card = {'name': 'Ada', 'size': 'small', 'colour': 'green'}
-    news = exercise.Card(size='medium')
-    assert exercise.update_card(card, news) == {'name': 'Ada', 'size': 'medium', 'colour': 'green'}
+    card = exercise.Card(name='Ada', size='small', colour='green')
+    updated = exercise.update_card(card, exercise.Card(size='medium'))
+    assert updated == exercise.Card(name='Ada', size='medium', colour='green')
 
 
 def test_ex1_take_measure_saves_a_card(load, fake_model):
@@ -42,8 +68,8 @@ def test_ex1_take_measure_saves_a_card(load, fake_model):
     graph = exercise.build_graph(store)
     result = say(graph, 'I am Ada and I love green.', exercise.Context('Ada', model))
     card = store.get(('tailor', 'ada'), 'card')
-    assert card is not None, 'put the card in the store under the key CARD'
-    assert card.value == {'name': 'Ada', 'colour': 'green'}
+    assert card is not None, 'save the card with save_card()'
+    assert card.value == {'name': 'Ada', 'size': None, 'colour': 'green'}
     assert result['messages'][-1].text == 'Green suits you, Ada.'
 
 
@@ -67,7 +93,11 @@ def test_ex1_the_card_grows_across_threads(load, fake_model):
     context = exercise.Context('Ada', model)
     say(graph, 'I am Ada.', context, thread='monday')
     say(graph, 'I wear large.', context, thread='tuesday')
-    assert store.get(('tailor', 'ada'), 'card').value == {'name': 'Ada', 'size': 'large'}
+    assert store.get(('tailor', 'ada'), 'card').value == {
+        'name': 'Ada',
+        'size': 'large',
+        'colour': None,
+    }
     assert "'size': 'large'" in model.prompts[-1][0].text, 'the tailor sees the whole card'
 
 

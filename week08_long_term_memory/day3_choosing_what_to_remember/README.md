@@ -64,7 +64,12 @@ Notice the two kinds of memory working together. Within a visit, the checkpointe
 
 Not everything should be a pile of separate facts. The tailor keeps **one card per customer**, under a fixed key, and updates it as they talk. Say "I'm Ada" on Monday and "I wear large" on Tuesday, and the card should hold both, not just Tuesday's.
 
-**Open `exercises/ex1_the_tailor.py`.** Write `update_card()`, which writes the new values over the old card, and the `take_measure` node, which gets the card, asks the model what's new, and puts the card back.
+The card has a known shape, so it's a Pydantic model, `Card`. Day 1 showed that the store checks nothing you save, so the tailor checks the card itself, on the way out of the store and back in:
+
+- **`Card.model_validate(item.value)`** turns the saved dict back into a `Card`, and raises a `ValidationError` if it has the wrong shape, like a list where the name should be. A bad card is caught the moment it's read, not three steps later.
+- **`card.model_dump()`** turns the card into the plain dict the store needs.
+
+**Open `exercises/ex1_the_tailor.py`.** Write `load_card()` and `save_card()`, which check the card on its way out and in, then `update_card()`, which writes the new values over the old card, and the `take_measure` node, which loads the card, asks the model what's new, and saves it back.
 
 ```bash
 uv run pytest -k ex1
@@ -82,6 +87,7 @@ uv run exercises/ex1_the_tailor.py
 | Each update | adds new items | reads, changes and puts back one item |
 | Good for | open-ended things: stories, likes, events | a known shape: a profile, settings |
 | Watch out for | the same fact saved twice | an empty answer wiping out a good value |
+| Check the shape with | (each fact is just text) | a Pydantic model, on load and save |
 
 ## Learn: memory tools
 
@@ -162,7 +168,7 @@ xdg-open quiz.html    # Linux
 
 1. A model can decide what's worth remembering. Structured output makes it hand back facts, and an empty list is a good answer.
 2. Show the model what it already knows, so it doesn't save the same thing twice.
-3. Save open-ended facts as many items, and a profile as one document under a fixed key that you update.
+3. Save open-ended facts as many items, and a profile as one document under a fixed key that you update. The store checks nothing, so check a document with Pydantic on load and save.
 4. A memory node runs every turn. Memory tools let the agent decide, and reach the store with `runtime.store`.
 5. Memories go into the system prompt for each call, read fresh from the store, not into the saved state.
 

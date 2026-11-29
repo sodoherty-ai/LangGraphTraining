@@ -3,6 +3,8 @@
 The tailor keeps one card for each customer: their name, size and
 favourite colour. As customers chat, the model picks out anything new for
 the card, and the card is updated, never thrown away and started again.
+Pydantic checks the card on its way into the store and out again, because
+the store itself checks nothing.
 
 Check your work, from this day's folder:
     uv run pytest -k ex1
@@ -51,45 +53,59 @@ def card_namespace(customer: str) -> tuple[str, ...]:
     return ('tailor', customer.lower())
 
 
-def update_card(card: dict, news: Card) -> dict:
-    """Return a new card: everything in card, with each field of news that
-    isn't None written over it.
+def load_card(store: BaseStore, customer: str) -> Card:
+    """Get the customer's card from the store, checked by Pydantic.
 
-    news.model_dump() turns news into a dict like {'name': 'Ada',
-    'size': None, 'colour': 'green'}. Don't change the card you were
-    given: build a new dict."""
-    updated = dict(card)
-    for field, value in news.model_dump().items():
-        if value is not None:
-            updated[field] = value
-    return updated
+    The store will hand back any dict that was put there, right or wrong.
+    Get the item with card_namespace(customer) and the key CARD. If there
+    is none, return an empty Card(). If there is, return
+    Card.model_validate(item.value), which raises a ValidationError if
+    the saved card has the wrong shape."""
+    saved = store.get(card_namespace(customer), CARD)
+    if saved is None:
+        return Card()
+    return Card.model_validate(saved.value)
+
+
+def save_card(store: BaseStore, customer: str, card: Card) -> None:
+    """Put the card in the store, under card_namespace(customer) and the
+    key CARD. The store only takes dicts, so save card.model_dump()."""
+    store.put(card_namespace(customer), CARD, card.model_dump())
+
+
+def update_card(card: Card, news: Card) -> Card:
+    """Return a new Card: the old card, with each field of news that isn't
+    None written over it.
+
+    news.model_dump(exclude_none=True) gives only the fields that have a
+    value, like {'colour': 'green'}. Build the new card with
+    Card.model_validate(), from card.model_dump() with those fields
+    written over it, so the new card is checked too."""
+    return Card.model_validate({**card.model_dump(), **news.model_dump(exclude_none=True)})
 
 
 def take_measure(state: MessagesState, runtime: Runtime[Context]) -> dict:
-    """A node. Update the customer's card in runtime.store from what they
-    just said, and return {}.
+    """A node. Update the customer's card from what they just said, and
+    return {}.
 
-    1. Get the card from the store, with card_namespace(customer) and the
-       key CARD. If there is none yet, start from {}.
+    1. Load the card with load_card(runtime.store, customer).
     2. Ask the model for a Card: runtime.context.model.with_structured_output(Card),
        invoked with [SystemMessage(CARD_PROMPT), HumanMessage(said)], where
        said is the text of the last message in the state.
-    3. Put update_card(card, news) back under the same key."""
-    namespace = card_namespace(runtime.context.customer)
-    saved = runtime.store.get(namespace, CARD)
-    card = saved.value if saved else {}
+    3. Save update_card(card, news) with save_card()."""
+    customer = runtime.context.customer
+    card = load_card(runtime.store, customer)
     said = state['messages'][-1].text
     extractor = runtime.context.model.with_structured_output(Card)
     news = extractor.invoke([SystemMessage(CARD_PROMPT), HumanMessage(said)])
-    runtime.store.put(namespace, CARD, update_card(card, news))
+    save_card(runtime.store, customer, update_card(card, news))
     return {}
 
 
 def reply(state: MessagesState, runtime: Runtime[Context]) -> dict:
     """Done for you. The tailor answers, with the card in the system prompt."""
-    saved = runtime.store.get(card_namespace(runtime.context.customer), CARD)
-    card = saved.value if saved else {}
-    prompt = f'{TAILOR_PROMPT}\n\nThe card: {card}'
+    card = load_card(runtime.store, runtime.context.customer)
+    prompt = f'{TAILOR_PROMPT}\n\nThe card: {card.model_dump()}'
     answer = runtime.context.model.invoke([SystemMessage(prompt)] + state['messages'])
     return {'messages': [answer]}
 
@@ -117,7 +133,7 @@ def main() -> None:
             break
         result = graph.invoke({'messages': [HumanMessage(said)]}, config, context=context)
         print(f'Tailor: {result["messages"][-1].text}')
-        print(f'  (the card: {graph.store.get(card_namespace(context.customer), CARD).value})\n')
+        print(f'  (the card: {load_card(graph.store, context.customer).model_dump()})\n')
 
 
 if __name__ == '__main__':

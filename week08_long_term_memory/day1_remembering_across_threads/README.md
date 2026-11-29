@@ -56,6 +56,8 @@ The numbered comments match these points:
 5. **`search(prefix)`** returns every item in that namespace, and in any namespace inside it, like a folder and its subfolders. `('guests',)` finds both guests.
 6. **`delete(namespace, key)`** removes one item. `list_namespaces()` lists the namespaces that have something in them.
 
+**The store doesn't check what you save.** The value must be a dict (a bare string or list fails with a confusing `ValueError`), but nothing inside it is checked. Save `{'drinks': ['cider', 'tea']}`, then `{'drinks': 'cider'}` under the same key, and the store quietly replaces the list with a string. Nothing is merged and nothing complains. If your memories have a known shape, check them with a Pydantic model on the way in and out: day 3's tailor shows how.
+
 Two things about `search()` catch people out. It returns **at most 10 items** unless you pass `limit=`, and it **doesn't promise any order**. The in-memory store happens to give them oldest first, but a store that saves to a file may give the newest first. When order matters, sort by `.created_at`.
 
 ## Do: exercise 1, the guestbook
