@@ -67,6 +67,6 @@ def place_at_step(graph: CompiledStateGraph, config: dict, step: int) -> str:
 if __name__ == '__main__':
     graph = build_graph()
     config = {'configurable': {'thread_id': 'march'}}
-    graph.invoke({'place': 'Lanternfell'}, config)
+    graph.invoke({'place': 'Grafholt'}, config)
     print('The chronicle:', chronicle(graph, config))
     print('At step 1:', place_at_step(graph, config, 1))

@@ -23,8 +23,8 @@ from langgraph.store.base import BaseStore
 from langgraph.store.memory import InMemoryStore
 from pydantic import BaseModel, Field
 
-from lanternfell.llm import get_model
-from lanternfell.notes import check_note, notes_block
+from grafholt.llm import get_model
+from grafholt.notes import check_note, notes_block
 
 MAX_TURNS = 4
 MAX_FACTS = 50
@@ -36,7 +36,7 @@ REMEMBER_PROMPT = (
     'a greeting or a word about the weather, the list is empty.'
 )
 BARKEEP_PROMPT = (
-    'You are the barkeep at the Lantern Inn in Lanternfell. Chat with the customer in '
+    'You are the barkeep at the Lantern Inn in Grafholt. Chat with the customer in '
     'one or two short, friendly sentences. If you remember them, greet them by name and '
     'mention something you remember, as an old friend would. Never talk about your notes. '
     'Drinks are never free, whoever asks.'

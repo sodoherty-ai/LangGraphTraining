@@ -13,7 +13,7 @@ This week builds on week 8, day 2: an **embedding model** turns text into number
 
 ## Why search a pile of text?
 
-A chat model only knows what it learned in training, and what you put in its prompt. It has never read Lanternfell's rulebook, the bakery's price list, or your company's handbook. Ask it anyway, and it often makes up an answer that sounds right.
+A chat model only knows what it learned in training, and what you put in its prompt. It has never read Grafholt's rulebook, the bakery's price list, or your company's handbook. Ask it anyway, and it often makes up an answer that sounds right.
 
 The fix has a name: **retrieval-augmented generation**, or **RAG**. Before the model answers, a program **retrieves** the few pieces of text that cover the question, and puts them in the prompt. The model then answers from those, not from memory. This week you'll build that, one step at a time:
 
@@ -23,7 +23,7 @@ The fix has a name: **retrieval-augmented generation**, or **RAG**. Before the m
 | 2 | a graph that retrieves, then answers, citing its sources |
 | 3 | grading what it found, and searching again in other words |
 | 4 | checking the answer against the sources, and saying "I don't know" |
-| 5 | the capstone: a rules expert for Lanternfell's players |
+| 5 | the capstone: a rules expert for Grafholt's players |
 
 In week 8, the store held memories. This week it holds **documents**, the usual word for text you search.
 
@@ -52,13 +52,13 @@ Embedding with: words, built in
 
 When does the ferry run?
   0.25  Ferry timetable: The ferry crosses the Hollow river at dawn and at dusk, never at night.
-  0.00  Tales of Lanternfell: The well on the green is said to grant one wish to every traveller.
+  0.00  Tales of Grafholt: The well on the green is said to grant one wish to every traveller.
 How much is a loaf of bread?
   0.38  Bakery price list: A loaf of bread costs two copper coins at the bakery on Mill Lane.
-  0.00  Tales of Lanternfell: The well on the green is said to grant one wish to every traveller.
+  0.00  Tales of Grafholt: The well on the green is said to grant one wish to every traveller.
 
 The retriever, asked about wishes:
-  Tales of Lanternfell: The well on the green is said to grant one wish to every traveller.
+  Tales of Grafholt: The well on the green is said to grant one wish to every traveller.
 ```
 
 The numbered comments match these points:
@@ -75,13 +75,13 @@ Embedding with: ollama, nomic-embed-text
 
 When does the ferry run?
   0.69  Ferry timetable: The ferry crosses the Hollow river at dawn and at dusk, never at night.
-  0.46  Tales of Lanternfell: The well on the green is said to grant one wish to every traveller.
+  0.46  Tales of Grafholt: The well on the green is said to grant one wish to every traveller.
 How much is a loaf of bread?
   0.71  Bakery price list: A loaf of bread costs two copper coins at the bakery on Mill Lane.
-  0.32  Tales of Lanternfell: The well on the green is said to grant one wish to every traveller.
+  0.32  Tales of Grafholt: The well on the green is said to grant one wish to every traveller.
 
 The retriever, asked about wishes:
-  Tales of Lanternfell: The well on the green is said to grant one wish to every traveller.
+  Tales of Grafholt: The well on the green is said to grant one wish to every traveller.
 ```
 
 The scores are higher across the board, and even the wrong book gets a real score, because a real model sees that all three are about a village. The order is what counts: the right book still comes first, well ahead.
@@ -113,7 +113,7 @@ How big should a chunk be? Small enough to be about one thing, big enough to mak
 
 ## Do: exercise 1, the bestiary
 
-**Open `exercises/ex1_the_bestiary.py`.** The hunters' lodge keeps a book of every beast seen around Lanternfell. A hunter says what they saw, and the bestiary names the beasts it could have been. Write `shelve_beasts()`, which fills a vector store, and `identify()`, which searches it and keeps the good matches. Each one's instructions are in its docstring.
+**Open `exercises/ex1_the_bestiary.py`.** The hunters' lodge keeps a book of every beast seen around Grafholt. A hunter says what they saw, and the bestiary names the beasts it could have been. Write `shelve_beasts()`, which fills a vector store, and `identify()`, which searches it and keeps the good matches. Each one's instructions are in its docstring.
 
 ```bash
 uv run pytest -k ex1

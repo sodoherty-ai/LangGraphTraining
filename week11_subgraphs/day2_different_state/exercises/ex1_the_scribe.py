@@ -1,6 +1,6 @@
 """Day 2, exercise 1: the scribe.
 
-Lanternfell's post office takes letters by word of mouth. The scribe, a
+Grafholt's post office takes letters by word of mouth. The scribe, a
 graph of her own, writes the words out neatly on a scroll. She knows
 words, lines and scrolls, not senders and messages, so a node in the
 post office's graph translates between the two. Your code writes that node.

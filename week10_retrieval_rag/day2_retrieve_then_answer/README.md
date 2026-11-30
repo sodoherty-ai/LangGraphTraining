@@ -34,25 +34,25 @@ A citation like `[2]` is how a reader checks an answer. It's also how your code 
 
 ## Learn: the librarian
 
-**Open `demos/the_librarian.py` in your editor.** The librarian answers questions about Lanternfell from four short books. Run it, and ask a question or two. Ask something the books don't cover, too:
+**Open `demos/the_librarian.py` in your editor.** The librarian answers questions about Grafholt from four short books. Run it, and ask a question or two. Ask something the books don't cover, too:
 
 ```bash
 uv run demos/the_librarian.py
 ```
 
 ```
-Ask the librarian about Lanternfell, like: how much does the ferry cost?
+Ask the librarian about Grafholt, like: how much does the ferry cost?
 Press Enter on an empty line to leave.
 
 You ask: Where can I make a wish?
 Librarian: You can make a wish at the well on the green [1].
-  [1] Tales of Lanternfell: The well on the green is said to grant one wish to every traveller.
+  [1] Tales of Grafholt: The well on the green is said to grant one wish to every traveller.
   [2] Bakery price list: A loaf of bread costs two copper coins at the bakery on Mill Lane.
 
 You ask: Where can I buy bread?
 Librarian: You can buy bread at the bakery on Mill Lane [1].
   [1] Bakery price list: A loaf of bread costs two copper coins at the bakery on Mill Lane.
-  [2] Tales of Lanternfell: The well on the green is said to grant one wish to every traveller.
+  [2] Tales of Grafholt: The well on the green is said to grant one wish to every traveller.
 
 You ask: is there a dragon in the wood?
 Librarian: I don't know.

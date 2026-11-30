@@ -3,7 +3,7 @@
 Run it from this day's folder:
     uv run demos/the_bakery.py
 
-Market day in Lanternfell. The baker's work, mixing, kneading and baking,
+Market day in Grafholt. The baker's work, mixing, kneading and baking,
 is a graph of its own. The market day graph uses it as one node, called
 bake, between opening the stall and selling the bread. Each step prints
 as it runs. The numbered comments match the lesson.

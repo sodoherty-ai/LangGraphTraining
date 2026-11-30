@@ -2,7 +2,7 @@
 
 So far, a graph thinks, and then answers. For a player, that's a long silence followed by a wall of text. This week the game comes alive: news from inside a step while it works, a model's reply typed out word by word, many players served at once with async, and finally a web page that streams the story as it's written.
 
-By the end of the week, Lanternfell runs in your web browser, with narration that types itself out, progress like "The game master is rolling dice...", and week 7's questions as buttons.
+By the end of the week, Grafholt runs in your web browser, with narration that types itself out, progress like "The game master is rolling dice...", and week 7's questions as buttons.
 
 ## This week
 
@@ -12,7 +12,7 @@ By the end of the week, Lanternfell runs in your web browser, with narration tha
 | 2 | [Streaming a model's words](day2_streaming_tokens/README.md) | Hear a fortune word by word, then a herald's headline and proclamation | 40 min |
 | 3 | [Async](day3_async/README.md) | Cook for every table at once, then listen to a wishing well | 45 min |
 | 4 | [Serving a graph on the web](day4_serving_over_the_web/README.md) | Put the riddle stone on the web, then ask for a troll's toll in a browser | 50 min |
-| 5 | [Capstone: live narration](day5_capstone/README.md) | Play Lanternfell in a web page, with the story typed out live | 1 hour |
+| 5 | [Capstone: live narration](day5_capstone/README.md) | Play Grafholt in a web page, with the story typed out live | 1 hour |
 
 ## By the end of the week you'll be able to
 

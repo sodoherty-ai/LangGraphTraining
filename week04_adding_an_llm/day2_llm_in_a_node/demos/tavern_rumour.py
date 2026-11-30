@@ -15,7 +15,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
 
-from lanternfell.llm import get_model
+from grafholt.llm import get_model
 
 # 1. The prompt is a template. The node fills in the gaps from the state.
 RUMOUR_PROMPT = (
@@ -59,5 +59,5 @@ if __name__ == '__main__':
     context = Context(model=get_model())
 
     # 5. Pass the context to invoke(), next to the state.
-    print(graph.invoke({'town': 'Lanternfell', 'mood': 'nervous'}, context=context))
-    print(graph.invoke({'town': 'Lanternfell', 'mood': 'cheerful'}, context=context))
+    print(graph.invoke({'town': 'Grafholt', 'mood': 'nervous'}, context=context))
+    print(graph.invoke({'town': 'Grafholt', 'mood': 'cheerful'}, context=context))

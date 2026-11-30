@@ -6,17 +6,17 @@ The detailed outline of the course. If you're taking the course, you don't need 
 
 - **16 weeks, one concept per week.** Each week is split into 4 or 5 days of 30 to 90 minutes, and each day has its own folder.
 - **Every day interleaves learning and doing.** A short explanation of one idea, a demo to run, then an exercise on that idea straight away, checked by tests. Then the next idea.
-- **The last day of each week is the capstone**, which adds the week's concept to Lanternfell.
+- **The last day of each week is the capstone**, which adds the week's concept to Grafholt.
 - **Provider agnostic.** From week 4, all model calls go through one `get_model()` helper configured by `.env`. Claude, OpenAI and Ollama are all covered. Tests use fake models, so they're free and give the same answer every time.
 
-### The running capstone: Lanternfell
+### The running capstone: Grafholt
 
-Lanternfell is an original fantasy text adventure. It starts fun and small, and turns professional as the course goes on:
+Grafholt is an original fantasy text adventure. It starts fun and small, and turns professional as the course goes on:
 
 - **Weeks 1 to 9: build the game.** Each week adds a feature a player would notice. The focus is on learning LangGraph through something enjoyable.
-- **Weeks 10 to 16: run it like a product.** Lanternfell "launches". The work shifts to what a real team would need: a support assistant, clean architecture, reliability, evals and deployment. Same codebase, more serious engineering.
+- **Weeks 10 to 16: run it like a product.** Grafholt "launches". The work shifts to what a real team would need: a support assistant, clean architecture, reliability, evals and deployment. Same codebase, more serious engineering.
 
-Each week's reference version of Lanternfell is in that week's capstone day folder, under `solutions/lanternfell/`.
+Each week's reference version of Grafholt is in that week's capstone day folder, under `solutions/grafholt/`.
 
 ### How much help you get
 
@@ -46,9 +46,9 @@ weekNN_topic/
   dayN_capstone/
     README.md             the capstone steps
     tests/                tests named test_stepM_... so `uv run pytest -k stepM` checks one step
-    solutions/lanternfell/ the reference Lanternfell at the end of this week
+    solutions/grafholt/ the reference Grafholt at the end of this week
     quiz.html             a quiz on the whole week
-lanternfell/               the learner's own capstone, at the repo root, installed by uv sync
+grafholt/               the learner's own capstone, at the repo root, installed by uv sync
 ```
 
 `uv run pytest --solutions` runs any day's tests against its reference answers.
@@ -63,7 +63,7 @@ From week 4, a node that calls a model gets it from the graph's context (`runtim
 
 In exercise files, the top docstring is a one or two line overview plus the test command. Each function's own instructions go in that function's docstring, right above where the learner writes the code.
 
-When a week changes `lanternfell/__main__.py`, the learner copies the new version from that week's `solutions/lanternfell/` folder, so the game at the repo root always works with whatever weeks they have finished.
+When a week changes `grafholt/__main__.py`, the learner copies the new version from that week's `solutions/grafholt/` folder, so the game at the repo root always works with whatever weeks they have finished.
 
 Every Python file uses the normal layout: imports and constants, then the state, nodes and a `build_graph()` that returns the compiled graph, then the run lines directly under `if __name__ == '__main__':` at the bottom (no `main()` in demos, exercises or solutions; the capstone's `__main__.py` keeps `main()` as its entry point). No code runs at module level between definitions.
 
@@ -79,7 +79,7 @@ No AI at all, so the mechanics are clear before anything gets unpredictable.
 - **Day 2, how state flows.** The five rules, especially "updates replace, they don't append".
 - **Day 3, pipelines.** `add_sequence`, `invoke` vs `stream`, stream modes.
 - **Day 4, when things go wrong.** The four common mistakes, drawing graphs, and how steps run (optional).
-- **Day 5, capstone.** The **hero creator**: roll stats with a seed, class bonus, HP and gold, a title, and a character sheet. Playable with `uv run -m lanternfell`.
+- **Day 5, capstone.** The **hero creator**: roll stats with a seed, class bonus, HP and gold, a title, and a character sheet. Playable with `uv run -m grafholt`.
 
 ### Week 2: State in depth
 
@@ -99,7 +99,7 @@ No AI at all, so the mechanics are clear before anything gets unpredictable.
 
 ### Week 4: Adding an LLM (Claude, OpenAI and Ollama)
 
-- **Day 1, talking to a model.** What an LLM call is. Choosing a provider, API keys in `.env` (git ignores it), and `get_model()` in `lanternfell/llm.py`, which reads `.env` and returns `ChatAnthropic`, `ChatOpenAI` or `ChatOllama`. `SystemMessage`, `HumanMessage` and `AIMessage`, and sending the whole history because the model has no memory.
+- **Day 1, talking to a model.** What an LLM call is. Choosing a provider, API keys in `.env` (git ignores it), and `get_model()` in `grafholt/llm.py`, which reads `.env` and returns `ChatAnthropic`, `ChatOpenAI` or `ChatOllama`. `SystemMessage`, `HumanMessage` and `AIMessage`, and sending the whole history because the model has no memory.
 - **Day 2, an LLM inside a node.** Passing the model in the graph's context (`context_schema`, `Runtime[Context]`, `invoke(..., context=...)`) so tests can swap in a fake. Prompt templates. `MessagesState` chat graphs with the system prompt added in the node. Provider differences that matter.
 - **Day 3, structured output.** `with_structured_output()` with Pydantic classes, descriptions as part of the prompt, `Literal` fields. A model's judgement stored in the state and acted on by a plain router.
 - **Day 4, testing and failures.** `GenericFakeChatModel`, and the course's `fake_model` fixture (prompt recording, structured output, failing calls). Writing checks that catch broken code. `RetryPolicy` for failed calls, `include_raw=True` for bad replies, and keeping facts in code.
@@ -136,8 +136,8 @@ No AI at all, so the mechanics are clear before anything gets unpredictable.
 ### Week 8: Long-term memory
 
 - **Day 1, remembering across threads.** Checkpointer (one thread) vs store (every thread). `InMemoryStore`, namespaces as tuples, `put`, `get`, `search` (10 items unless `limit=`, no promised order, sort by `created_at`) and `delete`. `compile(store=...)` and `runtime.store`, with who the memories belong to in the context. No model on days 1 and 2.
-- **Day 2, finding memories by meaning.** Embeddings, `lanternfell/embeddings.py` (`EMBEDDINGS_PROVIDER`: a built-in `words` embedder with no setup, Ollama's `nomic-embed-text`, or OpenAI and compatible servers), `InMemoryStore(index=...)`, `search(query=...)` and `.score`, a minimum score, `filter=`, and which fields are embedded.
-- **Day 3, choosing what to remember.** A memory node that asks the model for new facts with structured output every turn, a profile document under a fixed key that is updated in place, and memory tools with `ToolRuntime.store` in `create_agent(store=..., context_schema=...)`. Memories go into the system prompt, read fresh each call, fenced as notes (`lanternfell/notes.py`: `check_note()` before saving, `notes_block()` in the prompt) against memory poisoning.
+- **Day 2, finding memories by meaning.** Embeddings, `grafholt/embeddings.py` (`EMBEDDINGS_PROVIDER`: a built-in `words` embedder with no setup, Ollama's `nomic-embed-text`, or OpenAI and compatible servers), `InMemoryStore(index=...)`, `search(query=...)` and `.score`, a minimum score, `filter=`, and which fields are embedded.
+- **Day 3, choosing what to remember.** A memory node that asks the model for new facts with structured output every turn, a profile document under a fixed key that is updated in place, and memory tools with `ToolRuntime.store` in `create_agent(store=..., context_schema=...)`. Memories go into the system prompt, read fresh each call, fenced as notes (`grafholt/notes.py`: `check_note()` before saving, `notes_block()` in the prompt) against memory poisoning.
 - **Day 4, long conversations.** Context windows. `trim_messages()` (`token_counter=len`, `include_system`, `start_on`, `count_tokens_approximately`), which only changes what the model is sent. Summarising into a state key, and `RemoveMessage(id=...)` (and `REMOVE_ALL_MESSAGES`) to delete old messages.
 - **Capstone: characters who remember you.** A new `memory.py`: a `SqliteStore` shared by every save slot, memories per hero by name (keyed by their text, so a tool that runs again after a question saves no copy), endings remembered automatically, an innkeeper who greets each new game with what she remembers, a `remember_this` tool for the game master, and a story so far kept in the save and summarised when it grows. One hero's memories never leak into another's, and undo doesn't touch the store.
 
@@ -153,7 +153,7 @@ No AI at all, so the mechanics are clear before anything gets unpredictable.
 
 ## Part 3: Launch and grow up
 
-From here, Lanternfell has players. The work looks like a real product team's.
+From here, Grafholt has players. The work looks like a real product team's.
 
 ### Week 10: Retrieval as a graph (agentic RAG)
 
@@ -161,7 +161,7 @@ From here, Lanternfell has players. The work looks like a real product team's.
 - **Day 2, retrieve then answer.** `retrieve -> answer`, with the retriever in the context. Numbered, fenced sources (`SOURCES_RULE` and `<sources>`, as week 8 fenced memories), `[n]` citations, "I don't know" in the prompt, and reading citations back with `re.findall()`.
 - **Day 3, grade, rewrite and retry.** A search always finds something. Grade one document at a time with structured output and `include_raw=True`, rewrite the search into its own `search` key (the question never changes), cap the searches, and give up in a node with no model call.
 - **Day 4, checking answers and citations.** Citations checked by code first (free, instant), then facts by a model with a `Verdict`. One more try with the reason, then "I don't know". A path map label (`'done'`) straight to `END`.
-- **Capstone: the rules expert.** A new `lanternfell/rules.py` and `lanternfell/rulebook.md`: the rulebook in chunks named like "The shop, rule 2", days 2 to 4 joined into one graph, progress printed with week 9's two-mode stream, and the rules cited under each answer. Learners write `split_rulebook()`, `grade` and `check`. It knows the game only through the rulebook.
+- **Capstone: the rules expert.** A new `grafholt/rules.py` and `grafholt/rulebook.md`: the rulebook in chunks named like "The shop, rule 2", days 2 to 4 joined into one graph, progress printed with week 9's two-mode stream, and the rules cited under each answer. Learners write `split_rulebook()`, `grade` and `check`. It knows the game only through the rulebook.
 
 ### Week 11: Subgraphs and composition
 
@@ -169,7 +169,7 @@ From here, Lanternfell has players. The work looks like a real product team's.
 - **Day 2, a state of its own.** Calling a subgraph from a node that translates in and out, and building the subgraph's own context from the parent's.
 - **Day 3, saves and questions.** Only the parent gets a checkpointer. `interrupt()` inside a subgraph pauses the whole run, and `Command(resume=)` goes to the parent. A wrapper node reruns from its first line. `get_state(subgraphs=True)`, and `checkpointer=True` for a subgraph that remembers between runs.
 - **Day 4, streaming and structure.** `subgraphs=True` with `version='v2'` parts, namespaces (`()` for the parent, `'name:id'` inside), filtering `'messages'` by namespace. A project made of parts: one file per subgraph, tested on its own, imports one way, translate at the edge.
-- **Capstone: a game made of parts.** A new `lanternfell/world.py`: a small main graph that routes a move to week 8's turn (added as a node named `play_turn`, so saves, undo and questions keep working) and a question ending in `?` to week 10's rules expert (called from a node that translates). `play()` prints the rules expert's progress from inside its subgraph. Learners write `is_question()`, `route_input()`, `ask_rules`, `build_graph()` and `play()`.
+- **Capstone: a game made of parts.** A new `grafholt/world.py`: a small main graph that routes a move to week 8's turn (added as a node named `play_turn`, so saves, undo and questions keep working) and a question ending in `?` to week 10's rules expert (called from a node that translates). `play()` prints the rules expert's progress from inside its subgraph. Learners write `is_question()`, `route_input()`, `ask_rules`, `build_graph()` and `play()`.
 
 ### Week 12: Multi-agent systems
 
@@ -194,7 +194,7 @@ From here, Lanternfell has players. The work looks like a real product team's.
 ### Week 16: Deployment
 
 - **Days 1 to 4.** `langgraph.json`. `langgraph dev` and Studio. The LangGraph server: assistants, threads, runs, background runs, cron. The SDK client. Self-hosting with Docker and Postgres. Config, secrets and auth.
-- **Capstone: Lanternfell goes live.** Running on the LangGraph server with Postgres, a save per player, a daily quest on a cron schedule, and the nightly report as a background job.
+- **Capstone: Grafholt goes live.** Running on the LangGraph server with Postgres, a save per player, a daily quest on a cron schedule, and the nightly report as a background job.
 
 ---
 

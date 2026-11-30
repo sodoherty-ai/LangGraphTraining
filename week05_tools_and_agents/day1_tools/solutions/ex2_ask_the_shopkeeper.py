@@ -11,11 +11,11 @@ from langchain.tools import tool
 from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
 
-from lanternfell.llm import get_model
+from grafholt.llm import get_model
 
 PRICES = {'torch': 5, 'rope': 8, 'potion': 12}
 SHOP_PROMPT = (
-    'You are Wren, who runs the shop in Lanternfell. Use your tools to look up prices. '
+    'You are Wren, who runs the shop in Grafholt. Use your tools to look up prices. '
     'Never guess a price. Answer in one or two friendly sentences.'
 )
 

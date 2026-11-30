@@ -19,7 +19,7 @@ from langgraph.graph.state import CompiledStateGraph
 
 @pytest.fixture
 def character(capstone):
-    return capstone('lanternfell.character')
+    return capstone('grafholt.character')
 
 
 def test_step1_roll_stats_gives_three_stats(character):

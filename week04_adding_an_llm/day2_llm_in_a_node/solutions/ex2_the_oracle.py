@@ -14,9 +14,9 @@ from langgraph.graph import END, START, MessagesState, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
 
-from lanternfell.llm import get_model
+from grafholt.llm import get_model
 
-ORACLE_PROMPT = 'You are the Oracle of Lanternfell. Answer in one mysterious sentence.'
+ORACLE_PROMPT = 'You are the Oracle of Grafholt. Answer in one mysterious sentence.'
 
 
 @dataclass

@@ -1,6 +1,6 @@
 """Day 4, exercise 1: the riddle stone.
 
-On the hill above Lanternfell stands an old stone that speaks in riddles.
+On the hill above Grafholt stands an old stone that speaks in riddles.
 Now it has a web page: name a topic, and the stone's riddle appears in
 your browser as it's written.
 
@@ -24,7 +24,7 @@ from langgraph.graph import END, START, MessagesState, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
 
-from lanternfell.llm import get_model
+from grafholt.llm import get_model
 
 STONE_PROMPT = 'You are an ancient talking stone. Ask a short riddle about the topic.'
 

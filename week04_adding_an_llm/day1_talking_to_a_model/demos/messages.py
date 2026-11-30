@@ -8,7 +8,7 @@ The numbered comments match the lesson.
 
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 
-from lanternfell.llm import get_model
+from grafholt.llm import get_model
 
 if __name__ == '__main__':
     model = get_model()

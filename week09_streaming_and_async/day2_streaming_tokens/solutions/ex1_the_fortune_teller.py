@@ -16,11 +16,11 @@ from langgraph.graph import END, START, MessagesState, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
 
-from lanternfell.llm import get_model
+from grafholt.llm import get_model
 
 MAX_QUESTIONS = 3
 FORTUNE_PROMPT = (
-    'You are Madame Vell, the fortune teller of Lanternfell. Answer the question with a '
+    'You are Madame Vell, the fortune teller of Grafholt. Answer the question with a '
     'mysterious fortune, in two or three sentences.'
 )
 

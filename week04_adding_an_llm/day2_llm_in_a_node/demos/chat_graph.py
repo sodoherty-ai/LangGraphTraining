@@ -14,9 +14,9 @@ from langgraph.graph import END, START, MessagesState, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
 
-from lanternfell.llm import get_model
+from grafholt.llm import get_model
 
-SYSTEM_PROMPT = 'You are a helpful guide to the town of Lanternfell. Keep answers to two sentences.'
+SYSTEM_PROMPT = 'You are a helpful guide to the town of Grafholt. Keep answers to two sentences.'
 
 
 @dataclass
@@ -49,7 +49,7 @@ if __name__ == '__main__':
     # 3. The graph has no memory between runs yet (that's week 6), so we
     #    keep the messages and pass them back in each time.
     messages = []
-    for question in ['What is Lanternfell famous for?', 'Is it safe at night?']:
+    for question in ['What is Grafholt famous for?', 'Is it safe at night?']:
         result = graph.invoke({'messages': messages + [HumanMessage(question)]}, context=context)
         messages = result['messages']
         print('You:  ', question)

@@ -22,11 +22,11 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
 
-from lanternfell.llm import get_model
+from grafholt.llm import get_model
 
 CARDS = ['the Lantern', 'the Ferryman', 'the Hollow Crow', 'the Open Gate']
 TELLER_PROMPT = (
-    'You are the fortune teller at the Lanternfell harvest fair. Read the card drawn '
+    'You are the fortune teller at the Grafholt harvest fair. Read the card drawn '
     'for the visitor, and tell their fortune in one or two kind, mysterious sentences. '
     'Mention the card by name.'
 )

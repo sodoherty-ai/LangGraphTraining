@@ -30,7 +30,7 @@ TALE = 'You step into the Whispering Wood.'
 
 @pytest.fixture
 def live(capstone):
-    return capstone('lanternfell.live')
+    return capstone('grafholt.live')
 
 
 def make_explorer(**changes) -> dict:
@@ -39,7 +39,7 @@ def make_explorer(**changes) -> dict:
         'hp': 20,
         'gold': 30,
         'inventory': {'potion': 1, 'rope': 2},
-        'log': ['Ada the Clever sets out from Lanternfell.'],
+        'log': ['Ada the Clever sets out from Grafholt.'],
         'turn': 0,
         'room': 'gate',
         'status': 'exploring',

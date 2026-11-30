@@ -1,6 +1,6 @@
 """Day 2, exercise 1: the chronicler.
 
-The chronicler of Lanternfell answers questions about the town's history,
+The chronicler of Grafholt answers questions about the town's history,
 but only from the chronicles: never from rumour. Write the node that
 looks things up, and the numbered, fenced list of sources the model sees.
 
@@ -19,13 +19,13 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
 
-from lanternfell.embeddings import get_embeddings
-from lanternfell.llm import get_model
+from grafholt.embeddings import get_embeddings
+from grafholt.llm import get_model
 
 MAX_QUESTIONS = 3
 CHRONICLES = [
     Document(
-        'Lanternfell was founded two hundred years ago by millers from the north.',
+        'Grafholt was founded two hundred years ago by millers from the north.',
         metadata={'source': 'Chronicle of the Founding'},
     ),
     Document(
@@ -42,7 +42,7 @@ CHRONICLES = [
     ),
 ]
 CHRONICLER_PROMPT = (
-    'You are the chronicler of Lanternfell. Answer the question in one or two sentences, '
+    'You are the chronicler of Grafholt. Answer the question in one or two sentences, '
     'using only the numbered sources below. After each fact, put the number of its '
     'source in square brackets, like [2]. If the sources do not answer the question, '
     "say only: I don't know."
@@ -114,7 +114,7 @@ def main() -> None:
     retriever = chronicles.as_retriever(search_kwargs={'k': 2})
     context = Context(model=get_model(), retriever=retriever)
     graph = build_graph()
-    print('Ask the chronicler about Lanternfell, like: why is there no bridge?')
+    print('Ask the chronicler about Grafholt, like: why is there no bridge?')
     print('Press Enter on an empty line to leave.\n')
     for asked in range(MAX_QUESTIONS):
         question = input('You ask: ').strip()

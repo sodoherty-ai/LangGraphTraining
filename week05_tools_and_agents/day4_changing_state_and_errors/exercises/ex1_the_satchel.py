@@ -17,8 +17,8 @@ from langgraph.prebuilt import ToolNode, tools_condition
 from langgraph.runtime import Runtime
 from langgraph.types import Command
 
-from lanternfell.llm import get_model
-from lanternfell.show import run_and_show
+from grafholt.llm import get_model
+from grafholt.show import run_and_show
 
 SATCHEL_PROMPT = (
     "You help a player pack their satchel. Use pick_up and drop to change what's in it, "

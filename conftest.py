@@ -3,7 +3,7 @@
 You don't need to read or change this file.
 
 By default the tests check YOUR code: the files in a day's exercises/
-folder, and the lanternfell/ package at the top of the repo. Pass
+folder, and the grafholt/ package at the top of the repo. Pass
 --solutions to run the same tests against the reference answers instead:
 
     uv run pytest              # your work
@@ -49,9 +49,9 @@ def _day_dir(request) -> Path:
     return Path(request.path).resolve().parent.parent
 
 
-def _forget_lanternfell() -> None:
-    """Remove every lanternfell module Python has already imported."""
-    stale = [loaded for loaded in sys.modules if loaded.split('.')[0] == 'lanternfell']
+def _forget_grafholt() -> None:
+    """Remove every grafholt module Python has already imported."""
+    stale = [loaded for loaded in sys.modules if loaded.split('.')[0] == 'grafholt']
     for loaded in stale:
         del sys.modules[loaded]
 
@@ -62,9 +62,9 @@ def load(request, use_solutions):
     folder = _day_dir(request) / ('solutions' if use_solutions else 'exercises')
 
     def _load(stem: str):
-        # Exercises import the lanternfell at the top of the repo. Forget any
+        # Exercises import the grafholt at the top of the repo. Forget any
         # other copy a capstone test loaded, such as a solutions/ one.
-        _forget_lanternfell()
+        _forget_grafholt()
         path = folder / f'{stem}.py'
         name = '_course_' + '_'.join(path.relative_to(REPO_ROOT).with_suffix('').parts)
         spec = importlib.util.spec_from_file_location(name, path)
@@ -78,14 +78,14 @@ def load(request, use_solutions):
 
 @pytest.fixture
 def capstone(request, use_solutions):
-    """Import a lanternfell module: yours, or this day's reference version.
+    """Import a grafholt module: yours, or this day's reference version.
 
-    Usage in a test: character = capstone('lanternfell.character')
+    Usage in a test: character = capstone('grafholt.character')
     """
     root = _day_dir(request) / 'solutions' if use_solutions else REPO_ROOT
 
     def _import(module_name: str):
-        _forget_lanternfell()
+        _forget_grafholt()
         sys.path.insert(0, str(root))
         try:
             return importlib.import_module(module_name)

@@ -122,4 +122,4 @@ xdg-open quiz.html    # Linux
 4. Tell the model what was wrong when it tries again, and cap the tries.
 5. "I don't know" is an answer that always passes. When the tries run out, your code writes it.
 
-**Tomorrow:** the capstone. Lanternfell's players get a rules expert that answers from the rulebook, with citations, and won't make up rules.
+**Tomorrow:** the capstone. Grafholt's players get a rules expert that answers from the rulebook, with citations, and won't make up rules.

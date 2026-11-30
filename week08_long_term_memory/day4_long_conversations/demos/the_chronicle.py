@@ -18,14 +18,14 @@ from langgraph.graph import END, START, MessagesState, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
 
-from lanternfell.llm import get_model
-from lanternfell.notes import notes_block
+from grafholt.llm import get_model
+from grafholt.notes import notes_block
 
 MAX_TURNS = 8
 MAX_MESSAGES = 6  # summarise once the thread holds more than this
 KEEP = 2  # the newest messages, kept as they are
 CHRONICLER_PROMPT = (
-    'You are the chronicler of Lanternfell. Chat with the traveller about their '
+    'You are the chronicler of Grafholt. Chat with the traveller about their '
     'journey in one or two short sentences.'
 )
 SUMMARY_PROMPT = (

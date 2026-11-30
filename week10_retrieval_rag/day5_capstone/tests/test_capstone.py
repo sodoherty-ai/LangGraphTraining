@@ -18,7 +18,7 @@ import pytest
 from langchain_core.documents import Document
 from langgraph.runtime import Runtime
 
-from lanternfell.embeddings import WordEmbeddings
+from grafholt.embeddings import WordEmbeddings
 
 BOOK = """# A tiny rulebook
 
@@ -36,7 +36,7 @@ Rest to get 2 HP back.
 
 @pytest.fixture
 def rules(capstone):
-    return capstone('lanternfell.rules')
+    return capstone('grafholt.rules')
 
 
 class ListRetriever:

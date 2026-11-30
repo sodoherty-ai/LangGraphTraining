@@ -17,12 +17,12 @@ from langgraph.graph import END, START, MessagesState, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
 
-from lanternfell.llm import get_model
+from grafholt.llm import get_model
 
 MAX_TURNS = 6
 MAX_MESSAGES = 5  # the most the model is sent, with the system prompt
 GOSSIP_PROMPT = (
-    'You are the village gossip of Lanternfell. Chat in one or two short sentences, '
+    'You are the village gossip of Grafholt. Chat in one or two short sentences, '
     'and always have a rumour to share.'
 )
 

@@ -13,7 +13,7 @@ You'll need week 1's graphs and edges, and week 2's reducers and input schemas (
 
 ## Big graphs get hard to read
 
-Lanternfell's code has grown every week. The turn graph from week 3 has thirteen nodes, the game master wraps it, the saves wrap the game master, and week 10's rules expert is a graph of its own on the side. A big graph is like a long function: it works, but nobody can hold it in their head.
+Grafholt's code has grown every week. The turn graph from week 3 has thirteen nodes, the game master wraps it, the saves wrap the game master, and week 10's rules expert is a graph of its own on the side. A big graph is like a long function: it works, but nobody can hold it in their head.
 
 The cure is the same as for a long function: break it into parts. In LangGraph, the parts are **subgraphs**. A subgraph is an ordinary compiled graph, used inside another graph. The outer one is called the **parent**.
 
@@ -23,7 +23,7 @@ The cure is the same as for a long function: break it into parts. In LangGraph, 
 | 2 | a subgraph with a state of its own, called from a node |
 | 3 | saves and questions (`interrupt()`) inside a subgraph |
 | 4 | streaming from subgraphs, and how to lay out a big project |
-| 5 | the capstone: Lanternfell as one small graph of subgraphs |
+| 5 | the capstone: Grafholt as one small graph of subgraphs |
 
 Each subgraph can be built, run and tested on its own, by itself. The parent stays small, because each of its nodes is a whole job.
 

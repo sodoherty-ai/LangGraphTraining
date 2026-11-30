@@ -27,7 +27,7 @@ QUESTION = 'How much is a torch?'
 
 @pytest.fixture
 def world(capstone):
-    return capstone('lanternfell.world')
+    return capstone('grafholt.world')
 
 
 class ListRetriever:
@@ -56,7 +56,7 @@ def make_explorer(**changes) -> dict:
         'hp': 20,
         'gold': 30,
         'inventory': {'potion': 1, 'rope': 2},
-        'log': ['Ada the Clever sets out from Lanternfell.'],
+        'log': ['Ada the Clever sets out from Grafholt.'],
         'turn': 0,
         'room': 'gate',
         'status': 'exploring',
@@ -68,7 +68,7 @@ def make_explorer(**changes) -> dict:
 
 def started(world, slot='ada'):
     """The main graph, with a new game for Ada saved in the slot."""
-    from lanternfell import memory
+    from grafholt import memory
 
     graph = world.build_graph(InMemorySaver(), InMemoryStore())
     memory.new_game(graph, slot, make_explorer(), 'Ada')
@@ -81,7 +81,7 @@ def context(world, model=None):
 
 def rules_replies(fake_model):
     """A fake model that answers QUESTION from shop_rules(), passing every check."""
-    from lanternfell import rules
+    from grafholt import rules
 
     yes = rules.Grade(relevant=True)
     verdict = rules.Verdict(supported=True, reason='Rule 2 says so.')
@@ -162,7 +162,7 @@ def test_step3_a_question_goes_to_the_rules_expert(world):
 
 
 def test_step3_undo_still_works(world):
-    from lanternfell import saves
+    from grafholt import saves
 
     graph = started(world)
     graph.invoke(
@@ -173,7 +173,7 @@ def test_step3_undo_still_works(world):
 
 
 def test_step3_questions_from_the_game_master_still_work(world, fake_model):
-    from lanternfell import choices
+    from grafholt import choices
 
     graph = started(world)
     model = fake_model(asks('Which way?', ['north', 'east']), 'You head north.')
@@ -197,7 +197,7 @@ def test_step4_play_a_turn(world):
 
 
 def test_step4_a_question_shows_progress(world, fake_model, capsys):
-    from lanternfell import rules
+    from grafholt import rules
 
     reply = world.play(started(world), 'ada', QUESTION, context(world, rules_replies(fake_model)))
     assert reply == 'Rules expert: A torch costs 5 gold [2].\n  See The shop, rule 2'
@@ -209,7 +209,7 @@ def test_step4_a_question_shows_progress(world, fake_model, capsys):
 
 
 def test_step4_a_turn_shows_no_rules_progress(world, fake_model, capsys):
-    from lanternfell import rules
+    from grafholt import rules
 
     model = fake_model('You walk north.')
     world.play(started(world), 'ada', 'go north', context(world, model))
@@ -220,7 +220,7 @@ def test_step4_a_turn_shows_no_rules_progress(world, fake_model, capsys):
 
 
 def test_step4_a_question_from_the_game_master(world, fake_model):
-    from lanternfell import choices
+    from grafholt import choices
 
     graph = started(world)
     model = fake_model(asks('Which way?', ['north', 'east']), 'You head north.')

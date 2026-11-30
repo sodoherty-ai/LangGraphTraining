@@ -6,7 +6,7 @@ Learn LangGraph by building a game, a little at a time, every day. You start wit
 
 ## Weeks
 
-| Week | Topic | What Lanternfell gains | Status |
+| Week | Topic | What Grafholt gains | Status |
 |---|---|---|---|
 | 1 | [Graphs without an LLM](week01_graphs_without_llm/README.md) | A hero creator | Ready |
 | 2 | [State in depth](week02_state_in_depth/README.md) | An inventory and adventure log | Ready |
@@ -23,7 +23,7 @@ Learn LangGraph by building a game, a little at a time, every day. You start wit
 | 13 | Parallelism | Nightly player reports | Coming |
 | 14 | Reliability | Survives outages and crashes | Coming |
 | 15 | Observability and evals | Proof the AI plays fair | Coming |
-| 16 | Deployment | Lanternfell goes live | Coming |
+| 16 | Deployment | Grafholt goes live | Coming |
 | + | Expert challenges | Research agent, incident responder, claims pipeline | Coming |
 
 The full outline, with what each week covers, is in [COURSE_PLAN.md](COURSE_PLAN.md).

@@ -23,7 +23,7 @@ from langgraph.runtime import Runtime
 
 @pytest.fixture
 def saves(capstone):
-    return capstone('lanternfell.saves')
+    return capstone('grafholt.saves')
 
 
 def make_explorer(**changes) -> dict:
@@ -32,7 +32,7 @@ def make_explorer(**changes) -> dict:
         'hp': 20,
         'gold': 30,
         'inventory': {'potion': 1, 'rope': 2},
-        'log': ['Ada the Clever sets out from Lanternfell.'],
+        'log': ['Ada the Clever sets out from Grafholt.'],
         'turn': 0,
         'room': 'gate',
         'status': 'exploring',
@@ -95,7 +95,7 @@ def test_step2_new_game_saves_without_playing(saves):
     saves.new_game(graph, 'ada', explorer)
     snapshot = graph.get_state(config('ada'))
     assert snapshot.values['explorer'] == explorer
-    assert snapshot.values['reply'] == 'Ada the Clever sets out from Lanternfell.'
+    assert snapshot.values['reply'] == 'Ada the Clever sets out from Grafholt.'
     assert snapshot.next == (), "pass as_node='play_turn', so nothing is waiting to run"
 
 

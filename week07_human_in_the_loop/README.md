@@ -2,7 +2,7 @@
 
 So far a graph runs from start to end on its own, and does whatever its nodes decide. This week it learns to **stop and ask a person**: for a password, for a choice, or for a yes before something that can't be taken back. It uses last week's checkpointer to save where it stopped, so the answer can come a second later, or the next day.
 
-By the end of the week, Lanternfell's game master asks you before you walk into a trap, and gives you real choices when the story needs them.
+By the end of the week, Grafholt's game master asks you before you walk into a trap, and gives you real choices when the story needs them.
 
 ## This week
 
@@ -12,7 +12,7 @@ By the end of the week, Lanternfell's game master asks you before you walk into 
 | 2 | [Approve, edit or reject](day2_approve_edit_reject/README.md) | Approve a quartermaster's supplies, then edit the herald's announcements | 45 min |
 | 3 | [Asking until it's right](day3_asking_until_its_right/README.md) | Haggle with a ferryman, then stop a merchant charging twice | 45 min |
 | 4 | [Agents that ask first](day4_agents_that_ask_first/README.md) | Make a smith's agent ask before costly work, then step through a scout's moves | 45 min |
-| 5 | [Capstone: the game asks you](day5_capstone/README.md) | Lanternfell asks before anything risky, and gives you choices | 1 hour |
+| 5 | [Capstone: the game asks you](day5_capstone/README.md) | Grafholt asks before anything risky, and gives you choices | 1 hour |
 
 ## By the end of the week you'll be able to
 

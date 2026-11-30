@@ -12,9 +12,9 @@ numbered comments match the lesson.
 from langchain_core.documents import Document
 from langchain_core.vectorstores import InMemoryVectorStore
 
-from lanternfell.embeddings import describe, get_embeddings
+from grafholt.embeddings import describe, get_embeddings
 
-SCROLL = """# The laws of Lanternfell
+SCROLL = """# The laws of Grafholt
 
 ## Market
 

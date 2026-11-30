@@ -18,11 +18,11 @@ from langgraph.graph.state import CompiledStateGraph
 from langgraph.prebuilt import ToolNode
 from langgraph.runtime import Runtime
 
-from lanternfell.llm import get_model
-from lanternfell.show import run_and_show
+from grafholt.llm import get_model
+from grafholt.show import run_and_show
 
 ALCHEMIST_PROMPT = (
-    'You are Esk, the alchemist of Lanternfell. Use list_ingredients to see what is on '
+    'You are Esk, the alchemist of Grafholt. Use list_ingredients to see what is on '
     'your shelf, and brew to mix two ingredients. Only brew what the customer asks for. '
     'Then tell them what you made, in one or two sentences.'
 )

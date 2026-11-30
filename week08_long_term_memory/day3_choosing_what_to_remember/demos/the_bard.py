@@ -20,10 +20,10 @@ from langgraph.graph.state import CompiledStateGraph
 from langgraph.store.base import BaseStore
 from langgraph.store.memory import InMemoryStore
 
-from lanternfell.embeddings import memory_index
-from lanternfell.llm import get_model
-from lanternfell.notes import check_note
-from lanternfell.show import run_and_show
+from grafholt.embeddings import memory_index
+from grafholt.llm import get_model
+from grafholt.notes import check_note
+from grafholt.show import run_and_show
 
 MAX_TURNS = 4
 SYSTEM_PROMPT = (

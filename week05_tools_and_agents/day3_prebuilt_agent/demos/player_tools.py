@@ -15,11 +15,11 @@ from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import HumanMessage
 from langgraph.graph.state import CompiledStateGraph
 
-from lanternfell.llm import get_model
-from lanternfell.show import run_and_show
+from grafholt.llm import get_model
+from grafholt.show import run_and_show
 
 SYSTEM_PROMPT = (
-    'You are the clerk at the Lanternfell bank. Use check_balance to look up the '
+    'You are the clerk at the Grafholt bank. Use check_balance to look up the '
     "customer's gold. Answer in one short sentence."
 )
 BALANCES = {'mara': 40, 'tam': 12}

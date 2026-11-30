@@ -131,4 +131,4 @@ xdg-open quiz.html    # Linux
 3. The output schema limits what `invoke()` returns. Nodes still use the overall state.
 4. Private state passes a value between nodes without putting it in the graph's state. A node's type hint is what creates the private key.
 
-**Tomorrow:** the capstone. Lanternfell gets an inventory, an adventure log, and a public face for each turn of the game.
+**Tomorrow:** the capstone. Grafholt gets an inventory, an adventure log, and a public face for each turn of the game.

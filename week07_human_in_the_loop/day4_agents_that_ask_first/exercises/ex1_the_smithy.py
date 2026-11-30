@@ -17,11 +17,11 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.types import Command, interrupt
 
-from lanternfell.llm import get_model
-from lanternfell.show import run_and_show
+from grafholt.llm import get_model
+from grafholt.show import run_and_show
 
 SYSTEM_PROMPT = (
-    "You are the smith's apprentice in Lanternfell. Use forge to make what the customer "
+    "You are the smith's apprentice in Grafholt. Use forge to make what the customer "
     'asks for, one item at a time. Answer in one or two short sentences.'
 )
 PRICES = {'nail': 1, 'horseshoe': 5, 'dagger': 25, 'sword': 40, 'shield': 30}

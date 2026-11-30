@@ -16,10 +16,10 @@ from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
 from pydantic import BaseModel, Field
 
-from lanternfell.llm import get_model
+from grafholt.llm import get_model
 
 GUARD_PROMPT = (
-    'You are the guard at the Lanternfell gate. Judge what this traveller says: '
+    'You are the guard at the Grafholt gate. Judge what this traveller says: '
     'are they friendly, a trader, or hostile?'
 )
 
@@ -65,7 +65,7 @@ def route_by_intent(state: GateState) -> Literal['welcome', 'send_to_market', 'r
 
 
 def welcome(state: GateState) -> dict:
-    return {'response': 'Welcome to Lanternfell, traveller.'}
+    return {'response': 'Welcome to Grafholt, traveller.'}
 
 
 def send_to_market(state: GateState) -> dict:

@@ -120,4 +120,4 @@ xdg-open quiz.html    # Linux
 4. `RetryPolicy` on a node retries a failed call. `include_raw=True` lets you fall back when the reply is the wrong shape.
 5. Keep facts in your code. Use the model for understanding and writing.
 
-**Tomorrow:** the capstone. Lanternfell gets a narrator, and understands what the player types.
+**Tomorrow:** the capstone. Grafholt gets a narrator, and understands what the player types.

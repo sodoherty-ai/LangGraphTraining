@@ -12,17 +12,17 @@ from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import HumanMessage
 from langgraph.graph.state import CompiledStateGraph
 
-from lanternfell.llm import get_model
-from lanternfell.show import run_and_show
+from grafholt.llm import get_model
+from grafholt.show import run_and_show
 
 LIBRARIAN_PROMPT = (
-    'You are Quill, the librarian of Lanternfell. Use find_books to search the shelves, '
+    'You are Quill, the librarian of Grafholt. Use find_books to search the shelves, '
     'and only recommend books it finds. Answer in one or two sentences.'
 )
 BOOKS = {
     'dragons': ['Scales and Tales', 'A Field Guide to Wyrms'],
     'herbs': ['The Green Shelf'],
-    'history': ['Lanternfell: The First Thousand Years'],
+    'history': ['Grafholt: The First Thousand Years'],
 }
 
 

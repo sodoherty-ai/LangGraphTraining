@@ -1,7 +1,7 @@
 """Day 3, exercise 2: the map room.
 
 The cartographer keeps a drawer of notes about the roads around
-Lanternfell. Travellers rarely ask in the words the notes use: "how do I
+Grafholt. Travellers rarely ask in the words the notes use: "how do I
 get over the water?" won't find a note about the ford. When a search
 finds nothing that helps, the cartographer tries again in other words.
 Your code decides what happens after grading, and writes the new search.
@@ -22,8 +22,8 @@ from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
 from pydantic import BaseModel, Field
 
-from lanternfell.embeddings import get_embeddings
-from lanternfell.llm import get_model
+from grafholt.embeddings import get_embeddings
+from grafholt.llm import get_model
 
 MAX_QUESTIONS = 3
 MAX_SEARCHES = 3
@@ -57,7 +57,7 @@ REWRITE_PROMPT = (
     'only, with no quotes or search operators. Reply with the search only.'
 )
 ANSWER_PROMPT = (
-    'You are the cartographer of Lanternfell. Answer the traveller in one or two '
+    'You are the cartographer of Grafholt. Answer the traveller in one or two '
     'sentences, using only the map notes below.'
 )
 

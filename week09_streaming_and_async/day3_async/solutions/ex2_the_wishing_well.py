@@ -18,11 +18,11 @@ from langgraph.graph import END, START, MessagesState, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
 
-from lanternfell.llm import get_model
+from grafholt.llm import get_model
 
 MAX_WISHES = 3
 WELL_PROMPT = (
-    'You are the wishing well on the village green of Lanternfell. Answer the wish in '
+    'You are the wishing well on the village green of Grafholt. Answer the wish in '
     'one or two whispered, riddling sentences.'
 )
 

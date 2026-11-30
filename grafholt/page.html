@@ -1,0 +1,152 @@
+<!doctype html>
+<!--
+  Grafholt's web page. You don't need to change this file.
+  grafholt/live.py sends it to your browser, and streams each turn to it.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grafholt</title>
+  <style>
+    body {
+      font-family: Georgia, serif;
+      max-width: 44em;
+      margin: 2em auto;
+      padding: 0 1em;
+      background: #f6f1e7;
+      color: #2b2418;
+    }
+    h1 { margin-bottom: 0.2em; }
+    #story { white-space: pre-wrap; font-size: 1.1em; line-height: 1.5; }
+    .you { color: #6b4f1d; font-style: italic; margin-top: 1em; }
+    .progress { color: #8a7d68; font-style: italic; font-size: 0.95em; }
+    #status { white-space: pre-wrap; background: #ebe2cf; padding: 0.6em 0.8em; margin: 1em 0; }
+    #question { background: #fff8e6; border-left: 4px solid #c9962b; padding: 0.6em 0.8em; margin: 1em 0; }
+    #question button { margin: 0.3em 0.3em 0 0; }
+    input, select, button { font: inherit; padding: 0.2em 0.5em; }
+    form { margin: 0.8em 0; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <h1>Grafholt</h1>
+  <p>Find your way to the Watchtower.</p>
+
+  <form id="join">
+    Save slot <input id="slot" value="web" size="10">
+    Name <input id="name" value="Ada" size="10">
+    Path <select id="path"><option>warrior</option><option>mage</option><option>rogue</option></select>
+    <button>Play</button>
+  </form>
+
+  <div id="story"></div>
+  <div id="question" hidden></div>
+  <div id="status" hidden></div>
+
+  <form id="act" hidden>
+    <input id="action" size="40" placeholder="What do you do? Like: buy a torch, then head north">
+    <button>Go</button>
+    <button type="button" id="undo">Undo</button>
+  </form>
+
+  <script>
+    const story = document.getElementById('story');
+    const questionBox = document.getElementById('question');
+    const statusBox = document.getElementById('status');
+    const act = document.getElementById('act');
+    let slot = '';
+
+    function addLine(text, className) {
+      const line = document.createElement('div');
+      line.className = className || '';
+      line.textContent = text;
+      story.appendChild(line);
+      window.scrollTo(0, document.body.scrollHeight);
+      return line;
+    }
+
+    function askQuestion(question) {
+      questionBox.textContent = question.question + ' ';
+      for (const choice of question.choices) {
+        const button = document.createElement('button');
+        button.textContent = choice;
+        button.onclick = () => {
+          addLine('You: ' + choice, 'you');
+          listen('/answer?slot=' + encodeURIComponent(slot) + '&reply=' + encodeURIComponent(choice));
+        };
+        questionBox.appendChild(button);
+      }
+      questionBox.hidden = false;
+    }
+
+    // One stream: a turn, an answer, an undo, or joining a game.
+    function listen(address) {
+      act.hidden = true;
+      questionBox.hidden = true;
+      let words = null;  // the line the game master's words are typed into
+      let typed = false;  // were any words typed out in this stream?
+      let asked = false;
+      const source = new EventSource(address);
+
+      source.addEventListener('progress', (event) => {
+        addLine(JSON.parse(event.data).text, 'progress');
+        words = null;
+      });
+      source.addEventListener('words', (event) => {
+        if (!words) words = addLine('');
+        words.textContent += JSON.parse(event.data).text;
+        typed = true;
+        window.scrollTo(0, document.body.scrollHeight);
+      });
+      source.addEventListener('reply', (event) => {
+        // With a model, the reply was already typed out word by word.
+        if (!typed) addLine(JSON.parse(event.data).text);
+      });
+      source.addEventListener('question', (event) => {
+        askQuestion(JSON.parse(event.data));
+        asked = true;
+      });
+      source.addEventListener('done', (event) => {
+        source.close();
+        const status = JSON.parse(event.data);
+        statusBox.textContent = status.over
+          ? status.status + '\nThis adventure is over. Undo to go back a turn, or start a new slot.'
+          : status.status;
+        statusBox.hidden = false;
+        act.hidden = asked;
+        document.getElementById('action').focus();
+      });
+      source.onerror = () => {
+        source.close();
+        addLine('The connection to the game was lost. Is the server still running?', 'progress');
+        act.hidden = false;
+      };
+    }
+
+    document.getElementById('join').onsubmit = (event) => {
+      event.preventDefault();
+      slot = document.getElementById('slot').value.trim() || 'web';
+      const name = document.getElementById('name').value;
+      const path = document.getElementById('path').value;
+      story.textContent = '';
+      listen('/join?slot=' + encodeURIComponent(slot) + '&name=' + encodeURIComponent(name)
+        + '&path=' + encodeURIComponent(path));
+    };
+
+    act.onsubmit = (event) => {
+      event.preventDefault();
+      const action = document.getElementById('action').value.trim();
+      if (!action) return;
+      document.getElementById('action').value = '';
+      addLine('> ' + action, 'you');
+      listen('/play?slot=' + encodeURIComponent(slot) + '&action=' + encodeURIComponent(action));
+    };
+
+    document.getElementById('undo').onclick = () => {
+      addLine('> undo', 'you');
+      listen('/undo?slot=' + encodeURIComponent(slot));
+    };
+  </script>
+</body>
+</html>

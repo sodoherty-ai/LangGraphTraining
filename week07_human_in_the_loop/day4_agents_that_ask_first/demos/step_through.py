@@ -17,10 +17,10 @@ from langgraph.checkpoint.base import BaseCheckpointSaver
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph.state import CompiledStateGraph
 
-from lanternfell.llm import get_model
+from grafholt.llm import get_model
 
 SYSTEM_PROMPT = (
-    'You are the quartermaster of Lanternfell. Use count_stock to answer questions '
+    'You are the quartermaster of Grafholt. Use count_stock to answer questions '
     'about the store, one item at a time. Answer in one short sentence.'
 )
 STOCK = {'arrows': 120, 'rope': 6, 'torches': 0}

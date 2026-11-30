@@ -16,7 +16,7 @@ import pytest
 def march(exercise):
     graph = exercise.build_graph()
     config = {'configurable': {'thread_id': 'march'}}
-    graph.invoke({'place': 'Lanternfell'}, config)
+    graph.invoke({'place': 'Grafholt'}, config)
     return graph, config
 
 
@@ -24,7 +24,7 @@ def test_ex1_chronicle_is_oldest_first(load):
     exercise = load('ex1_the_chronicle')
     graph, config = march(exercise)
     assert exercise.chronicle(graph, config) == [
-        'Lanternfell',
+        'Grafholt',
         'the Old Road',
         'the Stone Bridge',
         'the Watchtower',
@@ -38,7 +38,7 @@ def test_ex1_chronicle_of_a_new_thread_is_empty(load):
 
 
 @pytest.mark.parametrize(
-    'step, place', [(0, 'Lanternfell'), (1, 'the Old Road'), (3, 'the Watchtower')]
+    'step, place', [(0, 'Grafholt'), (1, 'the Old Road'), (3, 'the Watchtower')]
 )
 def test_ex1_place_at_step(load, step, place):
     exercise = load('ex1_the_chronicle')

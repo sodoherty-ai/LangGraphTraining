@@ -2,7 +2,7 @@
 
 Since week 6, a checkpointer has remembered each thread: every save slot, every conversation. But a new thread always starts empty. This week the graph gets a second kind of memory, a **store**, that every thread shares. A regular can walk into the inn on any day, in any conversation, and be known. You'll search memories by meaning, let a model choose what's worth remembering, and keep long conversations short enough for the model to read.
 
-By the end of the week, Lanternfell's innkeeper remembers your hero across every save slot, and the game master keeps the story so far.
+By the end of the week, Grafholt's innkeeper remembers your hero across every save slot, and the game master keeps the story so far.
 
 ## This week
 
@@ -12,7 +12,7 @@ By the end of the week, Lanternfell's innkeeper remembers your hero across every
 | 2 | [Finding memories by meaning](day2_finding_memories_by_meaning/README.md) | Match ailments to an herbalist's cures, then teach a sage to admit what it doesn't know | 40 min |
 | 3 | [Choosing what to remember](day3_choosing_what_to_remember/README.md) | Keep a tailor's customer cards, then give a quartermaster a notebook | 50 min |
 | 4 | [Long conversations](day4_long_conversations/README.md) | Give the village gossip a short memory, then keep a ferry captain's log | 45 min |
-| 5 | [Capstone: characters who remember you](day5_capstone/README.md) | Lanternfell remembers your hero in every save, and never loses the plot | 1 hour |
+| 5 | [Capstone: characters who remember you](day5_capstone/README.md) | Grafholt remembers your hero in every save, and never loses the plot | 1 hour |
 
 ## By the end of the week you'll be able to
 

@@ -15,14 +15,14 @@ from langgraph.graph.state import CompiledStateGraph
 
 def test_ex1_node_returns_greeting(load):
     exercise = load('ex1_welcome')
-    assert exercise.welcome({'name': 'Ada'}) == {'greeting': 'Welcome to Lanternfell, Ada!'}
+    assert exercise.welcome({'name': 'Ada'}) == {'greeting': 'Welcome to Grafholt, Ada!'}
 
 
 def test_ex1_full_graph(load):
     exercise = load('ex1_welcome')
     assert exercise.build_graph().invoke({'name': 'Grace'}) == {
         'name': 'Grace',
-        'greeting': 'Welcome to Lanternfell, Grace!',
+        'greeting': 'Welcome to Grafholt, Grace!',
     }
 
 

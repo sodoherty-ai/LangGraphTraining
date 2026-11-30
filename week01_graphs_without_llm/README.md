@@ -12,7 +12,7 @@ LangGraph is a tool for building programs as **graphs**: boxes that do work, joi
 | 2 | [How state flows](day2_how_state_flows/README.md) | Predict a graph's output, then fix a bag that keeps losing things | 40 min |
 | 3 | [Pipelines, and watching them run](day3_pipelines/README.md) | Build a three-step text pipeline, then a step-by-step debugger | 60 min |
 | 4 | [When things go wrong](day4_when_things_go_wrong/README.md) | Fix a broken graph, draw graphs, and a challenge | 50 min |
-| 5 | [Capstone: create your hero](day5_capstone/README.md) | Build the Lanternfell hero creator, then play it | 90 min |
+| 5 | [Capstone: create your hero](day5_capstone/README.md) | Build the Grafholt hero creator, then play it | 90 min |
 
 ## By the end of the week you'll be able to
 
@@ -56,4 +56,4 @@ day2_how_state_flows/
 
 Open a terminal in the day's folder and work from there. You never need to look in another day's folder.
 
-Your capstone code goes in the `lanternfell/` folder at the top of the repo, because you'll keep adding to it every week.
+Your capstone code goes in the `grafholt/` folder at the top of the repo, because you'll keep adding to it every week.

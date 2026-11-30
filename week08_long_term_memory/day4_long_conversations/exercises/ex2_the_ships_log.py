@@ -17,14 +17,14 @@ from langgraph.graph import END, START, MessagesState, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
 
-from lanternfell.llm import get_model
-from lanternfell.notes import notes_block
+from grafholt.llm import get_model
+from grafholt.notes import notes_block
 
 MAX_TURNS = 8
 MAX_MESSAGES = 6
 KEEP = 2
 CAPTAIN_PROMPT = (
-    'You are the ferry captain on the river at Lanternfell. Chat with the passenger '
+    'You are the ferry captain on the river at Grafholt. Chat with the passenger '
     'in one or two short sentences.'
 )
 LOG_PROMPT = "Write up this conversation for the ship's log, in three sentences at most."

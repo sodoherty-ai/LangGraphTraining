@@ -20,16 +20,16 @@ from langgraph.graph.state import CompiledStateGraph
 from langgraph.store.base import BaseStore
 from langgraph.store.memory import InMemoryStore
 
-from lanternfell.llm import get_model
-from lanternfell.notes import check_note
-from lanternfell.show import run_and_show
+from grafholt.llm import get_model
+from grafholt.notes import check_note
+from grafholt.show import run_and_show
 
 MAX_TURNS = 4
 MAX_NOTES = 20
 EMPTY = 'The notebook is empty.'
 NOT_WRITTEN = 'Not written: a note should be short, and about the scout.'
 SYSTEM_PROMPT = (
-    'You are the quartermaster of the Lanternfell watch. Write down anything a scout '
+    'You are the quartermaster of the Grafholt watch. Write down anything a scout '
     'reports or asks for with write_note, one note at a time. Use read_notes when '
     'you need to know what they told you before. Answer in one or two short sentences.'
 )
@@ -51,7 +51,7 @@ def write_note(note: str, runtime: ToolRuntime[Context]) -> str:
 
     # The docstring above is for the model, so your instructions are here.
     #
-    # First check the note with check_note(note), from lanternfell.notes.
+    # First check the note with check_note(note), from grafholt.notes.
     # If it gives None, return NOT_WRITTEN and save nothing. If not, put
     # {'text': checked} in the store (runtime.store), where checked is what
     # check_note() gave back, in the namespace notebook(scout), where scout

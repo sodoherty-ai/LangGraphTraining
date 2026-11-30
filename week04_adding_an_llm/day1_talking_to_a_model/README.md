@@ -94,17 +94,17 @@ If the server needs a key, put it in `OPENAI_API_KEY`. If not, leave that empty.
 
 Then check git can't see your key. From the top of the repo, run `git status`. `.env` should **not** be in the list. If it is, stop and ask for help before you commit anything.
 
-Each provider has a default model, set in `lanternfell/llm.py`. Models get replaced every few months, so if yours is retired, put a newer name in `LLM_MODEL` in `.env`.
+Each provider has a default model, set in `grafholt/llm.py`. Models get replaced every few months, so if yours is retired, put a newer name in `LLM_MODEL` in `.env`.
 
 ## Learn: one helper for every provider
 
-**Open `lanternfell/llm.py` in your editor**, at the top of the repo. It's done for you, and you'll use it for the rest of the course. Its job is to read `.env` and hand back a model. The numbered comments match these points:
+**Open `grafholt/llm.py` in your editor**, at the top of the repo. It's done for you, and you'll use it for the rest of the course. Its job is to read `.env` and hand back a model. The numbered comments match these points:
 
 1. `load_dotenv()` reads `.env` and copies its settings into the environment, where `os.getenv()` can find them.
 2. It checks `LLM_PROVIDER`, and stops with a clear message if it's missing.
 3. It checks the API key is there **now**, rather than failing on the first call with a confusing error.
 4. It builds the model. Claude, OpenAI and Ollama each have their own class (`ChatAnthropic`, `ChatOpenAI`, `ChatOllama`), but they all share the same methods. So the rest of your code never needs to know which one it's talking to.
-5. It switches on a ticking timer, `⠹ Waiting for qwen3:8b... 4s`, which shows while the model works and disappears when the reply arrives. A big local model can take a while, and this way you can tell it's busy rather than stuck. The timer lives in `lanternfell/waiting.py`, and you don't need to read it yet. Week 9 goes further, and streams the reply word by word.
+5. It switches on a ticking timer, `⠹ Waiting for qwen3:8b... 4s`, which shows while the model works and disappears when the reply arrives. A big local model can take a while, and this way you can tell it's busy rather than stuck. The timer lives in `grafholt/waiting.py`, and you don't need to read it yet. Week 9 goes further, and streams the reply word by word.
 
 That last point is why the course has one `get_model()`. To switch provider, you change one line in `.env`, and nothing else.
 

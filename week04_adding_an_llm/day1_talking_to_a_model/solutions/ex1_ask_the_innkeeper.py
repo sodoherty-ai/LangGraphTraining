@@ -9,7 +9,7 @@ Check your work, from this day's folder:
 from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
 
-from lanternfell.llm import get_model
+from grafholt.llm import get_model
 
 SYSTEM_PROMPT = 'You are {name}, the innkeeper of the Sleeping Fox. Answer in one short sentence.'
 

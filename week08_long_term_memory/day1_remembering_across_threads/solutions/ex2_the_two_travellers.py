@@ -1,6 +1,6 @@
 """Day 1, exercise 2: the two travellers.
 
-Two travellers stop at the inn on their way through Lanternfell, again and
+Two travellers stop at the inn on their way through Grafholt, again and
 again. Each tells the innkeeper their usual order once, and from then on
 the innkeeper remembers it, on every visit (every thread), but never
 mixes up whose order is whose.

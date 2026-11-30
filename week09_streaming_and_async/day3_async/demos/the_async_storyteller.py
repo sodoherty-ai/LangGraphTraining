@@ -17,11 +17,11 @@ from langgraph.graph import END, START, MessagesState, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
 
-from lanternfell.llm import get_model
+from grafholt.llm import get_model
 
 MAX_TALES = 3
 STORYTELLER_PROMPT = (
-    'You are the old storyteller by the fire at the Lantern Inn in Lanternfell. '
+    'You are the old storyteller by the fire at the Lantern Inn in Grafholt. '
     'Tell a short tale about what the listener asks for, in four or five sentences.'
 )
 

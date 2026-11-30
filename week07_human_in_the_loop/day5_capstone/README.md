@@ -1,6 +1,6 @@
 # Day 5 capstone: the game asks you
 
-**Today:** Lanternfell's game master stops to ask you before anything risky, and when the story needs a real choice.
+**Today:** Grafholt's game master stops to ask you before anything risky, and when the story needs a real choice.
 **Time:** about 1 hour.
 
 **Before you start:** open a terminal in this day's folder. Every command on this page runs from there.
@@ -53,7 +53,7 @@ When the answer comes back with `Command(resume=...)`, it goes back down the sam
 
 ## Where the code goes
 
-Your code goes in a new file, **`lanternfell/choices.py`**, at the top of the repo. It's already there. Most of it is done for you: the game master with its new tools, and week 6's turn graph built around it. You write the parts marked Step 1 to Step 4. Each one's instructions are in its docstring, or in comments where the docstring is for the model.
+Your code goes in a new file, **`grafholt/choices.py`**, at the top of the repo. It's already there. Most of it is done for you: the game master with its new tools, and week 6's turn graph built around it. You write the parts marked Step 1 to Step 4. Each one's instructions are in its docstring, or in comments where the docstring is for the model.
 
 It **reuses** week 6's `saves.py` (for `new_game()`, `load_game()` and `undo()`) and week 5's `game_master.py`, so both capstones need to pass their tests.
 
@@ -105,13 +105,13 @@ uv run pytest
 The game's `__main__.py` needs this week's version. Copy it over yours, from this day's folder:
 
 ```bash
-cp solutions/lanternfell/__main__.py ../../lanternfell/__main__.py
+cp solutions/grafholt/__main__.py ../../grafholt/__main__.py
 ```
 
 Then from the top of the repo:
 
 ```bash
-uv run -m lanternfell
+uv run -m grafholt
 ```
 
 Choose last week's slot, or a new one. Walk to the Old Ruins and try to go north. Answer `no`, then try again and answer `yes`. Quit while a question is waiting, start the game again, and it asks you again. Try saying something like "I'm not sure where to go, help me decide", and see if the game master gives you a choice. How often it asks depends a lot on your model.

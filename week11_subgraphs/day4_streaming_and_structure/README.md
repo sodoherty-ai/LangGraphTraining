@@ -57,11 +57,11 @@ That was `qwen3:8b`. Your verse will be different. The numbered comments match t
 3. **The bard's words** come as `'messages'` parts, one piece at a time, as in week 9, with the bard's namespace.
 4. **The updates** come from both levels. `juggler: toss` and `juggler: catch` are steps inside the juggler. `festival: juggler` is the parent's own update, when the whole juggler node finishes.
 
-Why does this matter? A turn of Lanternfell runs graphs inside graphs. To show the player that the rules expert is searching, or to type out only the game master's words and not the story summary, you need to know where each part came from. That's tomorrow's capstone.
+Why does this matter? A turn of Grafholt runs graphs inside graphs. To show the player that the rules expert is searching, or to type out only the game master's words and not the story summary, you need to know where each part came from. That's tomorrow's capstone.
 
 ## A project made of parts
 
-Lanternfell has grown one file a week. Most of those files hold a graph:
+Grafholt has grown one file a week. Most of those files hold a graph:
 
 | File | Its graph | Week |
 |---|---|---|
@@ -125,4 +125,4 @@ xdg-open quiz.html    # Linux
 4. Lay out a big project with one file per subgraph, each with its own build function and tests, and a small parent that imports them.
 5. Translate at the edge, and import one way: parent to subgraph.
 
-**Tomorrow:** the capstone. Lanternfell gets a small main graph, with the game's turn and the rules expert as its subgraphs.
+**Tomorrow:** the capstone. Grafholt gets a small main graph, with the game's turn and the rules expert as its subgraphs.

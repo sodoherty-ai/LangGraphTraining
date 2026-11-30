@@ -3,7 +3,7 @@
 Run it from this day's folder, after setting up .env:
     uv run demos/the_fact_checker.py
 
-The healer of Lanternfell answers questions from the herbal, the town's
+The healer of Grafholt answers questions from the herbal, the town's
 book of plants. A wrong answer about herbs could make someone ill, so
 every answer is checked before you see it: first its citations, by
 code, then its facts, by the model. An answer that fails gets one more
@@ -24,8 +24,8 @@ from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
 from pydantic import BaseModel, Field
 
-from lanternfell.embeddings import get_embeddings
-from lanternfell.llm import get_model
+from grafholt.embeddings import get_embeddings
+from grafholt.llm import get_model
 
 MAX_QUESTIONS = 3
 MAX_ANSWERS = 2
@@ -50,7 +50,7 @@ HERBAL = [
     ),
 ]
 ANSWER_PROMPT = (
-    'You are the healer of Lanternfell. Answer the question in one or two sentences, '
+    'You are the healer of Grafholt. Answer the question in one or two sentences, '
     'using only the numbered sources below. After each fact, put the number of its '
     'source in square brackets, like [2]. If the sources do not answer the question, '
     f'say only: {DONT_KNOW}.'

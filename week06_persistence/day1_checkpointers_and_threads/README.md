@@ -9,7 +9,7 @@
 cd week06_persistence/day1_checkpointers_and_threads
 ```
 
-Every graph you've built so far forgets everything when `invoke()` returns. The Lanternfell game gets around that by handing the whole explorer back in on every turn. That works, but the game has to keep it safe, and if you quit, it's gone.
+Every graph you've built so far forgets everything when `invoke()` returns. The Grafholt game gets around that by handing the whole explorer back in on every turn. That works, but the game has to keep it safe, and if you quit, it's gone.
 
 A **checkpointer** fixes that. It saves the graph's state after every step. The next `invoke()` loads the saved state and carries on from there. This week needs no model, so `.env` doesn't matter, and everything runs instantly.
 

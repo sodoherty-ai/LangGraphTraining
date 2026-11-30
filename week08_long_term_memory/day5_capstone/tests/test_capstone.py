@@ -26,7 +26,7 @@ from langgraph.types import Command
 
 @pytest.fixture
 def memory(capstone):
-    return capstone('lanternfell.memory')
+    return capstone('grafholt.memory')
 
 
 def make_explorer(**changes) -> dict:
@@ -35,7 +35,7 @@ def make_explorer(**changes) -> dict:
         'hp': 20,
         'gold': 30,
         'inventory': {'potion': 1, 'rope': 2},
-        'log': ['Ada the Clever sets out from Lanternfell.'],
+        'log': ['Ada the Clever sets out from Grafholt.'],
         'turn': 0,
         'room': 'gate',
         'status': 'exploring',
@@ -129,7 +129,7 @@ def test_step1_heroes_never_share_memories(memory):
 def test_step2_remember_an_escape(memory):
     store = InMemoryStore()
     memory.remember_ending(store, 'Ada', make_explorer(status='escaped', room='tower', turn=9))
-    assert memory.recall(store, 'Ada') == ['Ada escaped Lanternfell by the Watchtower, on turn 9.']
+    assert memory.recall(store, 'Ada') == ['Ada escaped Grafholt by the Watchtower, on turn 9.']
 
 
 def test_step2_remember_a_death(memory):
@@ -167,7 +167,7 @@ def test_step2_the_ending_is_remembered_in_play(memory):
     store = InMemoryStore()
     graph = started(memory, store, room='crypt', inventory={'rusty key': 1}, found=['ruins'])
     turn(memory, graph, 'go east', None)
-    assert memory.recall(store, 'Ada') == ['Ada escaped Lanternfell by the Watchtower, on turn 1.']
+    assert memory.recall(store, 'Ada') == ['Ada escaped Grafholt by the Watchtower, on turn 1.']
 
 
 def test_step2_remembered_in_a_new_save(memory):

@@ -1,4 +1,4 @@
-"""Day 1, exercise 1: welcome to Lanternfell.
+"""Day 1, exercise 1: welcome to Grafholt.
 
 The graph is already built for you. Only the node is missing. The
 instructions are in the welcome() function below.
@@ -24,7 +24,7 @@ def welcome(state: WelcomeState) -> dict:
     """Greet the player by name.
 
     With {'name': 'Ada'} the graph should return:
-        {'name': 'Ada', 'greeting': 'Welcome to Lanternfell, Ada!'}
+        {'name': 'Ada', 'greeting': 'Welcome to Grafholt, Ada!'}
 
     1. Read the name out of the state:   state['name']
     2. Build the greeting string with an f-string.

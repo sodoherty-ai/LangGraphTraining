@@ -1,6 +1,6 @@
 """Day 1, exercise 1: the town crier.
 
-Lanternfell gets ready for the lantern festival: lanterns, then fiddles,
+Grafholt gets ready for the lantern festival: lanterns, then fiddles,
 then the bonfire. Each job takes a while, and the town crier calls out
 how it's going while the work is still under way.
 

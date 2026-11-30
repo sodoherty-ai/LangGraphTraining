@@ -1,6 +1,6 @@
 # Day 5 capstone: the game master
 
-**Today:** Lanternfell gets a game master: a model with tools, which plays out whatever the player types.
+**Today:** Grafholt gets a game master: a model with tools, which plays out whatever the player types.
 **Time:** about 1 hour.
 
 **Before you start:** open a terminal in this day's folder. Every command on this page runs from there.
@@ -39,7 +39,7 @@ The model chooses which tools to call, in what order, and how to describe what h
 
 ## Where the code goes
 
-Your code goes in a new file, **`lanternfell/game_master.py`**, at the top of the repo. It's already there, with the prompt, the state, the context, a `play()` helper, and `take_turn()`. You write the tools, the agent node, and the graph.
+Your code goes in a new file, **`grafholt/game_master.py`**, at the top of the repo. It's already there, with the prompt, the state, the context, a `play()` helper, and `take_turn()`. You write the tools, the agent node, and the graph.
 
 It **reuses** week 3's `explore.py`: `play()` calls its `take_turn()` to play each action. So the week 3 capstone needs to pass its tests.
 
@@ -107,13 +107,13 @@ uv run pytest
 The game's `__main__.py` needs this week's version. Copy it over yours, from this day's folder:
 
 ```bash
-cp solutions/lanternfell/__main__.py ../../lanternfell/__main__.py
+cp solutions/grafholt/__main__.py ../../grafholt/__main__.py
 ```
 
 Then from the top of the repo:
 
 ```bash
-uv run -m lanternfell
+uv run -m grafholt
 ```
 
 Try asking for several things at once. Try "rest until I'm healthy". Try heading east from the crypt without the key, however you ask.

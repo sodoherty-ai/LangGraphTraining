@@ -1,6 +1,6 @@
 """Day 1, exercise 1: the gatekeeper.
 
-The gatekeeper of Lanternfell asks every visitor's name before opening
+The gatekeeper of Grafholt asks every visitor's name before opening
 the gate. The graph pauses at the question, and carries on with the name.
 
 Check your work, from this day's folder:
@@ -33,7 +33,7 @@ def ask_name(state: GateState) -> dict:
 
 def open_gate(state: GateState) -> dict:
     """Done for you."""
-    return {'greeting': f'The gate creaks open. Welcome to Lanternfell, {state['visitor']}.'}
+    return {'greeting': f'The gate creaks open. Welcome to Grafholt, {state['visitor']}.'}
 
 
 def build_graph(checkpointer: BaseCheckpointSaver) -> CompiledStateGraph:

@@ -13,7 +13,7 @@ from langchain_core.documents import Document
 from langchain_core.vectorstores import InMemoryVectorStore
 from langgraph.runtime import Runtime
 
-from lanternfell.embeddings import WordEmbeddings
+from grafholt.embeddings import WordEmbeddings
 
 
 def make_retriever(documents, k=2):
