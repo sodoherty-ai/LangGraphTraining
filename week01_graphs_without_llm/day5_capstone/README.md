@@ -1,6 +1,6 @@
 # Day 5 capstone: create your hero
 
-**Today:** you start building **Hollowmere**, the text adventure you'll grow for the rest of the course.
+**Today:** you start building **Lanternfell**, the text adventure you'll grow for the rest of the course.
 **Time:** about 90 minutes.
 
 **Before you start:** open a terminal in this day's folder. Every command on this page runs from there.
@@ -12,8 +12,8 @@ cd week01_graphs_without_llm/day5_capstone
 Every adventure needs a hero. Today you'll build the hero creator: you give it a name and a class, and it rolls your stats, works out your health and gold, gives you a title, and prints your character sheet. When you're done, you can play it:
 
 ```
-$ uv run -m hollowmere
-Welcome to Hollowmere.
+$ uv run -m lanternfell
+Welcome to Lanternfell.
 
 What is your name, traveller? Ada
 Choose your path (warrior, mage, rogue): mage
@@ -33,9 +33,9 @@ It's a five-step pipeline. You'll use everything from this week: state, nodes, t
 
 ## Where the code goes
 
-Your code goes in **`hollowmere/character.py`** at the top of the repo, not in this day's folder. The file is already there with the state, some useful constants, and an empty function for each step. Each function's docstring has a short version of its step, so you can work in the file and only come back here for the details. The game itself, `hollowmere/__main__.py`, is already written. You don't need to touch it.
+Your code goes in **`lanternfell/character.py`** at the top of the repo, not in this day's folder. The file is already there with the state, some useful constants, and an empty function for each step. Each function's docstring has a short version of its step, so you can work in the file and only come back here for the details. The game itself, `lanternfell/__main__.py`, is already written. You don't need to touch it.
 
-Hollowmere lives at the top of the repo because it isn't a one-day exercise. It's *your* project, and you'll keep adding to it every week. This day's folder only holds the tests that check it, and a reference solution.
+Lanternfell lives at the top of the repo because it isn't a one-day exercise. It's *your* project, and you'll keep adding to it every week. This day's folder only holds the tests that check it, and a reference solution.
 
 ## The graph you're building
 
@@ -68,7 +68,7 @@ class HeroState(TypedDict, total=False):
 
 ## Work through it one step at a time
 
-**Open `hollowmere/character.py` in your editor now** (it's in the `hollowmere` folder at the top of the repo). You'll fill in one function per step, from top to bottom.
+**Open `lanternfell/character.py` in your editor now** (it's in the `lanternfell` folder at the top of the repo). You'll fill in one function per step, from top to bottom.
 
 Each step has its own tests. Do a step, run its tests, and only move on when they pass.
 
@@ -203,7 +203,7 @@ The last line should say `21 passed`.
 Then play:
 
 ```bash
-uv run -m hollowmere
+uv run -m lanternfell
 ```
 
 Roll a few heroes. Try each class.
@@ -211,12 +211,12 @@ Roll a few heroes. Try each class.
 ## Stretch goals (no tests)
 
 1. **Watch it build.** Add a `--debug` flag to `__main__.py` that streams the graph with `stream_mode='updates'` and prints what each node decided. (`'--debug' in sys.argv` tells you whether the flag was given, after `import sys`.)
-2. **Draw it.** Save your graph's Mermaid diagram to `hollowmere/GRAPH.md`.
+2. **Draw it.** Save your graph's Mermaid diagram to `lanternfell/GRAPH.md`.
 3. **Lucky heroes.** Add a sixth node, `lucky_find`, between `work_out_hp_and_gold` and `choose_title`. If any stat is 18, the hero finds 50 extra gold. Step 6's test will now fail, because it checks the graph's exact shape. That's expected for a stretch goal.
 
 ## Stuck?
 
-The reference version is in `solutions/hollowmere/character.py` in this day's folder. Try each step properly first. If you're stuck on one step, look at only that function, close it, and write your own.
+The reference version is in `solutions/lanternfell/character.py` in this day's folder. Try each step properly first. If you're stuck on one step, look at only that function, close it, and write your own.
 
 ## Quiz: the whole week
 
@@ -234,4 +234,4 @@ Pick an answer and it tells you straight away whether you were right, and why.
 
 You can now build graphs, predict what they do, debug them, and draw them, and you have the start of a game.
 
-**Next week:** state in depth. You'll learn **reducers**, which fix the "replace instead of add" problem for good, and Hollowmere gets an inventory and an adventure log.
+**Next week:** state in depth. You'll learn **reducers**, which fix the "replace instead of add" problem for good, and Lanternfell gets an inventory and an adventure log.

@@ -16,7 +16,7 @@ from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
 from pydantic import BaseModel, Field
 
-from hollowmere.llm import get_model
+from lanternfell.llm import get_model
 
 ORDER_PROMPT = 'Read the order for the potion shop from this customer message.'
 

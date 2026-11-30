@@ -21,7 +21,7 @@ from langgraph.runtime import Runtime
 
 @pytest.fixture
 def narrator(capstone):
-    return capstone('hollowmere.narrator')
+    return capstone('lanternfell.narrator')
 
 
 def make_explorer(**changes) -> dict:
@@ -30,7 +30,7 @@ def make_explorer(**changes) -> dict:
         'hp': 20,
         'gold': 30,
         'inventory': {'potion': 1},
-        'log': ['Ada the Clever sets out from Hollowmere.'],
+        'log': ['Ada the Clever sets out from Lanternfell.'],
         'turn': 1,
         'room': 'gate',
         'status': 'exploring',

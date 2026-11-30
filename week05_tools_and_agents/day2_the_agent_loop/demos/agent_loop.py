@@ -20,8 +20,8 @@ from langgraph.graph.state import CompiledStateGraph
 from langgraph.prebuilt import ToolNode
 from langgraph.runtime import Runtime
 
-from hollowmere.llm import get_model
-from hollowmere.show import run_and_show
+from lanternfell.llm import get_model
+from lanternfell.show import run_and_show
 
 SYSTEM_PROMPT = (
     'You are the dice keeper at the Sleeping Fox. Use the roll_dice tool for every roll, '

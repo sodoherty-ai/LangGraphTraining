@@ -1,6 +1,6 @@
 # Day 5 capstone: inventory and adventure log
 
-**Today:** your hero leaves town. Hollowmere gets an inventory, a shop, an adventure log, and a graph that runs one turn of the game.
+**Today:** your hero leaves town. Lanternfell gets an inventory, a shop, an adventure log, and a graph that runs one turn of the game.
 **Time:** about 90 minutes.
 
 **Before you start:** open a terminal in this day's folder. Every command on this page runs from there.
@@ -12,7 +12,7 @@ cd week02_state_in_depth/day5_capstone
 Last week you built the hero creator. This week the hero gets to do something. When you're done, you can play it:
 
 ```
-Ada the Clever sets out from Hollowmere.
+Ada the Clever sets out from Lanternfell.
 The shop sells: torch (5 gold), rope (8 gold), potion (12 gold).
 Type buy <item>, search, use <item> or rest. Type quit to stop.
 
@@ -33,7 +33,7 @@ You'll use everything from this week: reducers from `operator`, a reducer you wr
 
 ## Where the code goes
 
-Your code goes in **`hollowmere/adventure.py`** at the top of the repo, next to last week's `character.py`. The file is already there, with the constants, the state classes, two finished nodes and an empty function for each step. Each function's docstring has a short version of its step.
+Your code goes in **`lanternfell/adventure.py`** at the top of the repo, next to last week's `character.py`. The file is already there, with the constants, the state classes, two finished nodes and an empty function for each step. Each function's docstring has a short version of its step.
 
 You need a working `character.py` from week 1 to play the game at the end, but not for the tests.
 
@@ -86,7 +86,7 @@ class TurnState(TypedDict, total=False):   # the OVERALL state
 
 ## Work through it one step at a time
 
-**Open `hollowmere/adventure.py` in your editor now** (it's in the `hollowmere` folder at the top of the repo). You'll fill in one function per step, from top to bottom. Do a step, run its tests, and only move on when they pass.
+**Open `lanternfell/adventure.py` in your editor now** (it's in the `lanternfell` folder at the top of the repo). You'll fill in one function per step, from top to bottom. Do a step, run its tests, and only move on when they pass.
 
 ### Step 1: merge_counts
 
@@ -212,7 +212,7 @@ Two small functions that the game calls.
 
 - `hp` and `gold` come from the hero.
 - `inventory` is a **copy** of the `STARTING_KIT` for the hero's class. Use `dict(...)` to copy it, or the first potion you drink is taken out of `STARTING_KIT` itself.
-- `log` starts with one line: `'Ada the Clever sets out from Hollowmere.'`, using the hero's name and title.
+- `log` starts with one line: `'Ada the Clever sets out from Lanternfell.'`, using the hero's name and title.
 - `turn` starts at 0.
 
 `take_turn(adventurer, action)` runs one turn. Invoke the graph with everything in the adventurer, plus the action. `{**adventurer, 'action': action}` builds that dict. Return the result.
@@ -231,17 +231,17 @@ uv run pytest
 
 The last line should say `37 passed`.
 
-The game itself, `hollowmere/__main__.py`, needs one change to start the adventure after you've made your hero. The new version is in this day's `solutions/` folder. Copy it over yours:
+The game itself, `lanternfell/__main__.py`, needs one change to start the adventure after you've made your hero. The new version is in this day's `solutions/` folder. Copy it over yours:
 
 ```bash
-cp solutions/hollowmere/__main__.py ../../hollowmere/__main__.py      # macOS and Linux
-copy solutions\hollowmere\__main__.py ..\..\hollowmere\__main__.py    # Windows
+cp solutions/lanternfell/__main__.py ../../lanternfell/__main__.py      # macOS and Linux
+copy solutions\lanternfell\__main__.py ..\..\lanternfell\__main__.py    # Windows
 ```
 
 Then play:
 
 ```bash
-uv run -m hollowmere
+uv run -m lanternfell
 ```
 
 Buy things, search a few times, and drink your potions. Type `quit` to stop.
@@ -254,7 +254,7 @@ Buy things, search a few times, and drink your potions. Type `quit` to stop.
 
 ## Stuck?
 
-The reference version is in `solutions/hollowmere/adventure.py` in this day's folder. Try each step properly first. If you're stuck on one step, look at only that function, close it, and write your own.
+The reference version is in `solutions/lanternfell/adventure.py` in this day's folder. Try each step properly first. If you're stuck on one step, look at only that function, close it, and write your own.
 
 ## Quiz: the whole week
 
@@ -268,6 +268,6 @@ xdg-open quiz.html    # Linux
 
 ## Week 2 done
 
-You can now control exactly how updates combine, write your own reducers, choose the right kind of state class, and give a graph a clean public face. Hollowmere has an inventory, a shop and an adventure log.
+You can now control exactly how updates combine, write your own reducers, choose the right kind of state class, and give a graph a clean public face. Lanternfell has an inventory, a shop and an adventure log.
 
 **Next week:** branching and loops. Instead of running every node and ignoring most of them, the graph will choose where to go next, and the hero gets a map to explore.

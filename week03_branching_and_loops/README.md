@@ -12,7 +12,7 @@ Still no AI this week. The decisions are plain Python, so you can see exactly wh
 | 2 | [Loops](day2_loops/README.md) | Count down a rocket launch, then stop a ball that bounces too long | 45 min |
 | 3 | [Command](day3_command/README.md) | Guard a castle gate, then run a traffic light | 40 min |
 | 4 | [Choosing and debugging](day4_choosing_and_debugging/README.md) | Fix a buggy library, then build a riddle door from scratch | 50 min |
-| 5 | [Capstone: explore the map](day5_capstone/README.md) | Walk Hollowmere's map, with a locked door, a trap and a maze | 2 hours |
+| 5 | [Capstone: explore the map](day5_capstone/README.md) | Walk Lanternfell's map, with a locked door, a trap and a maze | 2 hours |
 
 ## By the end of the week you'll be able to
 

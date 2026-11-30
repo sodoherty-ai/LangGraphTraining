@@ -41,13 +41,13 @@ def test_ex1_the_forge_is_a_node(load):
 
 def test_ex2_no_line_comes_out_twice(load):
     exercise = load('ex2_the_town_crier')
-    result = exercise.build_graph().invoke({'news': ['Good morning.'], 'town': 'Hollowmere'})
+    result = exercise.build_graph().invoke({'news': ['Good morning.'], 'town': 'Lanternfell'})
     assert result['news'] == [
         'Good morning.',
         'The mill is turning again.',
         'The ferry runs at dawn tomorrow.',
         'Ding! Ding! Ding!',
-        'Hear ye, people of Hollowmere! The news is read.',
+        'Hear ye, people of Lanternfell! The news is read.',
     ]
 
 

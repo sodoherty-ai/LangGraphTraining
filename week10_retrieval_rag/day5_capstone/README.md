@@ -1,6 +1,6 @@
 # Day 5 capstone: the rules expert
 
-**Today:** Hollowmere's players get a rules expert. It answers questions from the game's rulebook, cites the rules it used, and says "I don't know" rather than make one up.
+**Today:** Lanternfell's players get a rules expert. It answers questions from the game's rulebook, cites the rules it used, and says "I don't know" rather than make one up.
 **Time:** about 1 hour.
 
 **Before you start:** open a terminal in this day's folder. Every command on this page runs from there.
@@ -52,11 +52,11 @@ There are two ways to "I don't know". The model can say it, when the rules it wa
 
 ## Where the code goes
 
-Your code goes in a new file, **`hollowmere/rules.py`**, at the top of the repo. It's already there, with the rulebook beside it in **`hollowmere/rulebook.md`**. Open the rulebook first and have a read: it's ordinary Markdown, with a `##` heading for each part of the game. Everything the rules expert knows comes from that file.
+Your code goes in a new file, **`lanternfell/rules.py`**, at the top of the repo. It's already there, with the rulebook beside it in **`lanternfell/rulebook.md`**. Open the rulebook first and have a read: it's ordinary Markdown, with a `##` heading for each part of the game. Everything the rules expert knows comes from that file.
 
 Most of `rules.py` is done for you: the prompts, the routers, `rewrite`, `answer`, `finish`, `give_up`, the graph, and the terminal. You write the parts marked Step 1 to Step 3. Each one's instructions are in its docstring.
 
-The rules expert doesn't use the game's code at all, only `hollowmere/llm.py` and `hollowmere/embeddings.py`. That's deliberate: it knows the game only through its rulebook, just as a player would.
+The rules expert doesn't use the game's code at all, only `lanternfell/llm.py` and `lanternfell/embeddings.py`. That's deliberate: it knows the game only through its rulebook, just as a player would.
 
 ## Step 1: the rulebook, in chunks
 
@@ -94,7 +94,7 @@ From the top of the repo:
 
 ```bash
 cd ../..
-uv run -m hollowmere.rules
+uv run -m lanternfell.rules
 ```
 
 Each step prints as it happens, using week 9's two-mode stream, so you're not left staring at a quiet terminal while the model works. A question takes several model calls: one per rule found, one to answer, and one to check. On a small local model, that's worth the wait for an answer you can trust.
@@ -149,7 +149,7 @@ xdg-open quiz.html    # Linux
 ## If you want more
 
 1. **Headings in the text.** A rule like "Rest to get 2 HP back" never says "Potions and resting". Make `split_rulebook()` put the section at the start of each chunk's text, like `'Potions and resting: Rest to get 2 HP back.'`, and see whether "how do I heal?" finds better rules.
-2. **Ask from the game.** Add a `/rules` route to week 9's `hollowmere/live.py` that streams the rules expert's answer, and a box in `page.html` to ask it. Players can then ask mid-game.
+2. **Ask from the game.** Add a `/rules` route to week 9's `lanternfell/live.py` that streams the rules expert's answer, and a box in `page.html` to ask it. Players can then ask mid-game.
 3. **A minimum score.** Use week 8's minimum score in `retrieve`, with `similarity_search_with_score()`, so hopeless rules are never graded at all. That saves a model call for each one.
 
 ## This week you learned
@@ -161,4 +161,4 @@ xdg-open quiz.html    # Linux
 5. Check the answer: citations by code, facts by a model with a structured verdict. Retry once, with the reason.
 6. "I don't know" is a real answer. When the sources can't support one, your code says it.
 
-**Next week:** Hollowmere's code has grown a lot. You'll break it into subgraphs: smaller graphs with their own state, joined into one.
+**Next week:** Lanternfell's code has grown a lot. You'll break it into subgraphs: smaller graphs with their own state, joined into one.

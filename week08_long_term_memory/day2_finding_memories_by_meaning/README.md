@@ -17,7 +17,7 @@ An **embedding model** turns a piece of text into a long list of numbers. Texts 
 
 ## Choosing an embedding model
 
-Like the chat model, the embedding model is chosen in your `.env`, and `hollowmere/embeddings.py` reads it. Copy these lines from `.env.example` if your `.env` doesn't have them yet:
+Like the chat model, the embedding model is chosen in your `.env`, and `lanternfell/embeddings.py` reads it. Copy these lines from `.env.example` if your `.env` doesn't have them yet:
 
 ```
 EMBEDDINGS_PROVIDER=words
@@ -63,7 +63,7 @@ Who is scared?
 
 The numbered comments match these points:
 
-1. **`InMemoryStore(index=...)`** makes a store that embeds what you put in it. The index needs the embedding model (`'embed'`), how many numbers it makes (`'dims'`), and which keys of each dict to embed (`'fields'`). `memory_index()` in `hollowmere/embeddings.py` builds all three for you, embedding the `'text'` key.
+1. **`InMemoryStore(index=...)`** makes a store that embeds what you put in it. The index needs the embedding model (`'embed'`), how many numbers it makes (`'dims'`), and which keys of each dict to embed (`'fields'`). `memory_index()` in `lanternfell/embeddings.py` builds all three for you, embedding the `'text'` key.
 2. **`put()` is just as yesterday.** The `'text'` is embedded as it's saved.
 3. **`search(namespace, query=question)`** embeds the question too, and returns the closest items first. `limit=` still caps how many.
 4. **Each result has a `.score`.** Higher means closer. Without `query=`, the score is `None`, because nothing was compared.

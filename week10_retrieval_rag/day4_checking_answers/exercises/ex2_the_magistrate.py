@@ -1,6 +1,6 @@
 """Day 4, exercise 2: the magistrate.
 
-The magistrate of Hollowmere answers questions about the town's laws,
+The magistrate of Lanternfell answers questions about the town's laws,
 and a wrong answer could land someone in the stocks. So each answer is
 checked against the laws it cites before anyone hears it. If it fails,
 the magistrate tries once more. If that fails too, the answer is "I
@@ -23,8 +23,8 @@ from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
 from pydantic import BaseModel, Field
 
-from hollowmere.embeddings import get_embeddings
-from hollowmere.llm import get_model
+from lanternfell.embeddings import get_embeddings
+from lanternfell.llm import get_model
 
 MAX_QUESTIONS = 3
 MAX_ANSWERS = 2
@@ -49,7 +49,7 @@ LAWS = [
     ),
 ]
 ANSWER_PROMPT = (
-    'You are the magistrate of Hollowmere. Answer the question in one or two sentences, '
+    'You are the magistrate of Lanternfell. Answer the question in one or two sentences, '
     'using only the numbered laws below. After each fact, put the number of its law in '
     'square brackets, like [2]. If the laws do not answer the question, say only: '
     f'{DONT_KNOW}.'

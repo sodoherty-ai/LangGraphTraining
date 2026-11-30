@@ -12,7 +12,7 @@ import random
 from langchain.tools import tool
 from langchain_core.messages import HumanMessage, SystemMessage
 
-from hollowmere.llm import get_model
+from lanternfell.llm import get_model
 
 SYSTEM_PROMPT = (
     'You are the dice keeper at the Sleeping Fox. When someone asks for a roll, '

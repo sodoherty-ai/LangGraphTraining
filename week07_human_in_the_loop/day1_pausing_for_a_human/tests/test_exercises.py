@@ -36,7 +36,7 @@ def test_ex1_give_name_opens_the_gate(load):
     graph = exercise.build_graph(InMemorySaver())
     exercise.arrive(graph, config('ada'))
     greeting = exercise.give_name(graph, config('ada'), 'Ada')
-    assert greeting == 'The gate creaks open. Welcome to Hollowmere, Ada.'
+    assert greeting == 'The gate creaks open. Welcome to Lanternfell, Ada.'
     assert graph.get_state(config('ada')).next == (), 'the run should have finished'
 
 

@@ -18,10 +18,10 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
 
-from hollowmere.llm import get_model
+from lanternfell.llm import get_model
 
 BARD_PROMPT = (
-    'You are a bard at the harvest festival in Hollowmere, a misty fantasy village. '
+    'You are a bard at the harvest festival in Lanternfell, a misty fantasy village. '
     'Sing four short lines of verse about the topic. Reply with the verse only.'
 )
 

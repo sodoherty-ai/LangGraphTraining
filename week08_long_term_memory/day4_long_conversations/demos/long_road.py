@@ -12,7 +12,7 @@ the lesson.
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, trim_messages
 from langchain_core.messages.utils import count_tokens_approximately
 
-SYSTEM_PROMPT = 'You are a guide walking with the player through Hollowmere.'
+SYSTEM_PROMPT = 'You are a guide walking with the player through Lanternfell.'
 WALK = [
     ('We set off from the North Gate.', 'The gate creaks shut behind us.'),
     ('What is that sound?', 'Only crows, circling the wood.'),

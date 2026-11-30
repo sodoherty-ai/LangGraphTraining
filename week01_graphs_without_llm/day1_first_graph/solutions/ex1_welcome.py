@@ -1,4 +1,4 @@
-"""Day 1, exercise 1: welcome to Hollowmere. (Reference solution)
+"""Day 1, exercise 1: welcome to Lanternfell. (Reference solution)
 
 The graph is already built for you. Only the node is missing. The
 instructions are in the welcome() function below.
@@ -24,14 +24,14 @@ def welcome(state: WelcomeState) -> dict:
     """Greet the player by name.
 
     With {'name': 'Ada'} the graph should return:
-        {'name': 'Ada', 'greeting': 'Welcome to Hollowmere, Ada!'}
+        {'name': 'Ada', 'greeting': 'Welcome to Lanternfell, Ada!'}
 
     1. Read the name out of the state:   state['name']
     2. Build the greeting string with an f-string.
     3. Return a dict with ONE key, 'greeting', holding that string.
        (Remember: a node returns only what it changes.)
     """
-    return {'greeting': f'Welcome to Hollowmere, {state['name']}!'}
+    return {'greeting': f'Welcome to Lanternfell, {state['name']}!'}
 
 
 def build_graph() -> CompiledStateGraph:

@@ -1,6 +1,6 @@
 # Day 5 capstone: characters who remember you
 
-**Today:** Hollowmere's innkeeper remembers your hero across every save, the game master takes notes about you, and a long adventure is summarised so it never loses the plot.
+**Today:** Lanternfell's innkeeper remembers your hero across every save, the game master takes notes about you, and a long adventure is summarised so it never loses the plot.
 **Time:** about 1 hour.
 
 **Before you start:** open a terminal in this day's folder. Every command on this page runs from there.
@@ -9,7 +9,7 @@
 cd week08_long_term_memory/day5_capstone
 ```
 
-Until now, every save slot was a world of its own. Die in the Crypt as Ada, start a new game as Ada, and nobody in Hollowmere had ever heard of you. When you're done today, it plays like this:
+Until now, every save slot was a world of its own. Die in the Crypt as Ada, start a new game as Ada, and nobody in Lanternfell had ever heard of you. When you're done today, it plays like this:
 
 ```
 Which save slot? Type a new name to start a new game: second-try
@@ -18,7 +18,7 @@ What is your name, traveller? Ada
 At the Lantern Inn, by the North Gate:
 Ada! I heard the Crypt nearly had you last time. Mind the traps, and take a torch.
 
-Ada the Clever sets out from Hollowmere.
+Ada the Clever sets out from Lanternfell.
 ```
 
 And within one long adventure, the game master keeps a short story so far, so it remembers the woodcutter you met twenty turns ago, without being sent every word since.
@@ -31,7 +31,7 @@ This week you met both kinds. Today the game uses them together:
 |---|---|---|
 | Holds | each save slot: the explorer, the story so far, any question waiting | each hero's memories, by name |
 | Shared by | one slot only | every slot |
-| Saved to | `hollowmere_saves.sqlite` | `hollowmere_memories.sqlite` |
+| Saved to | `lanternfell_saves.sqlite` | `lanternfell_memories.sqlite` |
 | `undo` | takes back a turn | doesn't touch it: memories stay |
 
 The turn graph doesn't change shape. It's still week 6's, with week 7's game master inside, now compiled with a store as well:
@@ -52,7 +52,7 @@ The story so far lives in the **checkpointer**, not the store, because it belong
 
 ## Where the code goes
 
-Your code goes in a new file, **`hollowmere/memory.py`**, at the top of the repo. It's already there. Most of it is done for you: the game master with its memories, the turn graph with a store, and the file the memories are saved in. You write the parts marked Step 1 to Step 4. Each one's instructions are in its docstring, or in comments where the docstring is for the model.
+Your code goes in a new file, **`lanternfell/memory.py`**, at the top of the repo. It's already there. Most of it is done for you: the game master with its memories, the turn graph with a store, and the file the memories are saved in. You write the parts marked Step 1 to Step 4. Each one's instructions are in its docstring, or in comments where the docstring is for the model.
 
 It **reuses** week 7's `choices.py` (for its tools, and for `play()`, `answer()` and `waiting_question()`), week 6's `saves.py` and week 5's `game_master.py`, so those capstones need to pass their tests.
 
@@ -103,18 +103,18 @@ uv run pytest
 The game's `__main__.py` needs this week's version. Copy it over yours, from this day's folder:
 
 ```bash
-cp solutions/hollowmere/__main__.py ../../hollowmere/__main__.py
+cp solutions/lanternfell/__main__.py ../../lanternfell/__main__.py
 ```
 
 Then from the top of the repo:
 
 ```bash
-uv run -m hollowmere
+uv run -m lanternfell
 ```
 
 Start a new slot, and the innkeeper greets a new face. Tell the game master something about your hero, like "Ada is terrified of spiders, remember that". Play until the adventure ends: escape, or walk into the Crypt with low HP. Then start **another** new slot with the same name, and listen to the innkeeper. Try a different name too: nobody remembers them.
 
-The memories are in `hollowmere_memories.sqlite` at the top of the repo. Delete it to make Hollowmere forget everyone. Your save slots are in their own file, so they don't change.
+The memories are in `lanternfell_memories.sqlite` at the top of the repo. Delete it to make Lanternfell forget everyone. Your save slots are in their own file, so they don't change.
 
 How well the game master uses its memories, and how often it saves new ones, depends a lot on your model. Week 4, day 1 recommends models that are better with tools.
 

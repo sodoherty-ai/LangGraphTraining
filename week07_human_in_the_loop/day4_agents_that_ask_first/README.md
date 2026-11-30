@@ -130,4 +130,4 @@ xdg-open quiz.html    # Linux
 4. `interrupt_before` and `interrupt_after` are breakpoints: they pause before or after a node every time, with no code inside it.
 5. Carry on from a breakpoint with `invoke(None, config)`. Use breakpoints for debugging, and `interrupt()` for asking people.
 
-**Tomorrow:** the capstone. Hollowmere's game master asks you before anything risky.
+**Tomorrow:** the capstone. Lanternfell's game master asks you before anything risky.

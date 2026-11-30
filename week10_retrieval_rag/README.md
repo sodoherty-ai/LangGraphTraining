@@ -1,8 +1,8 @@
 # Week 10: Retrieval (RAG)
 
-Hollowmere has players now, and players have questions. A chat model will answer every one of them, and make up the answers it doesn't know. This week you'll teach a graph to look things up first: search a pile of documents by meaning, answer only from what it found, cite where each fact came from, check its own work, and say "I don't know" when the documents don't say.
+Lanternfell has players now, and players have questions. A chat model will answer every one of them, and make up the answers it doesn't know. This week you'll teach a graph to look things up first: search a pile of documents by meaning, answer only from what it found, cite where each fact came from, check its own work, and say "I don't know" when the documents don't say.
 
-By the end of the week, Hollowmere has a rules expert: a player support assistant that answers from the game's rulebook, with citations, and refuses to make up rules.
+By the end of the week, Lanternfell has a rules expert: a player support assistant that answers from the game's rulebook, with citations, and refuses to make up rules.
 
 ## This week
 

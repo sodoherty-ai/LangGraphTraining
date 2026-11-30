@@ -11,7 +11,7 @@ From this day's folder:
 
 from langchain_core.vectorstores import InMemoryVectorStore
 
-from hollowmere.embeddings import WordEmbeddings
+from lanternfell.embeddings import WordEmbeddings
 
 # ---------- Exercise 1: the bestiary ----------
 

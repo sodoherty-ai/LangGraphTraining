@@ -10,7 +10,7 @@ The numbered comments match the lesson.
 
 from langgraph.store.memory import InMemoryStore
 
-from hollowmere.embeddings import describe, get_embeddings, memory_index
+from lanternfell.embeddings import describe, get_embeddings, memory_index
 
 RUMOURS = ('inn', 'rumours')
 HEARD = [

@@ -17,7 +17,7 @@ from langgraph.graph import END, START, MessagesState, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
 
-from hollowmere.llm import get_model
+from lanternfell.llm import get_model
 
 MAX_ROUNDS = 3
 MINSTREL_PROMPT = 'You are a minstrel at the Lantern Inn. Sing a four-line verse about the topic.'

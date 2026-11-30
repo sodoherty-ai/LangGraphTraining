@@ -1,7 +1,7 @@
 """Day 1, exercise 1: the bestiary.
 
 The hunters' lodge keeps a bestiary: a book of every beast seen around
-Hollowmere. A hunter describes what they saw, and the bestiary names the
+Lanternfell. A hunter describes what they saw, and the bestiary names the
 beasts it could have been.
 
 Check your work, from this day's folder:
@@ -12,7 +12,7 @@ from langchain_core.documents import Document
 from langchain_core.embeddings import Embeddings
 from langchain_core.vectorstores import InMemoryVectorStore
 
-from hollowmere.embeddings import describe, get_embeddings
+from lanternfell.embeddings import describe, get_embeddings
 
 MIN_SCORE = 0.2
 BEASTS = {

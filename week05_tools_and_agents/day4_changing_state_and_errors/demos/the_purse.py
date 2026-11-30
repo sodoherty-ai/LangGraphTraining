@@ -19,11 +19,11 @@ from langgraph.prebuilt import ToolNode, tools_condition
 from langgraph.runtime import Runtime
 from langgraph.types import Command
 
-from hollowmere.llm import get_model
-from hollowmere.show import run_and_show
+from lanternfell.llm import get_model
+from lanternfell.show import run_and_show
 
 SYSTEM_PROMPT = (
-    "You look after the player's purse at the Hollowmere market. Use count_gold to see "
+    "You look after the player's purse at the Lanternfell market. Use count_gold to see "
     'how much they have, and spend to pay for each thing they buy, one at a time. '
     'Then tell them what they bought, in one or two sentences.'
 )

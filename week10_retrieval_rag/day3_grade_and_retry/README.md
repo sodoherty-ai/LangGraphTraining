@@ -37,7 +37,7 @@ One thing never changes: the question. The rewrite goes in a separate key, `sear
 
 ## Learn: the archivist
 
-**Open `demos/the_archivist.py` in your editor.** The town archive holds four records. Ask the archivist why the mill stopped, then ask something the archive doesn't cover, like who the king of Hollowmere is, and watch her search again in other words before she gives up. Run it:
+**Open `demos/the_archivist.py` in your editor.** The town archive holds four records. Ask the archivist why the mill stopped, then ask something the archive doesn't cover, like who the king of Lanternfell is, and watch her search again in other words before she gives up. Run it:
 
 ```bash
 uv run demos/the_archivist.py
@@ -52,12 +52,12 @@ You ask: why did the mill stop working?
   1 of 2 records help
 Archivist: The mill stopped working because the river froze during the long winter, as recorded in the weather logs [1].
 
-You ask: who is the king of hollowmere?
-  Searching for: who is the king of hollowmere?
+You ask: who is the king of lanternfell?
+  Searching for: who is the king of lanternfell?
   0 of 2 records help
-  Searching for: king of hollowmere
+  Searching for: king of lanternfell
   0 of 2 records help
-  Searching for: who rules hollowmere?
+  Searching for: who rules lanternfell?
   0 of 2 records help
 Archivist: I don't know. Nothing in the archive covers that.
 

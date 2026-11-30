@@ -12,7 +12,7 @@ from typing import Literal
 from langchain_core.messages import HumanMessage, SystemMessage
 from pydantic import BaseModel, Field
 
-from hollowmere.llm import get_model
+from lanternfell.llm import get_model
 
 
 # 1. The shape you want, as a Pydantic class. The docstring and each

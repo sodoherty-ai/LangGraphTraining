@@ -13,7 +13,7 @@ from uuid import uuid4
 from langgraph.store.base import BaseStore
 from langgraph.store.memory import InMemoryStore
 
-from hollowmere.embeddings import describe, get_embeddings, memory_index
+from lanternfell.embeddings import describe, get_embeddings, memory_index
 
 SAGE = ('sage', 'memories')
 MIN_SCORE = 0.2

@@ -94,4 +94,4 @@ xdg-open quiz.html    # Linux
 4. `invoke(None, fork_config)` runs the new branch.
 5. `as_node` says which node the update counts as, which decides what runs next.
 
-**Tomorrow:** the capstone. Hollowmere gets save slots, and an undo command.
+**Tomorrow:** the capstone. Lanternfell gets save slots, and an undo command.

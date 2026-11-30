@@ -1,8 +1,8 @@
 # Week 11: Subgraphs
 
-Hollowmere has grown one file a week, and most of those files hold a graph: the map, the game master, the saved turn, the rules expert. This week you'll learn to put whole graphs inside other graphs, as parts. A part keeps its own state and its own tests, and a small graph on top joins the parts together.
+Lanternfell has grown one file a week, and most of those files hold a graph: the map, the game master, the saved turn, the rules expert. This week you'll learn to put whole graphs inside other graphs, as parts. A part keeps its own state and its own tests, and a small graph on top joins the parts together.
 
-By the end of the week, Hollowmere has a small main graph that sends each thing the player types to the right part: a move goes to the game's turn, and a question goes to week 10's rules expert, in the middle of a game.
+By the end of the week, Lanternfell has a small main graph that sends each thing the player types to the right part: a move goes to the game's turn, and a question goes to week 10's rules expert, in the middle of a game.
 
 ## This week
 

@@ -1,6 +1,6 @@
 # Day 5 capstone: a game made of parts
 
-**Today:** Hollowmere gets a small main graph that decides who handles what the player typed. The game's turn and week 10's rules expert become its subgraphs, so players can ask about the rules in the middle of a game.
+**Today:** Lanternfell gets a small main graph that decides who handles what the player typed. The game's turn and week 10's rules expert become its subgraphs, so players can ask about the rules in the middle of a game.
 **Time:** about 45 minutes.
 
 **Before you start:** open a terminal in this day's folder. Every command on this page runs from there.
@@ -9,7 +9,7 @@
 cd week11_subgraphs/day5_capstone
 ```
 
-Last week's rules expert has one problem: to ask it anything, you quit the game and run `uv run -m hollowmere.rules`. When you're done today, you ask it mid-game, and carry on playing:
+Last week's rules expert has one problem: to ask it anything, you quit the game and run `uv run -m lanternfell.rules`. When you're done today, you ask it mid-game, and carry on playing:
 
 ```
 You are at the North Gate. Ways out: north.
@@ -47,7 +47,7 @@ That was `qwen3:8b` with `nomic-embed-text`, the model recommended in week 10. Y
 
 ## The big idea: one small graph on top
 
-Hollowmere already has the parts. Today's graph only joins them:
+Lanternfell already has the parts. Today's graph only joins them:
 
 ```mermaid
 graph TD
@@ -74,7 +74,7 @@ Why is the subgraph's node called `play_turn`? That's the name week 6's node had
 
 ## Where the code goes
 
-Your code goes in a new file, **`hollowmere/world.py`**, at the top of the repo. It's already there. `WorldContext` and `build_turn_graph()` are done for you. You write the parts marked Step 1 to Step 4. Each one's instructions are in its docstring.
+Your code goes in a new file, **`lanternfell/world.py`**, at the top of the repo. It's already there. `WorldContext` and `build_turn_graph()` are done for you. You write the parts marked Step 1 to Step 4. Each one's instructions are in its docstring.
 
 `world.py` is short, because it only does the main graph's job. It imports its parts, and never the other way round, as day 4 said:
 
@@ -129,14 +129,14 @@ uv run pytest
 The game's `__main__.py` needs this week's version. Copy it over yours, from this day's folder:
 
 ```bash
-cp solutions/hollowmere/__main__.py ../../hollowmere/__main__.py
+cp solutions/lanternfell/__main__.py ../../lanternfell/__main__.py
 ```
 
 Then from the top of the repo:
 
 ```bash
 cd ../..
-uv run -m hollowmere
+uv run -m lanternfell
 ```
 
 Play a few turns, then ask something, like "how much is a potion?" or "what's in the crypt?". Watch the rules expert's steps print, then carry on with your next move. Your saves from earlier weeks still load: the save slots don't know the graph has changed shape.
@@ -167,4 +167,4 @@ xdg-open quiz.html    # Linux
 4. `subgraphs=True` streams from inside every subgraph, and each part's namespace says where it came from.
 5. A big project is one file per subgraph, each with its own tests, and a small parent that imports them and translates at the edge.
 
-**Next week:** more than one agent. A director hands scenes to Hollowmere's characters, each an agent with its own goals, and they hand off to each other.
+**Next week:** more than one agent. A director hands scenes to Lanternfell's characters, each an agent with its own goals, and they hand off to each other.

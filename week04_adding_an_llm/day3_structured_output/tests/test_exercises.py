@@ -70,7 +70,7 @@ def test_ex2_route_by_intent(load, intent, next_node):
 @pytest.mark.parametrize(
     'intent, response',
     [
-        ('friendly', 'Welcome to Hollowmere, traveller.'),
+        ('friendly', 'Welcome to Lanternfell, traveller.'),
         ('trader', 'The market is down the hill. Mind the tolls.'),
         ('hostile', 'Guards! To the gate!'),
     ],

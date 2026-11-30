@@ -59,7 +59,7 @@ A checkpointer turns the state into bytes to store it, and back again to load it
 
 That's one more reason the model goes in the **context**, not the state. The context is passed fresh on every `invoke()`, and it's never saved. The state is the game. The context is the equipment you play it with.
 
-Other checkpointers work the same way. `PostgresSaver`, from the `langgraph-checkpoint-postgres` package, saves to a PostgreSQL server, which is what you'd use when many people play at once. You'd change the line that makes the checkpointer, and nothing else. You'll meet it again when Hollowmere goes online.
+Other checkpointers work the same way. `PostgresSaver`, from the `langgraph-checkpoint-postgres` package, saves to a PostgreSQL server, which is what you'd use when many people play at once. You'd change the line that makes the checkpointer, and nothing else. You'll meet it again when Lanternfell goes online.
 
 ## Do: exercise 2, the guest book
 

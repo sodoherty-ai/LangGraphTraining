@@ -1,6 +1,6 @@
 """Day 1, exercise 2: the courier. (Reference solution)
 
-The courier brings parcels around Hollowmere, and each one waits for a
+The courier brings parcels around Lanternfell, and each one waits for a
 signature. Each customer is a thread. Find out who is still waiting,
 and sign for them all.
 

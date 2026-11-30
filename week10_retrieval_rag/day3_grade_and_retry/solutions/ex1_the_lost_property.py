@@ -1,6 +1,6 @@
 """Day 3, exercise 1: the lost property office.
 
-Travellers lose things all over Hollowmere, and kind folk hand them in
+Travellers lose things all over Lanternfell, and kind folk hand them in
 at the lost property office. The clerk searches the ledger for what
 you lost, but the closest entry isn't always yours: ask for a blue
 scarf, and you might be offered a blue hat. Your node checks each entry
@@ -22,8 +22,8 @@ from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
 from pydantic import BaseModel, Field
 
-from hollowmere.embeddings import get_embeddings
-from hollowmere.llm import get_model
+from lanternfell.embeddings import get_embeddings
+from lanternfell.llm import get_model
 
 MAX_QUESTIONS = 3
 NOTHING_FOUND = 'Nothing like that has been handed in. Try again next week.'

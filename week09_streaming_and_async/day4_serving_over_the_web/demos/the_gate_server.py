@@ -25,10 +25,10 @@ from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
 from langgraph.types import Command, interrupt
 
-from hollowmere.llm import get_model
+from lanternfell.llm import get_model
 
 GATEKEEPER_PROMPT = (
-    'You are the gruff gatekeeper of Hollowmere. A traveller has just told you who they '
+    'You are the gruff gatekeeper of Lanternfell. A traveller has just told you who they '
     'are. Decide whether to let them in, and say so in two short sentences.'
 )
 
@@ -37,7 +37,7 @@ PAGE = """<!doctype html>
 <html>
 <head><meta charset="utf-8"><title>The gate</title></head>
 <body style="font-family: Georgia, serif; max-width: 40em; margin: 2em auto;">
-  <h1>The gate of Hollowmere</h1>
+  <h1>The gate of Lanternfell</h1>
   <button id="knock">Knock on the gate</button>
   <p id="story" style="white-space: pre-wrap; font-size: 1.2em;"></p>
   <form id="answer" hidden>

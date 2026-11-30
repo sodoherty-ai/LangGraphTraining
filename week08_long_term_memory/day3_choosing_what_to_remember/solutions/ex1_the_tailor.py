@@ -22,8 +22,8 @@ from langgraph.store.base import BaseStore
 from langgraph.store.memory import InMemoryStore
 from pydantic import BaseModel, Field
 
-from hollowmere.llm import get_model
-from hollowmere.notes import notes_block
+from lanternfell.llm import get_model
+from lanternfell.notes import notes_block
 
 MAX_TURNS = 4
 MAX_FIELD = 40  # a name or a colour is short, so a long one isn't saved
@@ -33,7 +33,7 @@ CARD_PROMPT = (
     'said, fill in only what they actually told you. Leave the rest empty.'
 )
 TAILOR_PROMPT = (
-    'You are the tailor in Hollowmere. Chat with the customer about the clothes they '
+    'You are the tailor in Lanternfell. Chat with the customer about the clothes they '
     'want, in one or two short sentences. Use what is on their card.'
 )
 

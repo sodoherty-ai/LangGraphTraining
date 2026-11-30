@@ -194,4 +194,4 @@ Pick an answer and it tells you straight away whether you were right, and why. T
 - The four common mistakes, and which one fails silently.
 - `graph.get_graph().draw_mermaid()` draws any graph.
 
-**Tomorrow:** the capstone. You'll build the first piece of Hollowmere.
+**Tomorrow:** the capstone. You'll build the first piece of Lanternfell.

@@ -3,7 +3,7 @@
 Run it from this day's folder, after setting up .env:
     uv run demos/the_librarian.py
 
-Ask the librarian about Hollowmere. She looks it up in the library first,
+Ask the librarian about Lanternfell. She looks it up in the library first,
 then answers from what she found, and says which book each fact came
 from. Ask about something the library doesn't cover, and she says she
 doesn't know. The numbered comments match the lesson.
@@ -20,8 +20,8 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
 
-from hollowmere.embeddings import get_embeddings
-from hollowmere.llm import get_model
+from lanternfell.embeddings import get_embeddings
+from lanternfell.llm import get_model
 
 MAX_QUESTIONS = 3
 BOOKS = [
@@ -39,11 +39,11 @@ BOOKS = [
     ),
     Document(
         'The well on the green is said to grant one wish to every traveller.',
-        metadata={'source': 'Tales of Hollowmere'},
+        metadata={'source': 'Tales of Lanternfell'},
     ),
 ]
 ANSWER_PROMPT = (
-    'You are the librarian of Hollowmere. Answer the question in one or two sentences, '
+    'You are the librarian of Lanternfell. Answer the question in one or two sentences, '
     'using only the numbered sources below. After each fact, put the number of its '
     'source in square brackets, like [2]. If the sources do not answer the question, '
     "say only: I don't know."
@@ -105,7 +105,7 @@ def main() -> None:
     #    doesn't care which store, or which embedding model, is behind it.
     context = Context(model=get_model(), retriever=library.as_retriever(search_kwargs={'k': 2}))
     graph = build_graph()
-    print('Ask the librarian about Hollowmere, like: how much does the ferry cost?')
+    print('Ask the librarian about Lanternfell, like: how much does the ferry cost?')
     print('Press Enter on an empty line to leave.\n')
     for asked in range(MAX_QUESTIONS):
         question = input('You ask: ').strip()

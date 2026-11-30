@@ -12,7 +12,7 @@ From this day's folder:
 import pytest
 from langgraph.store.memory import InMemoryStore
 
-from hollowmere.embeddings import WordEmbeddings, memory_index
+from lanternfell.embeddings import WordEmbeddings, memory_index
 
 
 @pytest.fixture

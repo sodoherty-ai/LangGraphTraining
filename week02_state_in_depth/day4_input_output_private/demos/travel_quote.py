@@ -14,7 +14,7 @@ from typing import TypedDict
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 
-DISTANCES = {'Hollowmere': 12, 'Stonebridge': 30, 'the coast': 55}
+DISTANCES = {'Lanternfell': 12, 'Stonebridge': 30, 'the coast': 55}
 
 
 # 1. The OVERALL state: every key any node uses.

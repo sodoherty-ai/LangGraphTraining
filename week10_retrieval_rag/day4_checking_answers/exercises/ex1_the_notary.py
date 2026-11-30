@@ -1,6 +1,6 @@
 """Day 4, exercise 1: the notary.
 
-The notary of Hollowmere answers questions about property from the
+The notary of Lanternfell answers questions about property from the
 town's deeds, and signs only answers where every sentence names its
 deed. Your function checks an answer's citations, with no model call:
 every sentence must cite a source, and every source it cites must exist.
@@ -21,8 +21,8 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
 
-from hollowmere.embeddings import get_embeddings
-from hollowmere.llm import get_model
+from lanternfell.embeddings import get_embeddings
+from lanternfell.llm import get_model
 
 MAX_QUESTIONS = 3
 DONT_KNOW = "I don't know"
@@ -45,7 +45,7 @@ DEEDS = [
     ),
 ]
 ANSWER_PROMPT = (
-    'You are the notary of Hollowmere. Answer the question in one or two sentences, '
+    'You are the notary of Lanternfell. Answer the question in one or two sentences, '
     'using only the numbered deeds below. End every sentence with the number of its '
     'deed in square brackets, like [2]. If the deeds do not answer the question, say '
     f'only: {DONT_KNOW}.'

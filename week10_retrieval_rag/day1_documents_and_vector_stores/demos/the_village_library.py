@@ -11,7 +11,7 @@ The numbered comments match the lesson.
 from langchain_core.documents import Document
 from langchain_core.vectorstores import InMemoryVectorStore
 
-from hollowmere.embeddings import describe, get_embeddings
+from lanternfell.embeddings import describe, get_embeddings
 
 QUESTIONS = [
     'When does the ferry run?',
@@ -32,7 +32,7 @@ if __name__ == '__main__':
         ),
         Document(
             'The well on the green is said to grant one wish to every traveller.',
-            metadata={'source': 'Tales of Hollowmere'},
+            metadata={'source': 'Tales of Lanternfell'},
         ),
     ]
 

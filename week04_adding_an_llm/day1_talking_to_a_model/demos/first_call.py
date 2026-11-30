@@ -6,7 +6,7 @@ Run it from this day's folder, after setting up .env:
 The numbered comments match the lesson.
 """
 
-from hollowmere.llm import get_model
+from lanternfell.llm import get_model
 
 if __name__ == '__main__':
     # 1. One line gets the model you chose in .env.

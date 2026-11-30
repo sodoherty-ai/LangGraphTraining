@@ -20,10 +20,10 @@ from langgraph.graph.state import CompiledStateGraph
 from langgraph.store.base import BaseStore
 from langgraph.store.memory import InMemoryStore
 
-from hollowmere.embeddings import memory_index
-from hollowmere.llm import get_model
-from hollowmere.notes import check_note
-from hollowmere.show import run_and_show
+from lanternfell.embeddings import memory_index
+from lanternfell.llm import get_model
+from lanternfell.notes import check_note
+from lanternfell.show import run_and_show
 
 MAX_TURNS = 4
 SYSTEM_PROMPT = (

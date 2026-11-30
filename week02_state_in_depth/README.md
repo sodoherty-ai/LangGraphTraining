@@ -12,7 +12,7 @@ Still no AI this week. Everything you learn here is what makes week 4's chat age
 | 2 | [Your own reducers](day2_custom_reducers/README.md) | Write two reducers, then a tiny echo bot | 50 min |
 | 3 | [Typed state](day3_typed_state/README.md) | A dataclass hero with defaults, and a shop order that checks itself | 45 min |
 | 4 | [Input, output and private state](day4_input_output_private/README.md) | Give a potion shop a public face, and keep a recipe secret | 45 min |
-| 5 | [Capstone: inventory and adventure log](day5_capstone/README.md) | Build one turn of Hollowmere, then play it | 90 min |
+| 5 | [Capstone: inventory and adventure log](day5_capstone/README.md) | Build one turn of Lanternfell, then play it | 90 min |
 
 ## By the end of the week you'll be able to
 

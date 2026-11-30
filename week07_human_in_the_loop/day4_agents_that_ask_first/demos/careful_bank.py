@@ -17,11 +17,11 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.types import Command, interrupt
 
-from hollowmere.llm import get_model
-from hollowmere.show import run_and_show
+from lanternfell.llm import get_model
+from lanternfell.show import run_and_show
 
 SYSTEM_PROMPT = (
-    'You are the clerk at the Hollowmere bank. Use check_balance and withdraw to '
+    'You are the clerk at the Lanternfell bank. Use check_balance and withdraw to '
     'help the customer. Answer in one or two short sentences.'
 )
 ASK_ABOVE = 20

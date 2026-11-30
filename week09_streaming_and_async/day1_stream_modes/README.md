@@ -9,7 +9,7 @@
 cd week09_streaming_and_async/day1_stream_modes
 ```
 
-In week 1 you met `stream()` as a debugger: it hands you something after every step, so you can see who changed what. This week it's for **players**. A game master that thinks for ten seconds and then dumps a wall of text feels broken. One that says "Rolling the dice..." and then types its story out word by word feels alive. By the end of the week, Hollowmere does that, in a web page.
+In week 1 you met `stream()` as a debugger: it hands you something after every step, so you can see who changed what. This week it's for **players**. A game master that thinks for ten seconds and then dumps a wall of text feels broken. One that says "Rolling the dice..." and then types its story out word by word feels alive. By the end of the week, Lanternfell does that, in a web page.
 
 Today needs no model, so `.env` doesn't matter and everything runs instantly.
 
@@ -79,7 +79,7 @@ That's how a slow step tells the player what it's doing: "The game master is rol
 
 ## Do: exercise 1, the town crier
 
-**Open `exercises/ex1_the_town_crier.py`.** Hollowmere is getting ready for the lantern festival, and each job takes a while. Write the `hang_lanterns` node, which calls out after every batch of ten lanterns, and `cry_news()`, a generator that yields each piece of news the moment it's sent.
+**Open `exercises/ex1_the_town_crier.py`.** Lanternfell is getting ready for the lantern festival, and each job takes a while. Write the `hang_lanterns` node, which calls out after every batch of ten lanterns, and `cry_news()`, a generator that yields each piece of news the moment it's sent.
 
 ```bash
 uv run pytest -k ex1

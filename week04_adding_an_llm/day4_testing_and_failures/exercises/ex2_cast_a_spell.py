@@ -18,7 +18,7 @@ from langgraph.runtime import Runtime
 from langgraph.types import RetryPolicy
 from pydantic import BaseModel, Field
 
-from hollowmere.llm import get_model
+from lanternfell.llm import get_model
 
 SPELL_PROMPT = 'Work out which spell the player wants to cast, and at what.'
 

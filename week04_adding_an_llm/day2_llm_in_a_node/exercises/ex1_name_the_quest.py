@@ -14,7 +14,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
 
-from hollowmere.llm import get_model
+from lanternfell.llm import get_model
 
 TITLE_PROMPT = (
     'Invent a grand title for this quest, like "The Siege of Ashford". '

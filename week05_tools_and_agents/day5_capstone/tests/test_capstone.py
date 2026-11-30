@@ -23,7 +23,7 @@ from langgraph.runtime import Runtime
 
 @pytest.fixture
 def gm(capstone):
-    return capstone('hollowmere.game_master')
+    return capstone('lanternfell.game_master')
 
 
 def make_explorer(**changes) -> dict:
@@ -32,7 +32,7 @@ def make_explorer(**changes) -> dict:
         'hp': 20,
         'gold': 30,
         'inventory': {'potion': 1, 'rope': 2},
-        'log': ['Ada the Clever sets out from Hollowmere.'],
+        'log': ['Ada the Clever sets out from Lanternfell.'],
         'turn': 1,
         'room': 'gate',
         'status': 'exploring',

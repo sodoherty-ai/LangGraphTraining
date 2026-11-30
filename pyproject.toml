@@ -22,9 +22,9 @@ requires = ["uv_build>=0.11,<0.12"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
-# The course installs your Hollowmere game as a package, so
-# `python -m hollowmere` and the tests can find it from any folder.
-module-name = "hollowmere"
+# The course installs your Lanternfell game as a package, so
+# `python -m lanternfell` and the tests can find it from any folder.
+module-name = "lanternfell"
 module-root = ""
 
 [dependency-groups]

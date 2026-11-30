@@ -2,7 +2,7 @@
 
 Last week a model could understand words and write them. This week it can **act**. You'll give it tools, ordinary Python functions it can ask you to run, and put it in a loop where it calls tools, sees the results, and decides what to do next. A model in that loop is an **agent**.
 
-By the end of the week, Hollowmere has a game master. The player types anything, and the game master plays it out with tools. But every action still goes through your week 3 rules.
+By the end of the week, Lanternfell has a game master. The player types anything, and the game master plays it out with tools. But every action still goes through your week 3 rules.
 
 ## This week
 
@@ -12,7 +12,7 @@ By the end of the week, Hollowmere has a game master. The player types anything,
 | 2 | [The agent loop](day2_the_agent_loop/README.md) | Build an alchemist's loop, then a night watchman who knows when to stop | 50 min |
 | 3 | [The prebuilt agent](day3_prebuilt_agent/README.md) | Build a librarian in one line, then a bank that knows who's asking | 45 min |
 | 4 | [Changing state, and when tools go wrong](day4_changing_state_and_errors/README.md) | Pack a satchel with tools that change the state, then test it | 55 min |
-| 5 | [Capstone: the game master](day5_capstone/README.md) | Hollowmere gets a game master with six tools | 1 hour |
+| 5 | [Capstone: the game master](day5_capstone/README.md) | Lanternfell gets a game master with six tools | 1 hour |
 
 ## By the end of the week you'll be able to
 

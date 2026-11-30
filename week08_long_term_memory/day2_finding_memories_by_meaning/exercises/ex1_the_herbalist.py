@@ -11,7 +11,7 @@ Check your work, from this day's folder:
 from langchain_core.embeddings import Embeddings
 from langgraph.store.memory import InMemoryStore
 
-from hollowmere.embeddings import describe, get_embeddings, memory_index
+from lanternfell.embeddings import describe, get_embeddings, memory_index
 
 SHELF = ('herbalist', 'shelf')
 MAX_VISITORS = 5

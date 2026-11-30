@@ -154,7 +154,7 @@ Notice that you only passed `name`. The node filled in `greeting`.
 
 Open `exercises/ex1_welcome.py`. The graph is already built. Only the node's body is missing.
 
-Make it return `'Welcome to Hollowmere, Ada!'` (for the name Ada). Then check it:
+Make it return `'Welcome to Lanternfell, Ada!'` (for the name Ada). Then check it:
 
 ```bash
 uv run pytest -k ex1

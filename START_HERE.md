@@ -6,11 +6,11 @@ You won't get there by reading. You'll get there by building one thing, a little
 
 ## What you'll build
 
-**Hollowmere** is a small fantasy text adventure. You'll start it in week 1 by writing a hero creator that rolls your stats and prints a character sheet. No AI yet, just the bones.
+**Lanternfell** is a small fantasy text adventure. You'll start it in week 1 by writing a hero creator that rolls your stats and prints a character sheet. No AI yet, just the bones.
 
 Then it grows. Your hero explores rooms. An AI narrator starts describing the world. A game master agent rolls dice and tracks your inventory. You'll be able to save the game, rewind a bad decision, and meet characters who remember you next time.
 
-Around week 10, Hollowmere "launches", and the work turns professional. Real players need support, the game needs to survive outages, you need to prove the AI follows the rules, and in the end you deploy it as a proper service. Those are the same problems you'd solve building an agent at work. By then you'll have the skills, and a fun project to practise on.
+Around week 10, Lanternfell "launches", and the work turns professional. Real players need support, the game needs to survive outages, you need to prove the AI follows the rules, and in the end you deploy it as a proper service. Those are the same problems you'd solve building an agent at work. By then you'll have the skills, and a fun project to practise on.
 
 The last part of the course is a set of expert challenges: bigger, open-ended projects with a brief and some tests, and no step-by-step guide.
 
@@ -46,7 +46,7 @@ If you're new to Python itself, do a beginner Python course first and come back.
 
 Then the next idea, the same way. You never read three pages before you get to write code.
 
-The last day of each week is the **capstone day**, where you add that week's idea to Hollowmere.
+The last day of each week is the **capstone day**, where you add that week's idea to Lanternfell.
 
 You can do a day a day, or a whole week in a weekend. The days are there so you always have a natural place to stop.
 
@@ -91,13 +91,13 @@ cd LangGraphTraining
 uv sync
 ```
 
-This reads `pyproject.toml`, downloads Python 3.14 if you don't have it, creates a private environment in a `.venv` folder, and installs LangGraph and pytest into it. It also installs your capstone project, `hollowmere`, so you can run it from any folder. Nothing is installed globally.
+This reads `pyproject.toml`, downloads Python 3.14 if you don't have it, creates a private environment in a `.venv` folder, and installs LangGraph and pytest into it. It also installs your capstone project, `lanternfell`, so you can run it from any folder. Nothing is installed globally.
 
 From now on, run everything through `uv run`, which makes sure the command uses that environment. It works from any folder inside the repo:
 
 ```bash
 uv run some_script.py      # run a Python file
-uv run -m hollowmere       # run a package (you'll build this one)
+uv run -m lanternfell       # run a package (you'll build this one)
 uv run pytest              # run a tool installed in the project
 uv run python              # open a Python shell
 ```
@@ -162,10 +162,10 @@ Here's a real test from day 1:
 ```python
 def test_ex1_node_returns_greeting(load):
     exercise = load('ex1_welcome')
-    assert exercise.welcome({'name': 'Ada'}) == {'greeting': 'Welcome to Hollowmere, Ada!'}
+    assert exercise.welcome({'name': 'Ada'}) == {'greeting': 'Welcome to Lanternfell, Ada!'}
 ```
 
-It loads your exercise file (`exercises/ex1_welcome.py`), calls your `welcome` function with `{'name': 'Ada'}`, and `assert`s that the result is exactly `{'greeting': 'Welcome to Hollowmere, Ada!'}`. If it is, the test passes. If not, it fails and shows you the difference.
+It loads your exercise file (`exercises/ex1_welcome.py`), calls your `welcome` function with `{'name': 'Ada'}`, and `assert`s that the result is exactly `{'greeting': 'Welcome to Lanternfell, Ada!'}`. If it is, the test passes. If not, it fails and shows you the difference.
 
 ### Running tests
 
@@ -202,15 +202,15 @@ Above that line, pytest shows the details for each failure, which the next secti
 
 ### Reading a failure
 
-Say you write `'Welcome to Hollowmere Ada'` and forget the comma and exclamation mark. pytest prints something like this:
+Say you write `'Welcome to Lanternfell Ada'` and forget the comma and exclamation mark. pytest prints something like this:
 
 ```
 FAILED tests/test_exercises.py::test_ex1_node_returns_greeting
 
->       assert exercise.welcome({'name': 'Ada'}) == {'greeting': 'Welcome to Hollowmere, Ada!'}
+>       assert exercise.welcome({'name': 'Ada'}) == {'greeting': 'Welcome to Lanternfell, Ada!'}
 E       AssertionError: assert {'greeting': ...llowmere Ada'} == {'greeting': ...owmere, Ada!'}
 E         Differing items:
-E         {'greeting': 'Welcome to Hollowmere Ada'} != {'greeting': 'Welcome to Hollowmere, Ada!'}
+E         {'greeting': 'Welcome to Lanternfell Ada'} != {'greeting': 'Welcome to Lanternfell, Ada!'}
 ```
 
 Read it from the top:
@@ -244,7 +244,7 @@ How LangGraph works, then adding an AI. Your hero gets created, explores a map, 
 Saving and rewinding games, the game pausing to ask you what to do, characters who remember you, and narration that types itself out live.
 
 **Part 3: Launch and grow up (weeks 10 to 16)**
-Hollowmere goes live. You give it a rules expert, split it into clean parts, add a team of AI characters, make it survive failures, measure how well the AI behaves, and deploy it.
+Lanternfell goes live. You give it a rules expert, split it into clean parts, add a team of AI characters, make it survive failures, measure how well the AI behaves, and deploy it.
 
 **Expert challenges**
 Three open-ended projects of the kind you'd build at work: a research agent, an incident investigator, and a document processing pipeline. Pick two.

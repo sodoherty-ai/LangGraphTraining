@@ -128,4 +128,4 @@ xdg-open quiz.html    # Linux
 4. `ToolNode` sends bad arguments back to the model to fix. Bugs crash, unless you set `handle_tool_errors=True`.
 5. Test an agent with fake tool calls, and check what your code did: the state, the results, the failures.
 
-**Tomorrow:** the capstone. Hollowmere gets a game master.
+**Tomorrow:** the capstone. Lanternfell gets a game master.

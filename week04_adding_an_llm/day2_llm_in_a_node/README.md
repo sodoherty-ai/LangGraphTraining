@@ -24,8 +24,8 @@ uv run demos/tavern_rumour.py
 ```
 
 ```
-{'town': 'Hollowmere', 'mood': 'nervous', 'rumour': 'They say the old well whispers names at midnight, and three of them belong to people still living.'}
-{'town': 'Hollowmere', 'mood': 'cheerful', 'rumour': "Word is the miller's goat won the harvest fair again, and nobody knows how it entered."}
+{'town': 'Lanternfell', 'mood': 'nervous', 'rumour': 'They say the old well whispers names at midnight, and three of them belong to people still living.'}
+{'town': 'Lanternfell', 'mood': 'cheerful', 'rumour': "Word is the miller's goat won the harvest fair again, and nobody knows how it entered."}
 ```
 
 The numbered comments match these points:
@@ -72,8 +72,8 @@ uv run demos/chat_graph.py
 ```
 
 ```
-You:   What is Hollowmere famous for?
-Guide: Hollowmere is known for its misty lake and the old Watchtower on the northern hill.
+You:   What is Lanternfell famous for?
+Guide: Lanternfell is known for its misty lake and the old Watchtower on the northern hill.
 You:   Is it safe at night?
 Guide: Mostly, though locals avoid the Hedge Maze after dark.
 The state now holds 4 messages.

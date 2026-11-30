@@ -27,7 +27,7 @@ from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
 from langgraph.types import Command, interrupt
 
-from hollowmere.llm import get_model
+from lanternfell.llm import get_model
 
 TOLL_QUESTION = 'None crosses my bridge for free. What will you pay?'
 TROLL_PROMPT = (

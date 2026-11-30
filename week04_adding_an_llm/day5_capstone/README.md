@@ -1,6 +1,6 @@
 # Day 5 capstone: the narrator
 
-**Today:** Hollowmere learns to understand what the player types, and a narrator tells the story.
+**Today:** Lanternfell learns to understand what the player types, and a narrator tells the story.
 **Time:** about 1 hour.
 
 **Before you start:** open a terminal in this day's folder. Every command on this page runs from there.
@@ -35,11 +35,11 @@ Everything in between, where the hero is, what's locked, what the trap costs, st
 
 ## Where the code goes
 
-Your code goes in a new file, **`hollowmere/narrator.py`**, at the top of the repo. It's already there, with the prompts, the state, the `play` node, the `take_turn()` function, and an empty function for each step.
+Your code goes in a new file, **`lanternfell/narrator.py`**, at the top of the repo. It's already there, with the prompts, the state, the `play` node, the `take_turn()` function, and an empty function for each step.
 
 It **reuses** last week's `explore.py` as it is. The `play` node calls your week 3 `take_turn()` to play the turn. So last week's capstone needs to pass its tests first.
 
-It also uses `get_model()` from `hollowmere/llm.py`, which you met on day 1.
+It also uses `get_model()` from `lanternfell/llm.py`, which you met on day 1.
 
 ## The graph you're building
 
@@ -100,13 +100,13 @@ uv run pytest
 The game's `__main__.py` needs this week's version. Copy it over yours, from this day's folder:
 
 ```bash
-cp solutions/hollowmere/__main__.py ../../hollowmere/__main__.py
+cp solutions/lanternfell/__main__.py ../../lanternfell/__main__.py
 ```
 
 Then from the top of the repo:
 
 ```bash
-uv run -m hollowmere
+uv run -m lanternfell
 ```
 
 If `.env` isn't set up, the game tells you, and runs without the narrator, using last week's plain commands.
@@ -136,4 +136,4 @@ xdg-open quiz.html    # Linux
 3. Structured output turns messy words into objects your code can trust, and lets a model make decisions a router acts on.
 4. Retry failed calls, fall back on bad replies, and keep the facts in your own code.
 
-**Next week:** tools. Instead of you deciding when to call the game, the model chooses which of your functions to call, in a loop. Hollowmere gets a game master.
+**Next week:** tools. Instead of you deciding when to call the game, the model chooses which of your functions to call, in a loop. Lanternfell gets a game master.

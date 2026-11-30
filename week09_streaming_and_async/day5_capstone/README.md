@@ -1,6 +1,6 @@
 # Day 5 capstone: live narration
 
-**Today:** Hollowmere goes on the web. The game master's words type themselves out as they're written, the page says what the game master is doing while you wait, and week 7's questions come up as buttons.
+**Today:** Lanternfell goes on the web. The game master's words type themselves out as they're written, the page says what the game master is doing while you wait, and week 7's questions come up as buttons.
 **Time:** about 1 hour.
 
 **Before you start:** open a terminal in this day's folder. Every command on this page runs from there.
@@ -45,7 +45,7 @@ There's one new thing to know. Parts from a graph running inside a node only rea
 
 ## Where the code goes
 
-Your code goes in a new file, **`hollowmere/live.py`**, at the top of the repo. It's already there, with the web page beside it in `hollowmere/page.html`. Most of `live.py` is done for you: the game master with `announce`, the turn graph, starting or carrying on a game, undo, and the server. You write the parts marked Step 1 to Step 3. Each one's instructions are in its docstring.
+Your code goes in a new file, **`lanternfell/live.py`**, at the top of the repo. It's already there, with the web page beside it in `lanternfell/page.html`. Most of `live.py` is done for you: the game master with `announce`, the turn graph, starting or carrying on a game, undo, and the server. You write the parts marked Step 1 to Step 3. Each one's instructions are in its docstring.
 
 It **reuses** week 8's `memory.py`, and through it weeks 5 to 7, so those capstones need to pass their tests.
 
@@ -87,7 +87,7 @@ From the top of the repo:
 
 ```bash
 cd ../..
-uv run -m hollowmere.live
+uv run -m lanternfell.live
 ```
 
 Open **http://127.0.0.1:8000** in your web browser. Pick a save slot, a name and a path, and press **Play**. The save slots are the same ones the terminal game uses, so you can carry on a game you started there.
@@ -121,4 +121,4 @@ xdg-open quiz.html    # Linux
 5. FastAPI streams events to a browser with `EventSourceResponse`. An interrupt over the web is two requests: one until the question, one to resume.
 6. `subgraphs=True` passes on the parts of a graph that runs inside a node, each with its namespace.
 
-**Next week:** Hollowmere has players, and players have questions. You'll build a rules expert that answers them from the rulebook, with sources, and says so when it doesn't know.
+**Next week:** Lanternfell has players, and players have questions. You'll build a rules expert that answers them from the rulebook, with sources, and says so when it doesn't know.

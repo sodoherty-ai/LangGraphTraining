@@ -17,10 +17,10 @@ from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
 from pydantic import BaseModel, Field
 
-from hollowmere.llm import get_model
+from lanternfell.llm import get_model
 
 SORT_PROMPT = (
-    'You sort the post at the Hollowmere town hall. Read the letter and choose the desk '
+    'You sort the post at the Lanternfell town hall. Read the letter and choose the desk '
     'that should deal with it: taxes, complaints or weddings.'
 )
 

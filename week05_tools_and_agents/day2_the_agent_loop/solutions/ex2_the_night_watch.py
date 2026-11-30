@@ -18,10 +18,10 @@ from langgraph.graph.state import CompiledStateGraph
 from langgraph.prebuilt import ToolNode, tools_condition
 from langgraph.runtime import Runtime
 
-from hollowmere.llm import get_model
+from lanternfell.llm import get_model
 
 WATCH_PROMPT = (
-    'You are Hob, the night watchman of Hollowmere. Use check_gate to check a gate. '
+    'You are Hob, the night watchman of Lanternfell. Use check_gate to check a gate. '
     'Check each gate the captain asks about once, then report in one or two sentences.'
 )
 GATES = {'north': 'locked', 'south': 'locked', 'river': 'left open'}

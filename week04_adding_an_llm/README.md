@@ -2,7 +2,7 @@
 
 For three weeks your graphs have made every decision with plain Python. This week a large language model joins them. You'll call Claude, OpenAI or a free local model through one helper, put model calls inside nodes, get replies back as Python objects you can trust, and test it all without spending a penny.
 
-By the end of the week, Hollowmere understands whatever the player types, and a narrator tells the story. But the game's rules stay in your code, where the model can't bend them.
+By the end of the week, Lanternfell understands whatever the player types, and a narrator tells the story. But the game's rules stay in your code, where the model can't bend them.
 
 ## This week
 
@@ -12,7 +12,7 @@ By the end of the week, Hollowmere understands whatever the player types, and a 
 | 2 | [An LLM inside a node](day2_llm_in_a_node/README.md) | Name a quest, then build an oracle chat graph | 50 min |
 | 3 | [Structured output](day3_structured_output/README.md) | Take potion orders, then guard the town gate | 50 min |
 | 4 | [Testing and failures](day4_testing_and_failures/README.md) | Write tests for a fortune teller, then cast spells that can fizzle | 55 min |
-| 5 | [Capstone: the narrator](day5_capstone/README.md) | Hollowmere understands the player, and narrates the story | 1 hour |
+| 5 | [Capstone: the narrator](day5_capstone/README.md) | Lanternfell understands the player, and narrates the story | 1 hour |
 
 ## By the end of the week you'll be able to
 

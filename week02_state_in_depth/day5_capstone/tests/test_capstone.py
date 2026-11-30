@@ -20,7 +20,7 @@ from langgraph.graph.state import CompiledStateGraph
 
 @pytest.fixture
 def adventure(capstone):
-    return capstone('hollowmere.adventure')
+    return capstone('lanternfell.adventure')
 
 
 def make_adventurer(**changes) -> dict:
@@ -29,7 +29,7 @@ def make_adventurer(**changes) -> dict:
         'hp': 20,
         'gold': 30,
         'inventory': {'staff': 1, 'potion': 2},
-        'log': ['Ada the Clever sets out from Hollowmere.'],
+        'log': ['Ada the Clever sets out from Lanternfell.'],
         'turn': 0,
     }
     adventurer.update(changes)
@@ -228,7 +228,7 @@ def test_step7_a_whole_turn(adventure):
     assert result == make_adventurer(
         gold=18,
         inventory={'staff': 1, 'potion': 3},
-        log=['Ada the Clever sets out from Hollowmere.', 'You buy a potion for 12 gold.'],
+        log=['Ada the Clever sets out from Lanternfell.', 'You buy a potion for 12 gold.'],
         turn=1,
     )
 
@@ -244,7 +244,7 @@ def test_step8_start_adventure(adventure):
         'hp': 18,
         'gold': 44,
         'inventory': {'staff': 1, 'potion': 2},
-        'log': ['Ada the Clever sets out from Hollowmere.'],
+        'log': ['Ada the Clever sets out from Lanternfell.'],
         'turn': 0,
     }
 
@@ -265,7 +265,7 @@ def test_step8_several_turns(adventure):
         'gold': 54,
         'inventory': {'staff': 1, 'potion': 2},
         'log': [
-            'Ada the Clever sets out from Hollowmere.',
+            'Ada the Clever sets out from Lanternfell.',
             'You find 10 gold.',
             'You find a potion.',
             'You drink a potion. (+10 HP)',

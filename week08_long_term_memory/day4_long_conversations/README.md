@@ -26,7 +26,7 @@ The first demo needs no model. The second, and the exercises' programs, need you
 
 ## Learn: trimming
 
-**Open `demos/long_road.py` in your editor.** A guide and the player walk through Hollowmere, and the conversation gets longer every turn. The demo trims it in three ways, and shows what a model would be sent. Run it:
+**Open `demos/long_road.py` in your editor.** A guide and the player walk through Lanternfell, and the conversation gets longer every turn. The demo trims it in three ways, and shows what a model would be sent. Run it:
 
 ```bash
 uv run demos/long_road.py
@@ -42,12 +42,12 @@ The last 4 (4 messages):
   ai     Yes, but they say it is trapped.
 
 With the system prompt, starting on a question (3 messages):
-  system You are a guide walking with the player through Hollowmere.
+  system You are a guide walking with the player through Lanternfell.
   human  Is there a way down into the Crypt?
   ai     Yes, but they say it is trapped.
 
 About 80 tokens (5 messages):
-  system You are a guide walking with the player through Hollowmere.
+  system You are a guide walking with the player through Lanternfell.
   human  I see the Old Ruins ahead.
   ai     Careful: the stones are loose.
   human  Is there a way down into the Crypt?
@@ -160,4 +160,4 @@ xdg-open quiz.html    # Linux
 4. Summarising saves the gist in the state, and `RemoveMessage(id=...)` deletes the old messages from it.
 5. Put the summary in the system prompt, and fold each old summary into the next.
 
-**Tomorrow:** the capstone. Hollowmere's innkeeper remembers you, even in a new save, and the game master never loses the plot.
+**Tomorrow:** the capstone. Lanternfell's innkeeper remembers you, even in a new save, and the game master never loses the plot.

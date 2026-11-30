@@ -30,9 +30,9 @@ You'll use everything from this week: routers with `Literal` hints, loops, `Comm
 
 ## Where the code goes
 
-Your code goes in a new file, **`hollowmere/explore.py`**, at the top of the repo, next to last week's files. It's already there, with the map, the state, four finished nodes and an empty function for each step.
+Your code goes in a new file, **`lanternfell/explore.py`**, at the top of the repo, next to last week's files. It's already there, with the map, the state, four finished nodes and an empty function for each step.
 
-`explore.py` **reuses** last week's work: it imports `buy`, `search`, `use_item`, `rest`, `end_turn` and the state classes from your `hollowmere/adventure.py`. So your week 2 capstone needs to pass its tests before this one can. Reusing code like this, instead of copying it, is how a real project grows.
+`explore.py` **reuses** last week's work: it imports `buy`, `search`, `use_item`, `rest`, `end_turn` and the state classes from your `lanternfell/adventure.py`. So your week 2 capstone needs to pass its tests before this one can. Reusing code like this, instead of copying it, is how a real project grows.
 
 ## The map
 
@@ -101,7 +101,7 @@ As last week, the game keeps the `Explorer` between turns and passes it back in 
 
 ## Work through it one step at a time
 
-**Open `hollowmere/explore.py` in your editor now.** You'll fill in one function per step, from top to bottom. Do a step, run its tests, and only move on when they pass.
+**Open `lanternfell/explore.py` in your editor now.** You'll fill in one function per step, from top to bottom. Do a step, run its tests, and only move on when they pass.
 
 ### Step 1: route_action
 
@@ -228,14 +228,14 @@ The last line should say `36 passed`.
 The game needs the new `__main__.py`, which starts the hero at the North Gate and keeps going until you escape or fall. Copy it over yours, as last week:
 
 ```bash
-cp solutions/hollowmere/__main__.py ../../hollowmere/__main__.py      # macOS and Linux
-copy solutions\hollowmere\__main__.py ..\..\hollowmere\__main__.py    # Windows
+cp solutions/lanternfell/__main__.py ../../lanternfell/__main__.py      # macOS and Linux
+copy solutions\lanternfell\__main__.py ..\..\lanternfell\__main__.py    # Windows
 ```
 
 Then play:
 
 ```bash
-uv run -m hollowmere
+uv run -m lanternfell
 ```
 
 Try both ways to the Watchtower. Remember you can still `buy`, `search`, `use` and `rest`, and a potion or two might help in the crypt.
@@ -248,7 +248,7 @@ Try both ways to the Watchtower. Remember you can still `buy`, `search`, `use` a
 
 ## Stuck?
 
-The reference version is in `solutions/hollowmere/explore.py` in this day's folder. Try each step properly first. If you're stuck on one step, look at only that function, close it, and write your own.
+The reference version is in `solutions/lanternfell/explore.py` in this day's folder. Try each step properly first. If you're stuck on one step, look at only that function, close it, and write your own.
 
 ## Quiz: the whole week
 
@@ -262,6 +262,6 @@ xdg-open quiz.html    # Linux
 
 ## Week 3 done
 
-You can now make a graph choose its path, loop until a job is done, stop a loop that won't, and pick the right tool for each decision. Hollowmere has a map, a goal, and a way to lose.
+You can now make a graph choose its path, loop until a job is done, stop a loop that won't, and pick the right tool for each decision. Lanternfell has a map, a goal, and a way to lose.
 
 **Next week:** you add an LLM. A narrator describes each room, and the player can type in plain English instead of exact commands. The map you built this week stays in charge of what's actually possible.

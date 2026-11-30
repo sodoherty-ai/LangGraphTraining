@@ -19,7 +19,7 @@ from langgraph.types import Command
 
 @pytest.fixture
 def explore(capstone):
-    return capstone('hollowmere.explore')
+    return capstone('lanternfell.explore')
 
 
 def make_explorer(**changes) -> dict:
@@ -28,7 +28,7 @@ def make_explorer(**changes) -> dict:
         'hp': 20,
         'gold': 30,
         'inventory': {'potion': 1},
-        'log': ['Ada the Clever sets out from Hollowmere.'],
+        'log': ['Ada the Clever sets out from Lanternfell.'],
         'turn': 0,
         'room': 'gate',
         'status': 'exploring',

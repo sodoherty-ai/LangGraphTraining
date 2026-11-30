@@ -21,8 +21,8 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
 
-from hollowmere.embeddings import get_embeddings
-from hollowmere.llm import get_model
+from lanternfell.embeddings import get_embeddings
+from lanternfell.llm import get_model
 
 MAX_QUESTIONS = 3
 NOTICES = [
@@ -44,7 +44,7 @@ NOTICES = [
     ),
 ]
 CLERK_PROMPT = (
-    'You are the clerk at Hollowmere town hall. Answer the question in one or two '
+    'You are the clerk at Lanternfell town hall. Answer the question in one or two '
     'sentences, using only the numbered notices below. After each fact, put the number '
     'of its notice in square brackets, like [2]. If the notices do not answer the '
     "question, say only: I don't know."

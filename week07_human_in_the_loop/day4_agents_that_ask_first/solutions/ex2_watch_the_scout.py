@@ -16,10 +16,10 @@ from langgraph.checkpoint.base import BaseCheckpointSaver
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph.state import CompiledStateGraph
 
-from hollowmere.llm import get_model
+from lanternfell.llm import get_model
 
 SYSTEM_PROMPT = (
-    'You are a scout in the marshes of Hollowmere. Use scout to look in a direction, '
+    'You are a scout in the marshes of Lanternfell. Use scout to look in a direction, '
     'one direction at a time. Answer in one short sentence.'
 )
 SIGHTS = {

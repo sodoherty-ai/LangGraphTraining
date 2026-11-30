@@ -23,10 +23,10 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
 
-from hollowmere.llm import get_model
+from lanternfell.llm import get_model
 
 TELL_PROMPT = (
-    'You are the storyteller by the fire at the Lantern Inn in Hollowmere. Tell a '
+    'You are the storyteller by the fire at the Lantern Inn in Lanternfell. Tell a '
     'tale about the subject in three short sentences.'
 )
 TITLE_PROMPT = 'Give this tale a title of three to five words. Reply with the title only.'

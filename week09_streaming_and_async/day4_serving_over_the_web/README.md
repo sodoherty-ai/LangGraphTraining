@@ -176,7 +176,7 @@ event: done
 data: ""
 ```
 
-Joined up, the gatekeeper said "Hollowmere does not welcome bakers—your bread does not feed the Hollow. Turn back, or taste ash." Yours will say something else.
+Joined up, the gatekeeper said "Lanternfell does not welcome bakers—your bread does not feed the Hollow. Turn back, or taste ash." Yours will say something else.
 
 (`%20` is how an address writes a space.) Here's how it works:
 
@@ -220,4 +220,4 @@ xdg-open quiz.html    # Linux
 4. An interrupt over the web is two requests: the first streams until the question, and the second resumes the same thread with `Command(resume=...)`.
 5. `TestClient` tests a web app without starting a server.
 
-**Tomorrow:** the capstone. Hollowmere goes on the web, with narration that types itself out, progress like "The game master is rolling dice...", and week 7's choices as buttons.
+**Tomorrow:** the capstone. Lanternfell goes on the web, with narration that types itself out, progress like "The game master is rolling dice...", and week 7's choices as buttons.

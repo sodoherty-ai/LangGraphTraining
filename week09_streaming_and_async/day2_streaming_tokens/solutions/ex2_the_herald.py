@@ -18,12 +18,12 @@ from langgraph.graph import END, START, MessagesState, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
 
-from hollowmere.llm import get_model
+from lanternfell.llm import get_model
 
 MAX_NEWS = 3
-HEADLINE_PROMPT = 'Write a headline of at most eight words for this news from Hollowmere.'
+HEADLINE_PROMPT = 'Write a headline of at most eight words for this news from Lanternfell.'
 PROCLAMATION_PROMPT = (
-    'You are the herald of Hollowmere. Announce this headline to the crowd in the '
+    'You are the herald of Lanternfell. Announce this headline to the crowd in the '
     'square, in three grand sentences.'
 )
 

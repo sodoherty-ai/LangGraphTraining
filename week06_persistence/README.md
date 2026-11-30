@@ -2,7 +2,7 @@
 
 Every graph so far has forgotten everything as soon as `invoke()` returned. This week a graph **remembers**. A checkpointer saves the state after every step, in memory or in a file, so a game can stop and carry on later. And because it keeps every save, not just the last, you can go back in time: read the history, run again from an old save, or change the past and see what else could have happened.
 
-By the end of the week, Hollowmere has save slots that survive a restart, and an undo command.
+By the end of the week, Lanternfell has save slots that survive a restart, and an undo command.
 
 ## This week
 
@@ -12,7 +12,7 @@ By the end of the week, Hollowmere has save slots that survive a restart, and an
 | 2 | [Saving to disk](day2_saving_to_disk/README.md) | Keep a moneylender's ledger in a file, then list and forget guests | 40 min |
 | 3 | [History and replay](day3_history_and_replay/README.md) | Read a march back from its saves, then retry a lock without sneaking in twice | 45 min |
 | 4 | [Changing the past](day4_changing_the_past/README.md) | Heal a hero's save, then fork a riddle to see the other ending | 45 min |
-| 5 | [Capstone: save, load and undo](day5_capstone/README.md) | Hollowmere saves every turn, in slots, with undo | 1 hour |
+| 5 | [Capstone: save, load and undo](day5_capstone/README.md) | Lanternfell saves every turn, in slots, with undo | 1 hour |
 
 ## By the end of the week you'll be able to
 

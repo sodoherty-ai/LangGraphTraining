@@ -1,6 +1,6 @@
 # Day 5 capstone: save, load and undo
 
-**Today:** Hollowmere gets save slots that survive a restart, and an undo command built on the checkpoint history.
+**Today:** Lanternfell gets save slots that survive a restart, and an undo command built on the checkpoint history.
 **Time:** about 1 hour.
 
 **Before you start:** open a terminal in this day's folder. Every command on this page runs from there.
@@ -9,13 +9,13 @@
 cd week06_persistence/day5_capstone
 ```
 
-Until now, quitting Hollowmere lost the game. When you're done today, you can play like this:
+Until now, quitting Lanternfell lost the game. When you're done today, you can play like this:
 
 ```
 Saved games: tam
 Which save slot? Type a new name to start a new game: tam
 
-Welcome back. Tam the Quick sets out from Hollowmere.
+Welcome back. Tam the Quick sets out from Lanternfell.
 ...
 You are at the Old Ruins. Ways out: west, north.
 HP 15 | Gold 42 | dagger x1, rope x1, rusty key x1
@@ -42,7 +42,7 @@ graph TD
 |---|---|---|
 | Between turns | `__main__.py` keeps it in a variable | the checkpointer keeps it in a save |
 | Each turn's input | the whole explorer, plus what you typed | only what you typed |
-| After you quit | gone | still in `hollowmere_saves.sqlite` |
+| After you quit | gone | still in `lanternfell_saves.sqlite` |
 | A save slot | (none) | a thread, named by the player |
 | Undo | (none) | fork from an older save in the history |
 
@@ -50,7 +50,7 @@ The state has three keys: the `explorer`, the `action` the player typed, and the
 
 ## Where the code goes
 
-Your code goes in a new file, **`hollowmere/saves.py`**, at the top of the repo. It's already there, with the state, the context and a `slot_config()` helper. You write the rest, one step at a time. Each function's instructions are in its docstring.
+Your code goes in a new file, **`lanternfell/saves.py`**, at the top of the repo. It's already there, with the state, the context and a `slot_config()` helper. You write the rest, one step at a time. Each function's instructions are in its docstring.
 
 It **reuses** week 5's `game_master.py` and week 3's `explore.py`, so the week 5 capstone needs to pass its tests.
 
@@ -103,18 +103,18 @@ uv run pytest
 The game's `__main__.py` needs this week's version. Copy it over yours, from this day's folder:
 
 ```bash
-cp solutions/hollowmere/__main__.py ../../hollowmere/__main__.py
+cp solutions/lanternfell/__main__.py ../../lanternfell/__main__.py
 ```
 
 Then from the top of the repo:
 
 ```bash
-uv run -m hollowmere
+uv run -m lanternfell
 ```
 
 Play a few turns, quit, and start it again. Choose the same slot, and you're where you left off. Try `undo` after a bad move, or after you die. Start a second slot with a different name, and check the two games don't mix.
 
-Your saves are in `hollowmere_saves.sqlite`, at the top of the repo. Git ignores it. Delete it to wipe every save.
+Your saves are in `lanternfell_saves.sqlite`, at the top of the repo. Git ignores it. Delete it to wipe every save.
 
 ## Quiz: check what stuck
 

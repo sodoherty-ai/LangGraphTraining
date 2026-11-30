@@ -22,8 +22,8 @@ from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
 from pydantic import BaseModel, Field
 
-from hollowmere.embeddings import get_embeddings
-from hollowmere.llm import get_model
+from lanternfell.embeddings import get_embeddings
+from lanternfell.llm import get_model
 
 MAX_QUESTIONS = 3
 MAX_SEARCHES = 3
@@ -57,7 +57,7 @@ REWRITE_PROMPT = (
     'only, with no quotes or search operators. Reply with the search only.'
 )
 ANSWER_PROMPT = (
-    'You are the archivist of Hollowmere. Answer the question in one or two sentences, '
+    'You are the archivist of Lanternfell. Answer the question in one or two sentences, '
     'using only the numbered records below, and cite each one you use like [1].'
 )
 SOURCES_RULE = (

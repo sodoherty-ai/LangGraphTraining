@@ -75,7 +75,7 @@ def build_graph() -> CompiledStateGraph:
 
 
 def main() -> None:
-    result = build_graph().invoke({'news': ['Good morning.'], 'town': 'Hollowmere'})
+    result = build_graph().invoke({'news': ['Good morning.'], 'town': 'Lanternfell'})
     for line in result['news']:
         print(line)
 

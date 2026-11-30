@@ -12,7 +12,7 @@ from langchain_core.documents import Document
 from langchain_core.embeddings import Embeddings
 from langchain_core.vectorstores import InMemoryVectorStore, VectorStoreRetriever
 
-from hollowmere.embeddings import describe, get_embeddings
+from lanternfell.embeddings import describe, get_embeddings
 
 CHARTER = """# The charter of the Masons' Guild
 
