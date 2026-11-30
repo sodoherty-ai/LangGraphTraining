@@ -25,7 +25,7 @@ from hollowmere.waiting import WaitingTimer
 DEFAULT_MODELS = {
     'anthropic': 'claude-haiku-5-5',
     'openai': 'gpt-5-mini',
-    'ollama': 'llama3.2',
+    'ollama': 'qwen3:8b',
 }
 
 # The setting in .env that holds each provider's API key. Ollama runs on

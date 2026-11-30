@@ -50,4 +50,4 @@ ollama pull granite4.2
 LLM_MODEL=granite4.2
 ```
 
-If `granite4.2` is too big or too slow for your computer, try `qwen3:8b`. Week 4, day 1 has [the table of models the course uses](../week04_adding_an_llm/day1_talking_to_a_model/README.md#do-choose-a-provider-and-set-it-up). Claude and OpenAI need no change.
+If `granite4.2` is too big or too slow for your computer, stay with the default, `qwen3:8b`. Week 4, day 1 has [the table of models the course uses](../week04_adding_an_llm/day1_talking_to_a_model/README.md#do-choose-a-provider-and-set-it-up). Claude and OpenAI need no change.

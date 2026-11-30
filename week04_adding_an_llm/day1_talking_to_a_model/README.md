@@ -63,20 +63,20 @@ OPENAI_API_KEY=sk-...your key...
 **For Ollama:** install it, then download a small model once (it takes a few minutes):
 
 ```bash
-ollama pull llama3.2
+ollama pull qwen3:8b
 ```
 
-`llama3.2` is the default. To use a different model, download it the same way, and put its name in `LLM_MODEL` in `.env`. These are the models this course's demos were tested with:
+`qwen3:8b` is the default. To use a different model, download it the same way, and put its name in `LLM_MODEL` in `.env`. These are the models this course's demos were tested with:
 
 | Model | Download | Use it for |
 |---|---|---|
-| `llama3.2` (default) | 2 GB | Weeks 1 to 4. The fastest of the three |
-| `granite4.2` | 5 GB | Agents and tools, from week 5 |
-| `qwen3:8b` | 5 GB | Answering from documents, in week 10 |
+| `qwen3:8b` (default) | 5 GB | The whole course. Weeks 10 and 11 were tested with it |
+| `granite4.2` | 5 GB | Agents and tools, in weeks 5 to 9 |
+| `llama3.2` | 2 GB | A computer with less than 16 GB of memory. The fastest of the three |
 
 Models that can "think", like `granite4.2` and the `qwen3` models, have thinking turned off by `get_model()`. Left on with nobody reading it, the thinking can use up the whole reply limit, and the reply comes back empty. To let one think, set `LLM_THINKING=true` in `.env`: replies get slower, and sometimes better. Leave it off for `llama3.2`, which has no thinking mode.
 
-So start with `llama3.2`, switch to `granite4.2` when you reach week 5, and to `qwen3:8b` in week 10. The 5 GB models need a computer with 16 GB of memory or more. On a laptop without a graphics card, every model is slower than on the Mac we tested on, the bigger ones most of all. Small models sometimes lose track of a conversation even when they're sent all of it, so if a reply looks odd, try a different model before suspecting your code.
+So start with the default, `qwen3:8b`. Week 5 suggests `granite4.2` for its agents, and week 10 switches back to the default. The 5 GB models need a computer with 16 GB of memory or more. With less, set `LLM_MODEL=llama3.2` in `.env`: it's quicker, and fine for single calls, but it struggles more with tools and with answering from documents. On a laptop without a graphics card, every model is slower than on the Mac we tested on, the bigger ones most of all. Small models sometimes lose track of a conversation even when they're sent all of it, so if a reply looks odd, try a different model before suspecting your code.
 
 ```
 LLM_PROVIDER=ollama
@@ -104,7 +104,7 @@ Each provider has a default model, set in `hollowmere/llm.py`. Models get replac
 2. It checks `LLM_PROVIDER`, and stops with a clear message if it's missing.
 3. It checks the API key is there **now**, rather than failing on the first call with a confusing error.
 4. It builds the model. Claude, OpenAI and Ollama each have their own class (`ChatAnthropic`, `ChatOpenAI`, `ChatOllama`), but they all share the same methods. So the rest of your code never needs to know which one it's talking to.
-5. It switches on a ticking timer, `⠹ Waiting for llama3.2... 4s`, which shows while the model works and disappears when the reply arrives. A big local model can take a while, and this way you can tell it's busy rather than stuck. The timer lives in `hollowmere/waiting.py`, and you don't need to read it yet. Week 9 goes further, and streams the reply word by word.
+5. It switches on a ticking timer, `⠹ Waiting for qwen3:8b... 4s`, which shows while the model works and disappears when the reply arrives. A big local model can take a while, and this way you can tell it's busy rather than stuck. The timer lives in `hollowmere/waiting.py`, and you don't need to read it yet. Week 9 goes further, and streams the reply word by word.
 
 That last point is why the course has one `get_model()`. To switch provider, you change one line in `.env`, and nothing else.
 

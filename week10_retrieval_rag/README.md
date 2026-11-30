@@ -29,10 +29,10 @@ You should have finished [week 9](../week09_streaming_and_async/README.md). This
 
 ### Which model this week
 
-If you use Ollama, switch to `qwen3:8b` for this week, in your `.env`:
+If you use Ollama, use `qwen3:8b` for this week. It's the default, so if you set `LLM_MODEL` to another model in week 5, empty it again in your `.env`:
 
 ```
-LLM_MODEL=qwen3:8b
+LLM_MODEL=
 ```
 
 Fetch it first with `ollama pull qwen3:8b` if you haven't. It's the model this week was tested with: it answered questions worded differently from its sources, and still said "I don't know" when the sources really didn't cover them. Day 2 shows how to test a model for this yourself. Claude and OpenAI need no change.
