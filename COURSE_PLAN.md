@@ -173,8 +173,11 @@ From here, Grafholt has players. The work looks like a real product team's.
 
 ### Week 12: Multi-agent systems
 
-- **Days 1 to 4.** When multiple agents help, and when they only add cost. Supervisors. Handoffs with `Command`. Swarm style. Hierarchical teams. What to share between agents.
-- **Capstone: a cast of characters.** A director agent hands scenes to NPC agents with their own goals and personalities, who can hand off to each other.
+- **Day 1, one agent or a team.** When multiple agents help (many tools, different instructions, parts to keep apart), and when they only add calls and time. Supervisors: a node that chooses who acts next with structured output (`include_raw=True`, fallback to done), a handover message, workers made with `create_agent(name=...)` added as nodes with edges back, and a router that caps the rounds.
+- **Day 2, handoffs.** A handoff tool returns `Command(goto=agent, graph=Command.PARENT, update=...)`, carrying the agent's own tool call and the `ToolMessage`. `destinations=` on `add_node()`. Capping handoffs with a count since the user last spoke.
+- **Day 3, swarm style.** An `active` key set by handoffs, a router from `START` that begins each turn with the active agent, and a checkpointer, so only the new words go in.
+- **Day 4, teams of teams.** A team is a subgraph with its own private messages, called from a node that translates: a brief in, one named report out. A team can be one agent or a supervisor graph. What to share at each edge: the whole conversation, a brief and a report, or a summary.
+- **Capstone: talk at the Lantern Inn.** `grafholt/cast.py`: a director (supervisor returning `Command(goto=...)`) and three regulars, Marta, Brin and Wren, each a `create_agent()` agent with a goal and handoff tools to the other two. The cast is compiled with `checkpointer=True`, so each save slot has its own inn, and called from a `talk` node that translates. world.py routes `say ...` to it, at the North Gate. No `active` key: the director chooses every time.
 
 ### Week 13: Parallelism and map-reduce
 

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 12 quiz: multi-agent systems</title>
+<style>
+:root {
+  --bg: #f7f6f2; --card: #ffffff; --text: #1f2328; --muted: #5d6470; --line: #dcd9d0;
+  --accent: #3b5bdb; --ok: #1f7a3d; --ok-bg: #e6f4ea; --bad: #b4232c; --bad-bg: #fbe9ea;
+  --code-bg: #f0eee8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16181c; --card: #1f2227; --text: #e6e6e6; --muted: #9aa1ad; --line: #343840;
+    --accent: #8ea6ff; --ok: #6fd18f; --ok-bg: #1b3324; --bad: #ff8a8f; --bad-bg: #3a1e21;
+    --code-bg: #2a2e35;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.6rem; margin: 0 0 4px; }
+.sub { color: var(--muted); margin: 0 0 24px; }
+.progress { position: sticky; top: 0; background: var(--bg); padding: 10px 0; z-index: 1;
+  color: var(--muted); font-size: .95rem; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 18px 18px 14px; margin-bottom: 18px; }
+.num { color: var(--muted); font-size: .85rem; margin-bottom: 4px; }
+.q { font-weight: 600; margin: 0 0 12px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em;
+  background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre { background: var(--code-bg); padding: 12px 14px; border-radius: 8px; overflow-x: auto;
+  margin: 0 0 14px; font-size: .9rem; }
+p code, button code, h2 code { overflow-wrap: anywhere; }
+pre code { background: none; padding: 0; }
+.opt { display: block; width: 100%; text-align: left; font: inherit; color: inherit;
+  background: transparent; border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 12px; margin: 0 0 8px; cursor: pointer; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.opt:disabled { cursor: default; }
+.opt.right { border-color: var(--ok); background: var(--ok-bg); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.opt .why { display: none; margin-top: 6px; font-size: .93rem; color: var(--text); }
+.card.done .opt.right .why { display: block; }
+.verdict { font-weight: 600; margin: 4px 0 0; }
+.feedback { margin: 6px 0 0; padding: 10px 12px; border-left: 3px solid var(--bad);
+  background: var(--code-bg); border-radius: 0 8px 8px 0; font-size: .93rem; }
+.feedback p { margin: 0; }
+.feedback p + p { margin-top: 8px; }
+.feedback .miss { color: var(--bad); }
+.verdict.ok { color: var(--ok); } .verdict.bad { color: var(--bad); }
+.result { text-align: center; padding: 24px 18px; }
+.result h2 { margin: 0 0 8px; }
+button.again { font: inherit; padding: 8px 18px; border-radius: 8px; border: 1px solid var(--accent);
+  background: var(--accent); color: var(--card); cursor: pointer; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Week 12 quiz: multi-agent systems</h1>
+  <p class="sub">Six questions on the whole week. Pick an answer to see if you were right, and why.</p>
+  <div class="progress" id="progress"></div>
+  <div id="quiz"></div>
+  <div class="card result" id="result" hidden></div>
+</main>
+<script>
+const QUESTIONS = [{"q": "An agent with three tools answers well. Someone wants to split it into a team of three. What is the best first question?", "code": "", "options": ["Which agent should be the supervisor of the other two?", "Is anything wrong that a team would actually fix?", "Should the three agents use handoffs or a swarm?"], "why": ["That's a design detail. First ask whether a team is needed at all: it costs more calls and time.", "Right. Start with one agent, and split it only when it struggles: too many tools, mixed instructions, or parts to keep apart.", "That comes later, if at all. First ask whether the one agent needs replacing."], "answer": 1, "recap": "'So which is better?' in day 1's README."}, {"q": "What makes day 1's supervisor safe against a model that replies badly, or never says done?", "code": "", "options": ["A fallback for bad replies, and a cap on the rounds", "A second model that checks every choice the first one makes", "A system prompt telling the model to always reply correctly"], "why": ["Right. <code>include_raw=True<\/code> gives a fallback for bad replies, and the router caps the rounds.", "That's more calls, and the checker can fail too. A fallback and a cap are cheap and certain.", "A prompt helps, but can't promise anything. Code that handles a bad reply and caps the rounds can."], "answer": 0, "recap": "points 3 and 4 of 'Learn: the guild hall' in day 1's README."}, {"q": "A handoff tool's <code>Command<\/code> carries the agent's own tool call up to the parent. What goes wrong if it's left out?", "code": "", "options": ["The next agent starts, but with no system prompt of its own", "The handoff goes to the right agent, but runs it twice", "The next agent sees an answer to a call that nobody made"], "why": ["Each agent always has its own prompt. The missing piece is the call that the ToolMessage answers.", "It runs once. The trouble is the conversation: a ToolMessage with no call before it.", "Right. The parent never got the call, so the ToolMessage answers nothing, and most models stop with an error."], "answer": 2, "recap": "point 4 of 'Learn: the market' in day 2's README."}, {"q": "The regulars at the Lantern Inn remember earlier conversations. What keeps that conversation?", "code": "", "options": ["The <code>talk<\/code> node, which sends the whole history in each time", "The cast, compiled with <code>checkpointer=True<\/code>, in the game's saves", "The director, which writes each conversation into the store"], "why": ["Only the new words go in. The cast keeps the rest itself.", "Right. As in week 11, <code>checkpointer=True<\/code> keeps a subgraph's state in its parent's saves, for each thread.", "The director only chooses who answers. The cast's own saved state keeps the conversation."], "answer": 1, "recap": "'The big idea: a cast, as a subgraph' in day 5's README."}, {"q": "In swarm style, a person keeps talking to the same agent from one turn to the next. Why?", "code": "", "options": ["A router from START reads the active agent from the saved state", "Each agent hands the conversation back to itself at the end", "The person types the name of the agent at the start of each turn"], "why": ["Right. A handoff sets <code>active<\/code>, the checkpointer keeps it, and the router starts there.", "Agents don't hand off to themselves. A handoff to someone else changes <code>active<\/code>, and the router reads it.", "The person just talks. The graph remembers who's active, and the router starts each turn there."], "answer": 0, "recap": "'Learn: the tailor's shop' in day 3's README."}, {"q": "A team's agents make many tool calls. What should the supervisor above it get back?", "code": "", "options": ["Every message the team wrote, in order, so nothing is lost", "Nothing at all, since the team's job is finished by then", "One report of what the team said, named after the team"], "why": ["That fills the supervisor's prompt with the team's working. Send one report instead.", "The supervisor needs to know what the team did, to choose what happens next.", "Right. A brief goes in, and a report comes out. The team's working stays inside it."], "answer": 2, "recap": "points 3 and 4 of 'Learn: the castle' in day 4's README."}];
+const quiz = document.getElementById('quiz');
+const progress = document.getElementById('progress');
+const result = document.getElementById('result');
+let answered = 0, correct = 0;
+
+function updateProgress() {
+  progress.textContent = `Answered ${answered} of ${QUESTIONS.length}  ·  Correct ${correct}`;
+  if (answered === QUESTIONS.length) {
+    const all = correct === QUESTIONS.length;
+    result.innerHTML = `<h2>${correct} out of ${QUESTIONS.length}</h2>` +
+      `<p>${all ? 'Every one right. You are ready for the next day.' :
+        'Each one you missed says where to recap. Have a look, then try again.'}</p>` +
+      '<button class="again" type="button">Try again</button>';
+    result.hidden = false;
+    result.querySelector('button').addEventListener('click', render);
+  }
+}
+
+function choose(card, q, picked) {
+  if (card.classList.contains('done')) return;
+  card.classList.add('done');
+  card.querySelectorAll('.opt').forEach(b => {
+    const i = Number(b.dataset.i);
+    b.disabled = true;
+    if (i === picked) b.classList.add('picked', i === q.answer ? 'right' : 'wrong');
+  });
+  const ok = picked === q.answer;
+  if (ok) {
+    const v = document.createElement('p');
+    v.className = 'verdict ok';
+    v.textContent = 'Correct.';
+    card.appendChild(v);
+  } else {
+    // Only the wrong pick is marked. One box says why, then where to recap.
+    const box = document.createElement('div');
+    box.className = 'feedback';
+    box.innerHTML = `<p><strong class="miss">Not quite.</strong> ${q.why[picked]}</p>` +
+      `<p><strong>To recap:</strong> ${q.recap}</p>`;
+    card.appendChild(box);
+  }
+  answered += 1; if (ok) correct += 1;
+  updateProgress();
+}
+
+// Answers appear in a new order each time, so a retry is a real retry.
+function shuffle(items) {
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+  return items;
+}
+
+function render() {
+  answered = 0; correct = 0; quiz.innerHTML = ''; result.hidden = true;
+  QUESTIONS.forEach((q, n) => {
+    const card = document.createElement('section');
+    card.className = 'card';
+    card.innerHTML = `<div class="num">Question ${n + 1}</div><p class="q">${q.q}</p>` +
+      (q.code ? `<pre><code>${q.code}</code></pre>` : '');
+    const order = shuffle(q.options.map((_, i) => i));
+    order.forEach(i => {
+      const text = q.options[i];
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.dataset.i = i;
+      b.innerHTML = `<span>${text}</span><span class="why">${q.why[i]}</span>`;
+      b.addEventListener('click', () => choose(card, q, i));
+      card.appendChild(b);
+    });
+    quiz.appendChild(card);
+  });
+  updateProgress();
+  window.scrollTo(0, 0);
+}
+render();
+</script>
+</body>
+</html>
