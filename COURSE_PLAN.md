@@ -165,8 +165,11 @@ From here, Hollowmere has players. The work looks like a real product team's.
 
 ### Week 11: Subgraphs and composition
 
-- **Days 1 to 4.** A compiled graph as a node. Shared vs separate state. Checkpointing and interrupts inside subgraphs. Streaming from subgraphs. Structuring a large project.
-- **Capstone: a modular game.** Refactor Hollowmere into combat, dialogue, exploration and rules-expert subgraphs, each with its own tests. The main graph gets small and readable.
+- **Day 1, a graph as a node.** `add_node('name', compiled_graph)`, with shared state keys and the subgraph's own keys kept inside it. `get_graph(xray=True)`. A deliberate failure: a shared `operator.add` list doubles, fixed with `input_schema`.
+- **Day 2, a state of its own.** Calling a subgraph from a node that translates in and out, and building the subgraph's own context from the parent's.
+- **Day 3, saves and questions.** Only the parent gets a checkpointer. `interrupt()` inside a subgraph pauses the whole run, and `Command(resume=)` goes to the parent. A wrapper node reruns from its first line. `get_state(subgraphs=True)`, and `checkpointer=True` for a subgraph that remembers between runs.
+- **Day 4, streaming and structure.** `subgraphs=True` with `version='v2'` parts, namespaces (`()` for the parent, `'name:id'` inside), filtering `'messages'` by namespace. A project made of parts: one file per subgraph, tested on its own, imports one way, translate at the edge.
+- **Capstone: a game made of parts.** A new `hollowmere/world.py`: a small main graph that routes a move to week 8's turn (added as a node named `play_turn`, so saves, undo and questions keep working) and a question ending in `?` to week 10's rules expert (called from a node that translates). `play()` prints the rules expert's progress from inside its subgraph. Learners write `is_question()`, `route_input()`, `ask_rules`, `build_graph()` and `play()`.
 
 ### Week 12: Multi-agent systems
 
