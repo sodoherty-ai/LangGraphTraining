@@ -171,7 +171,7 @@ That was `qwen3:8b`. Run it again, and it opens a new tab, so the list starts af
 | Where | What | Needs |
 |---|---|---|
 | Your computer, for development | `langgraph dev`, today | nothing more |
-| Your own server, in Docker | `langgraph up`, with Postgres | a LangSmith API key or a licence key |
+| Your own server, in Docker | `langgraph up`, with Postgres. Not used in this course | a LangSmith API key or a licence key |
 | LangChain's cloud | LangSmith Deployment | a LangSmith account |
 
 On day 4 you'll also build a small server of your own, from open-source parts, to see what's under the hood.

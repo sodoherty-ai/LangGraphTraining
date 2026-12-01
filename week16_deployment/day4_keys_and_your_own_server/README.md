@@ -115,7 +115,13 @@ Stop the server with **Ctrl+C** when you're done.
 | `langgraph up` | the LangGraph server, with Postgres, in containers on your own machine | a LangSmith API key or a licence key |
 | Your own | a small web server, which you write, with a Postgres checkpointer | nothing but open-source parts |
 
-The first two give you everything from days 1 to 3: assistants, background runs, crons, auth. Your clients and `langgraph.json` work as they are. Today you build the third, to see what's under the hood: a graph, a checkpointer that saves to Postgres, and a web API in front, all in containers. It's how you'd put any graph online.
+The first two give you everything from days 1 to 3: assistants, background runs, crons, auth. Your clients and `langgraph.json` work as they are. This course doesn't run either of them, because both need an account. If you try `langgraph up` later, three things trip people up:
+
+- Run it in the folder that holds `langgraph.json`. Its `-c` option names a `langgraph.json`, not a `.env`: the `.env` is the one `langgraph.json` names.
+- Put `LANGSMITH_API_KEY` in that `.env` first, or it stops before it starts.
+- It runs the `docker` command itself, not `podman`, so it expects Docker, or a tool that gives you a `docker` command.
+
+Today you build the third, to see what's under the hood: a graph, a checkpointer that saves to Postgres, and a web API in front, all in containers. It's how you'd put any graph online.
 
 ### Containers
 
