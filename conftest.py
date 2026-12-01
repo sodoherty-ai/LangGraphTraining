@@ -11,7 +11,8 @@ folder, and the grafholt/ package at the top of the repo. Pass
 
 From week 4 it also gives tests a fake_model fixture, so tests never
 call a real LLM, and from week 5 a tool_call fixture, for fake replies
-that ask for a tool.
+that ask for a tool. Week 13 adds fake_model_for, for model calls that
+run in parallel.
 """
 
 import importlib
@@ -24,7 +25,7 @@ from pathlib import Path
 import pytest
 from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
 from langchain_core.messages import AIMessage, AIMessageChunk, BaseMessage
-from langchain_core.outputs import ChatGenerationChunk
+from langchain_core.outputs import ChatGeneration, ChatGenerationChunk, ChatResult
 from pydantic import BaseModel, Field
 
 REPO_ROOT = Path(__file__).resolve().parent
@@ -217,5 +218,47 @@ def tool_call():
     def _make(name: str, **args) -> AIMessage:
         call = {'name': name, 'args': args, 'id': f'call_{next(counter)}'}
         return AIMessage(content='', tool_calls=[call])
+
+    return _make
+
+
+# ---------- A fake for parallel calls (from week 13) ----------
+#
+# Calls that run in parallel finish in any order, so a fake that hands
+# out replies in turn could give each call the wrong one. This fake picks
+# its reply by what it's asked instead.
+
+
+class MatchingModel(FakeModel):
+    """A fake chat model that chooses each reply by the words in the last
+    message it's sent: the first key found in that text wins."""
+
+    replies_by_words: dict = Field(default_factory=dict)
+
+    def _generate(self, messages, stop=None, run_manager=None, **kwargs):
+        self.prompts.append(messages)
+        text = messages[-1].text
+        for words, reply in self.replies_by_words.items():
+            if words in text:
+                if isinstance(reply, Exception):
+                    raise reply
+
+                return ChatResult(generations=[ChatGeneration(message=as_message(reply))])
+
+        raise AssertionError(f'The fake model has no reply for: {text[:80]!r}')
+
+
+@pytest.fixture
+def fake_model_for():
+    """Make a fake model that picks its reply by the words it's asked,
+    for calls that run in parallel (week 13). Each reply can be anything
+    fake_model() takes.
+
+    Usage in a test:
+        model = fake_model_for({'Ash': 'A quiet village.', 'Birch': 'A busy town.'})
+    """
+
+    def _make(replies_by_words: dict) -> MatchingModel:
+        return MatchingModel(messages=iter([]), replies_by_words=replies_by_words)
 
     return _make

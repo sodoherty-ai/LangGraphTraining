@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 4 quiz: map-reduce over big inputs</title>
+<style>
+:root {
+  --bg: #f7f6f2; --card: #ffffff; --text: #1f2328; --muted: #5d6470; --line: #dcd9d0;
+  --accent: #3b5bdb; --ok: #1f7a3d; --ok-bg: #e6f4ea; --bad: #b4232c; --bad-bg: #fbe9ea;
+  --code-bg: #f0eee8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16181c; --card: #1f2227; --text: #e6e6e6; --muted: #9aa1ad; --line: #343840;
+    --accent: #8ea6ff; --ok: #6fd18f; --ok-bg: #1b3324; --bad: #ff8a8f; --bad-bg: #3a1e21;
+    --code-bg: #2a2e35;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.6rem; margin: 0 0 4px; }
+.sub { color: var(--muted); margin: 0 0 24px; }
+.progress { position: sticky; top: 0; background: var(--bg); padding: 10px 0; z-index: 1;
+  color: var(--muted); font-size: .95rem; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 18px 18px 14px; margin-bottom: 18px; }
+.num { color: var(--muted); font-size: .85rem; margin-bottom: 4px; }
+.q { font-weight: 600; margin: 0 0 12px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em;
+  background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre { background: var(--code-bg); padding: 12px 14px; border-radius: 8px; overflow-x: auto;
+  margin: 0 0 14px; font-size: .9rem; }
+p code, button code, h2 code { overflow-wrap: anywhere; }
+pre code { background: none; padding: 0; }
+.opt { display: block; width: 100%; text-align: left; font: inherit; color: inherit;
+  background: transparent; border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 12px; margin: 0 0 8px; cursor: pointer; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.opt:disabled { cursor: default; }
+.opt.right { border-color: var(--ok); background: var(--ok-bg); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.opt .why { display: none; margin-top: 6px; font-size: .93rem; color: var(--text); }
+.card.done .opt.right .why { display: block; }
+.verdict { font-weight: 600; margin: 4px 0 0; }
+.feedback { margin: 6px 0 0; padding: 10px 12px; border-left: 3px solid var(--bad);
+  background: var(--code-bg); border-radius: 0 8px 8px 0; font-size: .93rem; }
+.feedback p { margin: 0; }
+.feedback p + p { margin-top: 8px; }
+.feedback .miss { color: var(--bad); }
+.verdict.ok { color: var(--ok); } .verdict.bad { color: var(--bad); }
+.result { text-align: center; padding: 24px 18px; }
+.result h2 { margin: 0 0 8px; }
+button.again { font: inherit; padding: 8px 18px; border-radius: 8px; border: 1px solid var(--accent);
+  background: var(--accent); color: var(--card); cursor: pointer; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Day 4 quiz: map-reduce over big inputs</h1>
+  <p class="sub">Six questions on today. Pick an answer to see if you were right, and why.</p>
+  <div class="progress" id="progress"></div>
+  <div id="quiz"></div>
+  <div class="card result" id="result" hidden></div>
+</main>
+<script>
+const QUESTIONS = [{"q": "Why cut a long text into pieces, even when it fits in the model's context window?", "code": "", "options": ["Because models refuse prompts over a few pages", "Long prompts cost more, are slower, and lose details", "Because <code>Send<\/code> only takes short strings"], "why": ["Models accept long prompts up to their limit. But long prompts cost more, take longer, and details in the middle tend to be missed.", "Right. Pieces read at the same time are quicker too, and each one gets the model's full attention.", "<code>Send<\/code> takes any input. Cutting is about the model: long prompts cost more, take longer, and lose details in the middle."], "answer": 1, "recap": "'Too big for one prompt' in this day's README."}, {"q": "Where should a long text be cut into pieces?", "code": "", "options": ["At natural breaks, like paragraphs", "Every so many characters, exactly", "Anywhere, since the model joins them up"], "why": ["Right. Then no sentence is cut in half, and each piece makes sense on its own.", "Cutting at a fixed count splits sentences, and even words, in half, so neither piece reads well. Cut at natural breaks, like paragraphs.", "Each piece is read on its own, by a separate call. A piece that starts mid-sentence is harder to read well, so cut at natural breaks."], "answer": 0, "recap": "point 1 of 'Learn: the chronicle' in this day's README, and <code>make_pieces()<\/code> in <code>demos/the_chronicle.py<\/code>."}, {"q": "Each piece of a story is summarised in its own <code>Send<\/code>, and a reducer collects the summaries. How do you put them back in the story's order?", "code": "", "options": ["Nothing to do: they arrive in the order they were sent", "Run the pieces one at a time instead", "Carry an index in each <code>Send<\/code>, and sort the results by it"], "why": ["Don't build on the order a reducer adds them in. Carry an index in each <code>Send<\/code>, keep it with the result, and sort by it.", "That would lose the speed of running them at once. Carry an index in each <code>Send<\/code>, and sort the results by it.", "Right. The index is each piece's place in the story, so sorting by it puts the summaries back in order."], "answer": 2, "recap": "points 2 and 3 of 'Learn: the chronicle' in this day's README."}, {"q": "The summaries of all the pieces are still too long for one prompt. What happens next?", "code": "", "options": ["The run fails, and the pieces must be made smaller", "They're cut into pieces and summarised again, up to a cap", "The longest summaries are dropped until the rest fit"], "why": ["No need to start over. The summaries become the new input, and are cut and summarised again, for a capped number of rounds.", "Right. That is the collapse step. The cap means a model that writes long summaries can't keep it going forever.", "Dropping summaries loses parts of the input. Instead they're summarised again, in rounds, up to a cap."], "answer": 1, "recap": "point 4 of 'Learn: the chronicle' in this day's README."}, {"q": "A key with an adding reducer collects results over several rounds of a loop. How do you read only the latest round's results?", "code": "", "options": ["Tag each result with its round, and keep only that round's", "Clear the list at the start of each round", "Read the last few items, since they're the newest"], "why": ["Right. The reducer never removes anything, so earlier rounds stay in the list, as a record. Choose the ones you need when you read.", "Clearing a list that a reducer adds to is fiddly, and easy to get wrong with parallel writers. Tag each result with its round, and filter.", "The list's order isn't one to build on, and you'd have to know how many to take. Tag each result with its round, and filter."], "answer": 0, "recap": "'Why tag each summary with its round?' in this day's README."}, {"q": "You need a model to read 2,000 short log lines. What's a good way to map over them?", "code": "", "options": ["One <code>Send<\/code> for each line, so each is read alone", "One prompt with all 2,000 lines in it", "Batches of lines, with one <code>Send<\/code> for each batch"], "why": ["That's 2,000 model calls, and a line on its own often doesn't show what's unusual. Pack the lines into batches instead.", "That's the long prompt you're trying to avoid: costly, slow, and details in the middle get missed. Send batches instead.", "Right. Fewer, fuller calls cost less, and the model sees enough at once to spot what's unusual."], "answer": 2, "recap": "'Pieces or batches?' in this day's README, and <code>exercises/ex1_the_guard_book.py<\/code>."}];
+const quiz = document.getElementById('quiz');
+const progress = document.getElementById('progress');
+const result = document.getElementById('result');
+let answered = 0, correct = 0;
+
+function updateProgress() {
+  progress.textContent = `Answered ${answered} of ${QUESTIONS.length}  ·  Correct ${correct}`;
+  if (answered === QUESTIONS.length) {
+    const all = correct === QUESTIONS.length;
+    result.innerHTML = `<h2>${correct} out of ${QUESTIONS.length}</h2>` +
+      `<p>${all ? 'Every one right. You are ready for the next day.' :
+        'Each one you missed says where to recap. Have a look, then try again.'}</p>` +
+      '<button class="again" type="button">Try again</button>';
+    result.hidden = false;
+    result.querySelector('button').addEventListener('click', render);
+  }
+}
+
+function choose(card, q, picked) {
+  if (card.classList.contains('done')) return;
+  card.classList.add('done');
+  card.querySelectorAll('.opt').forEach(b => {
+    const i = Number(b.dataset.i);
+    b.disabled = true;
+    if (i === picked) b.classList.add('picked', i === q.answer ? 'right' : 'wrong');
+  });
+  const ok = picked === q.answer;
+  if (ok) {
+    const v = document.createElement('p');
+    v.className = 'verdict ok';
+    v.textContent = 'Correct.';
+    card.appendChild(v);
+  } else {
+    // Only the wrong pick is marked. One box says why, then where to recap.
+    const box = document.createElement('div');
+    box.className = 'feedback';
+    box.innerHTML = `<p><strong class="miss">Not quite.</strong> ${q.why[picked]}</p>` +
+      `<p><strong>To recap:</strong> ${q.recap}</p>`;
+    card.appendChild(box);
+  }
+  answered += 1; if (ok) correct += 1;
+  updateProgress();
+}
+
+// Answers appear in a new order each time, so a retry is a real retry.
+function shuffle(items) {
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+  return items;
+}
+
+function render() {
+  answered = 0; correct = 0; quiz.innerHTML = ''; result.hidden = true;
+  QUESTIONS.forEach((q, n) => {
+    const card = document.createElement('section');
+    card.className = 'card';
+    card.innerHTML = `<div class="num">Question ${n + 1}</div><p class="q">${q.q}</p>` +
+      (q.code ? `<pre><code>${q.code}</code></pre>` : '');
+    const order = shuffle(q.options.map((_, i) => i));
+    order.forEach(i => {
+      const text = q.options[i];
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.dataset.i = i;
+      b.innerHTML = `<span>${text}</span><span class="why">${q.why[i]}</span>`;
+      b.addEventListener('click', () => choose(card, q, i));
+      card.appendChild(b);
+    });
+    quiz.appendChild(card);
+  });
+  updateProgress();
+  window.scrollTo(0, 0);
+}
+render();
+</script>
+</body>
+</html>

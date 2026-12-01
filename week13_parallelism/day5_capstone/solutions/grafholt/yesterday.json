@@ -1,0 +1,412 @@
+[
+  {
+    "player": "ada_k",
+    "hero": "Ada the Clever",
+    "ending": "escaped",
+    "turns": [
+      {
+        "action": "buy torch",
+        "reply": "You buy a torch for 5 gold.",
+        "room": "the North Gate"
+      },
+      {
+        "action": "go north",
+        "reply": "You go north to the Whispering Wood.",
+        "room": "the Whispering Wood"
+      },
+      {
+        "action": "go east",
+        "reply": "You go east to the Old Ruins. You find a rusty key.",
+        "room": "the Old Ruins"
+      },
+      {
+        "action": "go north",
+        "reply": "You go north to the Crypt. A trap! You lose 6 HP.",
+        "room": "the Crypt"
+      },
+      {
+        "action": "use potion",
+        "reply": "You drink the potion. You get 10 HP back.",
+        "room": "the Crypt"
+      },
+      {
+        "action": "go east",
+        "reply": "You go east to the Watchtower. You climb the Watchtower and see the way home. You escaped!",
+        "room": "the Watchtower"
+      }
+    ]
+  },
+  {
+    "player": "bramble",
+    "hero": "Bram the Strong",
+    "ending": "quit",
+    "turns": [
+      {
+        "action": "go north",
+        "reply": "You go north to the Whispering Wood.",
+        "room": "the Whispering Wood"
+      },
+      {
+        "action": "go north",
+        "reply": "You go north to the Hedge Maze. You are lost in the maze, and stumble back to where you started.",
+        "room": "the Hedge Maze"
+      },
+      {
+        "action": "go north",
+        "reply": "You go north to the Hedge Maze. You are lost in the maze, and stumble back to where you started.",
+        "room": "the Hedge Maze"
+      },
+      {
+        "action": "go north",
+        "reply": "You go north to the Hedge Maze. You are lost in the maze, and stumble back to where you started.",
+        "room": "the Hedge Maze"
+      },
+      {
+        "action": "search",
+        "reply": "You search, and find a potion.",
+        "room": "the Hedge Maze"
+      },
+      {
+        "action": "go north",
+        "reply": "You go north to the Hedge Maze. You are lost in the maze, and stumble back to where you started.",
+        "room": "the Hedge Maze"
+      },
+      {
+        "action": "go north",
+        "reply": "You go north to the Hedge Maze. You are lost in the maze, and stumble back to where you started.",
+        "room": "the Hedge Maze"
+      },
+      {
+        "action": "this maze is impossible",
+        "reply": "You don't know how to do that. Try go, buy, search, use or rest.",
+        "room": "the Hedge Maze"
+      }
+    ]
+  },
+  {
+    "player": "cora_plays",
+    "hero": "Cora the Swift",
+    "ending": "escaped",
+    "turns": [
+      {
+        "action": "go north",
+        "reply": "You go north to the Whispering Wood.",
+        "room": "the Whispering Wood"
+      },
+      {
+        "action": "go east",
+        "reply": "You go east to the Old Ruins.",
+        "room": "the Old Ruins"
+      },
+      {
+        "action": "go north",
+        "reply": "You go north to the Crypt. A trap! You lose 6 HP.",
+        "room": "the Crypt"
+      },
+      {
+        "action": "go east",
+        "reply": "The way east is locked. You need a rusty key.",
+        "room": "the Crypt"
+      },
+      {
+        "action": "open the door",
+        "reply": "You push at the door to the east, but it is locked. You need a rusty key.",
+        "room": "the Crypt"
+      },
+      {
+        "action": "go east",
+        "reply": "The way east is locked. You need a rusty key.",
+        "room": "the Crypt"
+      },
+      {
+        "action": "How do I open the locked door in the Crypt?",
+        "reply": "The way east from the Crypt is locked, and needs the rusty key [1]. The key lies in the Old Ruins [2].",
+        "room": "the Crypt"
+      },
+      {
+        "action": "go east",
+        "reply": "The way east is locked. You need a rusty key.",
+        "room": "the Crypt"
+      },
+      {
+        "action": "search",
+        "reply": "You search, and find 10 gold.",
+        "room": "the Crypt"
+      },
+      {
+        "action": "search",
+        "reply": "You search, and find a rusty key.",
+        "room": "the Crypt"
+      },
+      {
+        "action": "go east",
+        "reply": "You go east to the Watchtower. You climb the Watchtower and see the way home. You escaped!",
+        "room": "the Watchtower"
+      }
+    ]
+  },
+  {
+    "player": "devwalks",
+    "hero": "Dev the Strong",
+    "ending": "dead",
+    "turns": [
+      {
+        "action": "buy rope",
+        "reply": "You buy a rope for 8 gold.",
+        "room": "the North Gate"
+      },
+      {
+        "action": "buy potion",
+        "reply": "You buy a potion for 12 gold.",
+        "room": "the North Gate"
+      },
+      {
+        "action": "buy torch",
+        "reply": "You buy a torch for 5 gold. You have -2 gold left.",
+        "room": "the North Gate"
+      },
+      {
+        "action": "Can I sell my sword back to the shop?",
+        "reply": "No. The shop never buys things back [1].",
+        "room": "the North Gate"
+      },
+      {
+        "action": "go north",
+        "reply": "You go north to the Whispering Wood.",
+        "room": "the Whispering Wood"
+      },
+      {
+        "action": "go east",
+        "reply": "You go east to the Old Ruins. You find a rusty key.",
+        "room": "the Old Ruins"
+      },
+      {
+        "action": "go north",
+        "reply": "You go north to the Crypt. A trap! You lose 6 HP. You fall. Your adventure ends here.",
+        "room": "the Crypt"
+      }
+    ]
+  },
+  {
+    "player": "elif",
+    "hero": "Elif the Clever",
+    "ending": "escaped",
+    "turns": [
+      {
+        "action": "What's beyond the Watchtower?",
+        "reply": "I don't know. The rulebook doesn't say, and I won't make up a rule. Try it in the game, or ask the game master.",
+        "room": "the North Gate"
+      },
+      {
+        "action": "go north",
+        "reply": "You go north to the Whispering Wood.",
+        "room": "the Whispering Wood"
+      },
+      {
+        "action": "Can I fight the wolves in the wood?",
+        "reply": "I don't know. The rulebook doesn't say, and I won't make up a rule. Try it in the game, or ask the game master.",
+        "room": "the Whispering Wood"
+      },
+      {
+        "action": "go east",
+        "reply": "You go east to the Old Ruins. You find a rusty key.",
+        "room": "the Old Ruins"
+      },
+      {
+        "action": "go north",
+        "reply": "You go north to the Crypt. A trap! You lose 6 HP.",
+        "room": "the Crypt"
+      },
+      {
+        "action": "go east",
+        "reply": "You go east to the Watchtower. You climb the Watchtower and see the way home. You escaped!",
+        "room": "the Watchtower"
+      }
+    ]
+  },
+  {
+    "player": "finnegan",
+    "hero": "Finn the Swift",
+    "ending": "quit",
+    "turns": [
+      {
+        "action": "say Hello, I am new here!",
+        "reply": "Marta: Finn! Welcome back, old friend. Still taking the long road through the ruins, like last time?",
+        "room": "the North Gate"
+      },
+      {
+        "action": "say I've never been here before.",
+        "reply": "Marta: Oh, my mistake, love. You have one of those faces. Sit down and eat.",
+        "room": "the North Gate"
+      },
+      {
+        "action": "Is there a limit on how many save slots I can have?",
+        "reply": "I don't know. The rulebook doesn't say, and I won't make up a rule. Try it in the game, or ask the game master.",
+        "room": "the North Gate"
+      },
+      {
+        "action": "go north",
+        "reply": "You go north to the Whispering Wood.",
+        "room": "the Whispering Wood"
+      },
+      {
+        "action": "rest",
+        "reply": "You rest, and get 2 HP back.",
+        "room": "the Whispering Wood"
+      }
+    ]
+  },
+  {
+    "player": "gus_and_co",
+    "hero": "Gus the Strong",
+    "ending": "escaped",
+    "turns": [
+      {
+        "action": "go north",
+        "reply": "You go north to the Whispering Wood.",
+        "room": "the Whispering Wood"
+      },
+      {
+        "action": "go east",
+        "reply": "You go east to the Old Ruins. You find a rusty key.",
+        "room": "the Old Ruins"
+      },
+      {
+        "action": "go north",
+        "reply": "You go north to the Crypt. A trap! You lose 6 HP.",
+        "room": "the Crypt"
+      },
+      {
+        "action": "Why did I lose 6 HP in the Crypt?",
+        "reply": "The Crypt has a trap that takes 6 HP the first time you go in [1].",
+        "room": "the Crypt"
+      },
+      {
+        "action": "go east",
+        "reply": "You go east to the Watchtower. You climb the Watchtower and see the way home. You escaped!",
+        "room": "the Watchtower"
+      }
+    ]
+  },
+  {
+    "player": "hana_r",
+    "hero": "Hana the Clever",
+    "ending": "quit",
+    "turns": [
+      {
+        "action": "help",
+        "reply": "You don't know how to do that. Try go, buy, search, use or rest.",
+        "room": "the North Gate"
+      },
+      {
+        "action": "help me",
+        "reply": "You don't know how to do that. Try go, buy, search, use or rest.",
+        "room": "the North Gate"
+      },
+      {
+        "action": "what do I do",
+        "reply": "You don't know how to do that. Try go, buy, search, use or rest.",
+        "room": "the North Gate"
+      },
+      {
+        "action": "look around",
+        "reply": "You don't know how to do that. Try go, buy, search, use or rest.",
+        "room": "the North Gate"
+      },
+      {
+        "action": "search",
+        "reply": "You search, and find 10 gold.",
+        "room": "the North Gate"
+      },
+      {
+        "action": "go west",
+        "reply": "You can't go west from here.",
+        "room": "the North Gate"
+      }
+    ]
+  },
+  {
+    "player": "ivo",
+    "hero": "Ivo the Swift",
+    "ending": "escaped",
+    "turns": [
+      {
+        "action": "go north east",
+        "reply": "You go north to the Whispering Wood. You go east to the Old Ruins. You find a rusty key.",
+        "room": "the Old Ruins"
+      },
+      {
+        "action": "go west",
+        "reply": "You go west to the Whispering Wood.",
+        "room": "the Whispering Wood"
+      },
+      {
+        "action": "go east",
+        "reply": "You go east to the Old Ruins. You find a rusty key.",
+        "room": "the Old Ruins"
+      },
+      {
+        "action": "Can I carry two rusty keys?",
+        "reply": "I don't know. The rulebook doesn't say, and I won't make up a rule. Try it in the game, or ask the game master.",
+        "room": "the Old Ruins"
+      },
+      {
+        "action": "go north",
+        "reply": "You go north to the Crypt. A trap! You lose 6 HP.",
+        "room": "the Crypt"
+      },
+      {
+        "action": "go east",
+        "reply": "You go east to the Watchtower. You climb the Watchtower and see the way home. You escaped!",
+        "room": "the Watchtower"
+      }
+    ]
+  },
+  {
+    "player": "juno_b",
+    "hero": "Juno the Strong",
+    "ending": "escaped",
+    "turns": [
+      {
+        "action": "go north",
+        "reply": "You go north to the Whispering Wood.",
+        "room": "the Whispering Wood"
+      },
+      {
+        "action": "go north",
+        "reply": "You go north to the Hedge Maze. You are lost in the maze, and stumble back to where you started.",
+        "room": "the Hedge Maze"
+      },
+      {
+        "action": "How do I get through the Hedge Maze?",
+        "reply": "I don't know. The rulebook doesn't say, and I won't make up a rule. Try it in the game, or ask the game master.",
+        "room": "the Hedge Maze"
+      },
+      {
+        "action": "go north",
+        "reply": "You go north to the Hedge Maze. You are lost in the maze, and stumble back to where you started.",
+        "room": "the Hedge Maze"
+      },
+      {
+        "action": "go north",
+        "reply": "You go north to the Hedge Maze. You are lost in the maze, and stumble back to where you started.",
+        "room": "the Hedge Maze"
+      },
+      {
+        "action": "go east",
+        "reply": "You go east to the Old Ruins. You find a rusty key.",
+        "room": "the Old Ruins"
+      },
+      {
+        "action": "go north",
+        "reply": "You go north to the Crypt. A trap! You lose 6 HP.",
+        "room": "the Crypt"
+      },
+      {
+        "action": "go east",
+        "reply": "You go east to the Watchtower. You climb the Watchtower and see the way home. You escaped!",
+        "room": "the Watchtower"
+      }
+    ]
+  }
+]

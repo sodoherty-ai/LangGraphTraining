@@ -181,8 +181,11 @@ From here, Grafholt has players. The work looks like a real product team's.
 
 ### Week 13: Parallelism and map-reduce
 
-- **Days 1 to 4.** Parallel branches. The `Send` API. Reducers that are safe under parallel writes. Deferred nodes. Concurrency limits. Map-reduce over large inputs.
-- **Capstone: the nightly report.** Process all of yesterday's play sessions in parallel to produce a studio report: where players got stuck, bugs they hit, and rule questions the expert couldn't answer.
+- **Day 1, parallel branches.** Fan out (several edges from one node run their targets in the same step) and fan in. Every node in a step starts from the same state. A key written in parallel needs a reducer, and a safe one gives the same result whatever the order of the writes (`keep_last` quietly loses one). Parallel nodes help when they wait, like model calls.
+- **Day 2, `Send`.** A router returns a list of `Send(node, input)`, one branch per item, decided at run time. Each branch gets its own small input `TypedDict` and writes back through a reducer. The list of destinations in `add_conditional_edges()`. An empty list runs nothing, so route straight on. A model call in each branch, with a safe fallback.
+- **Day 3, waiting for every branch, and limits.** Branches of uneven length make a fan in run twice. `defer=True` waits until nothing else is left to run, and a join (`add_edge([a, b], node)`) waits for a listed set. `defer` doesn't wait for a `Send` made mid-run (LangGraph 1.2), so branches go on with edges or `Command(goto=...)`. `max_concurrency` in the config, for rate limits and local models.
+- **Day 4, map-reduce over big inputs.** Why long prompts hurt. Split at paragraph breaks, map with `Send` carrying an index, reduce in order, collapse again in capped rounds, with results tagged by round. Batches for many small items. Pieces fenced as data.
+- **Capstone: the nightly report.** `grafholt/report.py` reads yesterday's sessions (`grafholt/yesterday.json`, ten sample sessions as the live servers would export them) and sends each one to `review_session`, where a model finds where the player got stuck and any bugs (structured output, fallback marks a session unread). Code finds rule questions the expert couldn't answer (replies starting with `rules.DONT_KNOW`) and writes the report, grouping and counting. Runs with `max_concurrency`. Learners write `unanswered()`, `review_session()`, `route_sessions()`, `build_graph()` and `nightly()`.
 
 ### Week 14: Reliability and the Functional API
 
