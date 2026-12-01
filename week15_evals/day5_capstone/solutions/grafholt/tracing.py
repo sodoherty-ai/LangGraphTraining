@@ -11,6 +11,11 @@ works. Use it by passing a Tracer as a callback in the config:
     tracer.print_tree()
     tracer.save('traces.jsonl')
 
+To show a saved run again, later:
+
+    for record in load_traces('traces.jsonl'):
+        Tracer.from_saved(record).print_tree()
+
 LangSmith does the same job, on its website, with no code at all: see
 week 15, day 1. This file is the local version, so you can see every
 step without an account.
@@ -83,6 +88,16 @@ class Tracer(BaseCallbackHandler):
     def __init__(self):
         self.spans: dict[str, Span] = {}
         self.parents: dict[str, str | None] = {}  # every run's parent, kept or not
+
+    @classmethod
+    def from_saved(cls, record: dict) -> Tracer:
+        """A tracer holding one run read back with load_traces(), so
+        print_tree() can show it again, indented as a tree."""
+        tracer = cls()
+        for saved in record['spans']:
+            tracer.spans[saved['span_id']] = Span(**saved)
+
+        return tracer
 
     # ---------- Finding where a span belongs ----------
 

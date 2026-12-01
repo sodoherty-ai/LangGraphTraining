@@ -45,8 +45,8 @@ library visit (1.46s, 467 tokens)
     tool: find_book (0.00s)
       in:  {"title": "Herbs of the Whispering Wood"}
       out: "shelf 3, by the window"
-  librarian (0.28s, 254 tokens)
-    model: qwen3:8b (0.28s, 254 tokens)
+  librarian (0.29s, 254 tokens)
+    model: qwen3:8b (0.29s, 254 tokens)
       last message in: {"type": "tool", "text": "shelf 3, by the window"}
       out: {"type": "ai", "text": "The book *Herbs of the Whispering...
 library visit (0.58s, 448 tokens)
@@ -58,8 +58,8 @@ library visit (0.58s, 448 tokens)
     tool: find_book (0.00s)
       in:  {"title": "Pie Wars"}
       out: "not in the library"
-  librarian (0.30s, 244 tokens)
-    model: qwen3:8b (0.30s, 244 tokens)
+  librarian (0.31s, 244 tokens)
+    model: qwen3:8b (0.31s, 244 tokens)
       last message in: {"type": "tool", "text": "not in the library"}
       out: {"type": "ai", "text": "I'm sorry, but \"Pie Wars\" isn't...
 
@@ -72,6 +72,40 @@ That was `qwen3:8b`. Your times, tokens and words will be different. The numbere
 2. **`run_name`, `tags` and `metadata` label a run.** `run_name` names the top of the tree, here `library visit` instead of `LangGraph`. `tags` is a list of words, and `metadata` a dict, both handed down to every step. They're how you find one player's runs among thousands later.
 3. **The tree shows where the time and tokens went.** Each line shows a span, how long it took, and its tokens, its own plus everything under it. Model spans show the last message the model was sent and what it said back. Tool spans show what went in and what came out. Almost all the time is in the model calls, which is true of most apps like this.
 4. **`save()` writes each run as one line of JSON**, to `traces.jsonl`, with all its spans. A file with one JSON object on each line is called JSON Lines, and it's easy to add to and to read back. Open it in your editor and have a look. You'll read files like it in exercise 2, and turn traces into test cases tomorrow.
+
+### Reading a saved trace
+
+Open `traces.jsonl`, and each visit is one very long line. That's on purpose: in JSON Lines, one line is one record. A program can add a visit to the end without reading the rest of the file, and read the visits back one line at a time, even from a file with a million of them. Spread a record over several lines, and that stops working.
+
+So the file stays as it is, and you read it with a viewer instead. **Open `demos/show_traces.py`.** It reads the visits back with `load_traces()`, and `Tracer.from_saved()` turns each one into a tree again:
+
+```bash
+uv run demos/show_traces.py
+```
+
+```
+Metadata: {'visitor': 'Brin'}
+Asked: Where is Herbs of the Whispering Wood?
+library visit (1.46s, 467 tokens)
+  librarian (1.17s, 213 tokens)
+    model: qwen3:8b (1.17s, 213 tokens)
+      last message in: {"type": "human", "text": "Where is Herbs of the Whisperi...
+      out: {"type": "ai", "text": "", "tool_calls": [{"name": "find_...
+  tools (0.00s)
+    tool: find_book (0.00s)
+      in:  {"title": "Herbs of the Whispering Wood"}
+      out: "shelf 3, by the window"
+  librarian (0.29s, 254 tokens)
+    model: qwen3:8b (0.29s, 254 tokens)
+      last message in: {"type": "tool", "text": "shelf 3, by the window"}
+      out: {"type": "ai", "text": "The book *Herbs of the Whispering...
+Answer: The book *Herbs of the Whispering Wood* is on shelf 3, by the window.
+
+Metadata: {'visitor': 'Wren'}
+...
+```
+
+To see every field of every span instead, there's a handy command-line tool called `jq`. `jq . traces.jsonl` prints each record with indents and colours, without changing the file. It's a separate install, from [jqlang.org](https://jqlang.org), and you don't need it for the course.
 
 ### How a tracer hears every step
 
