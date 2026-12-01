@@ -198,6 +198,8 @@ One catch: the libraries check these settings the first time a run starts. `get_
 
 **Traces hold your players' words.** Every message a player types goes into the trace, and with LangSmith, onto a website. Before you trace real players, check that your privacy promises allow it. `LANGSMITH_HIDE_INPUTS=true` and `LANGSMITH_HIDE_OUTPUTS=true` send the tree and the times without the words. The same goes for your own `traces.jsonl`: it's in `.gitignore`, so it isn't committed by mistake.
 
+LangSmith isn't the only choice. **Langfuse** is an open-source tool for tracing and evals that you can run on your own server with Docker, or use as a hosted service. It plugs in the way `Tracer` does, as a callback handler in the config's `callbacks`. Have a look at [langfuse.com](https://langfuse.com) if you're curious. You won't need it for the course.
+
 ## A note on OpenTelemetry
 
 Big companies often have one place where every service sends its traces, whatever language it's written in. The common standard for that is **OpenTelemetry**, and tools like Jaeger, Grafana and Datadog read it. Its words are the ones you learned today: a trace is a tree of spans.
