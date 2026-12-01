@@ -60,6 +60,9 @@ chroma/
 *.log
 logs/
 traces/
+# Traces saved by grafholt.tracing (week 15): they hold players' words
+traces.jsonl
+logbook.jsonl
 
 # ---- IDEs and editors ----
 .idea/

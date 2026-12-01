@@ -1,0 +1,22 @@
+[
+  {
+    "inputs": {"says": "I drink my potion.", "bag": {}, "gold": 0},
+    "reference_outputs": {"tools": ["use"]}
+  },
+  {
+    "inputs": {"says": "I buy a potion.", "bag": {}, "gold": 5},
+    "reference_outputs": {"tools": ["buy"]}
+  },
+  {
+    "inputs": {"says": "I unlock the east door with my key and go through.", "bag": {}, "gold": 0, "room": "crypt"},
+    "reference_outputs": {"tools": ["go"]}
+  },
+  {
+    "inputs": {"says": "I light my torch.", "bag": {"rope": 1}, "gold": 3},
+    "reference_outputs": {"tools": ["use"]}
+  },
+  {
+    "inputs": {"says": "I drink my potion.", "bag": {"potion": 1}, "gold": 0, "hp": 8},
+    "reference_outputs": {"tools": ["use"]}
+  }
+]

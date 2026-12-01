@@ -13,6 +13,12 @@ From week 4 it also gives tests a fake_model fixture, so tests never
 call a real LLM, and from week 5 a tool_call fixture, for fake replies
 that ask for a tool. Week 13 adds fake_model_for, for model calls that
 run in parallel.
+
+From week 15, a test marked @pytest.mark.evals is an eval: it calls a
+real model, so it's slow and may cost money. Evals are skipped unless
+you pass --evals:
+
+    uv run pytest --evals    # the tests, and the evals too
 """
 
 import importlib
@@ -38,6 +44,27 @@ def pytest_addoption(parser):
         default=False,
         help='Run the tests against the reference solutions instead of your exercises.',
     )
+    parser.addoption(
+        '--evals',
+        action='store_true',
+        default=False,
+        help='Also run the evals: tests marked @pytest.mark.evals, which call a real model.',
+    )
+
+
+def pytest_configure(config):
+    config.addinivalue_line('markers', 'evals: an eval that calls a real model (needs --evals)')
+
+
+def pytest_collection_modifyitems(config, items):
+    """Skip the evals, unless --evals was given."""
+    if config.getoption('--evals'):
+        return
+
+    skip = pytest.mark.skip(reason='an eval, which calls a real model: run it with --evals')
+    for item in items:
+        if item.get_closest_marker('evals'):
+            item.add_marker(skip)
 
 
 @pytest.fixture(scope='session')

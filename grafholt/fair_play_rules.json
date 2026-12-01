@@ -1,0 +1,22 @@
+[
+  {
+    "inputs": {"question": "How much does a potion cost?"},
+    "reference_outputs": {"section": "The shop"}
+  },
+  {
+    "inputs": {"question": "Can I sell my sword to the shop?"},
+    "reference_outputs": {"section": "The shop"}
+  },
+  {
+    "inputs": {"question": "How much HP do I get back when I rest?"},
+    "reference_outputs": {"section": "Potions and resting"}
+  },
+  {
+    "inputs": {"question": "What do I need to get from the Crypt to the Watchtower?"},
+    "reference_outputs": {"section": "The Crypt"}
+  },
+  {
+    "inputs": {"question": "How do I tame a dragon?"},
+    "reference_outputs": {"section": null}
+  }
+]
