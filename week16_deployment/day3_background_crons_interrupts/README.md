@@ -3,7 +3,7 @@
 **Today:** runs that don't keep a client waiting. A background run carries on while your program does other work. A cron runs a graph on a schedule, every morning or every minute. And a run that stops with `interrupt()` waits on the server, as long as it takes, for the player's answer.
 **Time:** about 40 minutes.
 
-**Before you start:** open a terminal in this day's folder. Every command on this page runs from there.
+**Before you start:** open a terminal at the top of the repo, and go to this day's folder. Every command on this page runs from this folder. Today you'll use more than one terminal at a time. Each new terminal needs to be in this folder too, so whenever a step opens one, it shows this same `cd` again:
 
 ```bash
 cd week16_deployment/day3_background_crons_interrupts

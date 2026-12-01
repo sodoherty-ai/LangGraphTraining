@@ -3,7 +3,7 @@
 **Today:** put a graph on a server, and call it from another program. Describe your graphs in `langgraph.json`, start the LangGraph development server, and use the SDK's client to run a graph on it.
 **Time:** about 40 minutes.
 
-**Before you start:** open a terminal in this day's folder. Every command on this page runs from there.
+**Before you start:** open a terminal at the top of the repo, and go to this day's folder. Every command on this page runs from this folder. Today you'll use more than one terminal at a time. Each new terminal needs to be in this folder too, so whenever a step opens one, it shows this same `cd` again:
 
 ```bash
 cd week16_deployment/day1_graph_to_server

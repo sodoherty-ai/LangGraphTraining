@@ -3,7 +3,7 @@
 **Today:** Grafholt moves onto the LangGraph server. Every player has a key, and saves only they can see. A cron posts a quest every morning, and the game pays the heroes who finish it. Every turn is recorded, so the keeper can run week 13's nightly report in the background. And a terminal client plays it all over the server's API.
 **Time:** about 50 minutes.
 
-**Before you start:** open a terminal in this day's folder. Every command on this page runs from there.
+**Before you start:** open a terminal at the top of the repo, and go to this day's folder. Every command on this page runs from this folder. Today you'll use more than one terminal at a time. Each new terminal needs to be in this folder too, so whenever a step opens one, it shows this same `cd` again:
 
 ```bash
 cd week16_deployment/day5_capstone

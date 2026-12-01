@@ -3,7 +3,7 @@
 **Today:** two steps toward a server real players can use. First, keys: the server checks who is asking, and each player only ever sees their own saves. Then a server of your own, in a container, that keeps its saves in a real database, Postgres, so they outlast any restart.
 **Time:** about 50 minutes.
 
-**Before you start:** open a terminal in this day's folder. Every command on this page runs from there.
+**Before you start:** open a terminal at the top of the repo, and go to this day's folder. Every command on this page runs from this folder. Today you'll use more than one terminal at a time. Each new terminal needs to be in this folder too, so whenever a step opens one, it shows this same `cd` again:
 
 ```bash
 cd week16_deployment/day4_keys_and_your_own_server
