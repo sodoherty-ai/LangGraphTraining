@@ -1,8 +1,7 @@
 """Day 3 demo: the shopkeeper asks first.
 
 Start the server first, in its own terminal, from this day's folder:
-    cd demos
-    uv run langgraph dev --no-browser
+    uv run --directory demos langgraph dev --no-browser
 
 Then run this in a second terminal, from this day's folder:
     uv run demos/the_shopkeeper.py

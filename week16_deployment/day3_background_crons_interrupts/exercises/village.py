@@ -5,8 +5,7 @@ The server serves them, as langgraph.json, next to this file, says:
     ferry   for exercise 2: asks for the fare, with interrupt(), then crosses
 
 Start the server from this day's folder:
-    cd exercises
-    uv run langgraph dev --no-browser
+    uv run --directory exercises langgraph dev --no-browser
 """
 
 import time

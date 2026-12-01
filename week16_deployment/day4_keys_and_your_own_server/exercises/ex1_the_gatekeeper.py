@@ -8,8 +8,7 @@ Check your work, from this day's folder:
     uv run pytest -k ex1
 
 Then start the server, from this day's folder:
-    cd exercises
-    uv run langgraph dev --no-browser
+    uv run --directory exercises langgraph dev --no-browser
 
 and, in a second terminal, from this day's folder:
     uv run exercises/try_the_gate.py

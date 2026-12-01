@@ -41,8 +41,8 @@ A real game wouldn't keep a list like this. Players would sign in through a logi
 **Open `demos/players.py` in your editor.** It's the server's auth. Then **open `demos/the_two_players.py`**, where Ada and Brin each use the server with their own key. Start the server, in a terminal of its own: open a new terminal at the top of the repo, and run:
 
 ```bash
-cd week16_deployment/day4_keys_and_your_own_server/demos
-uv run langgraph dev --no-browser
+cd week16_deployment/day4_keys_and_your_own_server
+uv run --directory demos langgraph dev --no-browser
 ```
 
 Then leave the server running. Open a new terminal at the top of the repo, go to this day's folder, and run:
@@ -83,8 +83,8 @@ uv run pytest -k ex1
 The results appear in the terminal. Stop the demo's server with **Ctrl+C**, if it's still going. Then start this one, in a terminal of its own: open a new terminal at the top of the repo, and run:
 
 ```bash
-cd week16_deployment/day4_keys_and_your_own_server/exercises
-uv run langgraph dev --no-browser
+cd week16_deployment/day4_keys_and_your_own_server
+uv run --directory exercises langgraph dev --no-browser
 ```
 
 **Open `exercises/try_the_gate.py`**, which is done for you. Leave the server running. Open a new terminal at the top of the repo, go to this day's folder, and run it:
@@ -150,17 +150,17 @@ If compose ever stops with `docker-credential-osxkeychain: executable file not f
 - **`demos/Dockerfile`**: start from an image with Python in it, install the packages, copy in the code, and say how to start it. Each line is explained in its comment.
 - **`demos/compose.yaml`**: two containers. `db` runs Postgres, from its official image. `app` is the guest book, built from the Dockerfile. Each line is explained in its comment.
 
-The database needs a password, and it's a secret, so it goes in a `.env` file next to `compose.yaml`, which git ignores. Open a new terminal at the top of the repo, go to the demo folder, copy the example, and change the password if you like:
+The database needs a password, and it's a secret, so it goes in a `.env` file next to `compose.yaml`, which git ignores. Open a new terminal at the top of the repo, go to this day's folder, copy the example, and change the password if you like:
 
 ```bash
-cd week16_deployment/day4_keys_and_your_own_server/demos
-cp db.env.example .env      # on Windows: copy db.env.example .env
+cd week16_deployment/day4_keys_and_your_own_server
+cp demos/db.env.example demos/.env      # on Windows: copy demos\db.env.example demos\.env
 ```
 
-Build the image, and start both containers:
+Build the image, and start both containers. `-f` tells compose which compose file to use:
 
 ```bash
-docker compose up --build
+docker compose -f demos/compose.yaml up --build
 ```
 
 The first time takes a minute or so, while it downloads Python and Postgres, and installs the packages. Then it shows both containers' logs as they run:
@@ -181,7 +181,7 @@ curl -X POST http://127.0.0.1:8000/guests/Ada/visit
 {"name":"Ada","visits":1}
 ```
 
-Run it again, and it says `"visits":2`. Now the real test. Stop the containers with **Ctrl+C**, start them again with `docker compose up`, and ask how often Ada has visited:
+Run it again, and it says `"visits":2`. Now the real test. Stop the containers with **Ctrl+C**, start them again with `docker compose -f demos/compose.yaml up`, in the same terminal, and ask how often Ada has visited:
 
 ```bash
 curl http://127.0.0.1:8000/guests/Ada
@@ -206,8 +206,8 @@ The guest book needs no model, on purpose. A graph that calls a model would run 
 When you're done, stop the containers with **Ctrl+C**, then remove them:
 
 ```bash
-docker compose down        # removes the containers, and keeps the volume
-docker compose down -v     # removes the volume too, and every save in it
+docker compose -f demos/compose.yaml down        # removes the containers, and keeps the volume
+docker compose -f demos/compose.yaml down -v     # removes the volume too, and every save in it
 ```
 
 ## Do: exercise 2, the treasury
@@ -218,12 +218,12 @@ docker compose down -v     # removes the volume too, and every save in it
 uv run pytest -k ex2
 ```
 
-The tests use FastAPI's test client, which calls your app without a server, and an `InMemorySaver`. Then start it in containers. Stop the demo's containers first, with **Ctrl+C** and `docker compose down`, if they're still running. Open a new terminal at the top of the repo, and run:
+The tests use FastAPI's test client, which calls your app without a server, and an `InMemorySaver`. Then start it in containers. Stop the demo's containers first, with **Ctrl+C** and `docker compose -f demos/compose.yaml down`, if they're still running. Open a new terminal at the top of the repo, and run:
 
 ```bash
-cd week16_deployment/day4_keys_and_your_own_server/exercises
-cp db.env.example .env      # on Windows: copy db.env.example .env
-docker compose up --build
+cd week16_deployment/day4_keys_and_your_own_server
+cp exercises/db.env.example exercises/.env      # on Windows: copy exercises\db.env.example exercises\.env
+docker compose -f exercises/compose.yaml up --build
 ```
 
 Open a new terminal, in any folder, and make a deposit, and look in the purse:
@@ -238,7 +238,7 @@ curl http://127.0.0.1:8000/purses/ada
 {"player":"ada","coins":5}
 ```
 
-On Windows, the deposit is easier from **http://127.0.0.1:8000/docs**. Stop and restart the containers, and the coins are still there. Then `docker compose down` when you're done.
+On Windows, the deposit is easier from **http://127.0.0.1:8000/docs**. Stop and restart the containers, and the coins are still there. Then `docker compose -f exercises/compose.yaml down` when you're done.
 
 ---
 

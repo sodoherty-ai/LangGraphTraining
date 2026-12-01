@@ -8,8 +8,7 @@ Check your work, from this day's folder:
     uv run pytest -k ex2
 
 Then, from this day's folder:
-    cd exercises
-    docker compose up --build
+    docker compose -f exercises/compose.yaml up --build
 """
 
 import operator

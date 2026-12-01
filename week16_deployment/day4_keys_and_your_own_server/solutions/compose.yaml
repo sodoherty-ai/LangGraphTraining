@@ -1,5 +1,6 @@
 # Two containers that run together: the treasury, and its database.
-# Start them both with:  docker compose up --build
+# Start them both, from this day's folder, with:
+#   docker compose -f exercises/compose.yaml up --build
 
 services:
   db:

@@ -2,8 +2,7 @@
 
 You don't run this file: the server does, with players.py checking every
 request's key. Start it from this day's folder:
-    cd demos
-    uv run langgraph dev --no-browser
+    uv run --directory demos langgraph dev --no-browser
 """
 
 import operator

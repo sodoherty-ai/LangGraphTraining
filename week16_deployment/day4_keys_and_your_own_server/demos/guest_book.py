@@ -3,8 +3,7 @@
 A small web server, made with FastAPI from week 9, that runs a graph and
 saves every thread in Postgres. It runs in a container, next to a
 Postgres container, from compose.yaml. From this day's folder:
-    cd demos
-    docker compose up --build
+    docker compose -f demos/compose.yaml up --build
 
 Then visit http://127.0.0.1:8000/docs. The numbered comments match the
 lesson.

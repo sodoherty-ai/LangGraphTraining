@@ -1,8 +1,7 @@
 """Day 3 demo: the night shift, as graphs for the server.
 
 You don't run this file: the server does. Start it from this day's folder:
-    cd demos
-    uv run langgraph dev --no-browser
+    uv run --directory demos langgraph dev --no-browser
 
     chronicler  writes the day's chronicle: slow, so it runs in the background
     bell        rings the bell, and counts the rings in the store

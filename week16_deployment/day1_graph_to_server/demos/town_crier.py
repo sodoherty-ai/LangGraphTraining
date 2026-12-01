@@ -3,8 +3,7 @@
 You don't run this file. The server runs it: langgraph.json, next to it,
 names make_graph() as the graph called town_crier. Start the server from
 this day's folder:
-    cd demos
-    uv run langgraph dev --no-browser
+    uv run --directory demos langgraph dev --no-browser
 
 Then, in a second terminal, ask_the_crier.py calls it. The numbered
 comments match the lesson.

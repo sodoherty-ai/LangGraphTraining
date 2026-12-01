@@ -5,8 +5,7 @@ The server serves them, as langgraph.json, next to this file, says:
     bard        for exercise 2, who sings in the voice of her assistant
 
 Start the server from this day's folder:
-    cd exercises
-    uv run langgraph dev --no-browser
+    uv run --directory exercises langgraph dev --no-browser
 """
 
 import operator

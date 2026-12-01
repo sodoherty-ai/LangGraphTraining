@@ -54,11 +54,11 @@ The server reads a file called **`langgraph.json`**, which says what to serve. H
 1. **No checkpointer.** The server brings its own, and saves every thread's state for you. Don't compile the graph with one.
 2. **The graph gets its own model.** Clients send runs to the server as JSON, and a model can't be sent as JSON. So `make_graph()` builds the graph with `get_model()`, and `langgraph.json` names `make_graph`. `build_graph(model)` still takes a model, so a test can pass in a fake one.
 
-Start the server. It runs until you stop it, so it needs a terminal of its own: open a new terminal at the top of the repo, and run:
+Start the server. It runs until you stop it, so it needs a terminal of its own: open a new terminal at the top of the repo, and run the lines below. `langgraph dev` reads the `langgraph.json` in the folder it runs in, so `--directory demos` tells `uv` to run it in `demos/`, where today's is:
 
 ```bash
-cd week16_deployment/day1_graph_to_server/demos
-uv run langgraph dev --no-browser
+cd week16_deployment/day1_graph_to_server
+uv run --directory demos langgraph dev --no-browser
 ```
 
 ```
@@ -129,8 +129,8 @@ uv run pytest -k ex1
 The results appear in the terminal. Then start the server, and leave it running. Stop the demo's server first, with **Ctrl+C**, if it's still going. Open a new terminal at the top of the repo, and run:
 
 ```bash
-cd week16_deployment/day1_graph_to_server/exercises
-uv run langgraph dev --no-browser
+cd week16_deployment/day1_graph_to_server
+uv run --directory exercises langgraph dev --no-browser
 ```
 
 ## Do: exercise 2, order from the baker

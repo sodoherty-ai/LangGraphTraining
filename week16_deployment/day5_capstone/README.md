@@ -149,10 +149,9 @@ uv run pytest
 
 ## Prove it
 
-Start the server, in a terminal of its own. `langgraph.json` is at the top of the repo now, so the whole of Grafholt is served from there. In this day's folder, go back to the top of the repo, and run:
+Start the server, in a terminal of its own. `langgraph.json` is at the top of the repo now, so the whole of Grafholt is served from there. Open a new terminal at the top of the repo, and run:
 
 ```bash
-cd ../..
 uv run langgraph dev --no-browser
 ```
 

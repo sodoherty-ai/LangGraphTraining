@@ -45,8 +45,8 @@ A thread is one conversation's saves. In a game, that's one per player, or one p
 **Open `demos/storyteller.py` in your editor.** The storyteller plans a tale, then tells it, in the voice its context names. Start the server, in a terminal of its own: open a new terminal at the top of the repo, and run:
 
 ```bash
-cd week16_deployment/day2_assistants_threads_streaming/demos
-uv run langgraph dev --no-browser
+cd week16_deployment/day2_assistants_threads_streaming
+uv run --directory demos langgraph dev --no-browser
 ```
 
 **Open `demos/the_two_voices.py`.** Then leave the server running. Open a new terminal at the top of the repo, go to this day's folder, and run it:
@@ -102,8 +102,8 @@ For a game, `enqueue` keeps every move, in order, and `reject` stops a player fr
 **Open `exercises/inn.py`**, which has two graphs, both done, and `exercises/langgraph.json`, which serves them. Stop the demo's server with **Ctrl+C**, if it's still going. Then start this one, in a terminal of its own: open a new terminal at the top of the repo, and run:
 
 ```bash
-cd week16_deployment/day2_assistants_threads_streaming/exercises
-uv run langgraph dev --no-browser
+cd week16_deployment/day2_assistants_threads_streaming
+uv run --directory exercises langgraph dev --no-browser
 ```
 
 **Open `exercises/ex1_the_guest_book.py`.** Every guest at the Prancing Goat gets their own thread, so the innkeeper knows how often they've come. Write `thread_for()`, which finds a guest's thread or makes it, and `visit()`, which runs the innkeeper on it.

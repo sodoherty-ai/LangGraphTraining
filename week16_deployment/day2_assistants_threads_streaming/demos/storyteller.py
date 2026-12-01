@@ -1,8 +1,7 @@
 """Day 2 demo: the storyteller, as a graph for the server.
 
 You don't run this file: the server does. Start it from this day's folder:
-    cd demos
-    uv run langgraph dev --no-browser
+    uv run --directory demos langgraph dev --no-browser
 
 Then, in a second terminal, the_two_voices.py calls it.
 """

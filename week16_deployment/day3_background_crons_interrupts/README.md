@@ -62,8 +62,8 @@ client.runs.wait(thread_id, 'shop', command={'resume': 'yes'})
 **Open `demos/night_shift.py` in your editor.** It has three graphs: a chronicler who writes slowly, a bell that counts its rings in the store, and a shop that asks before it sells. Start the server, in a terminal of its own: open a new terminal at the top of the repo, and run:
 
 ```bash
-cd week16_deployment/day3_background_crons_interrupts/demos
-uv run langgraph dev --no-browser
+cd week16_deployment/day3_background_crons_interrupts
+uv run --directory demos langgraph dev --no-browser
 ```
 
 **Open `demos/the_night_shift.py`.** Then leave the server running. Open a new terminal at the top of the repo, go to this day's folder, and run it:
@@ -126,8 +126,8 @@ Stop the server with **Ctrl+C** when you're done.
 **Open `exercises/village.py`**, which has today's two graphs, done for you. Stop the demo's server with **Ctrl+C**, if it's still going. Then start this one, in a terminal of its own: open a new terminal at the top of the repo, and run:
 
 ```bash
-cd week16_deployment/day3_background_crons_interrupts/exercises
-uv run langgraph dev --no-browser
+cd week16_deployment/day3_background_crons_interrupts
+uv run --directory exercises langgraph dev --no-browser
 ```
 
 **Open `exercises/ex1_the_dawn_bake.py`.** The oven is slow, so it bakes in the background while the baker serves. And every day at five, a cron bakes a dozen loaves before she wakes. Write `bake_in_background()`, `schedule_dawn_bake()` and `loaves_on_shelf()`.

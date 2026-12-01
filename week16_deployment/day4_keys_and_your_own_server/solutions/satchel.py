@@ -3,8 +3,7 @@
 Each player's satchel is a thread. The server serves it, with your
 gatekeeper checking every request, as langgraph.json says. Start it from
 this day's folder:
-    cd exercises
-    uv run langgraph dev --no-browser
+    uv run --directory exercises langgraph dev --no-browser
 """
 
 import operator
