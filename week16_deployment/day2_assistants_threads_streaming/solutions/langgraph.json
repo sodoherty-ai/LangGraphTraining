@@ -1,0 +1,8 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "innkeeper": "./inn.py:make_innkeeper",
+    "bard": "./inn.py:make_bard"
+  },
+  "env": "../../../.env"
+}

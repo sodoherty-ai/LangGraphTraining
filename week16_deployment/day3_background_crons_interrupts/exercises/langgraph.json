@@ -1,0 +1,8 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "oven": "./village.py:make_oven",
+    "ferry": "./village.py:make_ferry"
+  },
+  "env": "../../../.env"
+}

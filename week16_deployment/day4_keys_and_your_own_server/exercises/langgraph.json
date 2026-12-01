@@ -1,0 +1,10 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "satchel": "./satchel.py:make_satchel"
+  },
+  "env": "../../../.env",
+  "auth": {
+    "path": "./ex1_the_gatekeeper.py:auth"
+  }
+}

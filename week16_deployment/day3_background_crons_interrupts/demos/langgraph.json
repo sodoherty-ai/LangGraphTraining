@@ -1,0 +1,9 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "chronicler": "./night_shift.py:make_chronicler",
+    "bell": "./night_shift.py:make_bell",
+    "shop": "./night_shift.py:make_shop"
+  },
+  "env": "../../../.env"
+}

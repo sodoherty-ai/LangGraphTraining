@@ -1,0 +1,7 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "baker": "./ex1_the_baker.py:make_graph"
+  },
+  "env": "../../../.env"
+}

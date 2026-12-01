@@ -12,7 +12,8 @@ folder, and the grafholt/ package at the top of the repo. Pass
 From week 4 it also gives tests a fake_model fixture, so tests never
 call a real LLM, and from week 5 a tool_call fixture, for fake replies
 that ask for a tool. Week 13 adds fake_model_for, for model calls that
-run in parallel.
+run in parallel. Week 16 adds fake_client, a stand-in for the LangGraph
+server and its client, so tests never need a server running.
 
 From week 15, a test marked @pytest.mark.evals is an eval: it calls a
 real model, so it's slow and may cost money. Evals are skipped unless
@@ -21,17 +22,23 @@ you pass --evals:
     uv run pytest --evals    # the tests, and the evals too
 """
 
+import dataclasses
 import importlib
 import importlib.util
 import json
 import re
 import sys
+import uuid
 from pathlib import Path
 
 import pytest
 from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
 from langchain_core.messages import AIMessage, AIMessageChunk, BaseMessage
 from langchain_core.outputs import ChatGeneration, ChatGenerationChunk, ChatResult
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.store.memory import InMemoryStore
+from langgraph.types import Command, Interrupt
+from langgraph_sdk.schema import StreamPart
 from pydantic import BaseModel, Field
 
 REPO_ROOT = Path(__file__).resolve().parent
@@ -287,5 +294,378 @@ def fake_model_for():
 
     def _make(replies_by_words: dict) -> MatchingModel:
         return MatchingModel(messages=iter([]), replies_by_words=replies_by_words)
+
+    return _make
+
+
+# ---------- A fake LangGraph server (from week 16) ----------
+#
+# The real server runs in another program, and the SDK's client talks to
+# it over HTTP. The fake runs your graphs right here instead, with the
+# same methods and the same shapes of reply, so a test can hand it to
+# your code in place of the real client. Only what the course uses is
+# here. One extra: crons.fire() runs a cron at once, like the server
+# would when its time comes.
+
+
+def _as_json(value):
+    """Send a value through JSON and back, as the real server does."""
+
+    def plain(thing):
+        if isinstance(thing, Interrupt):
+            return {'value': thing.value, 'id': thing.id}
+
+        if isinstance(thing, BaseModel):
+            return thing.model_dump()
+
+        if dataclasses.is_dataclass(thing):
+            return dataclasses.asdict(thing)
+
+        raise TypeError(f'The server cannot send a {type(thing).__name__} as JSON.')
+
+    return json.loads(json.dumps(value, default=plain))
+
+
+def _matches(metadata: dict, wanted: dict | None) -> bool:
+    return all(metadata.get(key) == value for key, value in (wanted or {}).items())
+
+
+class FakeServer:
+    """What the server holds: graphs, assistants, threads, runs, crons and a store."""
+
+    def __init__(self, graphs: dict, user: str | None):
+        self.user = user  # the player the server's auth would say is asking
+        self.checkpointer = InMemorySaver()
+        self.memory = InMemoryStore()
+        self.graphs = {
+            graph_id: graph.copy(update={'checkpointer': self.checkpointer, 'store': self.memory})
+            for graph_id, graph in graphs.items()
+        }
+        self.assistants = {}
+        for graph_id in graphs:
+            assistant_id = str(uuid.uuid5(uuid.NAMESPACE_URL, graph_id))
+            self.assistants[assistant_id] = {
+                'assistant_id': assistant_id,
+                'graph_id': graph_id,
+                'name': graph_id,
+                'context': {},
+                'metadata': {},
+            }
+
+        self.threads = {}
+        self.runs = {}
+        self.crons = {}
+
+    def assistant(self, assistant_id: str) -> dict:
+        """An assistant by its id, or the default one for a graph by the graph's name."""
+        for assistant in self.assistants.values():
+            if assistant_id == assistant['assistant_id']:
+                return assistant
+
+        for assistant in self.assistants.values():
+            if assistant_id == assistant['graph_id'] == assistant['name']:
+                return assistant
+
+        raise AssertionError(f'The fake server has no assistant or graph called {assistant_id!r}.')
+
+    def thread(self, thread_id: str) -> dict:
+        if thread_id not in self.threads:
+            raise AssertionError(f'The fake server has no thread {thread_id!r}.')
+
+        return self.threads[thread_id]
+
+    def run_graph(self, thread_id, assistant_id, input, command, context, stream_mode):
+        """Run a graph on a thread, yielding what graph.stream() yields."""
+        assistant = self.assistant(assistant_id)
+        graph = self.graphs[assistant['graph_id']]
+        if thread_id is None:
+            thread_id = self.new_thread({})['thread_id']
+
+        settings = {**assistant['context'], **(context or {})}
+        schema = graph.builder.context_schema
+        if schema is not None and dataclasses.is_dataclass(schema):
+            settings = schema(**settings)
+
+        graph_input = Command(**command) if command else input
+        config = {'configurable': {'thread_id': thread_id}}
+        if self.user:
+            config['configurable']['langgraph_auth_user_id'] = self.user
+
+        yield from graph.stream(graph_input, config, context=settings, stream_mode=stream_mode)
+
+    def result(self, thread_id: str) -> dict:
+        """The thread's values, plus __interrupt__ when it's waiting for an answer."""
+        graph_id = self.threads[thread_id]['graph_id']
+        snapshot = self.graphs[graph_id].get_state({'configurable': {'thread_id': thread_id}})
+        values = dict(snapshot.values)
+        if snapshot.interrupts:
+            values['__interrupt__'] = list(snapshot.interrupts)
+
+        return _as_json(values)
+
+    def new_thread(self, metadata: dict | None) -> dict:
+        thread_id = str(uuid.uuid4())
+        self.threads[thread_id] = {
+            'thread_id': thread_id,
+            'metadata': dict(metadata or {}),
+            'status': 'idle',
+            'graph_id': None,
+        }
+        return self.threads[thread_id]
+
+
+class FakeAssistants:
+    def __init__(self, server: FakeServer, client):
+        self.server = server
+        self.client = client
+
+    def search(self, *, graph_id=None, name=None, metadata=None, limit=10, **kwargs) -> list:
+        self.client.calls.append('assistants.search')
+        found = [
+            assistant
+            for assistant in self.server.assistants.values()
+            if graph_id in (None, assistant['graph_id'])
+            and name in (None, assistant['name'])
+            and _matches(assistant['metadata'], metadata)
+        ]
+        return _as_json(found[:limit])
+
+    def create(self, graph_id, config=None, *, context=None, name=None, metadata=None, **kwargs):
+        self.client.calls.append('assistants.create')
+        if graph_id not in self.server.graphs:
+            raise AssertionError(f'The fake server has no graph called {graph_id!r}.')
+
+        assistant_id = str(uuid.uuid4())
+        self.server.assistants[assistant_id] = {
+            'assistant_id': assistant_id,
+            'graph_id': graph_id,
+            'name': name or 'Untitled',
+            'context': dict(context or {}),
+            'metadata': dict(metadata or {}),
+        }
+        return _as_json(self.server.assistants[assistant_id])
+
+    def get(self, assistant_id: str, **kwargs) -> dict:
+        self.client.calls.append('assistants.get')
+        return _as_json(self.server.assistant(assistant_id))
+
+
+class FakeThreads:
+    def __init__(self, server: FakeServer, client):
+        self.server = server
+        self.client = client
+
+    def with_values(self, thread: dict) -> dict:
+        values = self.server.result(thread['thread_id']) if thread['graph_id'] else None
+        return _as_json({**thread, 'values': values})
+
+    def create(self, *, metadata=None, **kwargs) -> dict:
+        self.client.calls.append('threads.create')
+        return self.with_values(self.server.new_thread(metadata))
+
+    def search(self, *, metadata=None, limit=10, **kwargs) -> list:
+        self.client.calls.append('threads.search')
+        newest_first = reversed(list(self.server.threads.values()))
+        found = [thread for thread in newest_first if _matches(thread['metadata'], metadata)]
+        return [self.with_values(thread) for thread in found[:limit]]
+
+    def get(self, thread_id: str, **kwargs) -> dict:
+        self.client.calls.append('threads.get')
+        return self.with_values(self.server.thread(thread_id))
+
+    def get_state(self, thread_id: str, **kwargs) -> dict:
+        self.client.calls.append('threads.get_state')
+        thread = self.server.thread(thread_id)
+        if thread['graph_id'] is None:
+            return {'values': {}, 'next': [], 'tasks': []}
+
+        graph = self.server.graphs[thread['graph_id']]
+        snapshot = graph.get_state({'configurable': {'thread_id': thread_id}})
+        tasks = [
+            {'id': task.id, 'name': task.name, 'interrupts': list(task.interrupts)}
+            for task in snapshot.tasks
+        ]
+        state = {'values': snapshot.values, 'next': list(snapshot.next), 'tasks': tasks}
+        return _as_json(state)
+
+    def delete(self, thread_id: str, **kwargs) -> None:
+        self.client.calls.append('threads.delete')
+        self.server.threads.pop(thread_id, None)
+
+
+class FakeRuns:
+    def __init__(self, server: FakeServer, client):
+        self.server = server
+        self.client = client
+
+    def start(self, thread_id, assistant_id) -> str:
+        """Make a thread for a run without one, and note the graph it runs."""
+        if thread_id is None:
+            thread_id = self.server.new_thread({})['thread_id']
+
+        thread = self.server.thread(thread_id)
+        thread['graph_id'] = self.server.assistant(assistant_id)['graph_id']
+        return thread_id
+
+    def wait(self, thread_id, assistant_id, *, input=None, command=None, context=None, **kwargs):
+        self.client.calls.append('runs.wait')
+        thread_id = self.start(thread_id, assistant_id)
+        for _ in self.server.run_graph(thread_id, assistant_id, input, command, context, 'values'):
+            pass
+
+        return self.server.result(thread_id)
+
+    def stream(
+        self,
+        thread_id,
+        assistant_id,
+        *,
+        input=None,
+        command=None,
+        context=None,
+        stream_mode='values',
+        **kwargs,
+    ):
+        self.client.calls.append('runs.stream')
+        thread_id = self.start(thread_id, assistant_id)
+        run_id = str(uuid.uuid4())
+        yield StreamPart('metadata', {'run_id': run_id, 'attempt': 1})
+        parts = self.server.run_graph(thread_id, assistant_id, input, command, context, stream_mode)
+        for part in parts:
+            if isinstance(stream_mode, str):
+                yield StreamPart(stream_mode, _as_json(part))
+            else:
+                mode, data = part
+                yield StreamPart(mode, _as_json(data))
+
+        yield StreamPart('end', {'run_id': run_id, 'status': 'success'})
+
+    def create(self, thread_id, assistant_id, *, input=None, command=None, context=None, **kwargs):
+        """A background run. The fake runs it at once, but answers like the
+        real server: the run is 'pending', and join() gets its result."""
+        self.client.calls.append('runs.create')
+        thread_id = self.start(thread_id, assistant_id)
+        run_id = str(uuid.uuid4())
+        run = {'run_id': run_id, 'thread_id': thread_id, 'status': 'pending'}
+        for _ in self.server.run_graph(thread_id, assistant_id, input, command, context, 'values'):
+            pass
+
+        self.server.runs[run_id] = {**run, 'status': 'success'}
+        return dict(run)
+
+    def join(self, thread_id: str, run_id: str, **kwargs) -> dict:
+        self.client.calls.append('runs.join')
+        return self.server.result(thread_id)
+
+    def get(self, thread_id: str, run_id: str, **kwargs) -> dict:
+        self.client.calls.append('runs.get')
+        return dict(self.server.runs[run_id])
+
+
+class FakeCrons:
+    def __init__(self, server: FakeServer, client):
+        self.server = server
+        self.client = client
+
+    def add(self, assistant_id, thread_id, schedule, input, context) -> dict:
+        assistant = self.server.assistant(assistant_id)
+        cron_id = str(uuid.uuid4())
+        self.server.crons[cron_id] = {
+            'cron_id': cron_id,
+            'assistant_id': assistant['assistant_id'],
+            'thread_id': thread_id,
+            'schedule': schedule,
+            'payload': {'input': input, 'context': context},
+        }
+        return _as_json(self.server.crons[cron_id])
+
+    def create(self, assistant_id, *, schedule, input=None, context=None, **kwargs) -> dict:
+        self.client.calls.append('crons.create')
+        return self.add(assistant_id, None, schedule, input, context)
+
+    def create_for_thread(
+        self, thread_id, assistant_id, *, schedule, input=None, context=None, **kwargs
+    ) -> dict:
+        self.client.calls.append('crons.create_for_thread')
+        self.server.thread(thread_id)
+        return self.add(assistant_id, thread_id, schedule, input, context)
+
+    def search(self, *, assistant_id=None, thread_id=None, limit=10, **kwargs) -> list:
+        self.client.calls.append('crons.search')
+        if assistant_id is not None and assistant_id not in self.server.assistants:
+            raise AssertionError('crons.search() needs an assistant_id, not a graph name.')
+
+        found = [
+            cron
+            for cron in self.server.crons.values()
+            if assistant_id in (None, cron['assistant_id'])
+            and thread_id in (None, cron['thread_id'])
+        ]
+        return _as_json(found[:limit])
+
+    def delete(self, cron_id: str, **kwargs) -> None:
+        self.client.calls.append('crons.delete')
+        self.server.crons.pop(cron_id, None)
+
+    def fire(self, cron_id: str) -> dict:
+        """Fake only: run the cron now, as the server would at its time."""
+        cron = self.server.crons[cron_id]
+        payload = cron['payload']
+        return self.client.runs.wait(
+            cron['thread_id'],
+            cron['assistant_id'],
+            input=payload['input'],
+            context=payload['context'],
+        )
+
+
+class FakeStore:
+    def __init__(self, server: FakeServer, client):
+        self.server = server
+        self.client = client
+
+    def put_item(self, namespace, /, key: str, value: dict, **kwargs) -> None:
+        self.client.calls.append('store.put_item')
+        self.server.memory.put(tuple(namespace), key, value)
+
+    def get_item(self, namespace, /, key: str, **kwargs) -> dict | None:
+        self.client.calls.append('store.get_item')
+        item = self.server.memory.get(tuple(namespace), key)
+        return _as_json(item.dict()) if item else None
+
+    def search_items(self, namespace_prefix, /, limit=10, **kwargs) -> dict:
+        self.client.calls.append('store.search_items')
+        items = self.server.memory.search(tuple(namespace_prefix), limit=limit)
+        return {'items': _as_json([item.dict() for item in items])}
+
+
+class FakeClient:
+    """Stands in for get_sync_client(): the same methods, run right here.
+
+    .calls lists every method called, like 'runs.wait', in order."""
+
+    def __init__(self, graphs: dict, user: str | None = None):
+        self.calls = []
+        self.server = FakeServer(graphs, user)
+        self.assistants = FakeAssistants(self.server, self)
+        self.threads = FakeThreads(self.server, self)
+        self.runs = FakeRuns(self.server, self)
+        self.crons = FakeCrons(self.server, self)
+        self.store = FakeStore(self.server, self)
+
+
+@pytest.fixture
+def fake_client():
+    """Make a fake LangGraph server and its client, serving the graphs you
+    give it by name, like the graphs in langgraph.json (week 16). Pass a
+    user to run every graph as that player, as the server's auth would.
+
+    Usage in a test:
+        client = fake_client({'baker': baker.build_graph(fake_model('Two loaves!'))})
+        client.runs.wait(None, 'baker', input={'order': 'bread'})
+    """
+
+    def _make(graphs: dict, user: str | None = None) -> FakeClient:
+        return FakeClient(graphs, user)
 
     return _make

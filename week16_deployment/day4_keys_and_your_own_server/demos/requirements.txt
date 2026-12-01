@@ -1,0 +1,7 @@
+# What the container installs. Exact versions, so the image
+# is the same every time it's built.
+fastapi==0.165.0
+uvicorn==0.55.0
+langgraph==1.2.24
+langgraph-checkpoint-postgres==3.2.1
+psycopg[binary]==3.3.9

@@ -1,0 +1,7 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "storyteller": "./storyteller.py:make_graph"
+  },
+  "env": "../../../.env"
+}

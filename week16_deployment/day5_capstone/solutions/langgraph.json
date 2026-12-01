@@ -1,0 +1,12 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "game": "./grafholt/server.py:make_game",
+    "daily_quest": "./grafholt/server.py:make_daily_quest",
+    "nightly_report": "./grafholt/server.py:make_nightly_report"
+  },
+  "env": ".env",
+  "auth": {
+    "path": "./grafholt/keys.py:auth"
+  }
+}

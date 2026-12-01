@@ -1,0 +1,32 @@
+# Two containers that run together: the guest book, and its database.
+# Start them both with:  docker compose up --build
+
+services:
+  db:
+    image: docker.io/library/postgres:17
+    environment:
+      # The password comes from .env, next to this file. Never write it here.
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Copy db.env.example to .env first}
+    volumes:
+      # The database's files live in a volume, so they outlast the container.
+      - guest-data:/var/lib/postgresql/data
+    healthcheck:
+      # Ready when Postgres answers.
+      test: ['CMD', 'pg_isready', '-U', 'postgres']
+      interval: 2s
+      retries: 15
+
+  app:
+    build: .
+    ports:
+      # Port 8000 on your computer reaches port 8000 in the container.
+      - '8000:8000'
+    environment:
+      # "db" is the database container's name, on the network compose makes.
+      DATABASE_URL: postgresql://postgres:${DB_PASSWORD}@db:5432/postgres
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  guest-data:

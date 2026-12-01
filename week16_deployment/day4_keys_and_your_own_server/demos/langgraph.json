@@ -1,0 +1,10 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "diary": "./diary.py:make_diary"
+  },
+  "env": "../../../.env",
+  "auth": {
+    "path": "./players.py:auth"
+  }
+}
