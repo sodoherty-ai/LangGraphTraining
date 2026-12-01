@@ -47,8 +47,11 @@ MAX_TOKENS = 1000
 # can think: llama3.2 has no thinking mode, and Ollama refuses the call.
 
 
-def get_model() -> BaseChatModel:
-    """Return a chat model for the provider named in .env."""
+def get_model(model_name: str = '') -> BaseChatModel:
+    """Return a chat model for the provider named in .env.
+
+    Pass a model_name to use that model instead of LLM_MODEL (week 14
+    uses this for a backup model)."""
 
     # 1. Copy the settings from .env into the environment. Settings that are
     #    already in the environment win, so .env never overwrites them.
@@ -69,7 +72,7 @@ def get_model() -> BaseChatModel:
 
     # 4. Build the model. Each provider has its own class, but they all share
     #    the same methods, so the rest of your code never needs to know which.
-    model = os.getenv('LLM_MODEL') or DEFAULT_MODELS[provider]
+    model = model_name or os.getenv('LLM_MODEL') or DEFAULT_MODELS[provider]
     if provider == 'anthropic':
         chat_model = ChatAnthropic(model=model, max_tokens=MAX_TOKENS)
     elif provider == 'openai' and base_url:
@@ -87,3 +90,12 @@ def get_model() -> BaseChatModel:
     #    looks stuck. It's in waiting.py, and you don't need to read it yet.
     chat_model.callbacks = [WaitingTimer(model)]
     return chat_model
+
+
+def get_backup_model() -> BaseChatModel:
+    """Return the backup model, from LLM_BACKUP_MODEL in .env (week 14).
+
+    It uses the same provider as get_model(). If LLM_BACKUP_MODEL is
+    empty, it's the same model too: still a fresh second try."""
+    load_dotenv()
+    return get_model(os.getenv('LLM_BACKUP_MODEL', '').strip())

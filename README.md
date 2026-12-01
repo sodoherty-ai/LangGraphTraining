@@ -20,8 +20,8 @@ Learn LangGraph by building a game, a little at a time, every day. You start wit
 | 10 | [Retrieval (RAG)](week10_retrieval_rag/README.md) | A rules expert for players | Ready |
 | 11 | [Subgraphs](week11_subgraphs/README.md) | A game made of parts, with the rules expert mid-game | Ready |
 | 12 | [Multi-agent systems](week12_multi_agent/README.md) | Regulars at the inn who talk and hand off | Ready |
-| 13 | [Parallelism and map-reduce](week13_parallelism/README.md) | A nightly report on every game played | Ready for review |
-| 14 | Reliability | Survives outages and crashes | Coming |
+| 13 | [Parallelism and map-reduce](week13_parallelism/README.md) | A nightly report on every game played | Ready |
+| 14 | [Reliability and the Functional API](week14_reliability/README.md) | Survives outages and crashes | Ready for review |
 | 15 | Observability and evals | Proof the AI plays fair | Coming |
 | 16 | Deployment | Grafholt goes live | Coming |
 | + | Expert challenges | Research agent, incident responder, claims pipeline | Coming |

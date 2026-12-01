@@ -66,6 +66,12 @@ The way east out of the Crypt, to the Watchtower, is locked. You need the rusty 
 
 The Hedge Maze is a gamble. Each step inside, there is a 1 in 10 chance of finding a way straight through to the Watchtower. Take too many steps without finding it, and you stumble back to where you started.
 
+## Battles
+
+Some places have a guardian, and you must fight it to pass. A battle is fought in rounds. Each round, you roll a six-sided die and strike the guardian for that much damage, plus 2 if you carry a sword. Then the guardian, if it still stands, strikes back.
+
+A battle ends when the guardian's HP or yours falls to 0 or less. When a guardian falls, it drops its loot, and the loot is yours. A guardian drops its loot only once.
+
 ## Saves and undo
 
 Each save slot is a game of its own, and the game saves after every turn. Undo takes you back one turn, and can be used again to go further back.
