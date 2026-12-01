@@ -150,17 +150,13 @@ If compose ever stops with `docker-credential-osxkeychain: executable file not f
 - **`demos/Dockerfile`**: start from an image with Python in it, install the packages, copy in the code, and say how to start it. Each line is explained in its comment.
 - **`demos/compose.yaml`**: two containers. `db` runs Postgres, from its official image. `app` is the guest book, built from the Dockerfile. Each line is explained in its comment.
 
-The database needs a password, and it's a secret, so it goes in a `.env` file next to `compose.yaml`, which git ignores. Copy the example, and change the password if you like. Open a new terminal at the top of the repo, and go to this day's folder:
+The database needs a password, and it's a secret, so it goes in your `.env` at the top of the repo, with your other secrets. **Open `.env.example`** again, copy its `DB_PASSWORD` line to the end of your `.env`, and choose your own password.
+
+Build the image, and start both containers. `--env-file ../../.env` tells compose where your `.env` is, two folders up, and `-f` which compose file to use. Open a new terminal at the top of the repo, and go to this day's folder:
 
 ```bash
 cd week16_deployment/day4_keys_and_your_own_server
-cp demos/db.env.example demos/.env      # on Windows: copy demos\db.env.example demos\.env
-```
-
-Build the image, and start both containers. `-f` tells compose which compose file to use:
-
-```bash
-docker compose -f demos/compose.yaml up --build
+docker compose --env-file ../../.env -f demos/compose.yaml up --build
 ```
 
 The first time takes a minute or so, while it downloads Python and Postgres, and installs the packages. Then it shows both containers' logs as they run:
@@ -182,7 +178,7 @@ curl -X POST http://127.0.0.1:8000/guests/Ada/visit
 {"name":"Ada","visits":1}
 ```
 
-Run it again, and it says `"visits":2`. Now the real test. Stop the containers with **Ctrl+C**, start them again with `docker compose -f demos/compose.yaml up`, in the same terminal, and ask how often Ada has visited:
+Run it again, and it says `"visits":2`. Now the real test. Stop the containers with **Ctrl+C**, start them again with `docker compose --env-file ../../.env -f demos/compose.yaml up`, in the same terminal, and ask how often Ada has visited:
 
 ```bash
 curl http://127.0.0.1:8000/guests/Ada
@@ -196,7 +192,7 @@ Her visit survived. The saves are in Postgres, and Postgres keeps its files in a
 
 1. **`make_app()` gets the graph**, so a test can give it one with an `InMemorySaver`, and need no database.
 2. **Each guest is a thread.** The thread id is the guest's name here. The LangGraph server makes ids for you, and keeps the names in metadata, as on day 2.
-3. **Settings and secrets come from the environment.** `compose.yaml` sets `DATABASE_URL` for the container, from `.env`. The image holds no secrets, so it can be shared, and the same image can run against any database.
+3. **Settings and secrets come from the environment.** `compose.yaml` sets `DATABASE_URL` for the container, with the password from `.env`. The image holds no secrets, so it can be shared, and the same image can run against any database.
 4. **`PostgresSaver`** is week 6's checkpointer, saving to Postgres instead of SQLite. It's in the `langgraph-checkpoint-postgres` package, with `psycopg`, which talks to Postgres. `setup()` makes its tables the first time.
 5. **`0.0.0.0`** makes the server listen on every network, so it can be reached from outside its container. With `127.0.0.1`, only the container itself could reach it.
 
@@ -207,8 +203,8 @@ The guest book needs no model, on purpose. A graph that calls a model would run 
 When you're done, stop the containers with **Ctrl+C**, then remove them:
 
 ```bash
-docker compose -f demos/compose.yaml down        # removes the containers, and keeps the volume
-docker compose -f demos/compose.yaml down -v     # removes the volume too, and every save in it
+docker compose --env-file ../../.env -f demos/compose.yaml down        # removes the containers, and keeps the volume
+docker compose --env-file ../../.env -f demos/compose.yaml down -v     # removes the volume too, and every save in it
 ```
 
 ## Do: exercise 2, the treasury
@@ -219,12 +215,11 @@ docker compose -f demos/compose.yaml down -v     # removes the volume too, and e
 uv run pytest -k ex2
 ```
 
-The tests use FastAPI's test client, which calls your app without a server, and an `InMemorySaver`. Then start it in containers. Stop the demo's containers first, with **Ctrl+C** and `docker compose -f demos/compose.yaml down`, if they're still running. Open a new terminal at the top of the repo, and go to this day's folder:
+The tests use FastAPI's test client, which calls your app without a server, and an `InMemorySaver`. Then start it in containers. Stop the demo's containers first, with **Ctrl+C** and `docker compose --env-file ../../.env -f demos/compose.yaml down`, if they're still running. Open a new terminal at the top of the repo, and go to this day's folder:
 
 ```bash
 cd week16_deployment/day4_keys_and_your_own_server
-cp exercises/db.env.example exercises/.env      # on Windows: copy exercises\db.env.example exercises\.env
-docker compose -f exercises/compose.yaml up --build
+docker compose --env-file ../../.env -f exercises/compose.yaml up --build
 ```
 
 Make a deposit, and look in the purse. Open a new terminal at the top of the repo, and go to this day's folder:
@@ -240,7 +235,7 @@ curl http://127.0.0.1:8000/purses/ada
 {"player":"ada","coins":5}
 ```
 
-On Windows, the deposit is easier from **http://127.0.0.1:8000/docs**. Stop and restart the containers, and the coins are still there. Then `docker compose -f exercises/compose.yaml down` when you're done.
+On Windows, the deposit is easier from **http://127.0.0.1:8000/docs**. Stop and restart the containers, and the coins are still there. Then `docker compose --env-file ../../.env -f exercises/compose.yaml down` when you're done.
 
 ---
 

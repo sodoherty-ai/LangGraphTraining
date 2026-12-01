@@ -1,13 +1,14 @@
 # Two containers that run together: the guest book, and its database.
 # Start them both, from this day's folder, with:
-#   docker compose -f demos/compose.yaml up --build
+#   docker compose --env-file ../../.env -f demos/compose.yaml up --build
 
 services:
   db:
     image: docker.io/library/postgres:17
     environment:
-      # The password comes from .env, next to this file. Never write it here.
-      POSTGRES_PASSWORD: ${DB_PASSWORD:?Copy db.env.example to .env first}
+      # The password is DB_PASSWORD, from the .env at the top of the repo.
+      # Never write it here.
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Add DB_PASSWORD to the .env at the top of the repo}
     volumes:
       # The database's files live in a volume, so they outlast the container.
       - guest-data:/var/lib/postgresql/data
