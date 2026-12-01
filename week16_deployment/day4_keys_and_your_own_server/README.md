@@ -38,14 +38,14 @@ A real game wouldn't keep a list like this. Players would sign in through a logi
 
 ## Learn: the two players
 
-**Open `demos/players.py` in your editor.** It's the server's auth. Then **open `demos/the_two_players.py`**, where Ada and Brin each use the server with their own key. Start the server, in a terminal of its own: open a new terminal at the top of the repo, and run:
+**Open `demos/players.py` in your editor.** It's the server's auth. Then **open `demos/the_two_players.py`**, where Ada and Brin each use the server with their own key. Start the server, in a terminal of its own. Open a new terminal at the top of the repo, and go to this day's folder:
 
 ```bash
 cd week16_deployment/day4_keys_and_your_own_server
 uv run --directory demos langgraph dev --no-browser
 ```
 
-Then leave the server running. Open a new terminal at the top of the repo, go to this day's folder, and run:
+Then leave the server running, and run the players. Open a new terminal at the top of the repo, and go to this day's folder:
 
 ```bash
 cd week16_deployment/day4_keys_and_your_own_server
@@ -80,14 +80,14 @@ Stop the server with **Ctrl+C** when you're done.
 uv run pytest -k ex1
 ```
 
-The results appear in the terminal. Stop the demo's server with **Ctrl+C**, if it's still going. Then start this one, in a terminal of its own: open a new terminal at the top of the repo, and run:
+The results appear in the terminal. Stop the demo's server with **Ctrl+C**, if it's still going. Then start this one, in a terminal of its own. Open a new terminal at the top of the repo, and go to this day's folder:
 
 ```bash
 cd week16_deployment/day4_keys_and_your_own_server
 uv run --directory exercises langgraph dev --no-browser
 ```
 
-**Open `exercises/try_the_gate.py`**, which is done for you. Leave the server running. Open a new terminal at the top of the repo, go to this day's folder, and run it:
+**Open `exercises/try_the_gate.py`**, which is done for you. Leave the server running, and run it. Open a new terminal at the top of the repo, and go to this day's folder:
 
 ```bash
 cd week16_deployment/day4_keys_and_your_own_server
@@ -150,7 +150,7 @@ If compose ever stops with `docker-credential-osxkeychain: executable file not f
 - **`demos/Dockerfile`**: start from an image with Python in it, install the packages, copy in the code, and say how to start it. Each line is explained in its comment.
 - **`demos/compose.yaml`**: two containers. `db` runs Postgres, from its official image. `app` is the guest book, built from the Dockerfile. Each line is explained in its comment.
 
-The database needs a password, and it's a secret, so it goes in a `.env` file next to `compose.yaml`, which git ignores. Open a new terminal at the top of the repo, go to this day's folder, copy the example, and change the password if you like:
+The database needs a password, and it's a secret, so it goes in a `.env` file next to `compose.yaml`, which git ignores. Copy the example, and change the password if you like. Open a new terminal at the top of the repo, and go to this day's folder:
 
 ```bash
 cd week16_deployment/day4_keys_and_your_own_server
@@ -171,9 +171,10 @@ app-1  | INFO:     Application startup complete.
 app-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
 ```
 
-Open **http://127.0.0.1:8000/docs** in your web browser. FastAPI makes this page for every app: it lists the guest book's API, and each request has a **Try it out** button. Try `POST /guests/{name}/visit` a few times, with your name. Or open a new terminal, in any folder, and run:
+Open **http://127.0.0.1:8000/docs** in your web browser. FastAPI makes this page for every app: it lists the guest book's API, and each request has a **Try it out** button. Try `POST /guests/{name}/visit` a few times, with your name. Or ask with `curl`. Open a new terminal at the top of the repo, and go to this day's folder:
 
 ```bash
+cd week16_deployment/day4_keys_and_your_own_server
 curl -X POST http://127.0.0.1:8000/guests/Ada/visit
 ```
 
@@ -218,7 +219,7 @@ docker compose -f demos/compose.yaml down -v     # removes the volume too, and e
 uv run pytest -k ex2
 ```
 
-The tests use FastAPI's test client, which calls your app without a server, and an `InMemorySaver`. Then start it in containers. Stop the demo's containers first, with **Ctrl+C** and `docker compose -f demos/compose.yaml down`, if they're still running. Open a new terminal at the top of the repo, and run:
+The tests use FastAPI's test client, which calls your app without a server, and an `InMemorySaver`. Then start it in containers. Stop the demo's containers first, with **Ctrl+C** and `docker compose -f demos/compose.yaml down`, if they're still running. Open a new terminal at the top of the repo, and go to this day's folder:
 
 ```bash
 cd week16_deployment/day4_keys_and_your_own_server
@@ -226,9 +227,10 @@ cp exercises/db.env.example exercises/.env      # on Windows: copy exercises\db.
 docker compose -f exercises/compose.yaml up --build
 ```
 
-Open a new terminal, in any folder, and make a deposit, and look in the purse:
+Make a deposit, and look in the purse. Open a new terminal at the top of the repo, and go to this day's folder:
 
 ```bash
+cd week16_deployment/day4_keys_and_your_own_server
 curl -X POST http://127.0.0.1:8000/purses/ada/deposit -H 'Content-Type: application/json' -d '{"coins": 5}'
 curl http://127.0.0.1:8000/purses/ada
 ```

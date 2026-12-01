@@ -59,14 +59,14 @@ client.runs.wait(thread_id, 'shop', command={'resume': 'yes'})
 
 ## Learn: the night shift
 
-**Open `demos/night_shift.py` in your editor.** It has three graphs: a chronicler who writes slowly, a bell that counts its rings in the store, and a shop that asks before it sells. Start the server, in a terminal of its own: open a new terminal at the top of the repo, and run:
+**Open `demos/night_shift.py` in your editor.** It has three graphs: a chronicler who writes slowly, a bell that counts its rings in the store, and a shop that asks before it sells. Start the server, in a terminal of its own. Open a new terminal at the top of the repo, and go to this day's folder:
 
 ```bash
 cd week16_deployment/day3_background_crons_interrupts
 uv run --directory demos langgraph dev --no-browser
 ```
 
-**Open `demos/the_night_shift.py`.** Then leave the server running. Open a new terminal at the top of the repo, go to this day's folder, and run it:
+**Open `demos/the_night_shift.py`.** Then leave the server running, and run it. Open a new terminal at the top of the repo, and go to this day's folder:
 
 ```bash
 cd week16_deployment/day3_background_crons_interrupts
@@ -123,7 +123,7 @@ Stop the server with **Ctrl+C** when you're done.
 
 ## Do: exercise 1, the dawn bake
 
-**Open `exercises/village.py`**, which has today's two graphs, done for you. Stop the demo's server with **Ctrl+C**, if it's still going. Then start this one, in a terminal of its own: open a new terminal at the top of the repo, and run:
+**Open `exercises/village.py`**, which has today's two graphs, done for you. Stop the demo's server with **Ctrl+C**, if it's still going. Then start this one, in a terminal of its own. Open a new terminal at the top of the repo, and go to this day's folder:
 
 ```bash
 cd week16_deployment/day3_background_crons_interrupts

@@ -3,7 +3,7 @@
 **Today:** Grafholt moves onto the LangGraph server. Every player has a key, and saves only they can see. A cron posts a quest every morning, and the game pays the heroes who finish it. Every turn is recorded, so the keeper can run week 13's nightly report in the background. And a terminal client plays it all over the server's API.
 **Time:** about 50 minutes.
 
-**Before you start:** open a terminal in this day's folder. The tests run from there.
+**Before you start:** open a terminal in this day's folder. Every command on this page runs from there.
 
 ```bash
 cd week16_deployment/day5_capstone
@@ -149,27 +149,31 @@ uv run pytest
 
 ## Prove it
 
-Start the server, in a terminal of its own. `langgraph.json` is at the top of the repo now, so the whole of Grafholt is served from there. Open a new terminal at the top of the repo, and run:
+Start the server, in a terminal of its own. `langgraph.json` is at the top of the repo now, so the whole of Grafholt is served from there: `--directory ../..` tells `uv` to run it at the top of the repo. Open a new terminal at the top of the repo, and go to this day's folder:
 
 ```bash
-uv run langgraph dev --no-browser
+cd week16_deployment/day5_capstone
+uv run --directory ../.. langgraph dev --no-browser
 ```
 
-Leave the server running. Open a new terminal at the top of the repo, and play as Ada:
+Leave the server running, and play as Ada. Open a new terminal at the top of the repo, and go to this day's folder:
 
 ```bash
+cd week16_deployment/day5_capstone
 uv run -m grafholt.online ada
 ```
 
-The first player of the day posts the quest, if the cron hasn't yet. Play towards it. Then, while Ada plays, open another new terminal at the top of the repo, and play as Brin:
+The first player of the day posts the quest, if the cron hasn't yet. Play towards it. Then, while Ada plays, play as Brin. Open a new terminal at the top of the repo, and go to this day's folder:
 
 ```bash
+cd week16_deployment/day5_capstone
 uv run -m grafholt.online brin
 ```
 
-Each has their own save, and neither can see the other's. Quit, and start again: you carry on where you left off. `uv run -m grafholt.online ada two` plays in a second slot. When you've both played a few turns, the keeper runs the report:
+Each has their own save, and neither can see the other's. Quit, and start again: you carry on where you left off. `uv run -m grafholt.online ada two` plays in a second slot. When you've both played a few turns, the keeper runs the report. Open a new terminal at the top of the repo, and go to this day's folder:
 
 ```bash
+cd week16_deployment/day5_capstone
 uv run -m grafholt.online keeper report
 ```
 

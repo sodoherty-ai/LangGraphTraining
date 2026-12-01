@@ -54,7 +54,7 @@ The server reads a file called **`langgraph.json`**, which says what to serve. H
 1. **No checkpointer.** The server brings its own, and saves every thread's state for you. Don't compile the graph with one.
 2. **The graph gets its own model.** Clients send runs to the server as JSON, and a model can't be sent as JSON. So `make_graph()` builds the graph with `get_model()`, and `langgraph.json` names `make_graph`. `build_graph(model)` still takes a model, so a test can pass in a fake one.
 
-Start the server. It runs until you stop it, so it needs a terminal of its own: open a new terminal at the top of the repo, and run the lines below. `langgraph dev` reads the `langgraph.json` in the folder it runs in, so `--directory demos` tells `uv` to run it in `demos/`, where today's is:
+Start the server. It runs until you stop it, so it needs a terminal of its own. `langgraph dev` reads the `langgraph.json` in the folder it runs in, so `--directory demos` tells `uv` to run it in `demos/`, where today's is. Open a new terminal at the top of the repo, and go to this day's folder:
 
 ```bash
 cd week16_deployment/day1_graph_to_server
@@ -82,7 +82,7 @@ The server is up, at `http://127.0.0.1:2024`. `127.0.0.1` is your own computer, 
 
 Open **http://127.0.0.1:2024/docs** in your web browser. That's the server's API: every request it understands, for assistants, threads, runs and more. You won't call these by hand, but it's good to know they're there. Any program, in any language, could use them.
 
-Now, **open `demos/ask_the_crier.py`**. Leave the server running. Open a new terminal at the top of the repo, go to this day's folder, and run it:
+Now, **open `demos/ask_the_crier.py`**. Leave the server running, and run it. Open a new terminal at the top of the repo, and go to this day's folder:
 
 ```bash
 cd week16_deployment/day1_graph_to_server
@@ -126,7 +126,7 @@ Everything that goes to the server, and everything that comes back, travels as J
 uv run pytest -k ex1
 ```
 
-The results appear in the terminal. Then start the server, and leave it running. Stop the demo's server first, with **Ctrl+C**, if it's still going. Open a new terminal at the top of the repo, and run:
+The results appear in the terminal. Then start the server, and leave it running. Stop the demo's server first, with **Ctrl+C**, if it's still going. Open a new terminal at the top of the repo, and go to this day's folder:
 
 ```bash
 cd week16_deployment/day1_graph_to_server
@@ -141,7 +141,7 @@ uv run --directory exercises langgraph dev --no-browser
 uv run pytest -k ex2
 ```
 
-The tests use a fake server, so they don't need yours. With your server from exercise 1 still running, open a new terminal at the top of the repo, go to this day's folder, and run it:
+The tests use a fake server, so they don't need yours. With your server from exercise 1 still running, run it. Open a new terminal at the top of the repo, and go to this day's folder:
 
 ```bash
 cd week16_deployment/day1_graph_to_server
