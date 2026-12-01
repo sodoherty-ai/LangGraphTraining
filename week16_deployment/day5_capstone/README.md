@@ -149,20 +149,20 @@ uv run pytest
 
 ## Prove it
 
-From the top of the repo, start the server, in a terminal of its own. `langgraph.json` is there now, so the whole of Grafholt is served:
+Start the server, in a terminal of its own. `langgraph.json` is at the top of the repo now, so the whole of Grafholt is served from there. In this day's folder, go back to the top of the repo, and run:
 
 ```bash
 cd ../..
 uv run langgraph dev --no-browser
 ```
 
-In a second terminal, at the top of the repo, play as Ada:
+Leave the server running. Open a new terminal at the top of the repo, and play as Ada:
 
 ```bash
 uv run -m grafholt.online ada
 ```
 
-The first player of the day posts the quest, if the cron hasn't yet. Play towards it. Then, in a third terminal, play as Brin, at the same time:
+The first player of the day posts the quest, if the cron hasn't yet. Play towards it. Then, while Ada plays, open another new terminal at the top of the repo, and play as Brin:
 
 ```bash
 uv run -m grafholt.online brin
