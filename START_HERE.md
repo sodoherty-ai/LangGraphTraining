@@ -52,48 +52,17 @@ You can do a day a day, or a whole week in a weekend. The days are there so you 
 
 **Lots of help early, less later.** The first time you meet an idea, the lesson walks you through it step by step, and the exercises tell you almost exactly what to type. When the same idea comes back weeks later, you'll get a goal and some hints instead. That's on purpose. By the end, you'll be working from a short brief like you would at work.
 
-## Setting up
+## Getting ready
 
-You only do this once.
+If you're reading this in the course page, you've already done the setup. Running `uv run browse.py` the first time installed everything the course needs into a private `.venv` folder inside the course folder: Python 3.14, LangGraph, pytest, and your capstone project, `grafholt`. Nothing was installed globally.
 
-### 1. Install uv
+Reading this somewhere else, like on GitHub? Follow the three steps in [README.md](README.md) first, and carry on in the course page.
 
-[uv](https://docs.astral.sh/uv/) is a tool that manages Python versions, installs packages, and runs your code inside the project's own environment. It replaces `pip`, `venv` and `pyenv` with one fast command.
+### 1. Run things with uv
 
-On macOS or Linux:
+[uv](https://docs.astral.sh/uv/) is the tool you installed to get here. It manages Python versions, installs packages, and runs your code inside the course's own environment, in place of `pip`, `venv` and `pyenv`.
 
-```bash
-curl -LsSf https://astral.sh/uv/install.sh | sh
-```
-
-On Windows (PowerShell):
-
-```powershell
-powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-```
-
-Close and reopen your terminal, then check it worked:
-
-```bash
-uv --version
-```
-
-### 2. Get the course
-
-```bash
-git clone https://github.com/sodoherty-ai/LangGraphTraining.git
-cd LangGraphTraining
-```
-
-### 3. Install everything
-
-```bash
-uv sync
-```
-
-This reads `pyproject.toml`, downloads Python 3.14 if you don't have it, creates a private environment in a `.venv` folder, and installs LangGraph and pytest into it. It also installs your capstone project, `grafholt`, so you can run it from any folder. Nothing is installed globally.
-
-From now on, run everything through `uv run`, which makes sure the command uses that environment. It works from any folder inside the repo:
+Run everything through `uv run`, which makes sure the command uses that environment. It works from any folder inside the course:
 
 ```bash
 uv run some_script.py      # run a Python file
@@ -104,11 +73,13 @@ uv run python              # open a Python shell
 
 You don't need to type `python` before a `.py` file. uv sees the `.py` and runs it with the project's Python.
 
-### 4. Set up your editor
+### 2. Set up your editor
 
-Any editor works. In **PyCharm**: open the folder, go to Settings > Python Interpreter, and pick the `.venv` folder in the project. In **VS Code**: install the Python extension, open the folder, and pick the `.venv` interpreter when it asks.
+Any editor works. In **PyCharm**: open the course folder, go to Settings > Python Interpreter, and pick the `.venv` folder in it. In **VS Code**: install the Python extension, open the course folder, and pick the `.venv` interpreter when it asks.
 
-### 5. Check it all works
+### 3. Open a second terminal
+
+The terminal you ran `browse.py` in is busy running this page, so leave it open. Open a second terminal at the top of the course folder for the lessons' commands. Check it all works:
 
 ```bash
 cd week01_graphs_without_llm/day1_first_graph
@@ -121,7 +92,15 @@ You should see:
 {'name': 'Ada', 'greeting': 'Hello, Ada!'}
 ```
 
-If you do, you're ready.
+If you do, you're ready. Each day's page shows its folder at the top, with a button that copies the `cd` command for it.
+
+### 4. How this page works
+
+Click a day on the left to read it, and **Next** at the bottom takes you to the next lesson. Once you've finished a page, click **Mark complete** at the bottom of it and it gets a tick in the list. Pages without a quiz also have a **done** button next to them in the list, which does the same. When every day in a week has a tick and each quiz is yellow or green, the week gets a tick too.
+
+Each day's **quiz** button opens its quiz in the page, just like a lesson. Once you finish a quiz, the button changes colour to show how you did: green when you got every question right, yellow when you got more than 70% (a pass), and red for 70% or less. Pass a quiz and its day is marked complete for you. Retake it any time, and the colour follows your latest try. Your ticks, scores and the last page you read are kept in your browser, so they're still there next time.
+
+The page comes from `browse.py`, a small web server on your own computer. Nothing leaves your machine, apart from fetching the libraries that draw the pages, so you need to be online. When you've finished for the day, press **Ctrl+C** in its terminal to stop it, and run `uv run browse.py` again next time.
 
 ### A note on quotes
 

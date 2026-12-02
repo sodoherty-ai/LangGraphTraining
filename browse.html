@@ -1,0 +1,1154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LangGraph: A hero's journey</title>
+<link id="code-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/github.min.css">
+<link id="code-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/github-dark.min.css" media="not all">
+<script>
+  // Pick light or dark before the page draws: the reader's choice, or light by default
+  (() => {
+    let saved = null;
+    try { saved = localStorage.getItem('course-browser-theme'); } catch {}
+    document.documentElement.dataset.theme = saved || 'light';
+  })();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+<style>
+  :root {
+    --bg: #ffffff;
+    --side-bg: #f6f7f9;
+    --text: #1f2328;
+    --muted: #656d76;
+    --border: #d8dee4;
+    --accent: #2f6fdb;
+    --accent-soft: #e3ecfb;
+    --code-bg: #f3f4f6;
+    --visited: #1a7f37;
+    --current-bg: #2f6fdb;
+    --section: #1f56b8;
+    --pass: #1a7f37;
+    --partway: #b58100;
+    --low: #cf222e;
+    --banner-from: #1f4fa8;
+    --banner-to: #3d7fe6;
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+      --bg: #0f1115;
+      --side-bg: #161a20;
+      --text: #e6e8eb;
+      --muted: #9aa3ad;
+      --border: #2c323a;
+      --accent: #6ea2ff;
+      --accent-soft: #1d2a40;
+      --code-bg: #1b2028;
+      --visited: #4ac26b;
+      --current-bg: #2457b3;
+      --section: #8db3ff;
+      --pass: #2f9e4f;
+      --partway: #c99a12;
+      --low: #e5534b;
+      --banner-from: #152647;
+      --banner-to: #23427a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Banner across the top */
+  .banner {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    background: linear-gradient(90deg, var(--banner-from), var(--banner-to));
+    color: #fff;
+  }
+  .banner h1 { flex: 1; margin: 0; font-size: 22px; letter-spacing: 0.2px; }
+  .banner button {
+    flex-shrink: 0;
+    height: 32px;
+    min-width: 32px;
+    font: inherit;
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 16px;
+    padding: 0 8px;
+  }
+  .banner button:hover { background: rgba(255, 255, 255, 0.25); }
+  #menu-button { display: none; }
+  .layout { flex: 1; display: flex; min-height: 0; position: relative; }
+
+  /* Sidebar */
+  nav {
+    width: max-content;
+    min-width: 280px;
+    max-width: 45vw;
+    flex-shrink: 0;
+    height: 100%;
+    overflow-y: auto;
+    background: var(--side-bg);
+    border-right: 1px solid var(--border);
+    padding: 16px 12px 40px;
+  }
+
+  nav .subtitle { font-size: 13px; color: var(--muted); margin: 0 8px 14px; }
+  nav details { border-top: 1px solid var(--border); padding: 4px 0; }
+  nav details:last-child { border-bottom: 1px solid var(--border); }
+  nav summary {
+    cursor: pointer;
+    padding: 6px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 15.5px;
+    list-style: none;
+    color: var(--section);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  nav summary::-webkit-details-marker { display: none; }
+  nav summary::before { content: '\25B8'; display: inline-block; width: 16px; color: var(--muted); }
+  nav details[open] > summary::before { content: '\25BE'; }
+  nav summary:hover { background: var(--accent-soft); }
+  /* Days hang off a thin line under their section, like a branch */
+  nav ul { list-style: none; margin: 2px 0 8px 15px; padding: 0 0 0 8px; border-left: 2px solid var(--border); }
+  nav li { display: flex; align-items: center; gap: 4px; }
+  nav li a.page { min-width: 0; }
+  /* The subtitle wraps to the width the list needs, rather than widening it */
+  nav .subtitle.first { margin-bottom: 10px; }
+  nav .subtitle { width: 0; min-width: calc(100% - 16px); }
+  nav li a.page {
+    flex: 1;
+    display: block;
+    padding: 4px 8px;
+    border-radius: 6px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  nav li a.page:hover { background: var(--accent-soft); }
+  nav li a.page.current { background: var(--current-bg); color: #fff; }
+  nav li a.page.complete::after { content: ' \2713'; color: var(--visited); font-weight: 700; }
+  nav li a.page.current.complete::after { color: #fff; }
+  nav li a.quiz {
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0 7px;
+    white-space: nowrap;
+  }
+  nav li a.quiz:hover { color: var(--accent); border-color: var(--accent); }
+  nav li .done-chip {
+    font: inherit;
+    font-size: 12px;
+    line-height: inherit;
+    cursor: pointer;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0 7px;
+    white-space: nowrap;
+  }
+  nav li .done-chip:hover { color: var(--visited); border-color: var(--visited); }
+  nav li .done-chip.on { background: var(--visited); border-color: var(--visited); color: #fff; }
+  nav li a.quiz.current { color: var(--accent); border-color: var(--accent); font-weight: 600; }
+  nav li a.quiz.pass, .button.pass { background: var(--pass); border-color: var(--pass); color: #fff; }
+  nav li a.quiz.partway, .button.partway { background: var(--partway); border-color: var(--partway); color: #fff; }
+  nav li a.quiz.low, .button.low { background: var(--low); border-color: var(--low); color: #fff; }
+
+  /* Page */
+  main {
+    flex: 1;
+    height: 100%;
+    overflow-y: auto;
+  }
+  article {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 48px 60px;
+    overflow-wrap: break-word;
+  }
+  .folder {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .folder code { font-size: 13px; }
+  article h1 { font-size: 30px; line-height: 1.25; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  article h2 { font-size: 23px; border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-top: 36px; }
+  article h3 { font-size: 19px; margin-top: 28px; }
+  article a { color: var(--accent); }
+  article code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14px;
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  article pre {
+    position: relative;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    overflow-x: auto;
+  }
+  article pre code { background: none; padding: 0; font-size: 13.5px; line-height: 1.5; }
+  article pre code.hljs { background: none; padding: 0; }
+  .copy {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    font-size: 12px;
+    background: var(--bg);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 2px 8px;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  article pre:hover .copy, .copy:focus { opacity: 1; }
+  .table-wrap { overflow-x: auto; margin: 16px 0; }
+  article table { border-collapse: collapse; width: 100%; }
+  article th, article td { border: 1px solid var(--border); padding: 6px 12px; text-align: left; vertical-align: top; }
+  article th { background: var(--side-bg); }
+  article blockquote { margin: 16px 0; padding: 4px 16px; border-left: 4px solid var(--border); color: var(--muted); }
+  article img { max-width: 100%; }
+  article .mermaid { text-align: center; margin: 16px 0; }
+  .quiz-box {
+    margin: 36px 0 0;
+    padding: 16px 20px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--side-bg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .button {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff !important;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 6px;
+    padding: 7px 14px;
+  }
+  .page-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 36px;
+  }
+  .complete-button {
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--bg);
+    color: var(--text);
+    border: 2px solid var(--visited);
+    border-radius: 6px;
+    padding: 6px 14px;
+  }
+  .complete-button.done { background: var(--visited); color: #fff; }
+  .score { color: var(--muted); font-size: 14px; }
+  nav summary.complete::after { content: ' \2713'; color: var(--visited); }
+  .quiz-progress {
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 15px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+    z-index: 1;
+  }
+  .quiz-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 18px 14px;
+    margin-bottom: 18px;
+  }
+  .quiz-card .number { color: var(--muted); font-size: 13px; margin-bottom: 4px; }
+  .quiz-card .question { font-weight: 600; margin: 0 0 12px; }
+  .quiz-card pre { margin: 0 0 14px; }
+  .option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin: 0 0 8px;
+    cursor: pointer;
+  }
+  .option:hover:not(:disabled) { border-color: var(--accent); }
+  .option:disabled { cursor: default; }
+  .option.right { border-color: var(--pass); background: color-mix(in srgb, var(--pass) 14%, transparent); }
+  .option.wrong { border-color: var(--low); background: color-mix(in srgb, var(--low) 14%, transparent); }
+  .option .why { display: none; margin-top: 6px; font-size: 15px; }
+  .option.right .why { display: block; }
+  .verdict { font-weight: 600; color: var(--pass); margin: 4px 0 0; }
+  .feedback {
+    margin: 6px 0 0;
+    padding: 10px 12px;
+    border-left: 3px solid var(--low);
+    background: var(--code-bg);
+    border-radius: 0 8px 8px 0;
+    font-size: 15px;
+  }
+  .feedback p { margin: 0; }
+  .feedback p + p { margin-top: 8px; }
+  .feedback .miss { color: var(--low); }
+  .quiz-result { text-align: center; padding: 24px 18px; }
+  .quiz-result h2 { border: none; margin: 0 0 8px; }
+  .quiz-result.pass h2 { color: var(--pass); }
+  .quiz-result.partway h2 { color: var(--partway); }
+  .quiz-result.low h2 { color: var(--low); }
+  .quiz-result .button { border: none; font: inherit; font-weight: 600; cursor: pointer; }
+  .reset-button {
+    display: block;
+    margin: 24px 8px 0;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    background: transparent;
+    color: var(--low);
+    border: 1px solid var(--low);
+    border-radius: 6px;
+    padding: 5px 12px;
+  }
+  .reset-button:hover { background: color-mix(in srgb, var(--low) 12%, transparent); }
+  dialog {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+    max-width: min(420px, calc(100vw - 32px));
+  }
+  dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
+  dialog h2 { margin: 0 0 8px; font-size: 19px; }
+  dialog p { margin: 0 0 12px; font-size: 15px; }
+  dialog input {
+    width: 100%;
+    font: inherit;
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--side-bg);
+    color: var(--text);
+  }
+  dialog .dialog-buttons { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+  dialog button {
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 6px;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    background: var(--side-bg);
+    color: var(--text);
+  }
+  dialog button.danger { background: var(--low); border-color: var(--low); color: #fff; }
+  dialog button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 36px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+  }
+  .pager a {
+    flex: 1;
+    max-width: 48%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    text-decoration: none;
+    color: var(--text) !important;
+  }
+  .pager a:hover { border-color: var(--accent); }
+  .pager a.next { text-align: right; margin-left: auto; }
+  .pager small { display: block; color: var(--muted); font-size: 12px; }
+  .error { color: #cf222e; }
+
+  /* Phones: the sidebar slides over the page */
+  @media (max-width: 800px) {
+    /* Slides out under the banner, so the menu button can close it again */
+    nav {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      z-index: 3;
+      transform: translateX(-100%);
+      transition: transform 0.2s;
+      max-width: 85vw;
+      box-shadow: 0 0 24px rgba(0, 0, 0, 0.25);
+    }
+    body.menu-open nav { transform: none; }
+    #menu-button { display: block; }
+    .banner { padding: 10px 16px; }
+    .banner h1 { font-size: 18px; }
+    article { padding: 16px 16px 48px; }
+    article h1 { font-size: 25px; }
+  }
+</style>
+</head>
+<body>
+<header class="banner">
+  <button id="menu-button" type="button" aria-label="Show the contents">&#9776;</button>
+  <h1>LangGraph: A hero's journey</h1>
+  <button id="theme-button" type="button"></button>
+</header>
+<div class="layout">
+<nav id="sidebar">
+  <p class="subtitle first">Click <strong>Mark complete</strong> at the bottom of a page when finished.</p>
+  <p class="subtitle">Quiz score of more than 70% is a pass.</p>
+  <div id="contents">Loading...</div>
+  <button id="reset-button" class="reset-button" type="button">Reset course</button>
+</nav>
+<dialog id="reset-dialog">
+  <form method="dialog">
+    <h2>Reset the course?</h2>
+    <p>This clears every <strong>Mark complete</strong> tick and every quiz score, so you start the course from the beginning. It can't be undone.</p>
+    <p>To confirm, type <strong>reset course</strong> below.</p>
+    <input id="reset-input" type="text" autocomplete="off" spellcheck="false" aria-label="Type reset course to confirm">
+    <div class="dialog-buttons">
+      <button value="cancel" type="submit" formnovalidate>Cancel</button>
+      <button id="reset-confirm" class="danger" value="reset" type="submit" disabled>OK</button>
+    </div>
+  </form>
+</dialog>
+<main id="main">
+  <article id="page">Loading...</article>
+</main>
+</div>
+<script>
+  const pageElement = document.getElementById('page');
+  const contentsElement = document.getElementById('contents');
+  const mainElement = document.getElementById('main');
+  const COMPLETE_KEY = 'course-browser-complete';
+  const SCORES_KEY = 'course-browser-scores';
+  const LAST_KEY = 'course-browser-last';
+
+  let allPages = [];
+  let currentPath = null;
+
+  // Saved progress lives in this browser only. If storage is blocked, the page still works.
+  function loadSaved(key, empty) {
+    try { return JSON.parse(localStorage.getItem(key)) ?? empty; } catch { return empty; }
+  }
+
+  function save(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+  }
+
+  function isComplete(path) {
+    return loadSaved(COMPLETE_KEY, []).includes(path);
+  }
+
+  function setComplete(path, complete) {
+    const paths = loadSaved(COMPLETE_KEY, []).filter(saved => saved !== path);
+    if (complete) paths.push(path);
+    save(COMPLETE_KEY, paths);
+  }
+
+  // The last result of each quiz, for example {'week01/day1/quiz.html': {correct: 5, total: 6}}
+  function quizScore(quizPath) {
+    return loadSaved(SCORES_KEY, {})[quizPath] ?? null;
+  }
+
+  function saveQuizScore(quizPath, correct, total) {
+    const scores = loadSaved(SCORES_KEY, {});
+    scores[quizPath] = { correct, total };
+    save(SCORES_KEY, scores);
+  }
+
+  // Green when every answer was right, yellow above 70% (a pass), red for 70% or less
+  function scoreClass(score) {
+    if (!score) return '';
+    if (score.correct === score.total) return 'pass';
+    if (score.correct / score.total > 0.7) return 'partway';
+    return 'low';
+  }
+
+  function remember(path) {
+    try { localStorage.setItem(LAST_KEY, path); } catch {}
+  }
+
+  function lastPage() {
+    try { return localStorage.getItem(LAST_KEY); } catch { return null; }
+  }
+
+  // 'week01/day1/README.md' + '../README.md' -> 'week01/README.md'
+  function resolvePath(fromFile, relative) {
+    const parts = fromFile.split('/').slice(0, -1);
+    for (const part of relative.split('/')) {
+      if (part === '..') parts.pop();
+      else if (part !== '.' && part !== '') parts.push(part);
+    }
+    return parts.join('/');
+  }
+
+  function folderOf(path) {
+    const parts = path.split('/');
+    return parts.length > 1 ? parts.slice(0, -1).join('/') : '.';
+  }
+
+  // The same heading ids GitHub makes, so links like README.md#before-you-start work
+  function slugify(text) {
+    return text.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
+  }
+
+  function routeFromHash() {
+    const hash = decodeURIComponent(location.hash.slice(1));
+    const [path, anchor] = hash.split('#');
+    return { path: path || null, anchor: anchor || null };
+  }
+
+  // A week's own README (or the challenges' one) is its overview, not a day
+  function isOverview(page) {
+    return /^(week\d+_[^/]+|expert_challenges)\/README\.md$/.test(page.path);
+  }
+
+  function buildSidebar(sections) {
+    contentsElement.innerHTML = '';
+
+    for (const section of sections) {
+      const details = document.createElement('details');
+      const summary = document.createElement('summary');
+      summary.textContent = section.title;
+      details.append(summary);
+
+      const list = document.createElement('ul');
+      for (const page of section.pages) {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.className = 'page';
+        link.href = '#' + page.path;
+        link.textContent = isOverview(page) ? 'Overview' : page.title;
+        link.title = page.title;
+        link.dataset.path = page.path;
+        item.append(link);
+
+        if (page.quiz) {
+          const quizLink = document.createElement('a');
+          quizLink.className = 'quiz';
+          quizLink.href = '#' + page.quiz;
+          quizLink.dataset.quiz = page.quiz;
+          quizLink.textContent = 'quiz';
+          item.append(quizLink);
+        } else {
+          // Pages without a quiz get a done button, which works like Mark complete
+          const doneButton = document.createElement('button');
+          doneButton.type = 'button';
+          doneButton.className = 'done-chip';
+          doneButton.dataset.done = page.path;
+          doneButton.textContent = 'done';
+          doneButton.addEventListener('click', () => {
+            setComplete(page.path, !isComplete(page.path));
+            refreshMarks();
+          });
+          item.append(doneButton);
+        }
+
+        list.append(item);
+        allPages.push({ ...page, section: section.title, overview: isOverview(page) });
+      }
+
+      details.append(list);
+      contentsElement.append(details);
+    }
+  }
+
+  // Colour every quiz button by its last score, and tick the pages marked complete
+  function refreshMarks() {
+    const completePaths = loadSaved(COMPLETE_KEY, []);
+    for (const link of contentsElement.querySelectorAll('a.page')) {
+      link.classList.toggle('complete', completePaths.includes(link.dataset.path));
+    }
+
+    for (const doneButton of contentsElement.querySelectorAll('[data-done]')) {
+      const complete = completePaths.includes(doneButton.dataset.done);
+      doneButton.classList.toggle('on', complete);
+      doneButton.title = complete ? 'Click to mark it not complete' : 'Mark this page complete';
+    }
+
+    for (const button of pageElement.querySelectorAll('.complete-button')) paintCompleteButton(button);
+
+    // A section is complete when its days are complete and every quiz scored more than half
+    for (const summary of contentsElement.querySelectorAll('summary')) {
+      const days = allPages.filter(page => page.section === summary.textContent && !page.overview);
+      const done = days.length > 0 && days.every(page =>
+        completePaths.includes(page.path) && (!page.quiz || ['pass', 'partway'].includes(scoreClass(quizScore(page.quiz)))));
+      summary.classList.toggle('complete', done);
+    }
+
+    for (const link of document.querySelectorAll('a[data-quiz]')) {
+      const score = quizScore(link.dataset.quiz);
+      link.classList.remove('pass', 'partway', 'low');
+      if (score) {
+        link.classList.add(scoreClass(score));
+        link.title = `Last score: ${score.correct} out of ${score.total}`;
+      }
+    }
+  }
+
+  function highlightSidebar(path) {
+    for (const link of contentsElement.querySelectorAll('a.page, a.quiz')) {
+      const isCurrent = (link.dataset.path || link.dataset.quiz) === path;
+      link.classList.toggle('current', isCurrent);
+      if (isCurrent) {
+        link.closest('details').open = true;
+        link.scrollIntoView({ block: 'nearest' });
+      }
+    }
+  }
+
+  // Make the links inside a README work in this page
+  function fixLinks(path) {
+    for (const link of pageElement.querySelectorAll('a[href]')) {
+      const href = link.getAttribute('href');
+
+      if (/^[a-z]+:/i.test(href)) {
+        link.target = '_blank';
+        link.rel = 'noopener';
+        continue;
+      }
+
+      if (href.startsWith('#')) {
+        link.href = '#' + path + href;
+        continue;
+      }
+
+      const [target, anchor] = href.split('#');
+      const resolved = resolvePath(path, target);
+
+      if (resolved.endsWith('.md') || resolved.endsWith('quiz.html')) {
+        link.href = '#' + resolved + (anchor ? '#' + anchor : '');
+      } else {
+        link.href = '/' + resolved;
+        link.target = '_blank';
+      }
+    }
+
+    for (const image of pageElement.querySelectorAll('img[src]')) {
+      const source = image.getAttribute('src');
+      if (!/^[a-z]+:/i.test(source)) image.src = '/' + resolvePath(path, source);
+    }
+  }
+
+  function addHeadingIds() {
+    const used = {};
+    for (const heading of pageElement.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+      const slug = slugify(heading.textContent);
+      used[slug] = (used[slug] ?? -1) + 1;
+      heading.id = used[slug] ? `${slug}-${used[slug]}` : slug;
+    }
+  }
+
+  function addCopyButtons() {
+    for (const block of pageElement.querySelectorAll('pre')) {
+      const button = document.createElement('button');
+      button.className = 'copy';
+      button.type = 'button';
+      button.textContent = 'Copy';
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(block.querySelector('code').innerText);
+          button.textContent = 'Copied';
+        } catch {
+          button.textContent = 'Select and copy';
+        }
+        setTimeout(() => { button.textContent = 'Copy'; }, 1500);
+      });
+      block.append(button);
+    }
+  }
+
+  async function drawDiagrams() {
+    const diagramBlocks = pageElement.querySelectorAll('pre code.language-mermaid');
+    if (!diagramBlocks.length || !window.mermaid) return;
+
+    for (const block of diagramBlocks) {
+      const diagram = document.createElement('div');
+      diagram.className = 'mermaid';
+      diagram.textContent = block.textContent;
+      block.parentElement.replaceWith(diagram);
+    }
+
+    try {
+      await mermaid.run({ nodes: pageElement.querySelectorAll('.mermaid') });
+    } catch (error) {
+      console.log('Could not draw a diagram:', error);
+    }
+  }
+
+  function addFolderLine(path) {
+    const folder = folderOf(path);
+
+    // Pages at the top of the course don't need a folder line
+    if (folder === '.') return;
+
+    const line = document.createElement('div');
+    line.className = 'folder';
+    line.innerHTML = 'Folder: <code></code>';
+    line.querySelector('code').textContent = folder;
+
+    if (folder !== '.') {
+      const button = document.createElement('button');
+      button.className = 'copy';
+      button.style.cssText = 'position: static; opacity: 1;';
+      button.type = 'button';
+      button.textContent = 'Copy cd command';
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText('cd ' + folder);
+          button.textContent = 'Copied';
+        } catch {
+          button.textContent = 'Select and copy';
+        }
+        setTimeout(() => { button.textContent = 'Copy cd command'; }, 1500);
+      });
+      line.append(button);
+    }
+
+    pageElement.prepend(line);
+  }
+
+  function makePager(previous, previousLabel, next) {
+    const pager = document.createElement('div');
+    pager.className = 'pager';
+
+    for (const [neighbour, label, className] of [[previous, previousLabel, 'previous'], [next, 'Next', 'next']]) {
+      if (!neighbour) continue;
+      const link = document.createElement('a');
+      link.className = className;
+      link.href = '#' + neighbour.path;
+      link.innerHTML = `<small>${label}</small>`;
+      link.append(neighbour.title);
+      pager.append(link);
+    }
+
+    return pager;
+  }
+
+  function makeQuizButton(quizPath) {
+    const button = document.createElement('a');
+    button.className = 'button';
+    button.href = '#' + quizPath;
+    button.dataset.quiz = quizPath;
+    button.textContent = 'Take the quiz';
+    return button;
+  }
+
+  function scoreText(quizPath) {
+    const score = quizScore(quizPath);
+    return score ? `Last score: ${score.correct} out of ${score.total}` : '';
+  }
+
+  function paintCompleteButton(button) {
+    const complete = isComplete(button.dataset.path);
+    button.classList.toggle('done', complete);
+    button.textContent = complete ? '\u2713 Completed' : 'Mark complete';
+    button.title = complete ? 'Click to mark it not complete' : '';
+  }
+
+  function addPageActions(path) {
+    const index = allPages.findIndex(page => page.path === path);
+    if (index === -1) return;
+
+    const page = allPages[index];
+
+    // The quiz box, for days that have a quiz
+    if (page.quiz) {
+      const box = document.createElement('div');
+      box.className = 'quiz-box';
+      box.innerHTML = '<span><strong>Ready to check what stuck?</strong> <span class="score"></span></span>';
+      box.querySelector('.score').textContent = scoreText(page.quiz);
+      box.append(makeQuizButton(page.quiz));
+      pageElement.append(box);
+    }
+
+    // The mark complete button
+    const actions = document.createElement('div');
+    actions.className = 'page-actions';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'complete-button';
+    button.dataset.path = path;
+
+    button.addEventListener('click', () => {
+      setComplete(path, !isComplete(path));
+      refreshMarks();
+    });
+
+    paintCompleteButton(button);
+    actions.append(button);
+    pageElement.append(actions);
+
+    pageElement.append(makePager(allPages[index - 1], 'Previous', allPages[index + 1]));
+  }
+
+  // Answers come in a new order each time, so a retry is a real retry
+  function shuffle(items) {
+    for (let index = items.length - 1; index > 0; index--) {
+      const other = Math.floor(Math.random() * (index + 1));
+      [items[index], items[other]] = [items[other], items[index]];
+    }
+    return items;
+  }
+
+  // Read the questions, title and intro out of a day's quiz.html
+  async function loadQuiz(quizPath) {
+    const response = await fetch('/' + quizPath);
+    if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+    const html = await response.text();
+
+    const match = html.match(/const QUESTIONS = (\[.*\]);\n/);
+    if (!match) throw new Error('no questions found in the file');
+
+    const quizDocument = new DOMParser().parseFromString(html, 'text/html');
+    return {
+      title: quizDocument.querySelector('h1')?.textContent || 'Quiz',
+      intro: quizDocument.querySelector('.sub')?.textContent || '',
+      questions: JSON.parse(match[1]),
+    };
+  }
+
+  function runQuiz(quizPath, quiz, scoreElement) {
+    const progress = pageElement.querySelector('.quiz-progress');
+    const cards = pageElement.querySelector('.quiz-cards');
+    const result = pageElement.querySelector('.quiz-result');
+    const total = quiz.questions.length;
+    let answered = 0;
+    let correct = 0;
+
+    const showProgress = () => {
+      progress.textContent = `Answered ${answered} of ${total} \u00b7 Correct ${correct}`;
+    };
+
+    const finish = () => {
+      saveQuizScore(quizPath, correct, total);
+      scoreElement.textContent = scoreText(quizPath);
+
+      // Passing the quiz marks its lesson complete too
+      const lesson = allPages.find(page => page.quiz === quizPath);
+      if (lesson && ['pass', 'partway'].includes(scoreClass(quizScore(quizPath)))) {
+        setComplete(lesson.path, true);
+      }
+
+      refreshMarks();
+
+      const allRight = correct === total;
+      result.className = 'quiz-card quiz-result ' + scoreClass(quizScore(quizPath));
+      result.innerHTML = `<h2>${correct} out of ${total}</h2><p></p>`;
+      result.querySelector('p').textContent = allRight
+        ? 'Every one right. You are ready for the next day.'
+        : 'Each one you missed says where to recap. Have a look, then try again.';
+
+      const again = document.createElement('button');
+      again.className = 'button';
+      again.type = 'button';
+      again.textContent = 'Try again';
+      again.addEventListener('click', () => runQuiz(quizPath, quiz, scoreElement));
+      result.append(again);
+      result.hidden = false;
+    };
+
+    const choose = (card, question, picked) => {
+      if (card.classList.contains('done')) return;
+      card.classList.add('done');
+
+      for (const option of card.querySelectorAll('.option')) {
+        option.disabled = true;
+        if (Number(option.dataset.index) === picked) {
+          option.classList.add(picked === question.answer ? 'right' : 'wrong');
+        }
+      }
+
+      // A right pick says why. A wrong pick turns red, then one box says why and where to recap.
+      if (picked === question.answer) {
+        const verdict = document.createElement('p');
+        verdict.className = 'verdict';
+        verdict.textContent = 'Correct.';
+        card.append(verdict);
+        correct += 1;
+      } else {
+        const feedback = document.createElement('div');
+        feedback.className = 'feedback';
+        feedback.innerHTML = `<p><strong class="miss">Not quite.</strong> ${question.why[picked]}</p>` +
+          `<p><strong>To recap:</strong> ${question.recap}</p>`;
+        card.append(feedback);
+      }
+
+      answered += 1;
+      showProgress();
+      if (answered === total) finish();
+    };
+
+    cards.innerHTML = '';
+    result.hidden = true;
+
+    quiz.questions.forEach((question, number) => {
+      const card = document.createElement('section');
+      card.className = 'quiz-card';
+      card.innerHTML = `<div class="number">Question ${number + 1}</div><p class="question">${question.q}</p>` +
+        (question.code ? `<pre><code>${question.code}</code></pre>` : '');
+
+      for (const index of shuffle(question.options.map((_, optionIndex) => optionIndex))) {
+        const option = document.createElement('button');
+        option.type = 'button';
+        option.className = 'option';
+        option.dataset.index = index;
+        option.innerHTML = `<span>${question.options[index]}</span><span class="why">${question.why[index]}</span>`;
+        option.addEventListener('click', () => choose(card, question, index));
+        card.append(option);
+      }
+
+      cards.append(card);
+    });
+
+    showProgress();
+    mainElement.scrollTop = 0;
+  }
+
+  async function showQuiz(quizPath) {
+    const index = allPages.findIndex(page => page.quiz === quizPath);
+    const lesson = allPages[index];
+
+    let quiz;
+    try {
+      quiz = await loadQuiz(quizPath);
+    } catch (error) {
+      pageElement.innerHTML = '<p class="error"></p>';
+      pageElement.querySelector('p').textContent = `Could not load ${quizPath}: ${error.message}`;
+      return;
+    }
+
+    pageElement.innerHTML = '<h1></h1><p class="intro"></p><p class="score"></p>' +
+      '<div class="quiz-progress"></div><div class="quiz-cards"></div><div class="quiz-result" hidden></div>';
+    pageElement.querySelector('h1').textContent = quiz.title;
+    pageElement.querySelector('.intro').textContent = quiz.intro;
+    const scoreElement = pageElement.querySelector('.score');
+    scoreElement.textContent = scoreText(quizPath);
+
+    if (lesson) pageElement.append(makePager(lesson, 'Previous', allPages[index + 1]));
+
+    runQuiz(quizPath, quiz, scoreElement);
+    document.title = quiz.title + ' - LangGraph: A hero\'s journey';
+  }
+
+  function scrollToAnchor(anchor) {
+    const target = anchor && document.getElementById(anchor);
+    if (target) target.scrollIntoView();
+    else mainElement.scrollTop = 0;
+  }
+
+  async function showPage(path, anchor) {
+    if (path === currentPath) {
+      scrollToAnchor(anchor);
+      return;
+    }
+
+    if (path.endsWith('.html')) {
+      currentPath = path;
+      await showQuiz(path);
+      highlightSidebar(path);
+      refreshMarks();
+      remember(path);
+      mainElement.scrollTop = 0;
+      return;
+    }
+
+    let markdown;
+    try {
+      const response = await fetch('/' + path);
+      if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+      markdown = await response.text();
+    } catch (error) {
+      pageElement.innerHTML = '<p class="error"></p>';
+      pageElement.querySelector('p').textContent = `Could not load ${path}: ${error.message}`;
+      return;
+    }
+
+    currentPath = path;
+
+    if (window.marked) {
+      pageElement.innerHTML = marked.parse(markdown);
+    } else {
+      // The Markdown library didn't load (no internet?), so show the plain text instead
+      pageElement.innerHTML = '<pre></pre>';
+      pageElement.querySelector('pre').textContent = markdown;
+    }
+
+    addHeadingIds();
+    fixLinks(path);
+    await drawDiagrams();
+
+    // Only colour code that says its language, so plain output stays plain
+    if (window.hljs) {
+      for (const block of pageElement.querySelectorAll('pre code[class*="language-"]')) {
+        hljs.highlightElement(block);
+      }
+    }
+
+    addCopyButtons();
+
+    // Tables use the full width, and scroll sideways on a narrow screen instead of squashing
+    for (const table of pageElement.querySelectorAll('table')) {
+      const wrap = document.createElement('div');
+      wrap.className = 'table-wrap';
+      table.replaceWith(wrap);
+      wrap.append(table);
+    }
+
+    addFolderLine(path);
+    addPageActions(path);
+
+    document.title = (pageElement.querySelector('h1')?.textContent || path) + ' - LangGraph: A hero\'s journey';
+    highlightSidebar(path);
+    refreshMarks();
+    remember(path);
+    scrollToAnchor(anchor);
+  }
+
+  function onRouteChange() {
+    document.body.classList.remove('menu-open');
+    const { path, anchor } = routeFromHash();
+    if (path) showPage(path, anchor);
+  }
+
+  // Switch the page, the code colours and the diagrams between light and dark
+  function applyTheme(theme) {
+    const dark = theme === 'dark';
+    document.documentElement.dataset.theme = theme;
+    document.getElementById('code-light').media = dark ? 'not all' : 'all';
+    document.getElementById('code-dark').media = dark ? 'all' : 'not all';
+
+    const button = document.getElementById('theme-button');
+    button.textContent = dark ? '\u2600' : '\u263E';
+    button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    button.setAttribute('aria-label', button.title);
+
+    if (window.mermaid) mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'default' });
+  }
+
+  async function start() {
+    applyTheme(document.documentElement.dataset.theme);
+
+    document.getElementById('theme-button').addEventListener('click', () => {
+      const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('course-browser-theme', theme); } catch {}
+      applyTheme(theme);
+
+      // Diagrams are drawn in the old colours, so draw the page again
+      if (pageElement.querySelector('.mermaid')) {
+        currentPath = null;
+        onRouteChange();
+      }
+    });
+
+    document.getElementById('menu-button').addEventListener('click', () => {
+      document.body.classList.toggle('menu-open');
+    });
+
+    // Reset course: only allowed once they've typed 'reset course'
+    const resetDialog = document.getElementById('reset-dialog');
+    const resetInput = document.getElementById('reset-input');
+    const resetConfirm = document.getElementById('reset-confirm');
+
+    document.getElementById('reset-button').addEventListener('click', () => {
+      resetInput.value = '';
+      resetConfirm.disabled = true;
+      resetDialog.showModal();
+      resetInput.focus();
+    });
+
+    resetInput.addEventListener('input', () => {
+      resetConfirm.disabled = resetInput.value.trim().toLowerCase() !== 'reset course';
+    });
+
+    // Enter confirms only when the words are right, and never cancels by accident
+    resetInput.addEventListener('keydown', event => {
+      if (event.key !== 'Enter') return;
+      event.preventDefault();
+      if (!resetConfirm.disabled) resetDialog.close('reset');
+    });
+
+    resetDialog.addEventListener('close', () => {
+      if (resetDialog.returnValue !== 'reset') return;
+      try {
+        for (const key of [COMPLETE_KEY, SCORES_KEY, LAST_KEY]) localStorage.removeItem(key);
+      } catch {}
+
+      // Back to START_HERE, with every section closed and every tick and score gone
+      currentPath = null;
+      for (const details of contentsElement.querySelectorAll('details')) details.open = false;
+      contentsElement.scrollTop = 0;
+      document.getElementById('sidebar').scrollTop = 0;
+      refreshMarks();
+      if (location.hash === '#START_HERE.md') onRouteChange();
+      else location.hash = 'START_HERE.md';
+    });
+
+    // On a phone, tapping the page closes the contents
+    pageElement.addEventListener('click', () => document.body.classList.remove('menu-open'));
+
+    try {
+      const response = await fetch('/contents.json');
+      buildSidebar(await response.json());
+    } catch (error) {
+      contentsElement.textContent = 'Could not load the course contents. Is browse.py still running?';
+      return;
+    }
+
+    window.addEventListener('hashchange', onRouteChange);
+
+    if (routeFromHash().path) onRouteChange();
+    else location.hash = lastPage() || 'START_HERE.md';
+  }
+
+  start();
+</script>
+</body>
+</html>

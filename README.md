@@ -1,8 +1,41 @@
-# LangGraph: Newbie to Expert
+# LangGraph: A hero's journey
 
 Learn LangGraph by building a game, a little at a time, every day. You start with a hero creator and finish with a deployed, multi-agent AI system, followed by expert challenges modelled on real work.
 
-**New here? Open [START_HERE.md](START_HERE.md).** It explains what you need to know first, how to set up, and how the course works.
+## Take the course in your web browser
+
+The course runs in your web browser. It lists every week and day down the side, runs the quizzes, and keeps track of what you've finished. Getting there takes three steps.
+
+**1. Install uv.** [uv](https://docs.astral.sh/uv/) runs Python and installs everything the course needs.
+
+On macOS or Linux:
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+On Windows (PowerShell):
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+Then close and reopen your terminal.
+
+**2. Get the course.**
+
+```bash
+git clone https://github.com/sodoherty-ai/LangGraphTraining.git
+cd LangGraphTraining
+```
+
+**3. Start the course.**
+
+```bash
+uv run browse.py
+```
+
+The first time, uv downloads Python and installs everything, which takes a minute. Then your browser opens at `http://127.0.0.1:8090` on the first page, Start here. Keep the terminal open while you read, and press **Ctrl+C** in it when you've finished.
 
 ## Weeks
 
