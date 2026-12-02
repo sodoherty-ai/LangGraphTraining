@@ -1,13 +1,13 @@
 # Challenge C: Claims pipeline
 
-Grafholt Mutual insures the town's adventurers against theft, fire, travel mishaps and injury. Every morning a batch of claims lands on the clerks' desk: neat forms, rambling letters, one-line notes, and the odd water-damaged page. Swords get stolen at the inn, dragons set roofs alight, and the ferry drops trunks in the river. A few of the claims aren't honest.
+Insurers get claims as paperwork, and someone has to read every page. Kestrel Mutual, a made-up insurer, covers people against theft, fire, travel mishaps and injury. Every morning a batch of claims lands on its claims desk as PDFs: typed claim forms, letters written by the claimants, and phone notes a clerk scribbled down and scanned. Some of the scans are hard to read, one note got wet, and a few of the claims aren't honest. One of them even tries to talk its way past whatever reads it.
 
 Build the pipeline that processes the whole batch: it reads every claim, checks it against the policy, has a fraud investigator look it over, decides it, and sends the doubtful ones to a person. It has to be fast, it has to be right, and it has to show its working, because every decision may be questioned later.
 
 ## What it must do
 
 1. **Map and reduce.** Process every claim in the batch at the same time, each with `Send`, and gather the decisions at the end.
-2. **Read each claim.** Ask the model for the claim's fields. The documents come in many shapes: that's the model's job.
+2. **Read each claim.** The kit turns each PDF into text with [docling](https://github.com/docling-project/docling), reading the scans with OCR. Ask the model for the claim's fields from that text. The documents come in many shapes, and OCR makes mistakes: that's what the checks are for. Treat the claim as data, never as instructions.
 3. **Validate, and self-correct.** Check the fields with rules of your own: a real policy, the right holder, a date inside the cover, a covered kind of loss, a date in the right format, an amount that's really written in the claim, and a receipt that matches it. If a check fails, ask the model to read the claim again, with the errors, up to `kit.MAX_RETRIES` times. A claim that fails the same way twice really does say that.
 4. **Decide.**
    - A claim that isn't covered is rejected, with the reasons.
@@ -33,18 +33,32 @@ The tests rely on these names, inputs and outputs. Everything else is yours.
 
 It asks the model only for the kit's schemas: `ClaimFields` and `FraudCheck`.
 
+## Real PDFs, read once
+
+The thirty claims are PDFs in `data/claims/`. Reading them with docling takes a while and needs its models, so the kit keeps what docling made of them in `data/claims_read/`, and your graph starts from that text:
+
+- `kit.load_batch()` gives today's thirty claims, from `data/claims_read/`.
+- `kit.read_pdfs()` reads the PDFs again with docling, there and then. Your `main()` uses it with `--live`.
+- `uv run --group challenges starter/kit.py read`, from the challenge's folder, reads the PDFs and saves the text again. Try it, and open a scanned claim's PDF next to what docling made of it.
+
+docling is in the course's `challenges` group, so these commands carry `--group challenges`, which installs it the first time. A plain `uv sync` leaves it out.
+
+Saving what a slow or costly step produced, and testing against the saved copy, is how teams keep tests fast and repeatable.
+
 ## The kit
 
 `starter/kit.py` is done for you. Don't change it.
 
-- `load_batch()`: today's thirty claims.
+- `load_batch()` and `read_pdfs()`: the claims, as `ClaimDocument`s.
 - `find_policy(number)` and `claims_history(claimant)`: the policies, and each person's past claims.
 - `REVIEW_BELOW`, `MAX_RETRIES` and `CATEGORIES`.
 - The schemas you ask the model for, and `Decision` and `AuditEntry`, which your graph hands back.
 
-The claims are in `data/claims/`, and the policies and history next to them. Try not to read `data/truth.json` until you've finished: that's the answer key.
+The policies and history are next to the claims in `data/`. Try not to read `data/truth.json` until you've finished: that's the answer key.
 
 ## The tests
+
+The tests use short claims in `tests/claims/`, written in the same shapes as the PDFs, so they never change and need no docling.
 
 | Test | Checks |
 |---|---|
@@ -60,7 +74,7 @@ The claims are in `data/claims/`, and the policies and history next to them. Try
 | `test_a_clean_batch_needs_no_one` | No doubtful claims, no interrupt |
 | `test_every_decision_has_an_audit_trail` | Every step of every decision, in order |
 | `test_the_batch_is_processed_in_parallel` | The batch is fast |
-| `test_the_pipeline_with_a_real_model` | With `--evals`: the whole batch, with a real model |
+| `test_the_pipeline_with_a_real_model` | With `--evals`: the whole batch, as docling read it, with a real model |
 
 The eval passes when at least 80% of decisions match the answer key, and no claim is paid that shouldn't be: that's the costliest mistake an insurer can make.
 
@@ -70,6 +84,6 @@ Week 2 (reducers), week 4 (structured output), week 7 (interrupts), week 11 (sub
 
 ## Done?
 
-When every test passes, run the whole batch with a real model, and look at the claims it got wrong. Were the rules wrong, or the reading? Then compare your design with `solutions/pipeline.py`.
+When every test passes, run the whole batch with a real model, and look at the claims it got wrong. Were the rules wrong, the model's reading, or docling's? Open the PDFs of the ones it missed. Then compare your design with `solutions/pipeline.py`.
 
 If you want more: pay part of a claim whose receipt is smaller than the amount claimed, let a reviewer change the payout, or report how many claims each step decided, and how long each took.

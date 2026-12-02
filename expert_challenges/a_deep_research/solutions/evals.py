@@ -18,7 +18,7 @@ def mentions(text: str, keywords: list[str]) -> bool:
 
 
 def citation_precision(report: ResearchReport, library: Library) -> float:
-    """The share of claims whose every source is a document that was read.
+    """The share of claims whose every source is an article that was read.
     A claim with no sources counts as wrong. A report with no claims scores 0."""
     claims = all_claims(report)
     if not claims:

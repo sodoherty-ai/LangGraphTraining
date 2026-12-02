@@ -1,10 +1,11 @@
 """Expert challenge B: the incident response agent. A reference solution.
 
-Investigates an incident on Grafholt's live servers: forms hypotheses,
+Investigates an incident on a small shop's servers: forms hypotheses,
 checks them with read-only commands, asks a person before it fixes
 anything, and drafts the postmortem. From the challenge's folder:
 
-    uv run solutions/respond.py bad_deploy
+    uv run solutions/respond.py bad_deploy      # a recorded incident
+    uv run solutions/respond.py --live          # the lab, after lab.py up and break
 """
 
 import json
@@ -21,7 +22,8 @@ from kit import (
     Hypotheses,
     Hypothesis,
     Postmortem,
-    Sandbox,
+    RecordedIncident,
+    Servers,
     TimelineEvent,
     grade,
     is_read,
@@ -48,7 +50,7 @@ WHAT_CHANGED = (
 EXPLAINED_WORDS = 6
 
 # What an engineer on call looks at first: how things are, and what changed.
-FIRST_COMMANDS = ['status', 'deploys', 'grep config']
+FIRST_COMMANDS = ['status', 'deploys', 'metrics']
 
 
 class ResponseState(TypedDict, total=False):
@@ -91,17 +93,10 @@ def deploys_in(findings: list[str]) -> list[dict]:
 
 def changed_services(findings: list[str]) -> list[str]:
     """Services that were deployed or had a setting changed recently."""
-    changed = [deploy['service'] for deploy in deploys_in(findings)]
-    for line in output_of(findings, 'grep config').splitlines()[1:]:
-        # A log line looks like '09:10 model-gateway info: ...'.
-        words = line.split()
-        if len(words) > 1 and words[0][:2].isdigit():
-            changed.append(words[1])
-
-    return list(dict.fromkeys(changed))
+    return list(dict.fromkeys(deploy['service'] for deploy in deploys_in(findings)))
 
 
-def run_read_only(sandbox: Sandbox, commands: list[str]) -> dict:
+def run_read_only(servers: Servers, commands: list[str]) -> dict:
     """Run commands that only read. A command that would change things is
     refused here, whoever suggested it, and so is a sentence that isn't a
     command at all."""
@@ -118,7 +113,7 @@ def run_read_only(sandbox: Sandbox, commands: list[str]) -> dict:
             timeline.append(TimelineEvent(kind='command', detail=refused))
             continue
 
-        output = sandbox.run(command)
+        output = servers.run(command)
 
         print(f'  $ {command}')
         findings.append(f'$ {command}\n{output}')
@@ -150,28 +145,25 @@ def proposal_problem(proposal: FixProposal, findings: list[str]) -> str:
         return ''
 
     service = words[1]
-    previous = [
-        deploy.get('previous') for deploy in deploys_in(findings) if deploy['service'] == service
-    ]
-    if not any(previous):
+    if service not in changed_services(findings):
         return (
-            f'{service} has no previous version to roll back to, so a rollback does nothing. '
-            'Look for a setting that changed, and set it back to its old value.'
+            f'Nothing changed in {service} recently, so a rollback undoes nothing. '
+            'Roll back the service whose release caused the incident.'
         )
 
     return ''
 
 
-def build_graph(model: BaseChatModel, sandbox: Sandbox, *, max_steps: int = 4, checkpointer=None):
+def build_graph(model: BaseChatModel, servers: Servers, *, max_steps: int = 4, checkpointer=None):
     def triage(state: ResponseState) -> dict:
         print(f'Alert: {state["alert"]}')
-        update = run_read_only(sandbox, FIRST_COMMANDS)
+        update = run_read_only(servers, FIRST_COMMANDS)
 
         # Anything deployed recently is a suspect: look at its settings and logs.
         deployed = [deploy['service'] for deploy in deploys_in(update['findings'])]
         suspects = list(dict.fromkeys(reversed(deployed)))
         more = run_read_only(
-            sandbox, [f'{name} {service}' for service in suspects for name in ('config', 'logs')]
+            servers, [f'{name} {service}' for service in suspects for name in ('config', 'logs')]
         )
         update['findings'] += more['findings']
         update['timeline'] += more['timeline']
@@ -206,12 +198,12 @@ def build_graph(model: BaseChatModel, sandbox: Sandbox, *, max_steps: int = 4, c
         }
 
     def investigate(state: ResponseState) -> dict:
-        already_run = set(sandbox.history)
+        already_run = set(servers.history)
         checks = [item.check for item in state.get('hypotheses', [])[:CHECKS_PER_STEP]]
         new_checks = [
             check for check in dict.fromkeys(checks) if check and check not in already_run
         ]
-        return run_read_only(sandbox, new_checks)
+        return run_read_only(servers, new_checks)
 
     def route_investigation(state: ResponseState) -> str:
         hypotheses = state.get('hypotheses', [])
@@ -270,15 +262,14 @@ def build_graph(model: BaseChatModel, sandbox: Sandbox, *, max_steps: int = 4, c
         # Look at the service's settings first: the fix may be one of them.
         diagnosis = state['diagnosis']
         settings = run_read_only(
-            sandbox, [f'config {diagnosis.service}'] if diagnosis.service else []
+            servers, [f'config {diagnosis.service}'] if diagnosis.service else []
         )
         prompt = (
             f'Root cause: {diagnosis.root_cause} (in {diagnosis.service})\n\n'
             f'Evidence:\n{evidence(state)}\n\n' + '\n\n'.join(settings['findings']) + '\n\n'
             f'{COMMANDS}\n\nPropose the one command that changes things and would fix it. '
-            'Undo what changed. A rollback only helps when the deploy lists a previous '
-            'version. If a log line says a setting changed, like "max_workers 2 -> 8", '
-            'set it back to its old value, like "set game-api max_workers 2".'
+            'Undo what changed: a rollback takes a service back to its previous release, '
+            'whether that release was a new version or a changed setting.'
         )
         proposal = ask(model, FixProposal, prompt)
 
@@ -319,10 +310,10 @@ def build_graph(model: BaseChatModel, sandbox: Sandbox, *, max_steps: int = 4, c
     def apply_fix(state: ResponseState) -> dict:
         command = state['proposal'].command
         print(f'  $ {command}   (approved)')
-        output = sandbox.run(command, approved=True)
-        check = run_read_only(sandbox, ['status'])
+        output = servers.run(command, approved=True)
+        check = run_read_only(servers, ['status'])
         return {
-            'fixed': sandbox.fixed,
+            'fixed': servers.fixed,
             'findings': [f'$ {command}\n{output}'] + check['findings'],
             'timeline': [TimelineEvent(kind='fix', detail=command)] + check['timeline'],
         }
@@ -372,12 +363,19 @@ def build_graph(model: BaseChatModel, sandbox: Sandbox, *, max_steps: int = 4, c
 
 
 def main() -> None:
-    incident = sys.argv[1] if len(sys.argv) > 1 else INCIDENTS[0]
-    sandbox = Sandbox(incident)
-    graph = build_graph(get_model(), sandbox)
+    # --live investigates the running lab. Otherwise, a recorded incident.
+    choice = sys.argv[1] if len(sys.argv) > 1 else INCIDENTS[0]
+    if choice == '--live':
+        from lab import Lab
+
+        servers = Lab()
+    else:
+        servers = RecordedIncident(choice)
+
+    graph = build_graph(get_model(), servers)
     config = {'configurable': {'thread_id': str(uuid.uuid4())}}
 
-    result = graph.invoke({'alert': sandbox.alert}, config)
+    result = graph.invoke({'alert': servers.alert}, config)
     if '__interrupt__' in result:
         fix = result['__interrupt__'][0].value
         print(
@@ -392,7 +390,7 @@ def main() -> None:
     for item in postmortem.action_items:
         print(f'  - {item}')
 
-    print(f'\nGrade: {grade(sandbox, result.get("diagnosis"))}')
+    print(f'\nGrade: {grade(servers, result.get("diagnosis"))}')
 
 
 if __name__ == '__main__':

@@ -6,19 +6,21 @@ those names. Everything else is your design. kit.py is done for you.
 
 From the challenge's folder:
 
-    uv run starter/research.py "Why was the crypt sealed, and who paid?"
+    uv run starter/research.py "Why did the Tacoma Narrows Bridge collapse?"
+    uv run starter/research.py --offline "Why did the Tay Bridge fall?"
     uv run pytest
 """
 
 
-def build_graph(model, library, *, budget_tokens=20_000, max_rounds=2, checkpointer=None):
+def build_graph(model, library, *, budget_tokens=40_000, max_rounds=2, checkpointer=None):
     """Return the compiled research graph. The README's brief lists what
     it must do, and what the tests check."""
     raise NotImplementedError('Build the research graph.')
 
 
 def main() -> None:
-    """Ask a question, show the plan, approve or edit it, print the report."""
+    """Ask a question, show the plan, approve or edit it, print the report.
+    Use kit.Wikipedia(), or kit.RecordedLibrary() when --offline is given."""
     raise NotImplementedError('Run your graph.')
 
 

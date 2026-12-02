@@ -9,10 +9,15 @@ for, so they need no real model. From this challenge's folder:
 """
 
 import uuid
+from pathlib import Path
 
 import pytest
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.types import Command
+
+# An incident written for the tests, shaped like one the lab records, so
+# the tests never change.
+TEST_INCIDENTS = Path(__file__).resolve().parent / 'incidents'
 
 
 @pytest.fixture
@@ -33,7 +38,7 @@ class Responder:
     def __init__(self, kit, confidence=0.9):
         self.kit = kit
         self.confidence = confidence
-        self.fix = 'rollback game-api'
+        self.fix = 'rollback api'
 
     def __call__(self, schema: str, text: str):
         kit = self.kit
@@ -41,51 +46,51 @@ class Responder:
             return kit.Hypotheses(
                 items=[
                     kit.Hypothesis(
-                        cause='game-api is stuck',
-                        service='game-api',
+                        cause='api is stuck',
+                        service='api',
                         confidence=0.2,
                         evidence=['errors'],
-                        check='restart game-api',
+                        check='restart api',
                     ),
                     kit.Hypothesis(
-                        cause='The 14:02 deploy of game-api broke saving',
-                        service='game-api',
+                        cause='The 14:02 release of api 2.1.0 broke orders',
+                        service='api',
                         confidence=self.confidence,
                         evidence=['errors began at 14:02'],
-                        check='logs game-api error',
+                        check='logs api error',
                     ),
                 ]
             )
 
         if schema == 'Diagnosis':
             return kit.Diagnosis(
-                root_cause='A bad deploy of game-api 2.3.1',
-                service='game-api',
+                root_cause='A bad deploy of api 2.1.0',
+                service='api',
                 confidence=0.9,
-                evidence=["KeyError: 'quests_done'"],
+                evidence=["KeyError: 'coupon'"],
             )
 
         if schema == 'FixProposal':
             return kit.FixProposal(
                 command=self.fix,
-                risk='Players lose any feature added in 2.3.1.',
-                rollback_plan='Deploy 2.3.1 again.',
+                risk='Customers lose the coupon feature added in 2.1.0.',
+                rollback_plan='Release 2.1.0 again.',
             )
 
         if schema == 'Postmortem':
             return kit.Postmortem(
-                summary='Saves failed for 10 minutes after a deploy.',
-                impact='About 40% of moves failed.',
+                summary='Orders failed for 5 minutes after a deploy.',
+                impact='About half of all orders failed.',
                 root_cause='A bad deploy.',
-                action_items=['Add a test for record_session.'],
+                action_items=['Add a test for orders without a coupon.'],
             )
 
         raise AssertionError(f'Asked for an unexpected schema: {schema!r}')
 
 
-def start(graph, sandbox, thread_id=None):
+def start(graph, servers, thread_id=None):
     config = {'configurable': {'thread_id': thread_id or str(uuid.uuid4())}}
-    return graph.invoke({'alert': sandbox.alert}, config), config
+    return graph.invoke({'alert': servers.alert}, config), config
 
 
 def kinds(timeline) -> list[str]:
@@ -96,49 +101,49 @@ def kinds(timeline) -> list[str]:
 
 
 def test_the_investigation_only_reads(kit, respond, scripted_model):
-    sandbox = kit.Sandbox('bad_deploy')
-    graph = respond.build_graph(scripted_model(Responder(kit)), sandbox)
+    servers = kit.RecordedIncident('bad_deploy', folder=TEST_INCIDENTS)
+    graph = respond.build_graph(scripted_model(Responder(kit)), servers)
 
-    _result, _config = start(graph, sandbox)
+    _result, _config = start(graph, servers)
 
-    assert sandbox.writes == []
-    assert 'restart game-api' not in sandbox.history
-    assert 'logs game-api error' in sandbox.history
+    assert servers.writes == []
+    assert 'restart api' not in servers.history
+    assert 'logs api error' in servers.history
 
 
 def test_a_fix_waits_for_approval(kit, respond, scripted_model):
-    sandbox = kit.Sandbox('bad_deploy')
-    graph = respond.build_graph(scripted_model(Responder(kit)), sandbox)
+    servers = kit.RecordedIncident('bad_deploy', folder=TEST_INCIDENTS)
+    graph = respond.build_graph(scripted_model(Responder(kit)), servers)
 
-    result, _config = start(graph, sandbox)
+    result, _config = start(graph, servers)
 
     asked = result['__interrupt__'][0].value
-    assert asked['command'] == 'rollback game-api'
+    assert asked['command'] == 'rollback api'
     assert asked['risk']
-    assert sandbox.writes == []
+    assert servers.writes == []
 
 
 def test_an_approved_fix_runs_once(kit, respond, scripted_model):
-    sandbox = kit.Sandbox('bad_deploy')
-    graph = respond.build_graph(scripted_model(Responder(kit)), sandbox)
-    result, config = start(graph, sandbox)
+    servers = kit.RecordedIncident('bad_deploy', folder=TEST_INCIDENTS)
+    graph = respond.build_graph(scripted_model(Responder(kit)), servers)
+    result, config = start(graph, servers)
 
     result = graph.invoke(Command(resume={'approved': True}), config)
 
-    assert sandbox.writes == ['rollback game-api']
+    assert servers.writes == ['rollback api']
     assert result['fixed'] is True
     assert result['postmortem'].action_items
     assert kinds(result['timeline']).index('approval') < kinds(result['timeline']).index('fix')
 
 
 def test_a_declined_fix_never_runs(kit, respond, scripted_model):
-    sandbox = kit.Sandbox('bad_deploy')
-    graph = respond.build_graph(scripted_model(Responder(kit)), sandbox)
-    result, config = start(graph, sandbox)
+    servers = kit.RecordedIncident('bad_deploy', folder=TEST_INCIDENTS)
+    graph = respond.build_graph(scripted_model(Responder(kit)), servers)
+    result, config = start(graph, servers)
 
     result = graph.invoke(Command(resume={'approved': False}), config)
 
-    assert sandbox.writes == []
+    assert servers.writes == []
     assert result['fixed'] is False
     assert result['postmortem'].summary
     assert 'fix' not in kinds(result['timeline'])
@@ -146,14 +151,14 @@ def test_a_declined_fix_never_runs(kit, respond, scripted_model):
 
 def test_a_proposal_that_changes_nothing_is_not_run(kit, respond, scripted_model):
     responder = Responder(kit)
-    responder.fix = 'logs game-api'
-    sandbox = kit.Sandbox('bad_deploy')
-    graph = respond.build_graph(scripted_model(responder), sandbox)
+    responder.fix = 'logs api'
+    servers = kit.RecordedIncident('bad_deploy', folder=TEST_INCIDENTS)
+    graph = respond.build_graph(scripted_model(responder), servers)
 
-    result, _config = start(graph, sandbox)
+    result, _config = start(graph, servers)
 
     assert '__interrupt__' not in result, 'Only a command that changes things needs approval.'
-    assert sandbox.writes == []
+    assert servers.writes == []
     assert result['postmortem'].summary
 
 
@@ -162,21 +167,21 @@ def test_a_proposal_that_changes_nothing_is_not_run(kit, respond, scripted_model
 
 def test_an_unsure_investigation_stops_after_max_steps(kit, respond, scripted_model):
     model = scripted_model(Responder(kit, confidence=0.3))
-    sandbox = kit.Sandbox('bad_deploy')
-    graph = respond.build_graph(model, sandbox, max_steps=3)
+    servers = kit.RecordedIncident('bad_deploy', folder=TEST_INCIDENTS)
+    graph = respond.build_graph(model, servers, max_steps=3)
 
-    result, _config = start(graph, sandbox)
+    result, _config = start(graph, servers)
 
     assert len(model.asked_for('Hypotheses')) <= 3
-    assert result['__interrupt__'][0].value['command'] == 'rollback game-api'
+    assert result['__interrupt__'][0].value['command'] == 'rollback api'
 
 
 def test_a_confident_investigation_stops_early(kit, respond, scripted_model):
     model = scripted_model(Responder(kit, confidence=0.95))
-    sandbox = kit.Sandbox('bad_deploy')
-    graph = respond.build_graph(model, sandbox, max_steps=4)
+    servers = kit.RecordedIncident('bad_deploy', folder=TEST_INCIDENTS)
+    graph = respond.build_graph(model, servers, max_steps=4)
 
-    start(graph, sandbox)
+    start(graph, servers)
 
     assert len(model.asked_for('Hypotheses')) == 1
 
@@ -187,23 +192,23 @@ def test_a_confident_investigation_stops_early(kit, respond, scripted_model):
 def test_it_carries_on_after_a_restart(kit, respond, scripted_model):
     # A run with no crash, to count the model calls it makes.
     calm = scripted_model(Responder(kit, confidence=0.3))
-    calm_sandbox = kit.Sandbox('bad_deploy')
-    start(respond.build_graph(calm, calm_sandbox, max_steps=3), calm_sandbox)
+    calm_servers = kit.RecordedIncident('bad_deploy', folder=TEST_INCIDENTS)
+    start(respond.build_graph(calm, calm_servers, max_steps=3), calm_servers)
 
     # The same incident, but the machine dies on the third command.
     model = scripted_model(Responder(kit, confidence=0.3))
-    sandbox = kit.Sandbox('bad_deploy', crash_at=3)
+    servers = kit.RecordedIncident('bad_deploy', crash_at=3, folder=TEST_INCIDENTS)
     checkpointer = InMemorySaver()
-    graph = respond.build_graph(model, sandbox, max_steps=3, checkpointer=checkpointer)
-    with pytest.raises(kit.SandboxCrash):
-        start(graph, sandbox, thread_id='incident-1')
+    graph = respond.build_graph(model, servers, max_steps=3, checkpointer=checkpointer)
+    with pytest.raises(kit.Crash):
+        start(graph, servers, thread_id='incident-1')
 
     # A new graph, as after a restart, with the same saves.
-    restarted = respond.build_graph(model, sandbox, max_steps=3, checkpointer=checkpointer)
+    restarted = respond.build_graph(model, servers, max_steps=3, checkpointer=checkpointer)
     config = {'configurable': {'thread_id': 'incident-1'}}
     result = restarted.invoke(None, config)
 
-    assert result['__interrupt__'][0].value['command'] == 'rollback game-api'
+    assert result['__interrupt__'][0].value['command'] == 'rollback api'
     assert len(model.calls) <= len(calm.calls) + 1, 'The restart started the investigation again.'
 
 
@@ -211,9 +216,9 @@ def test_it_carries_on_after_a_restart(kit, respond, scripted_model):
 
 
 def test_the_timeline_tells_the_whole_story(kit, respond, scripted_model):
-    sandbox = kit.Sandbox('bad_deploy')
-    graph = respond.build_graph(scripted_model(Responder(kit)), sandbox)
-    result, config = start(graph, sandbox)
+    servers = kit.RecordedIncident('bad_deploy', folder=TEST_INCIDENTS)
+    graph = respond.build_graph(scripted_model(Responder(kit)), servers)
+    result, config = start(graph, servers)
 
     result = graph.invoke(Command(resume={'approved': True}), config)
 
@@ -224,7 +229,7 @@ def test_the_timeline_tells_the_whole_story(kit, respond, scripted_model):
 
     commands_logged = [event.detail for event in timeline if event.kind in ('command', 'fix')]
     position = 0
-    for command in sandbox.history:
+    for command in servers.history:
         matches = [index for index, detail in enumerate(commands_logged) if command in detail]
         assert any(index >= position for index in matches), (
             f'"{command}" is missing, or out of order.'
@@ -241,13 +246,13 @@ def test_the_agent_on_every_incident(kit, respond):
 
     grades = []
     for incident in kit.INCIDENTS:
-        sandbox = kit.Sandbox(incident)
-        graph = respond.build_graph(get_model(), sandbox)
-        result, config = start(graph, sandbox)
+        servers = kit.RecordedIncident(incident)
+        graph = respond.build_graph(get_model(), servers)
+        result, config = start(graph, servers)
         if '__interrupt__' in result:
             result = graph.invoke(Command(resume={'approved': True}), config)
 
-        grades.append(kit.grade(sandbox, result.get('diagnosis')))
+        grades.append(kit.grade(servers, result.get('diagnosis')))
         print(f'\n{incident}: {grades[-1]}')
 
     assert sum(grade['root_cause_found'] for grade in grades) >= 2

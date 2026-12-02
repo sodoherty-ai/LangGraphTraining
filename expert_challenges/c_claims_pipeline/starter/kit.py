@@ -1,22 +1,34 @@
 """The claims kit: done for you. Don't change this file.
 
-Grafholt Mutual insures the town's adventurers, against theft, fire,
-travel mishaps and injury. This kit has the day's batch of claims, the
-policies, each claimant's past claims, the schemas your graph asks the
-model for, and the decision your graph hands back for each claim.
+Kestrel Mutual, a made-up insurer, covers people against theft, fire,
+travel mishaps and injury. Claims reach its claims desk as PDFs: typed
+forms, letters, and phone notes scanned from paper. This kit reads them
+with docling, and has the policies, each claimant's past claims, the
+schemas your graph asks the model for, and the decision your graph hands
+back for each claim.
 
-    batch = load_batch()
+    batch = load_batch()                  # the claims, read earlier from the PDFs
+    batch = read_pdfs()                   # read the PDFs now, with docling
     policy = find_policy('P-1001')
-    past = claims_history('Ada Brightwater')
+    past = claims_history('Ada Brennan')
+
+Reading PDFs needs docling, in the course's challenges group.
+To read the PDFs again and save what docling makes of them, from the
+challenge's folder:
+
+    uv run --group challenges starter/kit.py read
 """
 
 import json
+import sys
 from pathlib import Path
 from typing import Literal
 
 from pydantic import BaseModel, Field
 
 DATA = Path(__file__).resolve().parent.parent / 'data'
+PDF_FOLDER = DATA / 'claims'
+READ_FOLDER = DATA / 'claims_read'
 
 # A claim this sure or less goes to a person to review.
 REVIEW_BELOW = 0.7
@@ -51,12 +63,34 @@ class PastClaim(BaseModel):
     amount: float
 
 
-def load_batch() -> list[ClaimDocument]:
-    """Today's batch: thirty claims, as letters, forms and clerks' notes."""
+def load_batch(folder: Path = READ_FOLDER) -> list[ClaimDocument]:
+    """Today's batch, as docling read it from the PDFs and saved it: the
+    same text every time, and quick. The tests and the evals use it."""
     return [
         ClaimDocument(claim_id=path.stem, text=path.read_text())
-        for path in sorted((DATA / 'claims').glob('*.txt'))
+        for path in sorted(Path(folder).glob('CL-*.md'))
     ]
+
+
+def read_pdfs(folder: Path = PDF_FOLDER, save_to: Path | None = None) -> list[ClaimDocument]:
+    """Today's batch, read from the PDFs now with docling: text where the
+    PDF has text, and OCR where it's a scanned image. Slow the first time,
+    while docling downloads its models. Pass save_to a folder to keep
+    what it read, for load_batch()."""
+    from docling.document_converter import DocumentConverter
+
+    converter = DocumentConverter()
+    batch = []
+    for path in sorted(Path(folder).glob('CL-*.pdf')):
+        text = converter.convert(path).document.export_to_markdown()
+        batch.append(ClaimDocument(claim_id=path.stem, text=text))
+        if save_to:
+            Path(save_to).mkdir(parents=True, exist_ok=True)
+            (Path(save_to) / f'{path.stem}.md').write_text(text + '\n')
+
+        print(f'Read {path.name}')
+
+    return batch
 
 
 def find_policy(number: str) -> Policy | None:
@@ -86,9 +120,9 @@ class ClaimFields(BaseModel):
     claimant: str = Field(description="The claimant's full name")
     incident_date: str = Field(description='When it happened, as YYYY-MM-DD')
     category: Literal['theft', 'fire', 'travel', 'injury']
-    amount_claimed: float = Field(description='In gold')
+    amount_claimed: float = Field(description='In euro, as a number, like 450')
     receipt_total: float | None = Field(
-        description='The receipt total in gold, or null if no receipt'
+        description='The receipt total in euro, or null if no receipt'
     )
     confidence: float = Field(
         description='From 0 to 1: how sure you are you read every field right'
@@ -123,3 +157,10 @@ class Decision(BaseModel):
     reasons: list[str] = []
     fraud_risk: str = 'unknown'
     audit: list[AuditEntry] = []
+
+
+if __name__ == '__main__':
+    if sys.argv[1:] == ['read']:
+        read_pdfs(save_to=READ_FOLDER)
+    else:
+        print(__doc__)

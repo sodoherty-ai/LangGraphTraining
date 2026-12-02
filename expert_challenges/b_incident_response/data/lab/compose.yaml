@@ -1,0 +1,51 @@
+# The incident lab: a small shop, run by lab.py. Don't start it by hand:
+# lab.py writes the settings each service runs with.
+name: incident-lab
+
+services:
+  db:
+    container_name: lab-db
+    image: docker.io/library/postgres:17-alpine
+    command: ['postgres', '-c', 'max_connections=30']
+    environment:
+      POSTGRES_DB: shop
+      POSTGRES_PASSWORD: ${LAB_DB_PASSWORD:?Start the lab with lab.py}
+      LAB_DB_PASSWORD: ${LAB_DB_PASSWORD}
+    volumes:
+      - ./db:/docker-entrypoint-initdb.d:ro
+
+  provider:
+    container_name: lab-provider
+    build: ./app
+    image: localhost/incident-lab-app:latest
+    command: ['uvicorn', 'provider:app', '--host', '0.0.0.0', '--port', '8000', '--log-level', 'warning']
+    env_file: state/provider.env
+
+  api:
+    container_name: lab-api
+    image: localhost/incident-lab-app:latest
+    pull_policy: never
+    command: ['uvicorn', 'api:app', '--host', '0.0.0.0', '--port', '8000', '--log-level', 'warning']
+    env_file: state/api.env
+    environment:
+      DATABASE_URL: postgresql://shop:${LAB_DB_PASSWORD}@db:5432/shop
+    ports:
+      - '127.0.0.1:8080:8000'
+    depends_on: [db, provider]
+
+  worker:
+    container_name: lab-worker
+    image: localhost/incident-lab-app:latest
+    pull_policy: never
+    command: ['python', 'worker.py']
+    env_file: state/worker.env
+    environment:
+      DATABASE_URL: postgresql://shop:${LAB_DB_PASSWORD}@db:5432/shop
+    depends_on: [db, api]
+
+  traffic:
+    container_name: lab-traffic
+    image: localhost/incident-lab-app:latest
+    pull_policy: never
+    command: ['python', 'traffic.py']
+    depends_on: [api]

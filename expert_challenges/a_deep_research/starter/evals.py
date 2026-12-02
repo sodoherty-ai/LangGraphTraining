@@ -6,7 +6,7 @@ README's brief says what each one measures, and the tests check them.
 
 
 def citation_precision(report, library) -> float:
-    """The share of claims whose every source is a document that was read."""
+    """The share of claims whose every source is an article that was read."""
     raise NotImplementedError
 
 

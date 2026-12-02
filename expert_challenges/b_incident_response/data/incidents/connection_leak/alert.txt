@@ -1,1 +1,0 @@
-PAGE 06:25: game-api error rate above 30%. Postgres refusing connections.

@@ -1,0 +1,5 @@
+{
+  "service": "api",
+  "keywords": ["2.1.0", "deploy", "release", "version", "coupon", "keyerror"],
+  "fixes": ["rollback api", "set api version 2.0.0"]
+}

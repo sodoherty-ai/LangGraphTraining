@@ -2,7 +2,7 @@
 
 You started sixteen weeks ago with a graph that rolled a hero's stats. Since then you've built a whole game on LangGraph: agents with tools, saves and undo, characters who remember you, a rules expert, a team of AI regulars at the inn, a nightly report, a game that survives crashes, evals that prove it plays fair, and servers that run it for every player.
 
-Now it's time to find out what you can do on your own.
+Now you leave the game behind. These challenges work on real things: live Wikipedia articles, a shop running in containers on your machine, and insurance claims that arrive as PDFs. It's time to find out what you can do on your own.
 
 There are no lessons here, and no step-by-step instructions. Each challenge gives you what you'd get on your first day on a real project: **a brief, a kit, some data, and acceptance tests**. How you design the graph is up to you. When the tests pass, you've built something you could show anyone.
 
@@ -10,11 +10,11 @@ There are no lessons here, and no step-by-step instructions. Each challenge give
 
 | Challenge | You build | It stretches |
 |---|---|---|
-| [A. Deep research agent](a_deep_research/README.md) | An agent that researches Grafholt's old archives and writes a report where every claim cites its source | Planning with a person, `Send`, reflection loops, budgets, evals |
-| [B. Incident response agent](b_incident_response/README.md) | An on-call engineer for Grafholt's live servers: it investigates, asks before it touches anything, and drafts the postmortem | Hypothesis loops, safety, interrupts, durability |
-| [C. Claims pipeline](c_claims_pipeline/README.md) | The engine behind Grafholt Mutual, the town's insurer: a day's claims read, checked, screened for fraud and decided | Map-reduce, self-correction, a fraud agent, human review, throughput |
+| [A. Deep research agent](a_deep_research/README.md) | An agent that researches real questions in Wikipedia and writes a report where every claim cites its source | Planning with a person, `Send`, reflection loops, budgets, live sources, evals |
+| [B. Incident response agent](b_incident_response/README.md) | An on-call engineer for a real shop running in containers on your machine: it investigates, asks before it touches anything, and drafts the postmortem | Hypothesis loops, safety, interrupts, durability, real systems |
+| [C. Claims pipeline](c_claims_pipeline/README.md) | The engine behind an insurer's claims desk: a day's claim PDFs read with docling, checked, screened for fraud and decided | Map-reduce, self-correction, a fraud agent, human review, throughput |
 
-**Pick two.** Expect two to three weeks each, at the course's usual pace. If you love them, do all three.
+**Pick two.** Expect about 8 to 12 hours each. If you love them, do all three.
 
 These are the kinds of systems people build with LangGraph at work. A research agent, an incident responder and a document pipeline each look simple in a demo and get hard the moment they meet real use: budgets run out, models answer badly, machines restart, and some decisions must wait for a person. You've met every one of those problems in Grafholt. Now you solve them without the hand holding.
 

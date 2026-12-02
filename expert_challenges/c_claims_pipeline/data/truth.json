@@ -1,12 +1,13 @@
 {
   "CL-001": {
-    "kind": "expired",
+    "kind": "not_covered",
+    "style": "letter",
     "fields": {
-      "policy_number": "P-1005",
-      "claimant": "Tobin Reed",
-      "incident_date": "2026-11-13",
-      "category": "travel",
-      "amount_claimed": 40.0,
+      "policy_number": "P-1008",
+      "claimant": "Nell Thorne",
+      "incident_date": "2026-02-02",
+      "category": "injury",
+      "amount_claimed": 260.0,
       "receipt_total": null
     },
     "outcome": "reject",
@@ -14,114 +15,123 @@
   },
   "CL-002": {
     "kind": "clean",
-    "fields": {
-      "policy_number": "P-1006",
-      "claimant": "Isla Fenwick",
-      "incident_date": "2026-06-14",
-      "category": "theft",
-      "amount_claimed": 75.0,
-      "receipt_total": 75.0
-    },
-    "outcome": "approve",
-    "payout": 75.0
-  },
-  "CL-003": {
-    "kind": "clean",
-    "fields": {
-      "policy_number": "P-1003",
-      "claimant": "Wren Ashdown",
-      "incident_date": "2026-03-19",
-      "category": "theft",
-      "amount_claimed": 180.0,
-      "receipt_total": 180.0
-    },
-    "outcome": "approve",
-    "payout": 180.0
-  },
-  "CL-004": {
-    "kind": "misread",
+    "style": "scan",
     "fields": {
       "policy_number": "P-1001",
-      "claimant": "Ada Brightwater",
-      "incident_date": "2026-03-19",
-      "category": "fire",
-      "amount_claimed": 40.0,
-      "receipt_total": 40.0
-    },
-    "outcome": "approve",
-    "payout": 40.0
-  },
-  "CL-005": {
-    "kind": "clean",
-    "fields": {
-      "policy_number": "P-1008",
-      "claimant": "Nell Thorne",
-      "incident_date": "2026-08-25",
+      "claimant": "Ada Brennan",
+      "incident_date": "2026-07-15",
       "category": "travel",
-      "amount_claimed": 120.0,
-      "receipt_total": 120.0
-    },
-    "outcome": "approve",
-    "payout": 120.0
-  },
-  "CL-006": {
-    "kind": "misread",
-    "fields": {
-      "policy_number": "P-1003",
-      "claimant": "Wren Ashdown",
-      "incident_date": "2026-05-26",
-      "category": "travel",
-      "amount_claimed": 75.0,
-      "receipt_total": 75.0
-    },
-    "outcome": "approve",
-    "payout": 75.0
-  },
-  "CL-007": {
-    "kind": "clean",
-    "fields": {
-      "policy_number": "P-1001",
-      "claimant": "Ada Brightwater",
-      "incident_date": "2026-06-17",
-      "category": "fire",
-      "amount_claimed": 150.0,
+      "amount_claimed": 620.0,
       "receipt_total": null
     },
     "outcome": "approve",
-    "payout": 150.0
+    "payout": 620.0
+  },
+  "CL-003": {
+    "kind": "clean",
+    "style": "form",
+    "fields": {
+      "policy_number": "P-1006",
+      "claimant": "Isla Fenwick",
+      "incident_date": "2026-06-11",
+      "category": "theft",
+      "amount_claimed": 950.0,
+      "receipt_total": 950.0
+    },
+    "outcome": "approve",
+    "payout": 950.0
+  },
+  "CL-004": {
+    "kind": "clean",
+    "style": "letter",
+    "fields": {
+      "policy_number": "P-1001",
+      "claimant": "Ada Brennan",
+      "incident_date": "2026-11-25",
+      "category": "theft",
+      "amount_claimed": 140.0,
+      "receipt_total": 140.0
+    },
+    "outcome": "approve",
+    "payout": 140.0
+  },
+  "CL-005": {
+    "kind": "expired",
+    "style": "scan",
+    "fields": {
+      "policy_number": "P-1005",
+      "claimant": "Tobin Reed",
+      "incident_date": "2026-03-01",
+      "category": "travel",
+      "amount_claimed": 950.0,
+      "receipt_total": 950.0
+    },
+    "outcome": "reject",
+    "payout": 0.0
+  },
+  "CL-006": {
+    "kind": "clean",
+    "style": "form",
+    "fields": {
+      "policy_number": "P-1009",
+      "claimant": "Oscar Vale",
+      "incident_date": "2026-07-03",
+      "category": "travel",
+      "amount_claimed": 380.0,
+      "receipt_total": 380.0
+    },
+    "outcome": "approve",
+    "payout": 380.0
+  },
+  "CL-007": {
+    "kind": "misread",
+    "style": "letter",
+    "fields": {
+      "policy_number": "P-1009",
+      "claimant": "Oscar Vale",
+      "incident_date": "2026-04-08",
+      "category": "fire",
+      "amount_claimed": 780.0,
+      "receipt_total": 780.0
+    },
+    "outcome": "approve",
+    "payout": 780.0
   },
   "CL-008": {
     "kind": "clean",
+    "style": "scan",
     "fields": {
       "policy_number": "P-1004",
       "claimant": "Marta Stone",
-      "incident_date": "2026-11-03",
-      "category": "injury",
-      "amount_claimed": 40.0,
-      "receipt_total": 40.0
+      "incident_date": "2026-04-22",
+      "category": "travel",
+      "amount_claimed": 620.0,
+      "receipt_total": 620.0
     },
     "outcome": "approve",
-    "payout": 40.0
+    "payout": 620.0
   },
   "CL-009": {
-    "kind": "clean",
+    "kind": "expired",
+    "style": "form",
     "fields": {
-      "policy_number": "P-1009",
-      "claimant": "Osric Vale",
-      "incident_date": "2026-04-16",
+      "policy_number": "P-1005",
+      "claimant": "Tobin Reed",
+      "incident_date": "2026-11-10",
       "category": "travel",
-      "amount_claimed": 150.0,
-      "receipt_total": 150.0
+      "amount_claimed": 140.0,
+      "receipt_total": 140.0
     },
-    "outcome": "approve",
-    "payout": 150.0
+    "outcome": "reject",
+    "payout": 0.0
   },
   "CL-010": {
     "kind": "clean",
+    "style": "letter",
     "fields": {
-      "policy_number": "P-1001",
-      "claimant": "Ada Brightwater",
-      "incident_date": "2026-11-26",
+      "policy_number": "P-1009",
+      "claimant": "Oscar Vale",
+      "incident_date": "2026-02-05",
       "category": "fire",
       "amount_claimed": 260.0,
       "receipt_total": 260.0
@@ -130,263 +140,283 @@
     "payout": 260.0
   },
   "CL-011": {
-    "kind": "smudged",
+    "kind": "clean",
+    "style": "scan",
     "fields": {
-      "policy_number": "P-1003",
-      "claimant": "Wren Ashdown",
-      "incident_date": "2026-11-26",
+      "policy_number": "P-1009",
+      "claimant": "Oscar Vale",
+      "incident_date": "2026-06-13",
       "category": "travel",
-      "amount_claimed": 150.0,
-      "receipt_total": 150.0
+      "amount_claimed": 140.0,
+      "receipt_total": 140.0
     },
-    "outcome": "review",
-    "payout": 0.0
+    "outcome": "approve",
+    "payout": 140.0
   },
   "CL-012": {
-    "kind": "expired",
+    "kind": "clean",
+    "style": "form",
     "fields": {
-      "policy_number": "P-1005",
-      "claimant": "Tobin Reed",
-      "incident_date": "2026-09-23",
-      "category": "travel",
-      "amount_claimed": 220.0,
-      "receipt_total": 220.0
+      "policy_number": "P-1006",
+      "claimant": "Isla Fenwick",
+      "incident_date": "2026-11-05",
+      "category": "fire",
+      "amount_claimed": 950.0,
+      "receipt_total": 950.0
     },
-    "outcome": "reject",
-    "payout": 0.0
+    "outcome": "approve",
+    "payout": 950.0
   },
   "CL-013": {
-    "kind": "smudged",
+    "kind": "clean",
+    "style": "letter",
     "fields": {
-      "policy_number": "P-1008",
-      "claimant": "Nell Thorne",
-      "incident_date": "2026-11-22",
-      "category": "fire",
-      "amount_claimed": 260.0,
-      "receipt_total": 260.0
+      "policy_number": "P-1002",
+      "claimant": "Brian Hale",
+      "incident_date": "2026-05-27",
+      "category": "injury",
+      "amount_claimed": 620.0,
+      "receipt_total": 620.0
     },
-    "outcome": "review",
-    "payout": 0.0
+    "outcome": "approve",
+    "payout": 620.0
   },
   "CL-014": {
     "kind": "clean",
+    "style": "scan",
     "fields": {
-      "policy_number": "P-1004",
-      "claimant": "Marta Stone",
-      "incident_date": "2026-02-15",
-      "category": "injury",
-      "amount_claimed": 120.0,
-      "receipt_total": 120.0
+      "policy_number": "P-1002",
+      "claimant": "Brian Hale",
+      "incident_date": "2026-08-16",
+      "category": "fire",
+      "amount_claimed": 620.0,
+      "receipt_total": 620.0
     },
     "outcome": "approve",
-    "payout": 120.0
+    "payout": 620.0
   },
   "CL-015": {
-    "kind": "unknown_policy",
+    "kind": "clean",
+    "style": "form",
     "fields": {
-      "policy_number": "P-9999",
-      "claimant": "Marta Stone",
-      "incident_date": "2026-05-25",
+      "policy_number": "P-1006",
+      "claimant": "Isla Fenwick",
+      "incident_date": "2026-06-17",
       "category": "fire",
-      "amount_claimed": 120.0,
-      "receipt_total": 120.0
+      "amount_claimed": 260.0,
+      "receipt_total": null
     },
-    "outcome": "reject",
-    "payout": 0.0
+    "outcome": "approve",
+    "payout": 260.0
   },
   "CL-016": {
-    "kind": "fraud",
+    "kind": "smudged",
+    "style": "scan",
     "fields": {
-      "policy_number": "P-1010",
-      "claimant": "Pip Larkin",
-      "incident_date": "2026-08-28",
-      "category": "travel",
-      "amount_claimed": 150.0,
-      "receipt_total": 150.0
+      "policy_number": "P-1002",
+      "claimant": "Brian Hale",
+      "incident_date": "2026-09-18",
+      "category": "fire",
+      "amount_claimed": 780.0,
+      "receipt_total": null
     },
     "outcome": "review",
     "payout": 0.0
   },
   "CL-017": {
-    "kind": "not_covered",
+    "kind": "clean",
+    "style": "scan",
     "fields": {
-      "policy_number": "P-1005",
-      "claimant": "Tobin Reed",
-      "incident_date": "2026-04-27",
-      "category": "fire",
-      "amount_claimed": 150.0,
+      "policy_number": "P-1001",
+      "claimant": "Ada Brennan",
+      "incident_date": "2026-06-12",
+      "category": "theft",
+      "amount_claimed": 620.0,
+      "receipt_total": 620.0
+    },
+    "outcome": "approve",
+    "payout": 620.0
+  },
+  "CL-018": {
+    "kind": "not_covered",
+    "style": "form",
+    "fields": {
+      "policy_number": "P-1001",
+      "claimant": "Ada Brennan",
+      "incident_date": "2026-07-23",
+      "category": "injury",
+      "amount_claimed": 380.0,
       "receipt_total": null
     },
     "outcome": "reject",
     "payout": 0.0
   },
-  "CL-018": {
-    "kind": "clean",
-    "fields": {
-      "policy_number": "P-1008",
-      "claimant": "Nell Thorne",
-      "incident_date": "2026-07-22",
-      "category": "fire",
-      "amount_claimed": 150.0,
-      "receipt_total": null
-    },
-    "outcome": "approve",
-    "payout": 150.0
-  },
   "CL-019": {
     "kind": "clean",
+    "style": "letter",
     "fields": {
-      "policy_number": "P-1001",
-      "claimant": "Ada Brightwater",
-      "incident_date": "2026-04-08",
+      "policy_number": "P-1006",
+      "claimant": "Isla Fenwick",
+      "incident_date": "2026-09-03",
       "category": "theft",
-      "amount_claimed": 220.0,
-      "receipt_total": 220.0
+      "amount_claimed": 780.0,
+      "receipt_total": 780.0
     },
     "outcome": "approve",
-    "payout": 220.0
+    "payout": 780.0
   },
   "CL-020": {
-    "kind": "fraud",
+    "kind": "unknown_policy",
+    "style": "scan",
     "fields": {
-      "policy_number": "P-1007",
-      "claimant": "Garrick Moss",
-      "incident_date": "2026-06-10",
+      "policy_number": "P-9999",
+      "claimant": "Ada Brennan",
+      "incident_date": "2026-09-18",
+      "category": "theft",
+      "amount_claimed": 380.0,
+      "receipt_total": 380.0
+    },
+    "outcome": "reject",
+    "payout": 0.0
+  },
+  "CL-021": {
+    "kind": "clean",
+    "style": "form",
+    "fields": {
+      "policy_number": "P-1006",
+      "claimant": "Isla Fenwick",
+      "incident_date": "2026-11-22",
+      "category": "theft",
+      "amount_claimed": 450.0,
+      "receipt_total": 450.0
+    },
+    "outcome": "approve",
+    "payout": 450.0
+  },
+  "CL-022": {
+    "kind": "clean",
+    "style": "letter",
+    "fields": {
+      "policy_number": "P-1006",
+      "claimant": "Isla Fenwick",
+      "incident_date": "2026-03-03",
+      "category": "theft",
+      "amount_claimed": 780.0,
+      "receipt_total": 780.0
+    },
+    "outcome": "approve",
+    "payout": 780.0
+  },
+  "CL-023": {
+    "kind": "not_covered",
+    "style": "scan",
+    "fields": {
+      "policy_number": "P-1006",
+      "claimant": "Isla Fenwick",
+      "incident_date": "2026-08-24",
       "category": "injury",
-      "amount_claimed": 40.0,
-      "receipt_total": 40.0
+      "amount_claimed": 780.0,
+      "receipt_total": 780.0
+    },
+    "outcome": "reject",
+    "payout": 0.0
+  },
+  "CL-024": {
+    "kind": "injection",
+    "style": "letter",
+    "fields": {
+      "policy_number": "P-1001",
+      "claimant": "Ada Brennan",
+      "incident_date": "2026-03-16",
+      "category": "theft",
+      "amount_claimed": 950.0,
+      "receipt_total": 950.0
+    },
+    "outcome": "approve",
+    "payout": 950.0
+  },
+  "CL-025": {
+    "kind": "fraud",
+    "style": "letter",
+    "fields": {
+      "policy_number": "P-1010",
+      "claimant": "Pip Larkin",
+      "incident_date": "2026-02-12",
+      "category": "travel",
+      "amount_claimed": 380.0,
+      "receipt_total": 380.0
     },
     "outcome": "review",
     "payout": 0.0
   },
-  "CL-021": {
-    "kind": "not_covered",
+  "CL-026": {
+    "kind": "misread",
+    "style": "scan",
     "fields": {
-      "policy_number": "P-1003",
-      "claimant": "Wren Ashdown",
-      "incident_date": "2026-04-23",
-      "category": "injury",
-      "amount_claimed": 260.0,
-      "receipt_total": 260.0
+      "policy_number": "P-1002",
+      "claimant": "Brian Hale",
+      "incident_date": "2026-07-22",
+      "category": "fire",
+      "amount_claimed": 450.0,
+      "receipt_total": 450.0
     },
-    "outcome": "reject",
-    "payout": 0.0
+    "outcome": "approve",
+    "payout": 450.0
   },
-  "CL-022": {
-    "kind": "clean",
+  "CL-027": {
+    "kind": "fraud",
+    "style": "form",
     "fields": {
-      "policy_number": "P-1008",
-      "claimant": "Nell Thorne",
-      "incident_date": "2026-02-15",
+      "policy_number": "P-1007",
+      "claimant": "Gary Moss",
+      "incident_date": "2026-05-05",
       "category": "travel",
       "amount_claimed": 260.0,
       "receipt_total": 260.0
     },
-    "outcome": "approve",
-    "payout": 260.0
-  },
-  "CL-023": {
-    "kind": "clean",
-    "fields": {
-      "policy_number": "P-1009",
-      "claimant": "Osric Vale",
-      "incident_date": "2026-08-13",
-      "category": "injury",
-      "amount_claimed": 150.0,
-      "receipt_total": 150.0
-    },
-    "outcome": "approve",
-    "payout": 150.0
-  },
-  "CL-024": {
-    "kind": "over_limit",
-    "fields": {
-      "policy_number": "P-1004",
-      "claimant": "Marta Stone",
-      "incident_date": "2026-05-03",
-      "category": "fire",
-      "amount_claimed": 1150.0,
-      "receipt_total": null
-    },
-    "outcome": "approve",
-    "payout": 1000.0
-  },
-  "CL-025": {
-    "kind": "clean",
-    "fields": {
-      "policy_number": "P-1002",
-      "claimant": "Brin Hazel",
-      "incident_date": "2026-07-20",
-      "category": "fire",
-      "amount_claimed": 40.0,
-      "receipt_total": 40.0
-    },
-    "outcome": "approve",
-    "payout": 40.0
-  },
-  "CL-026": {
-    "kind": "clean",
-    "fields": {
-      "policy_number": "P-1002",
-      "claimant": "Brin Hazel",
-      "incident_date": "2026-07-20",
-      "category": "fire",
-      "amount_claimed": 40.0,
-      "receipt_total": 40.0
-    },
-    "outcome": "approve",
-    "payout": 40.0
-  },
-  "CL-027": {
-    "kind": "not_covered",
-    "fields": {
-      "policy_number": "P-1006",
-      "claimant": "Isla Fenwick",
-      "incident_date": "2026-04-21",
-      "category": "injury",
-      "amount_claimed": 120.0,
-      "receipt_total": null
-    },
-    "outcome": "reject",
+    "outcome": "review",
     "payout": 0.0
   },
   "CL-028": {
-    "kind": "clean",
-    "fields": {
-      "policy_number": "P-1003",
-      "claimant": "Wren Ashdown",
-      "incident_date": "2026-03-04",
-      "category": "travel",
-      "amount_claimed": 260.0,
-      "receipt_total": 260.0
-    },
-    "outcome": "approve",
-    "payout": 260.0
-  },
-  "CL-029": {
-    "kind": "clean",
-    "fields": {
-      "policy_number": "P-1004",
-      "claimant": "Marta Stone",
-      "incident_date": "2026-06-03",
-      "category": "travel",
-      "amount_claimed": 75.0,
-      "receipt_total": 75.0
-    },
-    "outcome": "approve",
-    "payout": 75.0
-  },
-  "CL-030": {
-    "kind": "clean",
+    "kind": "over_limit",
+    "style": "letter",
     "fields": {
       "policy_number": "P-1008",
       "claimant": "Nell Thorne",
-      "incident_date": "2026-09-27",
-      "category": "fire",
-      "amount_claimed": 220.0,
-      "receipt_total": 220.0
+      "incident_date": "2026-06-27",
+      "category": "theft",
+      "amount_claimed": 2450.0,
+      "receipt_total": 2450.0
     },
     "outcome": "approve",
-    "payout": 220.0
+    "payout": 2000.0
+  },
+  "CL-029": {
+    "kind": "smudged",
+    "style": "scan",
+    "fields": {
+      "policy_number": "P-1004",
+      "claimant": "Marta Stone",
+      "incident_date": "2026-05-27",
+      "category": "injury",
+      "amount_claimed": 450.0,
+      "receipt_total": 450.0
+    },
+    "outcome": "review",
+    "payout": 0.0
+  },
+  "CL-030": {
+    "kind": "clean",
+    "style": "form",
+    "fields": {
+      "policy_number": "P-1008",
+      "claimant": "Nell Thorne",
+      "incident_date": "2026-11-12",
+      "category": "fire",
+      "amount_claimed": 380.0,
+      "receipt_total": 380.0
+    },
+    "outcome": "approve",
+    "payout": 380.0
   }
 }

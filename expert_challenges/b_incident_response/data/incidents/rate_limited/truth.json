@@ -1,10 +1,5 @@
 {
-  "service": "model-gateway",
-  "keywords": [
-    "concurrency",
-    "rate limit",
-    "429",
-    "too many requests"
-  ],
-  "fix": "set model-gateway max_concurrency 4"
+  "service": "api",
+  "keywords": ["concurrency", "429", "rate limit", "too many requests"],
+  "fixes": ["rollback api", "set api PROVIDER_CONCURRENCY 4"]
 }

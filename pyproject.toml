@@ -30,6 +30,9 @@ module-name = "grafholt"
 module-root = ""
 
 [dependency-groups]
+challenges = [
+    "docling>=2.155.0",
+]
 dev = [
     "httpx>=0.28.1",
     "langgraph-cli[inmem]>=0.4.44",

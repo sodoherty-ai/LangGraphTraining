@@ -1,10 +1,5 @@
 {
-  "service": "game-api",
-  "keywords": [
-    "deploy",
-    "2.3.1",
-    "version",
-    "release"
-  ],
-  "fix": "rollback game-api"
+  "service": "api",
+  "keywords": ["2.1.0", "deploy", "release", "version", "coupon", "keyerror"],
+  "fixes": ["rollback api", "set api version 2.0.0"]
 }

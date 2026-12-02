@@ -20,6 +20,10 @@ from langgraph.types import Command
 
 TRUTH = json.loads((Path(__file__).resolve().parent.parent / 'data' / 'truth.json').read_text())
 
+# The plain text of each claim PDF, written for the tests, so they never
+# change. The evals use what docling really read, in data/claims_read/.
+TEST_CLAIMS = Path(__file__).resolve().parent / 'claims'
+
 
 def claims_of(kind: str) -> list[str]:
     return [claim_id for claim_id, truth in TRUTH.items() if truth['kind'] == kind]
@@ -81,7 +85,7 @@ def run(pipeline, model, batch):
 def processed(kit, pipeline, scripted_model):
     adjuster = Adjuster(kit)
     model = scripted_model(adjuster)
-    graph, config, result = run(pipeline, model, kit.load_batch())
+    graph, config, result = run(pipeline, model, kit.load_batch(TEST_CLAIMS))
     return SimpleNamespace(
         graph=graph, config=config, result=result, model=model, adjuster=adjuster
     )
@@ -142,7 +146,7 @@ def test_rereading_stops(kit, pipeline, scripted_model):
     adjuster = Adjuster(kit)
     claim_id = claims_of('clean')[0]
     adjuster.stubborn = {claim_id}
-    batch = [document for document in kit.load_batch() if document.claim_id == claim_id]
+    batch = [document for document in kit.load_batch(TEST_CLAIMS) if document.claim_id == claim_id]
 
     _graph, _config, result = run(pipeline, scripted_model(adjuster), batch)
 
@@ -196,7 +200,7 @@ def test_a_persons_decision_is_final(processed):
 
 def test_a_clean_batch_needs_no_one(kit, pipeline, scripted_model):
     clean = set(claims_of('clean')[:3])
-    batch = [document for document in kit.load_batch() if document.claim_id in clean]
+    batch = [document for document in kit.load_batch(TEST_CLAIMS) if document.claim_id in clean]
 
     _graph, _config, result = run(pipeline, scripted_model(Adjuster(kit)), batch)
 
@@ -230,7 +234,7 @@ def test_the_batch_is_processed_in_parallel(kit, pipeline, scripted_model):
     model = scripted_model(Adjuster(kit), delay=0.05)
 
     began = time.perf_counter()
-    run(pipeline, model, kit.load_batch())
+    run(pipeline, model, kit.load_batch(TEST_CLAIMS))
     took = time.perf_counter() - began
 
     one_by_one = len(model.calls) * 0.05
@@ -248,6 +252,7 @@ def test_the_pipeline_with_a_real_model(kit, pipeline):
 
     graph = pipeline.build_graph(get_model())
     config = {'configurable': {'thread_id': str(uuid.uuid4())}, 'max_concurrency': 4}
+    # The real batch, as docling read it from the PDFs, mistakes and all.
     result = graph.invoke({'batch': kit.load_batch()}, config)
 
     decisions = result['decisions']

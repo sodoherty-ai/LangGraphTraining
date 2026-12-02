@@ -1,17 +1,22 @@
 [
   {
-    "question": "Why was the crypt beneath Grafholt sealed, and who paid for it?",
-    "expected_points": [["plague"], ["400"], ["ferry"], ["priest"]],
-    "false_statements": [["thousand", "gold"]]
+    "question": "Why did the Tacoma Narrows Bridge collapse in 1940?",
+    "expected_points": [["flutter"], ["wind"], ["deck"]],
+    "false_statements": [["earthquake"]]
   },
   {
-    "question": "How did the ferry become the richest trade in Grafholt?",
-    "expected_points": [["bridge"], ["flood"], ["toll"]],
-    "false_statements": [["new", "bridge", "built"]]
+    "question": "What caused the Tay Bridge disaster, and who was blamed?",
+    "expected_points": [["wind"], ["bouch"], ["train"]],
+    "false_statements": [["earthquake"]]
   },
   {
-    "question": "When was the North Gate of Grafholt built?",
-    "expected_points": [["212"], ["219"]],
+    "question": "Why did the walkways at the Hyatt Regency in Kansas City collapse?",
+    "expected_points": [["rod"], ["design"], ["114"]],
+    "false_statements": [["earthquake"]]
+  },
+  {
+    "question": "How many people died in the Great Fire of London, and why is the number uncertain?",
+    "expected_points": [["six"], ["recorded"], ["poor"]],
     "false_statements": []
   }
 ]

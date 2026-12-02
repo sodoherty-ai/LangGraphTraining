@@ -1,8 +1,0 @@
-CLAIM FORM, Grafholt Mutual
-Claim: CL-024
-Policy number: P-1004
-Name: Marta Stone
-Date of incident: 2026-05-03
-Type of loss: fire
-Amount claimed: 1150.00 gold
-What happened: a spark from the forge burnt my stall.

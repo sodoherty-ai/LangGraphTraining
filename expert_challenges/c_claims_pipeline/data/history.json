@@ -4,73 +4,73 @@
       "claim_id": "OLD-0P",
       "date": "2026-01-10",
       "category": "theft",
-      "amount": 280
+      "amount": 980
     },
     {
       "claim_id": "OLD-1P",
       "date": "2026-02-11",
       "category": "theft",
-      "amount": 290
+      "amount": 1020
     },
     {
       "claim_id": "OLD-2P",
       "date": "2026-03-12",
       "category": "theft",
-      "amount": 300
+      "amount": 1060
     },
     {
       "claim_id": "OLD-3P",
       "date": "2026-04-13",
       "category": "theft",
-      "amount": 310
+      "amount": 1100
     }
   ],
-  "Garrick Moss": [
+  "Gary Moss": [
     {
       "claim_id": "OLD-0G",
       "date": "2026-01-10",
       "category": "theft",
-      "amount": 280
+      "amount": 980
     },
     {
       "claim_id": "OLD-1G",
       "date": "2026-02-11",
       "category": "theft",
-      "amount": 290
+      "amount": 1020
     },
     {
       "claim_id": "OLD-2G",
       "date": "2026-03-12",
       "category": "theft",
-      "amount": 300
+      "amount": 1060
     },
     {
       "claim_id": "OLD-3G",
       "date": "2026-04-13",
       "category": "theft",
-      "amount": 310
+      "amount": 1100
     }
   ],
-  "Ada Brightwater": [
+  "Ada Brennan": [
     {
       "claim_id": "OLD-9A",
       "date": "2024-06-02",
       "category": "travel",
-      "amount": 40
+      "amount": 140
     }
   ],
-  "Brin Hazel": [],
-  "Wren Ashdown": [],
+  "Brian Hale": [],
+  "Wren Ashford": [],
   "Marta Stone": [
     {
       "claim_id": "OLD-9M",
       "date": "2024-06-02",
       "category": "travel",
-      "amount": 40
+      "amount": 140
     }
   ],
   "Tobin Reed": [],
   "Isla Fenwick": [],
   "Nell Thorne": [],
-  "Osric Vale": []
+  "Oscar Vale": []
 }
