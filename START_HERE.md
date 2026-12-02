@@ -38,7 +38,7 @@ If you're new to Python itself, do a beginner Python course first and come back.
 
 **One concept a week.** Each week takes one idea, like "state", "tools" or "memory", and goes deep on it.
 
-**Each week is split into days.** A day is a short lesson of 30 to 60 minutes. Every day follows the same rhythm:
+**Each week is split into days.** A day is a short lesson of 40 to 60 minutes, and a few capstone days take up to 2 hours. Every day follows the same rhythm:
 
 1. **Learn**: a short explanation of one idea, with a demo you run yourself.
 2. **Do**: an exercise on that idea, straight away, while it's fresh.

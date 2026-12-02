@@ -4,7 +4,7 @@ The detailed outline of the course. If you're taking the course, you don't need 
 
 ## Shape of the course
 
-- **16 weeks, one concept per week.** Each week is split into 4 or 5 days of 30 to 90 minutes, and each day has its own folder.
+- **16 weeks, one concept per week.** Each week is split into 5 days of 40 minutes to 2 hours, and each day has its own folder.
 - **Every day interleaves learning and doing.** A short explanation of one idea, a demo to run, then an exercise on that idea straight away, checked by tests. Then the next idea.
 - **The last day of each week is the capstone**, which adds the week's concept to Grafholt.
 - **Provider agnostic.** From week 4, all model calls go through one `get_model()` helper configured by `.env`. Claude, OpenAI and Ollama are all covered. Tests use fake models, so they're free and give the same answer every time.

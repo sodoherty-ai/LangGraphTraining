@@ -1,6 +1,8 @@
 # LangGraph: A hero's journey
 
-Learn LangGraph by building a game, a little at a time, every day. You start with a hero creator and finish with a deployed, multi-agent AI system, followed by expert challenges modelled on real work.
+Go from zero to hero with LangGraph. You don't need to know anything about LangGraph or AI agents to start, only Python. You learn by building a game, a little at a time, every day. You start with a hero creator and finish with a deployed, multi-agent AI system.
+
+The main course is 16 weeks of five short days, about 65 hours in all. After that come three expert challenges modelled on real work, at about 8 to 12 hours each. You pick two.
 
 ## Take the course in your web browser
 
