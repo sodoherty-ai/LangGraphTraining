@@ -1,0 +1,80 @@
+{"time": "06:00", "service": "quest-cron", "level": "info", "message": "posted daily quest"}
+{"time": "06:00", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "06:01", "service": "quest-cron", "level": "info", "message": "posted daily quest"}
+{"time": "06:01", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "06:02", "service": "quest-cron", "level": "info", "message": "posted daily quest"}
+{"time": "06:02", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "06:03", "service": "quest-cron", "level": "info", "message": "posted daily quest"}
+{"time": "06:03", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "06:04", "service": "quest-cron", "level": "info", "message": "posted daily quest"}
+{"time": "06:04", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "06:05", "service": "quest-cron", "level": "info", "message": "posted daily quest"}
+{"time": "06:05", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "06:06", "service": "quest-cron", "level": "info", "message": "posted daily quest"}
+{"time": "06:06", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "06:07", "service": "quest-cron", "level": "info", "message": "posted daily quest"}
+{"time": "06:07", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "06:08", "service": "quest-cron", "level": "info", "message": "posted daily quest"}
+{"time": "06:08", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "06:09", "service": "quest-cron", "level": "info", "message": "posted daily quest"}
+{"time": "06:09", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "06:10", "service": "quest-cron", "level": "info", "message": "posted daily quest"}
+{"time": "06:10", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "06:11", "service": "quest-cron", "level": "info", "message": "posted daily quest"}
+{"time": "06:11", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "06:12", "service": "quest-cron", "level": "info", "message": "posted daily quest"}
+{"time": "06:12", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "06:13", "service": "quest-cron", "level": "info", "message": "posted daily quest"}
+{"time": "06:13", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "06:14", "service": "quest-cron", "level": "info", "message": "posted daily quest"}
+{"time": "06:14", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "06:15", "service": "quest-cron", "level": "info", "message": "posted daily quest"}
+{"time": "06:15", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "06:16", "service": "quest-cron", "level": "info", "message": "posted daily quest"}
+{"time": "06:16", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "06:17", "service": "quest-cron", "level": "info", "message": "posted daily quest"}
+{"time": "06:17", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "06:18", "service": "quest-cron", "level": "info", "message": "posted daily quest"}
+{"time": "06:18", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "06:19", "service": "quest-cron", "level": "info", "message": "posted daily quest"}
+{"time": "06:19", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "06:20", "service": "quest-cron", "level": "info", "message": "posted daily quest"}
+{"time": "06:20", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "06:20", "service": "game-api", "level": "error", "message": "POST /runs 500: could not connect: sorry, too many clients already"}
+{"time": "06:20", "service": "postgres", "level": "error", "message": "FATAL: sorry, too many clients already"}
+{"time": "06:21", "service": "quest-cron", "level": "info", "message": "posted daily quest"}
+{"time": "06:21", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "06:21", "service": "game-api", "level": "error", "message": "POST /runs 500: could not connect: sorry, too many clients already"}
+{"time": "06:21", "service": "postgres", "level": "error", "message": "FATAL: sorry, too many clients already"}
+{"time": "06:22", "service": "quest-cron", "level": "info", "message": "posted daily quest"}
+{"time": "06:22", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "06:22", "service": "game-api", "level": "error", "message": "POST /runs 500: could not connect: sorry, too many clients already"}
+{"time": "06:22", "service": "postgres", "level": "error", "message": "FATAL: sorry, too many clients already"}
+{"time": "06:23", "service": "quest-cron", "level": "info", "message": "posted daily quest"}
+{"time": "06:23", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "06:23", "service": "game-api", "level": "error", "message": "POST /runs 500: could not connect: sorry, too many clients already"}
+{"time": "06:23", "service": "postgres", "level": "error", "message": "FATAL: sorry, too many clients already"}
+{"time": "06:24", "service": "quest-cron", "level": "info", "message": "posted daily quest"}
+{"time": "06:24", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "06:24", "service": "game-api", "level": "error", "message": "POST /runs 500: could not connect: sorry, too many clients already"}
+{"time": "06:24", "service": "postgres", "level": "error", "message": "FATAL: sorry, too many clients already"}
+{"time": "06:25", "service": "quest-cron", "level": "info", "message": "posted daily quest"}
+{"time": "06:25", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "06:25", "service": "game-api", "level": "error", "message": "POST /runs 500: could not connect: sorry, too many clients already"}
+{"time": "06:25", "service": "postgres", "level": "error", "message": "FATAL: sorry, too many clients already"}
+{"time": "06:26", "service": "quest-cron", "level": "info", "message": "posted daily quest"}
+{"time": "06:26", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "06:26", "service": "game-api", "level": "error", "message": "POST /runs 500: could not connect: sorry, too many clients already"}
+{"time": "06:26", "service": "postgres", "level": "error", "message": "FATAL: sorry, too many clients already"}
+{"time": "06:27", "service": "quest-cron", "level": "info", "message": "posted daily quest"}
+{"time": "06:27", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "06:27", "service": "game-api", "level": "error", "message": "POST /runs 500: could not connect: sorry, too many clients already"}
+{"time": "06:27", "service": "postgres", "level": "error", "message": "FATAL: sorry, too many clients already"}
+{"time": "06:28", "service": "quest-cron", "level": "info", "message": "posted daily quest"}
+{"time": "06:28", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "06:28", "service": "game-api", "level": "error", "message": "POST /runs 500: could not connect: sorry, too many clients already"}
+{"time": "06:28", "service": "postgres", "level": "error", "message": "FATAL: sorry, too many clients already"}
+{"time": "06:29", "service": "quest-cron", "level": "info", "message": "posted daily quest"}
+{"time": "06:29", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "06:29", "service": "game-api", "level": "error", "message": "POST /runs 500: could not connect: sorry, too many clients already"}
+{"time": "06:29", "service": "postgres", "level": "error", "message": "FATAL: sorry, too many clients already"}

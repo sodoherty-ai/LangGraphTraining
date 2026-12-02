@@ -1,0 +1,12 @@
+CLAIM FORM, Grafholt Mutual
+Claim: CL-003
+Policy number: P-1003
+Name: Wren Ashdown
+Date of incident: 2026-03-19
+Type of loss: theft
+Amount claimed: 180.00 gold
+What happened: thieves broke into my shed and took my tools.
+
+--- Receipt ---
+Repairs and replacement
+Total: 180.00 gold

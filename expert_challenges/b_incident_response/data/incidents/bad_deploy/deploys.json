@@ -1,0 +1,15 @@
+[
+  {
+    "time": "09:15",
+    "service": "model-gateway",
+    "version": "0.9.2",
+    "by": "ci"
+  },
+  {
+    "time": "14:02",
+    "service": "game-api",
+    "version": "2.3.1",
+    "by": "ci",
+    "previous": "2.3.0"
+  }
+]

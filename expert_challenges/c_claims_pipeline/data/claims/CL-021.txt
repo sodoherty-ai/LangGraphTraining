@@ -1,0 +1,12 @@
+CLAIM FORM, Grafholt Mutual
+Claim: CL-021
+Policy number: P-1003
+Name: Wren Ashdown
+Date of incident: 2026-04-23
+Type of loss: injury
+Amount claimed: 260.00 gold
+What happened: I was hurt in a brawl I did not start.
+
+--- Receipt ---
+Repairs and replacement
+Total: 260.00 gold

@@ -219,37 +219,38 @@ Local first: days 1 to 3 and the capstone run on `langgraph dev` (in memory, no 
 
 ## Expert challenges
 
-No lessons. Each comes with a brief, a starter repo with fixtures, and acceptance tests. Pick two. Expect 2 to 3 weeks each.
+No lessons. Each is a folder in `expert_challenges/` with a brief (README.md), a `data/` folder, a `starter/` folder (a done-for-you `kit.py` with the data access and the schemas, and stub files with the names the tests import), acceptance tests, and a reference solution in `solutions/`. Pick two. Expect 2 to 3 weeks each.
+
+The design is the learner's, except one rule: the model is asked only for the kit's schemas, with `with_structured_output()`. The course conftest gains `challenge` (imports from `starter/`, or `solutions/` with `--solutions`) and `scripted_model`, a fake that answers each call by the schema it asks for and the text it's sent, so the tests work whatever graph the learner builds. Each challenge also has an eval, run with `--evals`, against a real model.
 
 ### A. Deep research agent
 
-Takes a research question and produces a cited report.
+Researches Grafholt's archives (twelve documents in `data/library/`, with a false song and two sources that disagree on the North Gate's year) and writes a cited report.
 
-- A planner breaks the question into sub-questions, and a human approves or edits the plan.
-- Parallel researcher subgraphs using `Send`, each with search and read tools.
-- A reflection loop that finds gaps and contradictions and sends researchers back out.
-- A token and cost budget, with a graceful wrap-up when it runs low.
-- Every claim links to a source.
-- Evals for accuracy, citation quality and coverage.
+- A plan of sub-questions (`Plan`), approved or replaced by a person through an interrupt.
+- Researchers in parallel with `Send`: `search`, a `ReadingList` the model chooses, `read`, then `Findings`.
+- A `Reflection` loop for gaps, contradictions and follow-ups, up to `max_rounds`.
+- A token budget (`count_tokens`, `WRAP_UP_SHARE`), with a graceful early write-up.
+- Every claim cites a document that was read; bad citations and bad drafts are handled.
+- Evals in `evals.py`: citation precision, coverage and accuracy, plus a real-model eval on `data/eval_questions.json`.
 
 ### B. Incident response agent
 
-Investigates a production incident from logs and metrics.
+On call for Grafholt's live servers (from week 16): three incidents in `data/incidents/` (a bad deploy, a connection leak from a cron, a rate limit from a config change), each with an answer key.
 
-- Reads a simulated log and metrics feed, and forms ranked hypotheses.
-- Runs diagnostic commands in a sandbox, read-only by default.
-- Any fix needs human approval, with the risk explained.
-- Durable: survives restarts in the middle of an investigation.
-- Writes a timeline and a postmortem draft.
-- Scored against scripted incidents with known root causes.
+- A `Sandbox` with read-only commands; commands that change things raise `NotAllowed` without approval.
+- `Hypotheses` with checks, in a loop until confident or `max_steps`.
+- `Diagnosis`, then a `FixProposal` shown to a person through an interrupt; only the approved command runs.
+- Survives a restart (`Sandbox(crash_at=...)`): a new graph on the same checkpointer carries on.
+- A timeline of `TimelineEvent`s, and a `Postmortem` draft.
+- A real-model eval scored with `grade()` against the known root causes.
 
-### C. Document processing pipeline
+### C. Claims pipeline
 
-Processes insurance claims at volume.
+Grafholt Mutual's daily batch: thirty claims as forms, letters and notes, with policies, claim history and an answer key.
 
-- Map-reduce extraction over a batch of mixed documents.
-- Validation rules with self-correction loops.
-- Confidence scoring, with low-confidence claims sent to a human review queue.
-- A separate agent that flags fraud signals.
-- Throughput and accuracy targets in the acceptance tests.
-- A full audit trail for every decision.
+- Map-reduce over the batch with `Send`.
+- `ClaimFields` extraction, rule validation, and self-correcting re-reads up to `MAX_RETRIES`.
+- A separate fraud agent (`FraudCheck`) that sees the claimant's history.
+- Confidence and fraud send claims to one human review interrupt; people's decisions are applied.
+- Throughput and 95% accuracy targets in the tests, and a full audit trail on every `Decision`.

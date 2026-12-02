@@ -247,7 +247,7 @@ Saving and rewinding games, the game pausing to ask you what to do, characters w
 Grafholt goes live. You give it a rules expert, split it into clean parts, add a team of AI characters, make it survive failures, measure how well the AI behaves, and deploy it.
 
 **Expert challenges**
-Three open-ended projects of the kind you'd build at work: a research agent, an incident investigator, and a document processing pipeline. Pick two.
+Three open-ended projects of the kind you'd build at work: a research agent, an incident investigator, and a document processing pipeline. Pick two. They're in [expert_challenges](expert_challenges/README.md).
 
 If you're curious about the details, [COURSE_PLAN.md](COURSE_PLAN.md) has the full outline. You don't need to read it.
 

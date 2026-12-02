@@ -1,0 +1,17 @@
+[
+  {
+    "question": "Why was the crypt beneath Grafholt sealed, and who paid for it?",
+    "expected_points": [["plague"], ["400"], ["ferry"], ["priest"]],
+    "false_statements": [["thousand", "gold"]]
+  },
+  {
+    "question": "How did the ferry become the richest trade in Grafholt?",
+    "expected_points": [["bridge"], ["flood"], ["toll"]],
+    "false_statements": [["new", "bridge", "built"]]
+  },
+  {
+    "question": "When was the North Gate of Grafholt built?",
+    "expected_points": [["212"], ["219"]],
+    "false_statements": []
+  }
+]

@@ -1,0 +1,9 @@
+[
+  {
+    "time": "05:58",
+    "service": "quest-cron",
+    "version": "1.4.0",
+    "by": "ci",
+    "previous": "1.3.0"
+  }
+]

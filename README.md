@@ -24,6 +24,6 @@ Learn LangGraph by building a game, a little at a time, every day. You start wit
 | 14 | [Reliability and the Functional API](week14_reliability/README.md) | Survives outages and crashes | Ready |
 | 15 | [Observability and evaluation](week15_evals/README.md) | Proof the AI plays fair | Ready |
 | 16 | [Deployment](week16_deployment/README.md) | Grafholt goes live | Ready |
-| + | Expert challenges | Research agent, incident responder, claims pipeline | Coming |
+| + | [Expert challenges](expert_challenges/README.md) | Research agent, incident responder, claims pipeline | Ready |
 
 The full outline, with what each week covers, is in [COURSE_PLAN.md](COURSE_PLAN.md).

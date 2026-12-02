@@ -1,0 +1,12 @@
+CLAIM FORM, Grafholt Mutual
+Claim: CL-009
+Policy number: P-1009
+Name: Osric Vale
+Date of incident: 2026-04-16
+Type of loss: travel
+Amount claimed: 150.00 gold
+What happened: my horse went lame and I had to hire another.
+
+--- Receipt ---
+Repairs and replacement
+Total: 150.00 gold

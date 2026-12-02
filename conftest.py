@@ -13,7 +13,9 @@ From week 4 it also gives tests a fake_model fixture, so tests never
 call a real LLM, and from week 5 a tool_call fixture, for fake replies
 that ask for a tool. Week 13 adds fake_model_for, for model calls that
 run in parallel. Week 16 adds fake_client, a stand-in for the LangGraph
-server and its client, so tests never need a server running.
+server and its client, so tests never need a server running. The expert
+challenges add challenge, which imports your build of a challenge, and
+scripted_model, a fake that answers each request by the schema it asks for.
 
 From week 15, a test marked @pytest.mark.evals is an eval: it calls a
 real model, so it's slow and may cost money. Evals are skipped unless
@@ -28,7 +30,9 @@ import importlib.util
 import json
 import re
 import sys
+import time
 import uuid
+from collections.abc import Callable
 from pathlib import Path
 
 import pytest
@@ -667,5 +671,104 @@ def fake_client():
 
     def _make(graphs: dict, user: str | None = None) -> FakeClient:
         return FakeClient(graphs, user)
+
+    return _make
+
+
+# ---------- The expert challenges ----------
+#
+# A challenge is yours to design, so its tests can only rely on what the
+# brief fixes: the names in your code that it lists, and the kit's schemas.
+# Your code asks the model for one schema at a time, with
+# with_structured_output(), and scripted_model answers by that schema.
+
+
+def _forget_challenges() -> None:
+    """Remove every module Python has imported from a challenge's folders,
+    so each test gets a fresh copy of yours, or of the reference one."""
+    root = str(REPO_ROOT / 'expert_challenges')
+    stale = [
+        name
+        for name, module in sys.modules.items()
+        if (getattr(module, '__file__', None) or '').startswith(root)
+    ]
+    for name in stale:
+        del sys.modules[name]
+
+
+@pytest.fixture
+def challenge(request, use_solutions):
+    """Import a module from this challenge: yours, from starter/, or the
+    reference one, from solutions/ with --solutions.
+
+    Usage in a test: research = challenge('research')
+    """
+    folder = _day_dir(request) / ('solutions' if use_solutions else 'starter')
+
+    def _import(module_name: str):
+        _forget_challenges()
+        sys.path.insert(0, str(folder))
+        try:
+            return importlib.import_module(module_name)
+        finally:
+            sys.path.remove(str(folder))
+
+    yield _import
+    _forget_challenges()
+
+
+class ScriptedModel(FakeModel):
+    """A fake chat model that answers with answer(schema, text): schema is
+    the name of the class asked for with with_structured_output(), or ''
+    for a plain call, and text is every message sent, joined by new lines.
+
+    Every call is noted in .calls, as (schema, text), by this model and by
+    every copy with_structured_output() makes of it. delay makes each call
+    take that many seconds, like a real model."""
+
+    answer: Callable | None = None
+    calls: list = Field(default_factory=list)
+    asking_for: str = ''
+    delay: float = 0
+
+    def bind_tools(self, tools, **kwargs):
+        # A copy for each schema, so calls that run in parallel can each
+        # ask for a different one. The copy shares .calls with this model.
+        names = [getattr(tool, 'name', getattr(tool, '__name__', '')) for tool in tools]
+        return self.model_copy(update={'asking_for': names[0] if names else ''})
+
+    def _generate(self, messages, stop=None, run_manager=None, **kwargs):
+        text = '\n'.join(message.text for message in messages)
+        self.calls.append((self.asking_for, text))
+        if self.delay:
+            time.sleep(self.delay)
+
+        reply = self.answer(self.asking_for, text)
+        if isinstance(reply, Exception):
+            raise reply
+
+        return ChatResult(generations=[ChatGeneration(message=as_message(reply))])
+
+    def asked_for(self, schema: str) -> list[str]:
+        """The text of every call that asked for this schema, in order."""
+        return [text for asked, text in self.calls if asked == schema]
+
+
+@pytest.fixture
+def scripted_model():
+    """Make a fake model that answers each call with answer(schema, text),
+    for the expert challenges. A reply can be anything fake_model() takes.
+
+    Usage in a test:
+        def answer(schema, text):
+            if schema == 'Plan':
+                return Plan(sub_questions=['Who built the gate?'])
+            ...
+
+        model = scripted_model(answer)
+    """
+
+    def _make(answer: Callable, delay: float = 0) -> ScriptedModel:
+        return ScriptedModel(messages=iter([]), answer=answer, delay=delay)
 
     return _make

@@ -1,0 +1,20 @@
+{
+  "game-api": {
+    "version": "2.3.0",
+    "workers": 4,
+    "db_pool_size": 20
+  },
+  "quest-cron": {
+    "version": "1.4.0",
+    "schedule": "* * * * *"
+  },
+  "postgres": {
+    "version": "17",
+    "max_connections": 100
+  },
+  "model-gateway": {
+    "version": "0.9.2",
+    "max_concurrency": 4,
+    "provider_limit_per_minute": 60
+  }
+}

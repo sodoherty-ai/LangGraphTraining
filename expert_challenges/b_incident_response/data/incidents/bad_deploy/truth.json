@@ -1,0 +1,10 @@
+{
+  "service": "game-api",
+  "keywords": [
+    "deploy",
+    "2.3.1",
+    "version",
+    "release"
+  ],
+  "fix": "rollback game-api"
+}

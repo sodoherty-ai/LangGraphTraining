@@ -1,0 +1,1 @@
+PAGE 14:09: game-api error rate above 30% for 5 minutes. Players report saves failing.

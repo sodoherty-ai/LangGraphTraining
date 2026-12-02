@@ -1,0 +1,10 @@
+{
+  "service": "quest-cron",
+  "keywords": [
+    "connection",
+    "too many clients",
+    "schedule",
+    "every minute"
+  ],
+  "fix": "rollback quest-cron"
+}

@@ -1,0 +1,107 @@
+{
+  "P-1001": {
+    "holder": "Ada Brightwater",
+    "cover_from": "2026-01-01",
+    "cover_to": "2026-12-31",
+    "covers": [
+      "theft",
+      "travel",
+      "fire"
+    ],
+    "limit": 500
+  },
+  "P-1002": {
+    "holder": "Brin Hazel",
+    "cover_from": "2026-01-01",
+    "cover_to": "2026-12-31",
+    "covers": [
+      "fire",
+      "injury"
+    ],
+    "limit": 300
+  },
+  "P-1003": {
+    "holder": "Wren Ashdown",
+    "cover_from": "2026-01-01",
+    "cover_to": "2026-12-31",
+    "covers": [
+      "theft",
+      "travel"
+    ],
+    "limit": 400
+  },
+  "P-1004": {
+    "holder": "Marta Stone",
+    "cover_from": "2026-01-01",
+    "cover_to": "2026-12-31",
+    "covers": [
+      "fire",
+      "theft",
+      "injury",
+      "travel"
+    ],
+    "limit": 1000
+  },
+  "P-1005": {
+    "holder": "Tobin Reed",
+    "cover_from": "2025-01-01",
+    "cover_to": "2025-12-31",
+    "covers": [
+      "travel"
+    ],
+    "limit": 250
+  },
+  "P-1006": {
+    "holder": "Isla Fenwick",
+    "cover_from": "2026-01-01",
+    "cover_to": "2026-12-31",
+    "covers": [
+      "theft",
+      "fire"
+    ],
+    "limit": 600
+  },
+  "P-1007": {
+    "holder": "Garrick Moss",
+    "cover_from": "2026-01-01",
+    "cover_to": "2026-12-31",
+    "covers": [
+      "injury",
+      "travel"
+    ],
+    "limit": 350
+  },
+  "P-1008": {
+    "holder": "Nell Thorne",
+    "cover_from": "2026-01-01",
+    "cover_to": "2026-12-31",
+    "covers": [
+      "theft",
+      "fire",
+      "travel"
+    ],
+    "limit": 450
+  },
+  "P-1009": {
+    "holder": "Osric Vale",
+    "cover_from": "2026-01-01",
+    "cover_to": "2026-12-31",
+    "covers": [
+      "fire",
+      "theft",
+      "travel",
+      "injury"
+    ],
+    "limit": 800
+  },
+  "P-1010": {
+    "holder": "Pip Larkin",
+    "cover_from": "2026-01-01",
+    "cover_to": "2026-12-31",
+    "covers": [
+      "theft",
+      "travel"
+    ],
+    "limit": 300
+  }
+}

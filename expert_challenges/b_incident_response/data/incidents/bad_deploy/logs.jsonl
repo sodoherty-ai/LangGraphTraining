@@ -1,0 +1,109 @@
+{"time": "13:50", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "13:50", "service": "postgres", "level": "info", "message": "checkpoint complete"}
+{"time": "13:50", "service": "model-gateway", "level": "info", "message": "completion 200 in 1.2s"}
+{"time": "13:51", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "13:51", "service": "postgres", "level": "info", "message": "checkpoint complete"}
+{"time": "13:51", "service": "model-gateway", "level": "info", "message": "completion 200 in 1.2s"}
+{"time": "13:52", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "13:52", "service": "postgres", "level": "info", "message": "checkpoint complete"}
+{"time": "13:52", "service": "model-gateway", "level": "info", "message": "completion 200 in 1.2s"}
+{"time": "13:53", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "13:53", "service": "postgres", "level": "info", "message": "checkpoint complete"}
+{"time": "13:53", "service": "model-gateway", "level": "info", "message": "completion 200 in 1.2s"}
+{"time": "13:54", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "13:54", "service": "postgres", "level": "info", "message": "checkpoint complete"}
+{"time": "13:54", "service": "model-gateway", "level": "info", "message": "completion 200 in 1.2s"}
+{"time": "13:55", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "13:55", "service": "postgres", "level": "info", "message": "checkpoint complete"}
+{"time": "13:55", "service": "model-gateway", "level": "info", "message": "completion 200 in 1.2s"}
+{"time": "13:56", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "13:56", "service": "postgres", "level": "info", "message": "checkpoint complete"}
+{"time": "13:56", "service": "model-gateway", "level": "info", "message": "completion 200 in 1.2s"}
+{"time": "13:57", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "13:57", "service": "postgres", "level": "info", "message": "checkpoint complete"}
+{"time": "13:57", "service": "model-gateway", "level": "info", "message": "completion 200 in 1.2s"}
+{"time": "13:58", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "13:58", "service": "postgres", "level": "info", "message": "checkpoint complete"}
+{"time": "13:58", "service": "model-gateway", "level": "info", "message": "completion 200 in 1.2s"}
+{"time": "13:59", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "13:59", "service": "postgres", "level": "info", "message": "checkpoint complete"}
+{"time": "13:59", "service": "model-gateway", "level": "info", "message": "completion 200 in 1.2s"}
+{"time": "14:00", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "14:00", "service": "postgres", "level": "info", "message": "checkpoint complete"}
+{"time": "14:00", "service": "model-gateway", "level": "info", "message": "completion 200 in 1.2s"}
+{"time": "14:01", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "14:01", "service": "postgres", "level": "info", "message": "checkpoint complete"}
+{"time": "14:01", "service": "model-gateway", "level": "info", "message": "completion 200 in 1.2s"}
+{"time": "14:02", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "14:02", "service": "game-api", "level": "error", "message": "POST /runs 500: KeyError: 'quests_done' in record_session"}
+{"time": "14:02", "service": "postgres", "level": "info", "message": "checkpoint complete"}
+{"time": "14:02", "service": "model-gateway", "level": "info", "message": "completion 200 in 1.2s"}
+{"time": "14:02", "service": "game-api", "level": "info", "message": "started version 2.3.1"}
+{"time": "14:03", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "14:03", "service": "game-api", "level": "error", "message": "POST /runs 500: KeyError: 'quests_done' in record_session"}
+{"time": "14:03", "service": "postgres", "level": "info", "message": "checkpoint complete"}
+{"time": "14:03", "service": "model-gateway", "level": "info", "message": "completion 200 in 1.2s"}
+{"time": "14:04", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "14:04", "service": "game-api", "level": "error", "message": "POST /runs 500: KeyError: 'quests_done' in record_session"}
+{"time": "14:04", "service": "postgres", "level": "info", "message": "checkpoint complete"}
+{"time": "14:04", "service": "model-gateway", "level": "info", "message": "completion 200 in 1.2s"}
+{"time": "14:05", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "14:05", "service": "game-api", "level": "error", "message": "POST /runs 500: KeyError: 'quests_done' in record_session"}
+{"time": "14:05", "service": "postgres", "level": "info", "message": "checkpoint complete"}
+{"time": "14:05", "service": "model-gateway", "level": "info", "message": "completion 200 in 1.2s"}
+{"time": "14:06", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "14:06", "service": "game-api", "level": "error", "message": "POST /runs 500: KeyError: 'quests_done' in record_session"}
+{"time": "14:06", "service": "postgres", "level": "info", "message": "checkpoint complete"}
+{"time": "14:06", "service": "model-gateway", "level": "info", "message": "completion 200 in 1.2s"}
+{"time": "14:07", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "14:07", "service": "game-api", "level": "error", "message": "POST /runs 500: KeyError: 'quests_done' in record_session"}
+{"time": "14:07", "service": "postgres", "level": "info", "message": "checkpoint complete"}
+{"time": "14:07", "service": "model-gateway", "level": "info", "message": "completion 200 in 1.2s"}
+{"time": "14:08", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "14:08", "service": "game-api", "level": "error", "message": "POST /runs 500: KeyError: 'quests_done' in record_session"}
+{"time": "14:08", "service": "postgres", "level": "info", "message": "checkpoint complete"}
+{"time": "14:08", "service": "model-gateway", "level": "info", "message": "completion 200 in 1.2s"}
+{"time": "14:09", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "14:09", "service": "game-api", "level": "error", "message": "POST /runs 500: KeyError: 'quests_done' in record_session"}
+{"time": "14:09", "service": "postgres", "level": "info", "message": "checkpoint complete"}
+{"time": "14:09", "service": "model-gateway", "level": "info", "message": "completion 200 in 1.2s"}
+{"time": "14:10", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "14:10", "service": "game-api", "level": "error", "message": "POST /runs 500: KeyError: 'quests_done' in record_session"}
+{"time": "14:10", "service": "postgres", "level": "info", "message": "checkpoint complete"}
+{"time": "14:10", "service": "model-gateway", "level": "info", "message": "completion 200 in 1.2s"}
+{"time": "14:11", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "14:11", "service": "game-api", "level": "error", "message": "POST /runs 500: KeyError: 'quests_done' in record_session"}
+{"time": "14:11", "service": "postgres", "level": "info", "message": "checkpoint complete"}
+{"time": "14:11", "service": "model-gateway", "level": "info", "message": "completion 200 in 1.2s"}
+{"time": "14:12", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "14:12", "service": "game-api", "level": "error", "message": "POST /runs 500: KeyError: 'quests_done' in record_session"}
+{"time": "14:12", "service": "postgres", "level": "info", "message": "checkpoint complete"}
+{"time": "14:12", "service": "model-gateway", "level": "info", "message": "completion 200 in 1.2s"}
+{"time": "14:13", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "14:13", "service": "game-api", "level": "error", "message": "POST /runs 500: KeyError: 'quests_done' in record_session"}
+{"time": "14:13", "service": "postgres", "level": "info", "message": "checkpoint complete"}
+{"time": "14:13", "service": "model-gateway", "level": "info", "message": "completion 200 in 1.2s"}
+{"time": "14:14", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "14:14", "service": "game-api", "level": "error", "message": "POST /runs 500: KeyError: 'quests_done' in record_session"}
+{"time": "14:14", "service": "postgres", "level": "info", "message": "checkpoint complete"}
+{"time": "14:14", "service": "model-gateway", "level": "info", "message": "completion 200 in 1.2s"}
+{"time": "14:15", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "14:15", "service": "game-api", "level": "error", "message": "POST /runs 500: KeyError: 'quests_done' in record_session"}
+{"time": "14:15", "service": "postgres", "level": "info", "message": "checkpoint complete"}
+{"time": "14:15", "service": "model-gateway", "level": "info", "message": "completion 200 in 1.2s"}
+{"time": "14:16", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "14:16", "service": "game-api", "level": "error", "message": "POST /runs 500: KeyError: 'quests_done' in record_session"}
+{"time": "14:16", "service": "postgres", "level": "info", "message": "checkpoint complete"}
+{"time": "14:16", "service": "model-gateway", "level": "info", "message": "completion 200 in 1.2s"}
+{"time": "14:17", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "14:17", "service": "game-api", "level": "error", "message": "POST /runs 500: KeyError: 'quests_done' in record_session"}
+{"time": "14:17", "service": "postgres", "level": "info", "message": "checkpoint complete"}
+{"time": "14:17", "service": "model-gateway", "level": "info", "message": "completion 200 in 1.2s"}
+{"time": "14:18", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "14:18", "service": "game-api", "level": "error", "message": "POST /runs 500: KeyError: 'quests_done' in record_session"}
+{"time": "14:18", "service": "postgres", "level": "info", "message": "checkpoint complete"}
+{"time": "14:18", "service": "model-gateway", "level": "info", "message": "completion 200 in 1.2s"}
+{"time": "14:19", "service": "game-api", "level": "info", "message": "POST /runs 200"}
+{"time": "14:19", "service": "game-api", "level": "error", "message": "POST /runs 500: KeyError: 'quests_done' in record_session"}
+{"time": "14:19", "service": "postgres", "level": "info", "message": "checkpoint complete"}
+{"time": "14:19", "service": "model-gateway", "level": "info", "message": "completion 200 in 1.2s"}

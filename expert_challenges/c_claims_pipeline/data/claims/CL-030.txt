@@ -1,0 +1,12 @@
+CLAIM FORM, Grafholt Mutual
+Claim: CL-030
+Policy number: P-1008
+Name: Nell Thorne
+Date of incident: 2026-09-27
+Type of loss: fire
+Amount claimed: 220.00 gold
+What happened: a dragon set my roof thatch alight.
+
+--- Receipt ---
+Repairs and replacement
+Total: 220.00 gold

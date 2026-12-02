@@ -1,0 +1,10 @@
+{
+  "service": "model-gateway",
+  "keywords": [
+    "concurrency",
+    "rate limit",
+    "429",
+    "too many requests"
+  ],
+  "fix": "set model-gateway max_concurrency 4"
+}

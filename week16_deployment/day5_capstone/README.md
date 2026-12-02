@@ -205,4 +205,4 @@ xdg-open quiz.html    # Linux
 4. `Auth` checks who's asking and what they may see. Secrets live in the environment, never in code or images.
 5. Containers pack a server with everything it needs, and Postgres keeps its saves through any restart.
 
-**Next:** the expert challenges. No lessons, just a brief, a starter repo and acceptance tests. Pick two.
+**Next:** [the expert challenges](../../expert_challenges/README.md). No lessons, just a brief, a kit and acceptance tests. Pick two.

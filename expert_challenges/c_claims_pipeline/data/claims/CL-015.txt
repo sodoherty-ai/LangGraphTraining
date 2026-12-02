@@ -1,0 +1,12 @@
+CLAIM FORM, Grafholt Mutual
+Claim: CL-015
+Policy number: P-9999
+Name: Marta Stone
+Date of incident: 2026-05-25
+Type of loss: fire
+Amount claimed: 120.00 gold
+What happened: a dragon set my roof thatch alight.
+
+--- Receipt ---
+Repairs and replacement
+Total: 120.00 gold
