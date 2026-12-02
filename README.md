@@ -62,3 +62,12 @@ The first time, uv downloads Python and installs everything, which takes a minut
 | + | [Expert challenges](expert_challenges/README.md) | Research agent, incident responder, claims pipeline | Ready |
 
 The full outline, with what each week covers, is in [COURSE_PLAN.md](COURSE_PLAN.md).
+
+## Licence
+
+This course is free to use, share and build on, and you may sell what you build with it. Two licences cover it:
+
+- **The code** is under the [MIT licence](LICENSE): the `grafholt` package, and every demo, exercise, solution, test, script and container file. Use it in anything you like, including paid work, as long as the copyright notice stays with it.
+- **Everything else** is under [Creative Commons Attribution-ShareAlike 4.0](LICENSE-CONTENT): the lessons, READMEs, quizzes, course plan and the data written for the challenges. You may copy, adapt and sell it, as long as you credit Simon O'Doherty (sodoherty-ai), link to this course, say what you changed, and release your version under the same licence.
+
+One exception: the Wikipedia articles saved in `expert_challenges/a_deep_research/data/articles/` belong to their Wikipedia authors, under CC BY-SA 4.0. [That folder's README](expert_challenges/a_deep_research/data/README.md) says where each comes from.
